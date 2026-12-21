@@ -769,7 +769,8 @@ footer{font-size:14.5px}
 .svic{width:28px;height:28px}
 .svcard .svtx b{display:block;font-size:16px;line-height:1.25}
 .svcard .svtx small{display:block;font-size:13px;color:#57534E;margin-top:2px}
-.svcard.on{border-color:var(--brand);background:linear-gradient(160deg,#FFF8F4,#FFF3ED);transform:translateY(-4px);box-shadow:0 10px 22px rgba(253,109,65,.22)}
+.svcard.on{border-color:var(--brand);background:linear-gradient(160deg,#FFF8F4,#FFF3ED);color:var(--ink);transform:translateY(-4px);box-shadow:0 10px 22px rgba(253,109,65,.22)}
+.svcard.on .svtx b{color:var(--ink)}
 .svcard.on .svico{background:var(--brand);color:#fff;animation:svpop .5s ease}
 .svcard.on .svtx small{color:var(--brand-dark)}
 @keyframes svpop{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
@@ -1308,25 +1309,49 @@ footer{font-size:14.5px}
         <div class="kicker">Giá trị mô hình</div>
         <h2 class="sec">Vì sao «1 Tin – 1 Thửa đất Chính chủ» bảo vệ cả ba bên</h2>
         <div class="value3" style="margin-top:12px">
-          <div class="v"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><b>Người mua</b><p>Xem đủ 5 lớp thông tin thật của đúng thửa trước khi đi xem nhà và đặt cọc.</p></div>
-          <div class="v"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v9H4v-9z"/></svg></div><b>Chủ nhà chính chủ</b><p>Tin của chủ nhà không bị lẫn với tin trùng, tin ảo; thông tin pháp lý được trình bày rõ ràng.</p></div>
-          <div class="v"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M8 12l3 3 5-6"/><path d="M3 12l4-4 3 2M21 12l-4-4-3 2"/></svg></div><b>Môi giới làm thật</b><p>Có báo cáo kiểm chứng để tư vấn khách, tạo niềm tin ngay từ lần gặp đầu.</p></div>
+          <div class="v"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><b>Người mua</b><p>Xem đủ 5 lớp thông tin thật của đúng thửa trước khi đi xem nhà và đặt cọc — tránh dính quy hoạch, tranh chấp hay mua hớ.</p></div>
+          <div class="v"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v9H4v-9z"/></svg></div><b>Chủ nhà chính chủ</b><p>Tin không bị lẫn với tin trùng, tin ảo; nhà đất có sẵn kiểm chứng pháp lý nên khách mua tin ngay, ít bị ép giá.</p></div>
+          <div class="v"><div class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M8 12l3 3 5-6"/><path d="M3 12l4-4 3 2M21 12l-4-4-3 2"/></svg></div><b>Môi giới làm thật</b><p>Có báo cáo kiểm chứng Gnhà để tư vấn minh bạch, chốt giao dịch nhanh và bền vững ngay từ lần gặp đầu.</p></div>
+        </div>
+        <div style="margin-top:18px;padding:16px 18px;border-radius:14px;background:#FFF7F3;border:1.5px solid #FFD5C4">
+          <div style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:6px">Bạn đang ở bước nào? Chọn đúng lối đi để Gnhà xử lý ngay:</div>
+          <p style="margin:0 0 12px;font-size:14px;color:#44403C;line-height:1.5">Dù anh/chị <b>sắp mua – sắp đặt cọc</b>, <b>đang lo vướng pháp lý trước khi giao dịch</b>, hay là <b>chủ nhà muốn bán nhanh chính chủ</b>, bấm nút bên dưới để vào đúng công cụ và gặp chuyên viên Gnhà.</p>
+          <div class="t2-actions" style="margin-top:0">
+            <button type="button" class="btn btn-primary" data-go="t3s4">Kiểm tra pháp lý trước khi mua bán →</button>
+            <button type="button" class="btn btn-outline" data-go="t2s4">Đăng tin 1 Thửa đất Chính chủ →</button>
+            <button type="button" class="btn btn-outline" data-go="t1s1">Tra cứu quy hoạch &amp; ngăn chặn →</button>
+            <a class="btn btn-ghost" href="tel:1900588857">Gọi 1900 58 88 57 hỏi Luật sư</a>
+          </div>
         </div>
       </div>
     </div>
     <div class="sub" id="t2s4">
       <div class="card" style="margin-top:18px">
-        <div class="kicker">Dành cho chủ nhà</div>
-        <h2 class="sec">Đăng tin chính chủ trong 3 bước</h2>
-        <ul class="checks" style="grid-template-columns:1fr">
-          <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span><b>1.</b> Đăng nhập và nhập số tờ, số thửa của thửa đất <span class="mini-url">/tai-khoan/bat-dong-san-ky-gui/ky-gui</span></span></li>
-          <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span><b>2.</b> Gnhà kiểm tra pháp lý thửa đất (quy hoạch, ngăn chặn, định giá, thuế phí)</span></li>
-          <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span><b>3.</b> Tin được duyệt và hiển thị theo mô hình «1 Tin – 1 Thửa đất»</span></li>
-        </ul>
-        <div class="row-cta"><a class="btn btn-primary" href="#">Đăng tin chính chủ →</a></div>
+        <div class="kicker">Dành cho chủ nhà &amp; môi giới làm thật</div>
+        <h2 class="sec">Đăng tin chính chủ — được kiểm chứng pháp lý &amp; gỡ vướng trước khi bán</h2>
+        <p style="margin:6px 0 14px;font-size:15px;color:#44403C;line-height:1.55">Không chỉ là chỗ đăng tin rao vặt: Gnhà kiểm tra giúp chủ nhà <b>đủ 5 lớp pháp lý &amp; quy hoạch</b> trước khi đăng, giúp tin sạch bóng cò mồi — còn nếu sổ đang vướng (chưa hoàn công, thừa kế, tách thửa, dính quy hoạch…), Luật sư Gnhà báo rõ hướng gỡ vướng ngay để không đổ bể lúc đặt cọc.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:start">
+          <div>
+            <div style="font-size:14px;font-weight:800;color:var(--brand-dark);text-transform:uppercase;letter-spacing:.03em;margin-bottom:8px">3 bước đơn giản (người lớn tuổi cũng dễ làm)</div>
+            <ul class="checks" style="grid-template-columns:1fr;margin-top:0">
+              <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span><b>1. Gửi thông tin thửa đất:</b> Tự nhập số tờ, số thửa trên web — <b>hoặc chụp ảnh sổ đỏ gửi Zalo Gnhà</b>, chuyên viên nhập hộ miễn phí.</span></li>
+              <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span><b>2. Gnhà kiểm chứng 5 lớp pháp lý:</b> Đối chiếu sổ đỏ, quy hoạch từng m², ngăn chặn, định giá và phát hiện sớm điểm vướng pháp lý (nếu có).</span></li>
+              <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span><b>3. Duyệt &amp; gắn huy hiệu Chính chủ:</b> Hiển thị theo mô hình «1 Tin – 1 Thửa đất», tiếp cận trực tiếp người mua thật &amp; mạng lưới Hội viên Gnhà.</span></li>
+            </ul>
+          </div>
+          <div style="padding:16px 18px;border-radius:14px;background:#FFF7F3;border:1.5px solid #FFD5C4">
+            <div style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:10px">Chọn việc anh/chị cần làm ngay:</div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <a class="btn btn-primary" href="https://gnha.vn/tai-khoan/bat-dong-san-ky-gui/ky-gui" target="_blank" rel="noopener" style="justify-content:center">Đăng tin Chính chủ ngay →</a>
+              <button type="button" class="btn btn-outline" data-go="t3s4" style="justify-content:center">Nhà đất đang vướng pháp lý? Nhờ kiểm tra trước khi bán →</button>
+              <button type="button" class="btn btn-outline" data-go="t1s1" style="justify-content:center">Tự tra quy hoạch &amp; giá đất thửa của mình trước →</button>
+              <a class="btn btn-ghost" href="tel:1900588857" style="justify-content:center;border:1.5px solid var(--line)">Gọi 1900 58 88 57 nhờ chuyên viên đăng hộ</a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="note"><span class="k">KT-5</span><div><b>Tab 2:</b> KHÔNG nhúng bản đồ ở trang chủ (nặng JS, chậm LCP) — chỉ carousel thẻ tin + nút «Xem trên bản đồ →» trỏ <span class="mini-url">/tin-dang-bds/che-do-ban-do?tradeTypes=sale</span>. Huy hiệu chỉ bật theo trường kiểm chứng từ API; thẻ dùng «stretched link» để không lồng <code>&lt;a&gt;</code> trong <code>&lt;a&gt;</code>. Giữ <code>value</code> cũ <code>dang-tin-bds-chinh-chu</code>. Chữ «triệt tiêu tin trùng» chỉ dùng khi backend đã chặn 1 thửa – 1 tin; lớp «giá giao dịch thật» cần xác nhận có dữ liệu.</div></div>
+  <div class="note"><span class="k">KT-5</span><div><b>Tab 2:</b> KHÔNG nhúng bản đồ ở trang chủ (nặng JS, chậm LCP) — chỉ carousel thẻ tin + nút «Xem trên bản đồ →» trỏ <span class="mini-url">/tin-dang-bds/che-do-ban-do?tradeTypes=sale</span>. Huy hiệu chỉ bật theo trường kiểm chứng từ API; thẻ dùng «stretched link» để không lồng <code>&lt;a&gt;</code> trong <code>&lt;a&gt;</code>. Giữ <code>value</code> cũ <code>dang-tin-bds-chinh-chu</code>. Chữ «triệt tiêu tin trùng» chỉ dùng khi backend đã chặn 1 thửa – 1 tin; lớp «giá giao dịch thật» cần xác nhận có dữ liệu.</div></div>
   </section>
 
   <!-- ============ TAB 3 ============ -->
