@@ -916,7 +916,7 @@ footer{font-size:14.5px}
 .tabs6 .tab[aria-selected="true"]::after{left:16px;right:16px;bottom:0;height:5px;background:var(--brand)}
 .panel,.panel.on{scroll-margin-top:16px}
 #tang-1b,#sp-ngan-hang{scroll-margin-top:16px}
-#tru-6 .banksub{display:block}
+#tru-5 .banksub{display:block}
 .bankb2b{margin-top:22px;border-radius:22px;border:2px solid #1E3A8A;background:linear-gradient(180deg,#F8FBFF,#EEF4FC);padding:22px}
 .bankb2b .tierpill.b2b{display:inline-block;background:#1E3A8A;color:#fff;font-size:12px;font-weight:800;letter-spacing:.6px;border-radius:999px;padding:4px 12px}
 .bankb2b h3{margin:10px 0 6px;font-size:23px;font-weight:800;color:#1E293B;line-height:1.3}
@@ -938,9 +938,9 @@ footer{font-size:14.5px}
   .tabs6 .tab .tt .ic{display:none}
   .tabs6 .tab .sub,.tabs6 .tab.core .sub{font-size:12.5px;line-height:1.35;display:block;-webkit-line-clamp:unset;overflow:visible}
 }
-#tru-6 .svgrid > *{min-width:0}
-#tru-6 .svgrid select,#tru-6 .svgrid input{max-width:100%;min-width:0}
-#tru-6 .svgrid .btn{white-space:normal;text-align:center;max-width:100%}
+#tru-5 .svgrid > *{min-width:0}
+#tru-5 .svgrid select,#tru-5 .svgrid input{max-width:100%;min-width:0}
+#tru-5 .svgrid .btn{white-space:normal;text-align:center;max-width:100%}
 @media (max-width:820px){ .b2bgrid{grid-template-columns:1fr} .bankb2b{padding:16px} .bankb2b h3{font-size:20px} }
 
 /* ===== 21/12 16:2x: Ý tưởng 2 — Vòng tròn Hệ sinh thái động 6 cánh + nút gạt Kiểu 1/Kiểu 2 ===== */
@@ -1040,6 +1040,74 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
 .lc-vb{font-size:12px}
 @media (max-width:480px){.btn{white-space:normal;text-align:center;max-width:100%}}
 .lc-vb{white-space:normal!important;max-width:calc(100% - 16px);line-height:1.25}
+
+/* ===== 21/12 16:59: Trụ 2 Hội viên nổi bật + Tin tức cuối trang (anh Thắng) ===== */
+.member.hv2{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:stretch}
+.member.hv2 .m-card{display:flex;flex-direction:column;padding:26px;border:2px solid #FD6D41}
+.member.hv2 .m-card h3{font-size:28px}
+.member.hv2 .m-card p{font-size:16px}
+.member.hv2 .m-card li{font-size:16.5px;margin:7px 0;line-height:1.45}
+.member.hv2 .m-card li .ic{width:20px;height:20px}
+.hvpill{position:relative;display:inline-block;align-self:flex-start;background:#FD6D41;color:#fff;font-size:12.5px;font-weight:900;letter-spacing:.6px;border-radius:999px;padding:5px 12px;margin-bottom:10px}
+.hvprice{position:relative;background:rgba(253,109,65,.16);border:1.5px solid rgba(253,109,65,.6);border-radius:16px;padding:12px 16px;margin:4px 0 14px}
+.hvprice small{display:block;color:#FFD9CB;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.hvprice b{display:block;color:#fff;font-size:40px;font-weight:900;line-height:1.15;margin:2px 0}
+.hvprice b span{font-size:20px;font-weight:800;color:#FFD9CB}
+.hvprice em{display:block;font-style:normal;color:#FFE9E0;font-size:15.5px;font-weight:700}
+.hvcta{position:relative;margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:8px}
+.btn.hvbig{min-height:56px;font-size:19px;font-weight:900;padding:14px 24px;border-radius:14px;box-shadow:0 10px 24px rgba(253,109,65,.4)}
+.hvcall{display:inline-flex;align-items:center;min-height:48px;padding:10px 16px;border-radius:12px;border:1.5px solid rgba(255,255,255,.45);color:#fff;font-weight:800;font-size:16px;text-decoration:none}
+.hvcmp{display:flex;flex-direction:column;border:2px solid #FFD5C4;padding:24px}
+.hvcmp h2.sec{font-size:24px;margin:4px 0 14px}
+.hvtable{border:1.5px solid #E7D9D2;border-radius:14px;overflow:hidden}
+.hvr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1.15fr);border-top:1px solid #EFE4DE}
+.hvr:first-child{border-top:0}
+.hvr>div{padding:11px 13px;font-size:16px;line-height:1.4;color:#241F1F}
+.hvr .hvk{font-weight:700;background:#FFFBF9}
+.hvh>div{background:#F5EFEC;font-weight:900;font-size:15.5px}
+.hvr .hvc{background:#FFF3ED;font-weight:600}
+.hvh .hvc{background:#FD6D41;color:#fff}
+.hvok{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#16A34A;color:#fff;font-size:13px;font-weight:900;margin-right:6px;vertical-align:-2px}
+.hvsum{margin-top:14px;padding:12px 14px;border-radius:12px;background:#ECFDF5;border:1.5px solid #A7F3D0;color:#064E3B;font-size:16px;line-height:1.5}
+.hvcmpcta{margin-top:auto;padding-top:14px}
+.hvcmpcta .btn{min-height:50px;font-size:17px;font-weight:800}
+.hvtrust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.hvt{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid #E7D9D2;border-radius:14px;padding:12px 14px}
+.hvti{font-size:26px;flex:none}
+.hvt b{display:block;font-size:15.5px;color:#241F1F;line-height:1.35}
+.hvt span{display:block;font-size:14px;color:#57534E;margin-top:2px}
+.hvlogos{display:flex!important;gap:6px;margin-top:6px!important}
+.hvlogos i{font-style:normal;font-weight:900;font-size:13px;color:#1E3A8A;background:#EEF4FC;border:1px solid #C7D7F0;border-radius:6px;padding:2px 8px}
+.hvt .btn{margin-left:auto;flex:none}
+.hvt>div{min-width:0}
+.hvtrust,.hvt,.member.hv2>*{min-width:0;max-width:100%}
+#tru-2 .truhead{background:linear-gradient(90deg,#FFE4D5,#FFF6F1);border:2px solid #FD6D41}
+.newssec{margin-top:34px;padding-top:30px;border-top:1px dashed #E7D9D2;scroll-margin-top:16px}
+.newssec .updblock{margin-bottom:0}
+#bao-chi{scroll-margin-top:16px}
+@media (max-width:900px){
+ .member.hv2{grid-template-columns:1fr}
+ .hvtrust{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+ .member.hv2 .m-card{padding:18px}
+ .member.hv2 .m-card h3{font-size:24px}
+ .hvprice b{font-size:34px}
+ .btn.hvbig{width:100%;justify-content:center}
+ .hvcall{width:100%;justify-content:center}
+ .hvcmp{padding:16px}
+ .hvcmp h2.sec{font-size:21px}
+ .hvh{display:none}
+ .hvr{grid-template-columns:1fr 1fr}
+ .hvr .hvk{grid-column:1 / -1;border-bottom:1px dashed #EFE4DE}
+ .hvr>div[data-l]::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:800;color:#78716C;margin-bottom:3px}
+ .hvr .hvc[data-l]::before{color:#C2410C}
+ .hvr>div{font-size:15px;padding:9px 10px}
+ .hvcmpcta .btn{width:100%;justify-content:center}
+ .newssec{margin-top:22px;padding-top:20px}
+ .hvt{flex-wrap:wrap}
+ .hvt .btn{margin-left:0}
+}
 </style>
 </head>
 <body>
@@ -1059,7 +1127,7 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
 <div aria-live="polite" class="ann-view">
 <a class="ann-item on" data-ann="gia" href="#tang-1b">Mới: Kho Bảng giá đất Nhà nước 2026 đủ 63 tỉnh thành</a>
 <a class="ann-item" data-ann="t2" href="#tru-4">Mới: Mô hình Tin đăng 1 Tin – 1 Thửa đất Chính chủ có kiểm chứng pháp lý</a>
-<a class="ann-item" data-ann="t3s4" href="#tru-2">Mới: Dịch vụ Kiểm tra pháp lý trọn gói &amp; Mua bán an toàn cùng LS Thắng</a>
+<a class="ann-item" data-ann="t3s4" href="#tru-3">Mới: Dịch vụ Kiểm tra pháp lý trọn gói &amp; Mua bán an toàn cùng LS Thắng</a>
 </div>
 <button aria-label="Tin sau" class="ann-nav" id="annNext" type="button">›</button>
 <span class="ann-cms">(cập nhật từ CMS)</span>
@@ -1139,7 +1207,7 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
 <div class="ecowheel" id="ecoWheelWrap">
 <div class="ew-left">
 <div class="wheelbox">
-<svg aria-label="Vòng tròn Hệ sinh thái Gnhà 6 cánh" class="wheel" id="ecoWheel" role="group" viewbox="-14 -14 548 548"><circle cx="260" cy="260" fill="none" r="256" stroke="rgba(255,255,255,.10)" stroke-dasharray="3 7" stroke-width="2"></circle><g aria-label="Trụ 1: Tra cứu Quy hoạch &amp; Pháp lý" class="wedge" data-w="1" role="button" style="--ox:0.0px;--oy:-9.0px" tabindex="0"><path d="M142.05,41.85 A248,248 0 0 1 377.95,41.85 L320.88,147.40 A128,128 0 0 0 199.12,147.40 Z" fill="#FFE0D1"></path><text class="wnum" fill="#241F1F" x="260.00" y="60.00">1</text><text class="wlab" fill="#241F1F" font-size="15" x="260.00" y="84">Tra cứu<tspan dy="18" x="260.00">pháp lý BĐS</tspan></text></g><g aria-label="Trụ 2: Dịch vụ Pháp lý &amp; Gỡ vướng" class="wedge" data-w="2" role="button" style="--ox:7.8px;--oy:-4.5px" tabindex="0"><path d="M389.95,48.77 A248,248 0 0 1 507.90,253.08 L387.95,256.43 A128,128 0 0 0 327.07,150.98 Z" fill="#FDBA74"></path><text class="wnum" fill="#241F1F" x="422.81" y="154.00">2</text><text class="wlab" fill="#241F1F" font-size="15.5" x="422.81" y="184.00">Pháp lý BĐS</text></g><g aria-label="Trụ 3: Kho Giá trị 63 tỉnh (Miễn phí)" class="wedge" data-w="3" role="button" style="--ox:7.8px;--oy:4.5px" tabindex="0"><path d="M507.90,266.92 A248,248 0 0 1 389.95,471.23 L327.07,369.02 A128,128 0 0 0 387.95,263.57 Z" fill="#F2C14E"></path><text class="wnum" fill="#241F1F" x="422.81" y="342.00">3</text><text class="wlab" fill="#241F1F" font-size="14.5" x="422.81" y="366">Kho bản đồ –<tspan dy="18" x="422.81">QĐ 63 tỉnh</tspan></text></g><g aria-label="Trụ 4: Tin đăng Chính chủ · «1 Tin – 1 Thửa»" class="wedge" data-w="4" role="button" style="--ox:0.0px;--oy:9.0px" tabindex="0"><path d="M377.95,478.15 A248,248 0 0 1 142.05,478.15 L199.12,372.60 A128,128 0 0 0 320.88,372.60 Z" fill="#FD6D41"></path><text class="wnum" fill="#241F1F" x="260.00" y="436.00">4</text><text class="wlab" fill="#241F1F" x="260.00" y="466.00">Tin chính chủ</text></g><g aria-label="Trụ 5: Hội viên &amp; Kiến thức" class="wedge" data-w="5" role="button" style="--ox:-7.8px;--oy:4.5px" tabindex="0"><path d="M130.05,471.23 A248,248 0 0 1 12.10,266.92 L132.05,263.57 A128,128 0 0 0 192.93,369.02 Z" fill="#C2410C"></path><text class="wnum" fill="#FFFFFF" x="97.19" y="342.00">5</text><text class="wlab" fill="#FFFFFF" x="97.19" y="372.00">Hội viên</text></g><g aria-label="Trụ 6: Vay vốn &amp; Ngân hàng" class="wedge" data-w="6" role="button" style="--ox:-7.8px;--oy:-4.5px" tabindex="0"><path d="M12.10,253.08 A248,248 0 0 1 130.05,48.77 L192.93,150.98 A128,128 0 0 0 132.05,256.43 Z" fill="#4A3B36"></path><text class="wnum" fill="#FFFFFF" x="97.19" y="154.00">6</text><text class="wlab" fill="#FFFFFF" font-size="15" x="97.19" y="178">Vay vốn &amp;<tspan dy="18" x="97.19">Ngân hàng</tspan></text></g><polygon class="warr" points="385.53,64.58 373.94,48.65 365.94,62.51"></polygon><polygon class="warr" points="492.00,271.00 500.00,253.00 484.00,253.00"></polygon><polygon class="warr" points="366.47,466.42 386.06,464.35 378.06,450.49"></polygon><polygon class="warr" points="134.47,455.42 146.06,471.35 154.06,457.49"></polygon><polygon class="warr" points="28.00,249.00 20.00,267.00 36.00,267.00"></polygon><polygon class="warr" points="153.53,53.58 133.94,55.65 141.94,69.51"></polygon><circle class="wcore" cx="260" cy="260" fill="#1B1615" r="120" stroke="#FD6D41" stroke-width="3"></circle></svg>
+<svg aria-label="Vòng tròn Hệ sinh thái Gnhà 6 cánh" class="wheel" id="ecoWheel" role="group" viewbox="-14 -14 548 548"><circle cx="260" cy="260" fill="none" r="256" stroke="rgba(255,255,255,.10)" stroke-dasharray="3 7" stroke-width="2"></circle><g aria-label="Trụ 1: Tra cứu Quy hoạch &amp; Pháp lý" class="wedge" data-w="1" role="button" style="--ox:0.0px;--oy:-9.0px" tabindex="0"><path d="M142.05,41.85 A248,248 0 0 1 377.95,41.85 L320.88,147.40 A128,128 0 0 0 199.12,147.40 Z" fill="#FFE0D1"></path><text class="wnum" fill="#241F1F" x="260.00" y="60.00">1</text><text class="wlab" fill="#241F1F" font-size="15" x="260.00" y="84">Tra cứu<tspan dy="18" x="260.00">pháp lý BĐS</tspan></text></g><g aria-label="Trụ 2: Hội viên Gnhà" class="wedge" data-w="2" role="button" style="--ox:7.8px;--oy:-4.5px" tabindex="0"><path d="M389.95,48.77 A248,248 0 0 1 507.90,253.08 L387.95,256.43 A128,128 0 0 0 327.07,150.98 Z" fill="#FDBA74"></path><text class="wnum" fill="#241F1F" x="422.81" y="154.00">2</text><text class="wlab" fill="#241F1F" font-size="15.5" x="422.81" y="184.00">Hội viên</text></g><g aria-label="Trụ 3: Pháp lý BĐS" class="wedge" data-w="3" role="button" style="--ox:7.8px;--oy:4.5px" tabindex="0"><path d="M507.90,266.92 A248,248 0 0 1 389.95,471.23 L327.07,369.02 A128,128 0 0 0 387.95,263.57 Z" fill="#F2C14E"></path><text class="wnum" fill="#241F1F" x="422.81" y="342.00">3</text><text class="wlab" fill="#241F1F" font-size="15.5" x="422.81" y="372.00">Pháp lý BĐS</text></g><g aria-label="Trụ 4: Tin đăng Chính chủ · «1 Tin – 1 Thửa»" class="wedge" data-w="4" role="button" style="--ox:0.0px;--oy:9.0px" tabindex="0"><path d="M377.95,478.15 A248,248 0 0 1 142.05,478.15 L199.12,372.60 A128,128 0 0 0 320.88,372.60 Z" fill="#FD6D41"></path><text class="wnum" fill="#241F1F" x="260.00" y="436.00">4</text><text class="wlab" fill="#241F1F" x="260.00" y="466.00">Tin chính chủ</text></g><g aria-label="Trụ 5: Vay vốn &amp; Ngân hàng" class="wedge" data-w="5" role="button" style="--ox:-7.8px;--oy:4.5px" tabindex="0"><path d="M130.05,471.23 A248,248 0 0 1 12.10,266.92 L132.05,263.57 A128,128 0 0 0 192.93,369.02 Z" fill="#C2410C"></path><text class="wnum" fill="#FFFFFF" x="97.19" y="342.00">5</text><text class="wlab" fill="#FFFFFF" font-size="15" x="97.19" y="366">Vay vốn &amp;<tspan dy="18" x="97.19">Ngân hàng</tspan></text></g><g aria-label="Trụ 6: Kho bản đồ – QĐ 63 tỉnh (Miễn phí)" class="wedge" data-w="6" role="button" style="--ox:-7.8px;--oy:-4.5px" tabindex="0"><path d="M12.10,253.08 A248,248 0 0 1 130.05,48.77 L192.93,150.98 A128,128 0 0 0 132.05,256.43 Z" fill="#4A3B36"></path><text class="wnum" fill="#FFFFFF" x="97.19" y="154.00">6</text><text class="wlab" fill="#FFFFFF" font-size="14.5" x="97.19" y="178">Kho bản đồ –<tspan dy="18" x="97.19">QĐ 63 tỉnh</tspan></text></g><polygon class="warr" points="385.53,64.58 373.94,48.65 365.94,62.51"></polygon><polygon class="warr" points="492.00,271.00 500.00,253.00 484.00,253.00"></polygon><polygon class="warr" points="366.47,466.42 386.06,464.35 378.06,450.49"></polygon><polygon class="warr" points="134.47,455.42 146.06,471.35 154.06,457.49"></polygon><polygon class="warr" points="28.00,249.00 20.00,267.00 36.00,267.00"></polygon><polygon class="warr" points="153.53,53.58 133.94,55.65 141.94,69.51"></polygon><circle class="wcore" cx="260" cy="260" fill="#1B1615" r="120" stroke="#FD6D41" stroke-width="3"></circle></svg>
 <div class="wcenter">
 <img alt="GNHÀ" class="wlogo" id="wheelLogo"/>
 <div class="wcur" id="wheelCur">Trụ 1 · Tra cứu</div>
@@ -1156,7 +1224,7 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
 <button class="btn btn-primary wdgo" id="wdGo" type="button">Đi tới Trụ 1 ngay ↓</button>
 </div>
 <div class="wqhint">Bấm nhanh một Trụ:</div>
-<div class="wqgrid"><button class="wqbtn" data-w="1" type="button"><span class="wqn">1</span><span>Tra cứu pháp lý BĐS</span></button><button class="wqbtn" data-w="2" type="button"><span class="wqn">2</span><span>Pháp lý BĐS</span></button><button class="wqbtn" data-w="3" type="button"><span class="wqn">3</span><span>Kho bản đồ – QĐ 63 tỉnh</span></button><button class="wqbtn" data-w="4" type="button"><span class="wqn">4</span><span>Tin chính chủ</span></button><button class="wqbtn" data-w="5" type="button"><span class="wqn">5</span><span>Hội viên</span></button><button class="wqbtn" data-w="6" type="button"><span class="wqn">6</span><span>Vay ngân hàng</span></button></div>
+<div class="wqgrid"><button class="wqbtn" data-w="1" type="button"><span class="wqn">1</span><span>Tra cứu pháp lý BĐS</span></button><button class="wqbtn" data-w="2" type="button"><span class="wqn">2</span><span>Hội viên Gnhà</span></button><button class="wqbtn" data-w="3" type="button"><span class="wqn">3</span><span>Pháp lý BĐS</span></button><button class="wqbtn" data-w="4" type="button"><span class="wqn">4</span><span>Tin chính chủ</span></button><button class="wqbtn" data-w="5" type="button"><span class="wqn">5</span><span>Vay vốn &amp; Ngân hàng</span></button><button class="wqbtn" data-w="6" type="button"><span class="wqn">6</span><span>Kho bản đồ – QĐ 63 tỉnh</span></button></div>
 <div class="wsupport"><span>Cần người hỗ trợ?</span><a class="sp-call" href="tel:1900588857">✆ Gọi 1900 58 88 57</a><a class="sp-zalo" href="#">Nhắn Zalo Gnhà</a></div>
 </div>
 </div>
@@ -1167,14 +1235,14 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
 <span class="sub">5 công cụ &amp; báo cáo theo thửa: Quy hoạch từng m² · Ngăn chặn · Định giá · Thuế &amp; Phí · Xây dựng</span>
 </button>
 <button aria-selected="false" class="tab core" data-tab="t2" id="tab-t2" role="tab">
-<span class="pill-col">TRỤ 2 · PHÁP LÝ</span>
-<span class="tt"><span class="tnum">2</span><svg class="ic" viewbox="0 0 24 24"><path d="M12 3v18M5 7h14M7 7l-3 6h6L7 7zM17 7l-3 6h6l-3-6z"></path></svg> Dịch vụ Pháp lý &amp; Gỡ vướng</span>
-<span class="sub">Nội lực Luật sư Gnhà: Kiểm tra pháp lý · Mua bán an toàn · Thừa kế · Hoàn công · Cấp phép · Sang tên</span>
+<span class="pill-col">TRỤ 2 · HỘI VIÊN</span>
+<span class="tt"><span class="tnum">2</span><svg class="ic" viewbox="0 0 24 24"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .8 3.2 2.6 3.6 5.2"></path></svg> Hội viên Gnhà</span>
+<span class="sub">Gói Hội viên Môi giới Gnhà · giá sáng lập 990.000 đ/năm đầu · ưu đãi tra cứu, đăng tin &amp; đào tạo</span>
 </button>
 <button aria-selected="false" class="tab core" data-tab="t3" id="tab-t3" role="tab">
-<span class="pill-col">TRỤ 3 · MIỄN PHÍ</span>
-<span class="tt"><span class="tnum">3</span><svg class="ic" viewbox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"></path><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></svg> Kho Giá trị 63 tỉnh (Miễn phí)</span>
-<span class="sub">4 bộ tra cứu miễn phí: Hành chính · Bản đồ QH · Quyết định QH · Bảng giá đất 2026</span>
+<span class="pill-col">TRỤ 3 · PHÁP LÝ</span>
+<span class="tt"><span class="tnum">3</span><svg class="ic" viewbox="0 0 24 24"><path d="M12 3v18M5 7h14M7 7l-3 6h6L7 7zM17 7l-3 6h6l-3-6z"></path></svg> Pháp lý BĐS · Dịch vụ &amp; Gỡ vướng</span>
+<span class="sub">Nội lực Luật sư Gnhà: Kiểm tra pháp lý · Mua bán an toàn · Thừa kế · Hoàn công · Cấp phép · Sang tên</span>
 </button>
 <button aria-selected="false" class="tab core" data-tab="t4" id="tab-t4" role="tab">
 <span class="pill-col">TRỤ 4 · TIN ĐĂNG</span>
@@ -1182,21 +1250,21 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
 <span class="sub">Mua bán &amp; Cho thuê «1 Tin – 1 Thửa» · xử lý vướng trước để không đền cọc</span>
 </button>
 <button aria-selected="false" class="tab core" data-tab="t5" id="tab-t5" role="tab">
-<span class="pill-col">TRỤ 5 · HỘI VIÊN</span>
-<span class="tt"><span class="tnum">5</span><svg class="ic" viewbox="0 0 24 24"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .8 3.2 2.6 3.6 5.2"></path></svg> Hội viên &amp; Kiến thức</span>
-<span class="sub">Gnhà Mới cập nhật · Hội viên Môi giới · Tin tức &amp; Báo chí</span>
+<span class="pill-col">TRỤ 5 · VAY VỐN</span>
+<span class="tt"><span class="tnum">5</span><svg class="ic" viewbox="0 0 24 24"><path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 18h20M12 3l9 5H3z"></path></svg> Vay vốn &amp; Ngân hàng</span>
+<span class="sub">Tư vấn chọn ngân hàng, gửi hồ sơ 0đ · Sản phẩm Ngân hàng &amp; Thế chấp tự động</span>
 </button>
 <button aria-selected="false" class="tab core" data-tab="t6" id="tab-t6" role="tab">
-<span class="pill-col">TRỤ 6 · VAY VỐN</span>
-<span class="tt"><span class="tnum">6</span><svg class="ic" viewbox="0 0 24 24"><path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 18h20M12 3l9 5H3z"></path></svg> Vay vốn &amp; Ngân hàng</span>
-<span class="sub">Tư vấn chọn ngân hàng, gửi hồ sơ 0đ · Sản phẩm Ngân hàng &amp; Thế chấp tự động</span>
+<span class="pill-col">TRỤ 6 · MIỄN PHÍ</span>
+<span class="tt"><span class="tnum">6</span><svg class="ic" viewbox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"></path><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></svg> Kho bản đồ – QĐ 63 tỉnh (Miễn phí)</span>
+<span class="sub">4 bộ tra cứu miễn phí: Hành chính · Bản đồ QH · Quyết định QH · Bảng giá đất 2026</span>
 </button>
 </div>
 <div class="note" style="margin-bottom:14px"><span class="k">KT-3</span><div><b>6 Trụ Hệ sinh thái (anh Thắng chốt 21/12 16:03):</b> thay thanh 4 tab bằng 6 ô Trụ xếp 2 hàng × 3 ô (điện thoại 2 cột). 6 Trụ hiển thị <b>nối tiếp</b> khi kéo xuống; bấm ô Trụ nào thì cuộn mượt tới đúng Trụ đó. (Ghi chú cũ về 4 tab: phân cấp 4 tab: Tab 1 &amp; 2 (2 trụ cột lõi) to, có nhãn «TRỤ CỘT», nền nổi; Tab 3 &amp; 4 nhỏ, gọn hơn. Thanh tab đọc trường <code>title</code> — sửa cả <code>title</code> lẫn <code>name</code>. Giữ <code>value</code> cũ của tab 1 &amp; tab 2 để carousel tin vẫn hiện; client phải nạp đúng bộ 4 tab (không nạp bộ 8 tab cũ).</div></div>
 </div></section>
 <!-- NỘI DUNG THEO TAB -->
 <main class="panel-zone"><div class="wrap">
-<!-- ============ TRỤ 1 · TRA CỨU QUY HOẠCH & PHÁP LÝ ============ -->
+<!-- ============ TRỤ 1 (thứ tự mới 21/12 16:59) ============ -->
 <section aria-labelledby="tab-t1" class="panel on" data-panel="panel-t1" id="tru-1" role="tabpanel">
 <div class="truhead"><span class="truno">1</span><div class="trutxt"><div class="truk">TRỤ 1 · SẢN PHẨM KIẾM TIỀN LÕI</div><h2 class="trutitle">Tra cứu Quy hoạch &amp; Pháp lý</h2><p class="trudesc">5 công cụ &amp; báo cáo chuyên sâu theo từng thửa đất.</p></div><span class="truhint">Kéo xuống để xem tiếp Trụ 2 ↓</span></div>
 <!-- TẦNG 1A · Sản phẩm kiếm tiền lõi (anh Thắng 15:08) -->
@@ -1340,9 +1408,56 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
 </div>
 <div class="note"><span class="k">KT-4A</span><div><b>Trụ 1 (anh Thắng 21/12 16:03):</b> tách riêng Tầng 1A cũ thành <b>Trụ 1 · Tra cứu Quy hoạch &amp; Pháp lý</b> — sản phẩm kiếm tiền lõi (5 công cụ đúng thứ tự, giá từ 99.000đ/lần, nút gọi nhờ tra hộ). Tầng 1B cũ chuyển thành <b>Trụ 3 · Kho Giá trị 63 tỉnh (Miễn phí)</b>.</div></div>
 </section>
-<!-- ============ TRỤ 2 · DỊCH VỤ PHÁP LÝ & GỠ VƯỚNG ============ -->
+<!-- ============ TRỤ 2 (thứ tự mới 21/12 16:59) ============ -->
 <section aria-labelledby="tab-t2" class="panel" data-panel="panel-t2" id="tru-2" role="tabpanel">
-<div class="truhead"><span class="truno">2</span><div class="trutxt"><div class="truk">TRỤ 2 · NỘI LỰC CÔNG TY</div><h2 class="trutitle">Dịch vụ Pháp lý &amp; Gỡ vướng</h2><p class="trudesc">Luật sư Gnhà gỡ vướng hồ sơ đến khi nhận kết quả.</p></div><span class="truhint">Kéo xuống để xem tiếp Trụ 3 ↓</span></div>
+<div class="truhead"><span class="truno">2</span><div class="trutxt"><div class="truk">TRỤ 2 · GÓI CHÍNH RA TIỀN NGAY</div><h2 class="trutitle">Hội viên Gnhà</h2><p class="trudesc">Gói Hội viên Môi giới Gnhà — giá sáng lập 990.000 đ/năm đầu.</p></div><span class="truhint">Kéo xuống để xem tiếp Trụ 3 ↓</span></div>
+<div class="membwrap" id="goi-hoi-vien">
+<div aria-label="Mục con Hội viên" class="subtabs" role="tablist" style="display:none">
+<button class="chip on" data-sub="t4s1">Gói Hội viên Môi giới</button>
+</div>
+<div class="sub on" id="t4s1"><div class="member hv2">
+<div class="m-card">
+<div class="hvpill">GÓI CHÍNH · RA TIỀN NGAY</div>
+<div class="kicker" style="color:#FFB59A;position:relative">GÓI HỘI VIÊN</div>
+<h3>Hội viên Môi giới Gnhà</h3>
+<p>Công cụ &amp; ưu đãi cho môi giới làm thật.</p>
+<div class="hvprice" id="foundingPrice"><small>Giá sáng lập</small><b>990.000 đ<span>/năm đầu</span></b><em>≈ 82.500 đ/tháng · áp dụng đến hết 31/12/2026</em></div>
+<ul>
+<li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Tra cứu quy hoạch, ngăn chặn, định giá cho thửa của khách</li>
+<li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Báo cáo thông tin quy hoạch của Gnhà để trình bày với khách</li>
+<li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Ưu đãi khi đăng tin chính chủ</li>
+<li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Kho tin đăng chính chủ đã kiểm chứng để tư vấn khách</li>
+<li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Lớp đào tạo môi giới thực chiến từ LS Thắng</li>
+</ul>
+<div class="hvcta"><a class="btn btn-primary hvbig" href="#">Trở thành Hội viên ngay →</a><a class="hvcall" href="tel:1900588857">✆ Gọi 1900 58 88 57</a></div>
+</div>
+<div class="card hvcmp">
+<div class="kicker">So sánh để chọn gói</div>
+<h2 class="sec">Mua lẻ từng lượt vs Gói Hội viên Sáng lập</h2>
+<div class="hvtable" role="table" aria-label="So sánh mua lẻ từng lượt với Gói Hội viên Sáng lập">
+<div class="hvr hvh" role="row"><div role="columnheader">Nội dung</div><div role="columnheader">Mua lẻ từng lượt</div><div role="columnheader" class="hvc">Hội viên Sáng lập</div></div>
+<div class="hvr" role="row"><div class="hvk" role="cell">Chi phí</div><div role="cell" data-l="Mua lẻ từng lượt"><b>Từ 99.000đ</b> mỗi lần tra cứu</div><div role="cell" class="hvc" data-l="Hội viên Sáng lập"><b>990.000 đ/năm đầu</b> ≈ 82.500 đ/tháng</div></div>
+<div class="hvr" role="row"><div class="hvk" role="cell">Tra cứu quy hoạch, ngăn chặn, định giá cho thửa của khách</div><div role="cell" data-l="Mua lẻ từng lượt">Trả tiền theo từng lượt tra cứu</div><div role="cell" class="hvc" data-l="Hội viên Sáng lập"><span class="hvok">✓</span> Có trong quyền lợi Hội viên</div></div>
+<div class="hvr" role="row"><div class="hvk" role="cell">Báo cáo thông tin quy hoạch của Gnhà để trình bày với khách</div><div role="cell" data-l="Mua lẻ từng lượt">Tự chuẩn bị khi gặp khách</div><div role="cell" class="hvc" data-l="Hội viên Sáng lập"><span class="hvok">✓</span> Có báo cáo để trình bày với khách</div></div>
+<div class="hvr" role="row"><div class="hvk" role="cell">Đăng tin chính chủ</div><div role="cell" data-l="Mua lẻ từng lượt">Theo giá đăng tin thông thường</div><div role="cell" class="hvc" data-l="Hội viên Sáng lập"><span class="hvok">✓</span> Ưu đãi khi đăng tin chính chủ</div></div>
+<div class="hvr" role="row"><div class="hvk" role="cell">Kho tin đăng chính chủ đã kiểm chứng</div><div role="cell" data-l="Mua lẻ từng lượt">—</div><div role="cell" class="hvc" data-l="Hội viên Sáng lập"><span class="hvok">✓</span> Dùng để tư vấn khách</div></div>
+<div class="hvr" role="row"><div class="hvk" role="cell">Đào tạo môi giới</div><div role="cell" data-l="Mua lẻ từng lượt">—</div><div role="cell" class="hvc" data-l="Hội viên Sáng lập"><span class="hvok">✓</span> Lớp đào tạo môi giới thực chiến từ LS Thắng</div></div>
+</div>
+<div class="hvsum">Môi giới làm thật dùng thường xuyên cả năm: tra cứu cho khách, báo cáo trình khách, đăng tin và học nghề cùng LS Thắng — gom trong <b>một gói Hội viên</b> thay vì mua lẻ từng lần.</div>
+<div class="row-cta hvcmpcta"><a class="btn btn-primary" href="#">Xem chi tiết quyền lợi →</a><a class="btn btn-zalo" href="#">Nhắn Zalo tư vấn gói</a></div>
+</div>
+</div></div>
+</div>
+<div class="hvtrust" aria-label="Bảo chứng uy tín Gnhà">
+<div class="hvt"><span class="hvti">🗺️</span><div><b>Đơn vị đã số hoá dữ liệu quy hoạch cho các Phường</b><span>Xuân Hòa, Long Khánh… — kết quả bám sát dữ liệu gốc.</span></div></div>
+<div class="hvt"><span class="hvti">⚖️</span><div><b>Luật sư đồng hành</b><span>LS Thắng &amp; đội ngũ pháp lý Gnhà.</span></div></div>
+<div class="hvt"><span class="hvti">📺</span><div><b>Báo chí &amp; Truyền thông viết về LS Thắng – CEO Gnhà</b><span class="hvlogos"><i>HTV7</i><i>HTV9</i><i>HTVC</i></span></div><a class="btn btn-outline btn-sm" href="#bao-chi">Xem báo chí →</a></div>
+</div>
+<div class="note"><span class="k">KT-7</span><div><b>Trụ 5 (Hội viên, trước là Tab 4):</b> dòng «Giá sáng lập 990.000 đ/năm đầu · đến hết 31/12/2026» <b>tự ẩn sau 23:59 ngày 31/12/2026 (giờ VN)</b>. Nếu trang chủ render tĩnh thì hàm ngày chạy lúc build → thêm <code>revalidate</code> cho trang chủ. Bỏ chữ «dùng trọn» (hàm ý không giới hạn). Câu giá dùng từ 01/01/2027 chờ anh Thắng chốt.</div></div>
+</section>
+<!-- ============ TRỤ 3 (thứ tự mới 21/12 16:59) ============ -->
+<section aria-labelledby="tab-t3" class="panel" data-panel="panel-t3" id="tru-3" role="tabpanel">
+<div class="truhead"><span class="truno">3</span><div class="trutxt"><div class="truk">TRỤ 3 · NỘI LỰC LUẬT SƯ GNHÀ</div><h2 class="trutitle">Pháp lý BĐS · Dịch vụ &amp; Gỡ vướng</h2><p class="trudesc">Luật sư Gnhà gỡ vướng hồ sơ đến khi nhận kết quả.</p></div><span class="truhint">Kéo xuống để xem tiếp Trụ 4 ↓</span></div>
 <div style="margin-bottom:10px"><span class="internal">Nội lực Luật sư Gnhà · Chỉ nhận việc dân sự</span></div>
 <div class="svcctl"><span class="svhint">👉 Bấm từng dịch vụ để xem chi tiết</span><button aria-pressed="false" class="svtoggle" id="svToggle" type="button">⏸ Tạm dừng tự chạy</button></div>
 <div aria-label="Mục con Dịch vụ" class="subtabs svcards" id="svCards" role="tablist"><button class="svcard chip on" data-sub="t3s1"><span class="svico"><svg class="svic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 3v18M8 21h8M5 7h14"></path><path d="M5 7l-3 6a3 3 0 006 0L5 7zM19 7l-3 6a3 3 0 006 0l-3-6z"></path><path d="M9 5l3-2 3 2"></path></svg></span><span class="svtx"><b>Thừa kế</b><small>Di sản nhà đất</small></span><span class="svprog"><i></i></span></button><button class="svcard chip" data-sub="t3s2"><span class="svico"><svg class="svic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M9 15l2 2 4-4"></path></svg></span><span class="svtx"><b>Hoàn công</b><small>Cập nhật nhà vào sổ</small></span><span class="svprog"><i></i></span></button><button class="svcard chip" data-sub="t3s3"><span class="svico"><svg class="svic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 4h11l5 5v11H4z"></path><path d="M15 4v5h5"></path><path d="M8 17l3-3 2 2 3-3"></path><path d="M7 8h4"></path></svg></span><span class="svtx"><b>Cấp phép xây dựng</b><small>Xin phép xây nhà</small></span><span class="svprog"><i></i></span></button><button class="svcard chip" data-sub="t3s4"><span class="svico"><svg class="svic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><circle cx="11" cy="11" r="3"></circle><path d="M13.2 13.2L16 16"></path></svg></span><span class="svtx"><b>Kiểm tra pháp lý trọn gói</b><small>Trước khi đặt cọc</small></span><span class="svprog"><i></i></span></button><button class="svcard chip" data-sub="t3s5"><span class="svico"><svg class="svic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="3"></rect><circle cx="12" cy="10" r="3"></circle><path d="M9 16h6M9 18.5h6"></path><path d="M10.5 10l1 1 2-2"></path></svg></span><span class="svtx"><b>Sang tên / Cấp sổ</b><small>Chuyển tên trên sổ</small></span><span class="svprog"><i></i></span></button></div>
@@ -1354,70 +1469,7 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
 <div class="row-cta" style="margin-top:16px"><a class="btn btn-dark" href="#">Xem tất cả dịch vụ Gnhà →</a></div>
 <div class="note"><span class="k">KT-6</span><div><b>Trụ 2 (Dịch vụ Pháp lý, trước là Tab 3):</b> dịch vụ là nội lực công ty; mục Tư vấn Vay ngân hàng đã tách thành <b>Trụ 6</b> riêng, hiển thị gọn, mỗi mục con dẫn sang trang dịch vụ (landing) riêng. Chọn mục con theo <b>link</b> (không lấy toàn bộ mục con của 3 tab cũ); rà không kéo theo dịch vụ hình sự. URL nút «Xem tất cả dịch vụ Gnhà →» cần xác minh.</div></div>
 </section>
-<!-- ============ TRỤ 3 · KHO GIÁ TRỊ 63 TỈNH (MIỄN PHÍ) ============ -->
-<section aria-labelledby="tab-t3" class="panel" data-panel="panel-t3" id="tru-3" role="tabpanel">
-<div class="truhead"><span class="truno">3</span><div class="trutxt"><div class="truk">TRỤ 3 · MIỄN PHÍ KÉO KHÁCH</div><h2 class="trutitle">Kho Giá trị 63 tỉnh (Miễn phí)</h2><p class="trudesc">4 bộ tra cứu miễn phí 63 tỉnh thành.</p></div><span class="truhint">Kéo xuống để xem tiếp Trụ 4 ↓</span></div>
-<!-- TẦNG 1B · 4 bộ giá trị tra cứu miễn phí (anh Thắng 15:08–15:09) -->
-<div class="tierB" id="tang-1b">
-<div class="tierB-head"><span class="tierpill free">MIỄN PHÍ · KHO DỮ LIỆU CÔNG KHAI 63 TỈNH</span><h3>4 Bộ Giá trị Tra cứu Miễn phí 63 Tỉnh thành</h3><p>Chọn một bộ, gõ tên cần tìm — kết quả hiện ngay.</p></div>
-<div class="hub4" id="hub4">
-<button class="hubcard on" data-hub="hc"><span class="sel">✓ Đang chọn</span><span class="top"><span class="ico">⌖</span><span class="no">BỘ GIÁ TRỊ 1</span></span><b>Tra cứu Hành chính</b><small>Tên Phường/Xã/Tỉnh mới ↔ cũ sau sáp nhập</small></button>
-<button class="hubcard" data-hub="map"><span class="sel">✓ Đang chọn</span><span class="top"><span class="ico">▦</span><span class="no">BỘ GIÁ TRỊ 2</span></span><b>Bản đồ quy hoạch 63 tỉnh</b><small>Quy hoạch phân khu · Kế hoạch sử dụng đất · Quy hoạch chung</small></button>
-<button class="hubcard" data-hub="qd"><span class="sel">✓ Đang chọn</span><span class="top"><span class="ico">▤</span><span class="no">BỘ GIÁ TRỊ 3</span></span><b>Quyết định quy hoạch 63 tỉnh</b><small>Quyết định phê duyệt quy hoạch + phụ lục</small></button>
-<button class="hubcard" data-hub="gia"><span class="sel">✓ Đang chọn</span><span class="top"><span class="ico">₫</span><span class="no">BỘ GIÁ TRỊ 4</span></span><b>Bảng giá đất Nhà nước 2026</b><small>Giá đất ở · cây lâu năm · lúa, cây hằng năm theo vị trí</small></button>
-</div>
-<div class="freesearch">
-<div class="fs-row"><span class="mg">⌕</span><input aria-label="Tìm trong bộ giá trị đang chọn" id="hsInput" placeholder="Gõ tên Phường/Xã/Tỉnh cũ hoặc mới, hoặc mã đơn vị hành chính"/><button aria-label="Xoá từ khoá" class="fs-clear" hidden="" id="hsClear" type="button">✕</button><button class="fs-go" id="hsGo" type="button">Tìm kiếm</button></div>
-<div class="fs-sugg" id="hsSugg"><span>Gợi ý:</span></div>
-</div>
-<div class="hubres">
-<div class="mapprev" id="mapprev">
-<div class="mh"><div><b id="mpTitle">Xem trên bản đồ</b><small id="mpSub"></small></div><button aria-label="Đóng bản đồ" class="x" id="mpClose">✕</button></div>
-<div class="mc">
-<svg preserveaspectratio="none" viewbox="0 0 600 300"><path d="M0 210 L140 190 L260 230 L420 160 L600 190" fill="none" stroke="#fff" stroke-width="14"></path><path d="M180 0 L230 300" fill="none" stroke="#fff" stroke-width="10"></path><path d="M0 80 L600 110" fill="none" stroke="#fff" stroke-width="8"></path><polygon fill="rgba(253,109,65,.28)" points="250,60 430,50 460,200 270,215" stroke="#FB4114" stroke-dasharray="8 5" stroke-width="3"></polygon><circle cx="355" cy="132" fill="#FB4114" r="9" stroke="#fff" stroke-width="3"></circle></svg>
-<div class="lg"><span><i style="background:#FDE68A"></i>Đất ở</span><span><i style="background:#BBF7D0"></i>Cây xanh</span><span><i style="background:#FECACA"></i>Giao thông</span><span><i style="background:#DBEAFE"></i>Mặt nước</span></div>
-<div class="wm">Bản đồ minh hoạ</div>
-</div>
-<div class="mf"><span>Xem trước miễn phí ngay trên web · phóng to, kéo để xem ranh khu quy hoạch</span><button class="sb p" id="mpDl">Tải file này</button></div>
-</div>
-<div class="gate" id="gate">
-<div class="gh"><div><div class="kicker">Tải file</div><b id="gateWhat"></b></div><button aria-label="Đóng" class="x" id="gateClose">✕</button></div>
-<p class="desc" style="margin:8px 0 10px;font-size:13.5px">Xem trước miễn phí. Để tải file lẻ, đăng nhập bằng SĐT/Email hoặc nhắn Zalo Gnhà để nhận file.</p>
-<div class="gf"><input aria-label="Số điện thoại hoặc email" placeholder="Số điện thoại hoặc email"/><button class="sb p">Đăng nhập &amp; tải</button><button class="sb z">Nhắn Zalo Gnhà</button></div>
-<div class="rulepills"><span>Tải lẻ từng file</span><span>Hạn mức theo ngày</span><span>Không cho tải hàng loạt</span></div>
-</div>
-<div class="hubmode on" id="hub-hc">
-<div class="res-head"><div><div class="kicker">Bộ giá trị 1 · Miễn phí</div><h3>Tra cứu Hành chính — tên Phường/Xã/Tỉnh mới ↔ cũ</h3></div><span class="smp note">Ví dụ minh hoạ bố cục — tên đơn vị chỉ là chỗ đặt mẫu</span></div>
-<div class="giatable hctable"><table><thead><tr><th>Tên cũ</th><th>Tên mới sau sáp nhập</th><th>Tỉnh/Thành</th><th>Mã đơn vị</th></tr></thead><tbody id="hcBody"></tbody></table></div>
-</div>
-<div class="hubmode" id="hub-map">
-<div class="res-head"><div><div class="kicker">Bộ giá trị 2 · Miễn phí</div><h3>Danh sách bản đồ quy hoạch theo tỉnh</h3></div><span class="smp note">Dữ liệu mẫu minh hoạ bố cục</span></div>
-<div class="filelist" id="mapList"></div>
-<div class="rulepills"><span class="free">Xem trước miễn phí</span><span>Tải lẻ: đăng nhập SĐT/Email hoặc Zalo</span><span>Hạn mức theo ngày</span><span>Không cho tải hàng loạt</span></div>
-</div>
-<div class="hubmode" id="hub-qd">
-<div class="res-head"><div><div class="kicker">Bộ giá trị 3 · Miễn phí</div><h3>Danh sách Quyết định phê duyệt quy hoạch</h3></div><span class="smp note">Dữ liệu mẫu minh hoạ bố cục</span></div>
-<div class="filelist" id="qdList"></div>
-<div class="rulepills"><span class="free">Xem trước miễn phí</span><span>Tải lẻ: đăng nhập SĐT/Email hoặc Zalo</span><span>Hạn mức theo ngày</span><span>Không cho tải hàng loạt</span></div>
-</div>
-<div class="hubmode" id="hub-gia">
-<div class="res-head"><div><div class="kicker">Bộ giá trị 4 · Miễn phí</div><h3>Tra cứu bảng giá đất năm 2026 trên Gnhà</h3></div><span class="smp note">Dữ liệu mẫu minh hoạ bố cục — chưa điền giá thật</span></div>
-<div class="giatable"><table>
-<thead>
-<tr><th rowspan="2">Tỉnh thành / Phường xã</th><th rowspan="2">Tên đường / Đoạn đường</th><th rowspan="2">Loại đất</th><th colspan="4" style="text-align:center">Giá đất (VNĐ/m²)</th><th rowspan="2">Thao tác</th></tr>
-<tr><th class="num">Vị trí 1</th><th class="num">Vị trí 2</th><th class="num">Vị trí 3</th><th class="num">Vị trí 4</th></tr>
-</thead>
-<tbody id="giaBody"></tbody>
-</table></div>
-<div class="filecount" id="giaCount" style="margin-top:8px"></div>
-</div>
-<div class="seeall"><a class="btn btn-outline" href="#">Xem tất cả 63 tỉnh →</a></div>
-<div class="bridge"><div class="bq">Muốn biết chính xác thửa của mình bị quy hoạch bao nhiêu m²?</div><button class="bbtn" data-goto1a="" type="button">Tra cứu Báo cáo Chuyên sâu Gnhà ↑</button></div>
-</div><!-- /hubres -->
-</div>
-<div class="note"><span class="k">KT-4</span><div><b>Trụ 3 · Kho Giá trị 63 tỉnh (Tầng 1B cũ, anh Thắng 15:08–15:09):</b> tách 2 tầng — Tầng 1A «Bộ Công cụ Tra cứu &amp; Xuất Báo cáo Chuyên sâu Gnhà» là sản phẩm kiếm tiền lõi (5 công cụ đúng thứ tự, giá từ 99.000đ/lần, nút gọi nhờ tra hộ); Tầng 1B «4 Bộ Giá trị Tra cứu Miễn phí» = Tra cứu Hành chính · Bản đồ QH · Quyết định QH · Bảng giá đất 2026. Bỏ lưới nút tỉnh và dropdown; chỉ 1 thanh tìm gõ là lọc, hiện tối đa 6 mẫu + «Xem tất cả 63 tỉnh →», cuối có cầu nối cuộn lên Tầng 1A. Dữ liệu hành chính chỉ là chỗ đặt mẫu.</div></div>
-</section>
-<!-- ============ TRỤ 4 · TIN ĐĂNG CHÍNH CHỦ ============ -->
+<!-- ============ TRỤ 4 (thứ tự mới 21/12 16:59) ============ -->
 <section aria-labelledby="tab-t4" class="panel" data-panel="panel-t4" id="tru-4" role="tabpanel">
 <div class="truhead"><span class="truno">4</span><div class="trutxt"><div class="truk">TRỤ 4 · TIN ĐĂNG CHÍNH CHỦ</div><h2 class="trutitle">Tin đăng Chính chủ · «1 Tin – 1 Thửa»</h2><p class="trudesc">Mua bán &amp; Cho thuê Chính chủ, kiểm chứng pháp lý.</p></div><span class="truhint">Kéo xuống để xem tiếp Trụ 5 ↓</span></div>
 <div class="svcctl"><span class="svhint">👉 Bấm từng mục tin đăng để xem chi tiết</span><button aria-pressed="false" class="svtoggle" id="lsToggle" type="button">⏸ Tạm dừng tự chạy</button></div>
@@ -1506,51 +1558,9 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
 </div>
 <div class="note"><span class="k">KT-5</span><div><b>Trụ 4 (Tin đăng, trước là Tab 2):</b> KHÔNG nhúng bản đồ ở trang chủ (nặng JS, chậm LCP) — chỉ carousel thẻ tin + nút «Xem trên bản đồ →» trỏ <span class="mini-url">/tin-dang-bds/che-do-ban-do?tradeTypes=sale</span>. Huy hiệu chỉ bật theo trường kiểm chứng từ API; thẻ dùng «stretched link» để không lồng <code>&lt;a&gt;</code> trong <code>&lt;a&gt;</code>. Giữ <code>value</code> cũ <code>dang-tin-bds-chinh-chu</code>. Chữ «triệt tiêu tin trùng» chỉ dùng khi backend đã chặn 1 thửa – 1 tin; lớp «giá giao dịch thật» cần xác nhận có dữ liệu.</div></div>
 </section>
-<!-- ============ TRỤ 5 · HỘI VIÊN & KIẾN THỨC ============ -->
+<!-- ============ TRỤ 5 (thứ tự mới 21/12 16:59) ============ -->
 <section aria-labelledby="tab-t5" class="panel" data-panel="panel-t5" id="tru-5" role="tabpanel">
-<div class="truhead"><span class="truno">5</span><div class="trutxt"><div class="truk">TRỤ 5 · HỘI VIÊN &amp; KIẾN THỨC</div><h2 class="trutitle">Hội viên &amp; Kiến thức</h2><p class="trudesc">Mới cập nhật · Hội viên Môi giới · Báo chí.</p></div><span class="truhint">Kéo xuống để xem tiếp Trụ 6 ↓</span></div>
-<div class="updblock">
-<div class="updhead"><div><div class="kicker">MỚI CẬP NHẬT</div><h3>Mới cập nhật trên Gnhà</h3></div><a class="btn btn-outline" href="#">Xem tất cả cập nhật →</a></div>
-<div aria-label="Lọc Mới cập nhật" class="subtabs updfilter" role="tablist">
-<button class="chip on" data-upd="all">Tất cả mới nhất</button>
-<button class="chip" data-upd="data">Cập nhật dữ liệu QH &amp; Giá đất</button>
-<button class="chip" data-upd="news">Tin tức pháp lý gnha.vn</button>
-<button class="chip" data-upd="press">Báo chí &amp; Video mới</button>
-</div>
-<div class="updgrid" id="updGrid"><article class="upc" data-cat="data"><div class="upim" style="background:linear-gradient(135deg,#FFE4D5,#FFF3ED)"><span class="uptag">Cập nhật dữ liệu QH &amp; Giá đất</span><span class="upph note">ẢNH ĐẠI DIỆN</span></div><div class="upb"><b>Bản đồ quy hoạch phân khu mới số hoá</b><div class="upmeta"><span>◷ Hôm nay</span><span class="upmore">Xem →</span></div></div></article><article class="upc" data-cat="news"><div class="upim" style="background:linear-gradient(135deg,#E0F2FE,#EEF2FF)"><span class="uptag">Tin tức pháp lý gnha.vn</span><span class="upph note">ẢNH ĐẠI DIỆN</span></div><div class="upb"><b>Cách đọc sổ đỏ trước khi đặt cọc: những mục cần đối chiếu</b><div class="upmeta"><span>◷ Mới cập nhật</span><span class="upmore">Xem →</span></div></div></article><article class="upc" data-cat="press"><div class="upim" style="background:linear-gradient(135deg,#DCFCE7,#F0FDF4)"><span class="uptag">Báo chí &amp; Video mới</span><span class="upph note">ẢNH ĐẠI DIỆN</span></div><div class="upb"><b>Video: Gnhà số hoá dữ liệu quy hoạch cho các Phường</b><div class="upmeta"><span>◷ Mới cập nhật</span><span class="upmore">Xem →</span></div></div></article><article class="upc" data-cat="data"><div class="upim" style="background:linear-gradient(135deg,#FEF3C7,#FFFBEB)"><span class="uptag">Cập nhật dữ liệu QH &amp; Giá đất</span><span class="upph note">ẢNH ĐẠI DIỆN</span></div><div class="upb"><b>Bảng giá đất Nhà nước 2026 — cập nhật theo tỉnh/phường</b><div class="upmeta"><span>◷ Hôm qua</span><span class="upmore">Xem →</span></div></div></article><article class="upc" data-cat="news"><div class="upim" style="background:linear-gradient(135deg,#FCE7F3,#FFF3ED)"><span class="uptag">Tin tức pháp lý gnha.vn</span><span class="upph note">ẢNH ĐẠI DIỆN</span></div><div class="upb"><b>Kiểm tra quy hoạch từng m²: đọc báo cáo thế nào cho đúng</b><div class="upmeta"><span>◷ Mới cập nhật</span><span class="upmore">Xem →</span></div></div></article><article class="upc" data-cat="data"><div class="upim" style="background:linear-gradient(135deg,#FFE4D5,#FFF7ED)"><span class="uptag">Cập nhật dữ liệu QH &amp; Giá đất</span><span class="upph note">ẢNH ĐẠI DIỆN</span></div><div class="upb"><b>Quyết định phê duyệt quy hoạch mới</b><div class="upmeta"><span>◷ Mới cập nhật</span><span class="upmore">Xem →</span></div></div></article><article class="upc" data-cat="press"><div class="upim" style="background:linear-gradient(135deg,#E0F2FE,#F0F9FF)"><span class="uptag">Báo chí &amp; Video mới</span><span class="upph note">ẢNH ĐẠI DIỆN</span></div><div class="upb"><b>Bài báo / tọa đàm mới về LS Thắng – CEO Gnhà</b><div class="upmeta"><span>◷ Mới cập nhật</span><span class="upmore">Xem →</span></div></div></article><article class="upc" data-cat="news"><div class="upim" style="background:linear-gradient(135deg,#DCFCE7,#F0FDF4)"><span class="uptag">Tin tức pháp lý gnha.vn</span><span class="upph note">ẢNH ĐẠI DIỆN</span></div><div class="upb"><b>Mua bán an toàn: các bước kiểm tra ngăn chặn, thế chấp</b><div class="upmeta"><span>◷ Mới cập nhật</span><span class="upmore">Xem →</span></div></div></article></div>
-<p class="upnote note">Nội dung minh hoạ bố cục · tự động kéo bài/dữ liệu mới nhất từ CMS khi deploy.</p>
-</div>
-<div class="membwrap">
-<div aria-label="Mục con Hội viên &amp; Kiến thức" class="subtabs" role="tablist" style="display:none">
-<button class="chip on" data-sub="t4s1">Gói Hội viên Môi giới</button>
-</div>
-<div class="sub on" id="t4s1"><div class="member">
-<div class="m-card">
-<div class="kicker" style="color:#FFB59A;position:relative">GÓI HỘI VIÊN</div>
-<h3>Hội viên Môi giới Gnhà</h3>
-<p>Công cụ &amp; ưu đãi cho môi giới làm thật.</p>
-<ul>
-<li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Tra cứu quy hoạch, ngăn chặn, định giá cho thửa của khách</li>
-<li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Báo cáo thông tin quy hoạch của Gnhà để trình bày với khách</li>
-<li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Ưu đãi khi đăng tin chính chủ</li>
-<li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Kho tin đăng chính chủ đã kiểm chứng để tư vấn khách</li>
-<li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Lớp đào tạo môi giới thực chiến từ LS Thắng</li>
-</ul>
-<div class="founding" id="foundingPrice">Giá sáng lập 990.000 đ/năm đầu · đến hết 31/12/2026</div>
-<div style="margin-top:14px;position:relative"><a class="btn btn-primary" href="#">Trở thành Hội viên →</a></div>
-</div>
-<div class="card">
-<div class="kicker">Quyền lợi theo gói</div>
-<h2 class="sec" style="font-size:21px">Chọn gói phù hợp cách anh/chị làm nghề</h2>
-<div class="row-cta"><a class="btn btn-outline" href="#">Xem trang Hội viên →</a><a class="btn btn-zalo" href="#">Nhắn Zalo Gnhà</a></div>
-</div>
-</div></div>
-</div>
-<div class="note"><span class="k">KT-7</span><div><b>Trụ 5 (Hội viên, trước là Tab 4):</b> dòng «Giá sáng lập 990.000 đ/năm đầu · đến hết 31/12/2026» <b>tự ẩn sau 23:59 ngày 31/12/2026 (giờ VN)</b>. Nếu trang chủ render tĩnh thì hàm ngày chạy lúc build → thêm <code>revalidate</code> cho trang chủ. Bỏ chữ «dùng trọn» (hàm ý không giới hạn). Câu giá dùng từ 01/01/2027 chờ anh Thắng chốt.</div></div>
-</section>
-<!-- ============ TRỤ 6 · VAY VỐN & NGÂN HÀNG ============ -->
-<section aria-labelledby="tab-t6" class="panel" data-panel="panel-t6" id="tru-6" role="tabpanel">
-<div class="truhead"><span class="truno">6</span><div class="trutxt"><div class="truk">TRỤ 6 · VAY VỐN &amp; NGÂN HÀNG</div><h2 class="trutitle">Vay vốn &amp; Ngân hàng</h2><p class="trudesc">Tư vấn chọn ngân hàng, gửi hồ sơ vay 0đ.</p></div><span class="truhint">Hết 6 Trụ · xem tiếp bằng chứng &amp; báo chí ↓</span></div>
+<div class="truhead"><span class="truno">5</span><div class="trutxt"><div class="truk">TRỤ 5 · VAY VỐN &amp; NGÂN HÀNG</div><h2 class="trutitle">Vay vốn &amp; Ngân hàng</h2><p class="trudesc">Tư vấn chọn ngân hàng, gửi hồ sơ vay 0đ.</p></div><span class="truhint">Kéo xuống để xem tiếp Trụ 6 ↓</span></div>
 <div class="sub on banksub" id="t3s6">
 <div class="svgrid">
 <div class="card">
@@ -1627,7 +1637,6 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
 </div></div>
 </div>
 
-</section></div>
 <div class="bankb2b" id="sp-ngan-hang">
 <span class="tierpill b2b">ĐỊNH HƯỚNG MỞ RỘNG · DÀNH CHO NGÂN HÀNG (B2B)</span>
 <h3>Định hướng mở rộng · Sản phẩm dành cho Ngân hàng &amp; Thế chấp tự động</h3>
@@ -1638,7 +1647,87 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
 </div>
 <div class="b2bfoot"><span>Ngân hàng / đối tác muốn kết nối dữ liệu thẩm định?</span><a class="btn btn-primary" href="tel:1900588857">✆ Gọi 1900 58 88 57</a><a class="btn btn-zalo" href="#">Nhắn Zalo Gnhà</a></div>
 </div>
+
 <div class="note"><span class="k">KT-9</span><div><b>Trụ 6 (anh Thắng 21/12 16:03):</b> khối Tư vấn Vay ngân hàng (trước là mục con <code>t3s6</code> của Tab 3) tách thành Trụ riêng, luôn hiển thị (không còn ẩn/hiện theo thẻ). Khối «Sản phẩm dành cho Ngân hàng &amp; Thế chấp tự động» là <b>định hướng mở rộng</b>, chưa phải sản phẩm đang bán — nội dung chi tiết chờ anh Thắng chốt.</div></div>
+</section>
+<!-- ============ TRỤ 6 (thứ tự mới 21/12 16:59) ============ -->
+<section aria-labelledby="tab-t6" class="panel" data-panel="panel-t6" id="tru-6" role="tabpanel">
+<div class="truhead"><span class="truno">6</span><div class="trutxt"><div class="truk">TRỤ 6 · MIỄN PHÍ</div><h2 class="trutitle">Kho bản đồ – QĐ 63 tỉnh (Miễn phí)</h2><p class="trudesc">4 bộ tra cứu miễn phí 63 tỉnh thành.</p></div><span class="truhint">Hết 6 Trụ · xem tiếp Mới cập nhật &amp; Tin tức ↓</span></div>
+<!-- TẦNG 1B · 4 bộ giá trị tra cứu miễn phí (anh Thắng 15:08–15:09) -->
+<div class="tierB" id="tang-1b">
+<div class="tierB-head"><span class="tierpill free">MIỄN PHÍ · KHO DỮ LIỆU CÔNG KHAI 63 TỈNH</span><h3>4 Bộ Giá trị Tra cứu Miễn phí 63 Tỉnh thành</h3><p>Chọn một bộ, gõ tên cần tìm — kết quả hiện ngay.</p></div>
+<div class="hub4" id="hub4">
+<button class="hubcard on" data-hub="hc"><span class="sel">✓ Đang chọn</span><span class="top"><span class="ico">⌖</span><span class="no">BỘ GIÁ TRỊ 1</span></span><b>Tra cứu Hành chính</b><small>Tên Phường/Xã/Tỉnh mới ↔ cũ sau sáp nhập</small></button>
+<button class="hubcard" data-hub="map"><span class="sel">✓ Đang chọn</span><span class="top"><span class="ico">▦</span><span class="no">BỘ GIÁ TRỊ 2</span></span><b>Bản đồ quy hoạch 63 tỉnh</b><small>Quy hoạch phân khu · Kế hoạch sử dụng đất · Quy hoạch chung</small></button>
+<button class="hubcard" data-hub="qd"><span class="sel">✓ Đang chọn</span><span class="top"><span class="ico">▤</span><span class="no">BỘ GIÁ TRỊ 3</span></span><b>Quyết định quy hoạch 63 tỉnh</b><small>Quyết định phê duyệt quy hoạch + phụ lục</small></button>
+<button class="hubcard" data-hub="gia"><span class="sel">✓ Đang chọn</span><span class="top"><span class="ico">₫</span><span class="no">BỘ GIÁ TRỊ 4</span></span><b>Bảng giá đất Nhà nước 2026</b><small>Giá đất ở · cây lâu năm · lúa, cây hằng năm theo vị trí</small></button>
+</div>
+<div class="freesearch">
+<div class="fs-row"><span class="mg">⌕</span><input aria-label="Tìm trong bộ giá trị đang chọn" id="hsInput" placeholder="Gõ tên Phường/Xã/Tỉnh cũ hoặc mới, hoặc mã đơn vị hành chính"/><button aria-label="Xoá từ khoá" class="fs-clear" hidden="" id="hsClear" type="button">✕</button><button class="fs-go" id="hsGo" type="button">Tìm kiếm</button></div>
+<div class="fs-sugg" id="hsSugg"><span>Gợi ý:</span></div>
+</div>
+<div class="hubres">
+<div class="mapprev" id="mapprev">
+<div class="mh"><div><b id="mpTitle">Xem trên bản đồ</b><small id="mpSub"></small></div><button aria-label="Đóng bản đồ" class="x" id="mpClose">✕</button></div>
+<div class="mc">
+<svg preserveaspectratio="none" viewbox="0 0 600 300"><path d="M0 210 L140 190 L260 230 L420 160 L600 190" fill="none" stroke="#fff" stroke-width="14"></path><path d="M180 0 L230 300" fill="none" stroke="#fff" stroke-width="10"></path><path d="M0 80 L600 110" fill="none" stroke="#fff" stroke-width="8"></path><polygon fill="rgba(253,109,65,.28)" points="250,60 430,50 460,200 270,215" stroke="#FB4114" stroke-dasharray="8 5" stroke-width="3"></polygon><circle cx="355" cy="132" fill="#FB4114" r="9" stroke="#fff" stroke-width="3"></circle></svg>
+<div class="lg"><span><i style="background:#FDE68A"></i>Đất ở</span><span><i style="background:#BBF7D0"></i>Cây xanh</span><span><i style="background:#FECACA"></i>Giao thông</span><span><i style="background:#DBEAFE"></i>Mặt nước</span></div>
+<div class="wm">Bản đồ minh hoạ</div>
+</div>
+<div class="mf"><span>Xem trước miễn phí ngay trên web · phóng to, kéo để xem ranh khu quy hoạch</span><button class="sb p" id="mpDl">Tải file này</button></div>
+</div>
+<div class="gate" id="gate">
+<div class="gh"><div><div class="kicker">Tải file</div><b id="gateWhat"></b></div><button aria-label="Đóng" class="x" id="gateClose">✕</button></div>
+<p class="desc" style="margin:8px 0 10px;font-size:13.5px">Xem trước miễn phí. Để tải file lẻ, đăng nhập bằng SĐT/Email hoặc nhắn Zalo Gnhà để nhận file.</p>
+<div class="gf"><input aria-label="Số điện thoại hoặc email" placeholder="Số điện thoại hoặc email"/><button class="sb p">Đăng nhập &amp; tải</button><button class="sb z">Nhắn Zalo Gnhà</button></div>
+<div class="rulepills"><span>Tải lẻ từng file</span><span>Hạn mức theo ngày</span><span>Không cho tải hàng loạt</span></div>
+</div>
+<div class="hubmode on" id="hub-hc">
+<div class="res-head"><div><div class="kicker">Bộ giá trị 1 · Miễn phí</div><h3>Tra cứu Hành chính — tên Phường/Xã/Tỉnh mới ↔ cũ</h3></div><span class="smp note">Ví dụ minh hoạ bố cục — tên đơn vị chỉ là chỗ đặt mẫu</span></div>
+<div class="giatable hctable"><table><thead><tr><th>Tên cũ</th><th>Tên mới sau sáp nhập</th><th>Tỉnh/Thành</th><th>Mã đơn vị</th></tr></thead><tbody id="hcBody"></tbody></table></div>
+</div>
+<div class="hubmode" id="hub-map">
+<div class="res-head"><div><div class="kicker">Bộ giá trị 2 · Miễn phí</div><h3>Danh sách bản đồ quy hoạch theo tỉnh</h3></div><span class="smp note">Dữ liệu mẫu minh hoạ bố cục</span></div>
+<div class="filelist" id="mapList"></div>
+<div class="rulepills"><span class="free">Xem trước miễn phí</span><span>Tải lẻ: đăng nhập SĐT/Email hoặc Zalo</span><span>Hạn mức theo ngày</span><span>Không cho tải hàng loạt</span></div>
+</div>
+<div class="hubmode" id="hub-qd">
+<div class="res-head"><div><div class="kicker">Bộ giá trị 3 · Miễn phí</div><h3>Danh sách Quyết định phê duyệt quy hoạch</h3></div><span class="smp note">Dữ liệu mẫu minh hoạ bố cục</span></div>
+<div class="filelist" id="qdList"></div>
+<div class="rulepills"><span class="free">Xem trước miễn phí</span><span>Tải lẻ: đăng nhập SĐT/Email hoặc Zalo</span><span>Hạn mức theo ngày</span><span>Không cho tải hàng loạt</span></div>
+</div>
+<div class="hubmode" id="hub-gia">
+<div class="res-head"><div><div class="kicker">Bộ giá trị 4 · Miễn phí</div><h3>Tra cứu bảng giá đất năm 2026 trên Gnhà</h3></div><span class="smp note">Dữ liệu mẫu minh hoạ bố cục — chưa điền giá thật</span></div>
+<div class="giatable"><table>
+<thead>
+<tr><th rowspan="2">Tỉnh thành / Phường xã</th><th rowspan="2">Tên đường / Đoạn đường</th><th rowspan="2">Loại đất</th><th colspan="4" style="text-align:center">Giá đất (VNĐ/m²)</th><th rowspan="2">Thao tác</th></tr>
+<tr><th class="num">Vị trí 1</th><th class="num">Vị trí 2</th><th class="num">Vị trí 3</th><th class="num">Vị trí 4</th></tr>
+</thead>
+<tbody id="giaBody"></tbody>
+</table></div>
+<div class="filecount" id="giaCount" style="margin-top:8px"></div>
+</div>
+<div class="seeall"><a class="btn btn-outline" href="#">Xem tất cả 63 tỉnh →</a></div>
+<div class="bridge"><div class="bq">Muốn biết chính xác thửa của mình bị quy hoạch bao nhiêu m²?</div><button class="bbtn" data-goto1a="" type="button">Tra cứu Báo cáo Chuyên sâu Gnhà ↑</button></div>
+</div><!-- /hubres -->
+</div>
+<div class="note"><span class="k">KT-4</span><div><b>Trụ 3 · Kho Giá trị 63 tỉnh (Tầng 1B cũ, anh Thắng 15:08–15:09):</b> tách 2 tầng — Tầng 1A «Bộ Công cụ Tra cứu &amp; Xuất Báo cáo Chuyên sâu Gnhà» là sản phẩm kiếm tiền lõi (5 công cụ đúng thứ tự, giá từ 99.000đ/lần, nút gọi nhờ tra hộ); Tầng 1B «4 Bộ Giá trị Tra cứu Miễn phí» = Tra cứu Hành chính · Bản đồ QH · Quyết định QH · Bảng giá đất 2026. Bỏ lưới nút tỉnh và dropdown; chỉ 1 thanh tìm gõ là lọc, hiện tối đa 6 mẫu + «Xem tất cả 63 tỉnh →», cuối có cầu nối cuộn lên Tầng 1A. Dữ liệu hành chính chỉ là chỗ đặt mẫu.</div></div>
+</section>
+<!-- ============ MỚI CẬP NHẬT & TIN TỨC (tách khỏi Trụ Hội viên, đưa xuống cuối trang — anh Thắng 21/12 16:59) ============ -->
+<section class="panel newssec" id="moi-cap-nhat" aria-label="Mới cập nhật trên Gnhà">
+<div class="updblock">
+<div class="updhead"><div><div class="kicker">MỚI CẬP NHẬT</div><h3>Mới cập nhật trên Gnhà</h3></div><a class="btn btn-outline" href="#">Xem tất cả cập nhật →</a></div>
+<div aria-label="Lọc Mới cập nhật" class="subtabs updfilter" role="tablist">
+<button class="chip on" data-upd="all">Tất cả mới nhất</button>
+<button class="chip" data-upd="data">Cập nhật dữ liệu QH &amp; Giá đất</button>
+<button class="chip" data-upd="news">Tin tức pháp lý gnha.vn</button>
+<button class="chip" data-upd="press">Báo chí &amp; Video mới</button>
+</div>
+<div class="updgrid" id="updGrid"><article class="upc" data-cat="data"><div class="upim" style="background:linear-gradient(135deg,#FFE4D5,#FFF3ED)"><span class="uptag">Cập nhật dữ liệu QH &amp; Giá đất</span><span class="upph note">ẢNH ĐẠI DIỆN</span></div><div class="upb"><b>Bản đồ quy hoạch phân khu mới số hoá</b><div class="upmeta"><span>◷ Hôm nay</span><span class="upmore">Xem →</span></div></div></article><article class="upc" data-cat="news"><div class="upim" style="background:linear-gradient(135deg,#E0F2FE,#EEF2FF)"><span class="uptag">Tin tức pháp lý gnha.vn</span><span class="upph note">ẢNH ĐẠI DIỆN</span></div><div class="upb"><b>Cách đọc sổ đỏ trước khi đặt cọc: những mục cần đối chiếu</b><div class="upmeta"><span>◷ Mới cập nhật</span><span class="upmore">Xem →</span></div></div></article><article class="upc" data-cat="press"><div class="upim" style="background:linear-gradient(135deg,#DCFCE7,#F0FDF4)"><span class="uptag">Báo chí &amp; Video mới</span><span class="upph note">ẢNH ĐẠI DIỆN</span></div><div class="upb"><b>Video: Gnhà số hoá dữ liệu quy hoạch cho các Phường</b><div class="upmeta"><span>◷ Mới cập nhật</span><span class="upmore">Xem →</span></div></div></article><article class="upc" data-cat="data"><div class="upim" style="background:linear-gradient(135deg,#FEF3C7,#FFFBEB)"><span class="uptag">Cập nhật dữ liệu QH &amp; Giá đất</span><span class="upph note">ẢNH ĐẠI DIỆN</span></div><div class="upb"><b>Bảng giá đất Nhà nước 2026 — cập nhật theo tỉnh/phường</b><div class="upmeta"><span>◷ Hôm qua</span><span class="upmore">Xem →</span></div></div></article><article class="upc" data-cat="news"><div class="upim" style="background:linear-gradient(135deg,#FCE7F3,#FFF3ED)"><span class="uptag">Tin tức pháp lý gnha.vn</span><span class="upph note">ẢNH ĐẠI DIỆN</span></div><div class="upb"><b>Kiểm tra quy hoạch từng m²: đọc báo cáo thế nào cho đúng</b><div class="upmeta"><span>◷ Mới cập nhật</span><span class="upmore">Xem →</span></div></div></article><article class="upc" data-cat="data"><div class="upim" style="background:linear-gradient(135deg,#FFE4D5,#FFF7ED)"><span class="uptag">Cập nhật dữ liệu QH &amp; Giá đất</span><span class="upph note">ẢNH ĐẠI DIỆN</span></div><div class="upb"><b>Quyết định phê duyệt quy hoạch mới</b><div class="upmeta"><span>◷ Mới cập nhật</span><span class="upmore">Xem →</span></div></div></article><article class="upc" data-cat="press"><div class="upim" style="background:linear-gradient(135deg,#E0F2FE,#F0F9FF)"><span class="uptag">Báo chí &amp; Video mới</span><span class="upph note">ẢNH ĐẠI DIỆN</span></div><div class="upb"><b>Bài báo / tọa đàm mới về LS Thắng – CEO Gnhà</b><div class="upmeta"><span>◷ Mới cập nhật</span><span class="upmore">Xem →</span></div></div></article><article class="upc" data-cat="news"><div class="upim" style="background:linear-gradient(135deg,#DCFCE7,#F0FDF4)"><span class="uptag">Tin tức pháp lý gnha.vn</span><span class="upph note">ẢNH ĐẠI DIỆN</span></div><div class="upb"><b>Mua bán an toàn: các bước kiểm tra ngăn chặn, thế chấp</b><div class="upmeta"><span>◷ Mới cập nhật</span><span class="upmore">Xem →</span></div></div></article></div>
+<p class="upnote note">Nội dung minh hoạ bố cục · tự động kéo bài/dữ liệu mới nhất từ CMS khi deploy.</p>
+</div>
+</section>
+</div>
 </main>
 <!-- Bằng chứng số hoá (đặt dưới, bật khi duyệt) -->
 <section class="section alt"><div class="wrap">
@@ -1688,7 +1777,7 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
 </ol>
 </div></section>
 <!-- Báo chí & Truyền thông -->
-<section class="section alt press"><div class="wrap">
+<section class="section alt press" id="bao-chi"><div class="wrap">
 <div class="presshead"><div><div class="kicker">Báo chí &amp; Truyền thông</div><h2>Báo chí &amp; Truyền thông viết về LS Thắng – CEO Gnhà</h2></div><a class="btn btn-outline" href="#">Xem tất cả báo chí &amp; truyền thông →</a></div>
 <div class="logos"><div>HTV7</div><div>HTV9</div><div>HTVC</div><div>Kênh truyền thông</div><div>Báo đối tác</div><div>Báo đối tác</div></div>
 <div class="pressgrid"><div class="pcard"><div class="pim" style="background:linear-gradient(135deg,#FFE4D5,#FFF7ED)"><span class="ptag">Số hoá quy hoạch</span>BÀI BÁO</div><div class="pb"><small>Về LS Thắng – CEO Gnhà</small><b>Số hoá dữ liệu quy hoạch cho các Phường</b><span class="slot2 note">Vị trí gắn bài báo thật &amp; ảnh cắt báo khi deploy</span></div></div><div class="pcard"><div class="pim" style="background:linear-gradient(135deg,#E0F2FE,#EEF2FF)"><span class="ptag">Dữ liệu &amp; pháp lý</span>BÀI BÁO</div><div class="pb"><small>Về LS Thắng – CEO Gnhà</small><b>Minh bạch thị trường BĐS bằng dữ liệu &amp; pháp lý</b><span class="slot2 note">Vị trí gắn bài báo thật &amp; ảnh cắt báo khi deploy</span></div></div><div class="pcard"><div class="pim" style="background:linear-gradient(135deg,#DCFCE7,#F0FDF4)"><span class="ptag">Đào tạo môi giới</span>BÀI BÁO</div><div class="pb"><small>Về LS Thắng – CEO Gnhà</small><b>Đào tạo môi giới thực chiến trên YouTube Gnhà</b><span class="slot2 note">Vị trí gắn bài báo thật &amp; ảnh cắt báo khi deploy</span></div></div><div class="pcard"><div class="pim" style="background:linear-gradient(135deg,#FEF3C7,#FFFBEB)"><span class="ptag">Tọa đàm</span>BÀI BÁO</div><div class="pb"><small>Về LS Thắng – CEO Gnhà</small><b>Tọa đàm truyền thông cùng LS Thắng – CEO Gnhà</b><span class="slot2 note">Vị trí gắn bài báo thật &amp; ảnh cắt báo khi deploy</span></div></div></div>
@@ -2019,15 +2108,15 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
     tog.addEventListener('click', function(){ setStopped(!stopped); });
     if (reduce) setStopped(true); else start();
   }
-  setupRotate('#svCards .svcard', 'svCards', 'svToggle', 'tru-2');
+  setupRotate('#svCards .svcard', 'svCards', 'svToggle', 'tru-3');
   setupRotate('#lsCards .svcard', 'lsCards', 'lsToggle', 'tru-4');
 </script>
 <div class="mback" hidden="" id="menuBack"></div>
 <aside aria-label="Danh mục Gnhà" aria-modal="true" class="mdrawer" hidden="" id="menuDrawer" role="dialog">
 <div class="mhead"><b>☰ Danh mục Gnhà</b><button aria-label="Đóng danh mục" class="mclose" id="menuClose" type="button">×</button></div>
 <div class="mbody">
-<div class="mgrp"><div class="mgt"><span class="mn">1</span> Trụ 1 · Tra cứu Quy hoạch &amp; Pháp lý</div><button class="mi" data-go="tru-1" type="button">▸ Xem Trụ 1 · Tra cứu Quy hoạch &amp; Pháp lý</button><button class="mi sub" data-go="t1s1" type="button">1 · Quy hoạch từng m²</button><button class="mi sub" data-go="t1s2" type="button">2 · Ngăn chặn</button><button class="mi sub" data-go="t1s3" type="button">3 · Định giá</button><button class="mi sub" data-go="t1s4" type="button">4 · Thuế &amp; Phí</button><button class="mi sub" data-go="t1s5" type="button">5 · Thông tin xây dựng</button></div><div class="mgrp"><div class="mgt"><span class="mn">2</span> Trụ 2 · Dịch vụ Pháp lý &amp; Gỡ vướng</div><button class="mi" data-go="tru-2" type="button">▸ Xem Trụ 2 · Dịch vụ Pháp lý &amp; Gỡ vướng</button><button class="mi sub" data-go="t3s4" type="button">⭐ Kiểm tra pháp lý trọn gói (Đặc biệt)</button><button class="mi sub" data-go="mbsafe" type="button">⭐ Mua bán an toàn cùng Luật sư (Đặc biệt)</button><button class="mi sub" data-go="t3s1" type="button">Thừa kế</button><button class="mi sub" data-go="t3s2" type="button">Hoàn công</button><button class="mi sub" data-go="t3s3" type="button">Cấp phép xây dựng</button><button class="mi sub" data-go="t3s5" type="button">Sang tên / Cấp sổ</button></div><div class="mgrp"><div class="mgt"><span class="mn">3</span> Trụ 3 · Kho Giá trị 63 tỉnh (Miễn phí)</div><button class="mi" data-go="tru-3" type="button">▸ Xem Trụ 3 · Kho Giá trị 63 tỉnh</button><button class="mi sub" data-go="hc" type="button">Tra cứu Hành chính</button><button class="mi sub" data-go="map" type="button">Bản đồ quy hoạch 63 tỉnh</button><button class="mi sub" data-go="qd" type="button">Quyết định quy hoạch 63 tỉnh</button><button class="mi sub" data-go="gia" type="button">Bảng giá đất 2026</button></div><div class="mgrp"><div class="mgt"><span class="mn">4</span> Trụ 4 · Tin đăng Chính chủ</div><button class="mi" data-go="tru-4" type="button">▸ Xem Trụ 4 · Tin đăng Chính chủ</button><button class="mi sub" data-go="t2s1" type="button">Mua bán chính chủ</button><button class="mi sub" data-go="t2s2" type="button">Cho thuê chính chủ</button><button class="mi sub" data-go="t2s3" type="button">Mô hình «1 Tin – 1 Thửa đất»</button><button class="mi sub" data-go="t2s4" type="button">Đăng tin 1 Thửa đất Chính chủ</button></div><div class="mgrp"><div class="mgt"><span class="mn">5</span> Trụ 5 · Hội viên &amp; Kiến thức</div><button class="mi" data-go="tru-5" type="button">▸ Xem Trụ 5 · Hội viên &amp; Kiến thức</button><button class="mi sub" data-go="upd" type="button">Gnhà Mới cập nhật</button><button class="mi sub" data-go="hoivien" type="button">Hội viên Môi giới</button><button class="mi sub" data-go="press" type="button">Báo chí viết về LS Thắng</button></div><div class="mgrp"><div class="mgt"><span class="mn">6</span> Trụ 6 · Vay vốn &amp; Ngân hàng</div><button class="mi" data-go="tru-6" type="button">▸ Xem Trụ 6 · Vay vốn &amp; Ngân hàng</button><button class="mi sub" data-go="t3s6" type="button">🏦 Tư vấn Vay ngân hàng (Gửi hồ sơ 0đ)</button><button class="mi sub" data-go="nganhang" type="button">Sản phẩm dành cho Ngân hàng &amp; Thế chấp tự động</button></div><div class="mgrp"><div class="mgt"><span class="mn">7</span> Hướng dẫn &amp; Hỗ trợ</div><button class="mi" data-go="video" type="button">▶ Video hướng dẫn sử dụng (YouTube Gnhà)</button><button class="mi" data-go="nap" type="button">Hướng dẫn nạp tiền &amp; Bảng giá tra cứu</button><button class="mi" data-go="dangtin" type="button">Hướng dẫn đăng tin Chính chủ (1 Tin – 1 Thửa đất)</button><button class="mi" data-go="faq" type="button">Câu hỏi thường gặp &amp; Hỗ trợ trực tiếp (Hotline 1900 58 88 57 · Zalo Gnhà)</button><button class="mi" data-go="contact" type="button">Liên hệ</button></div> </div>
-<div class="mfoot"><a class="mf-call" href="tel:1900588857">✆ Gọi Hotline 1900 58 88 57</a><a class="mf-zalo" href="#">Nhắn Zalo Gnhà</a></div>
+<div class="mgrp"><div class="mgt"><span class="mn">1</span> Trụ 1 · Tra cứu Quy hoạch &amp; Pháp lý</div><button class="mi" data-go="tru-1" type="button">▸ Xem Trụ 1 · Tra cứu Quy hoạch &amp; Pháp lý</button><button class="mi sub" data-go="t1s1" type="button">1 · Quy hoạch từng m²</button><button class="mi sub" data-go="t1s2" type="button">2 · Ngăn chặn</button><button class="mi sub" data-go="t1s3" type="button">3 · Định giá</button><button class="mi sub" data-go="t1s4" type="button">4 · Thuế &amp; Phí</button><button class="mi sub" data-go="t1s5" type="button">5 · Thông tin xây dựng</button></div><div class="mgrp"><div class="mgt"><span class="mn">2</span> Trụ 2 · Hội viên Gnhà</div><button class="mi" data-go="tru-2" type="button">▸ Xem Trụ 2 · Hội viên Gnhà</button><button class="mi sub" data-go="hoivien" type="button">Hội viên Môi giới</button><button class="mi sub" data-go="press" type="button">Báo chí viết về LS Thắng</button></div><div class="mgrp"><div class="mgt"><span class="mn">3</span> Trụ 3 · Pháp lý BĐS · Dịch vụ &amp; Gỡ vướng</div><button class="mi" data-go="tru-3" type="button">▸ Xem Trụ 3 · Pháp lý BĐS</button><button class="mi sub" data-go="t3s4" type="button">⭐ Kiểm tra pháp lý trọn gói (Đặc biệt)</button><button class="mi sub" data-go="mbsafe" type="button">⭐ Mua bán an toàn cùng Luật sư (Đặc biệt)</button><button class="mi sub" data-go="t3s1" type="button">Thừa kế</button><button class="mi sub" data-go="t3s2" type="button">Hoàn công</button><button class="mi sub" data-go="t3s3" type="button">Cấp phép xây dựng</button><button class="mi sub" data-go="t3s5" type="button">Sang tên / Cấp sổ</button></div><div class="mgrp"><div class="mgt"><span class="mn">4</span> Trụ 4 · Tin đăng Chính chủ</div><button class="mi" data-go="tru-4" type="button">▸ Xem Trụ 4 · Tin đăng Chính chủ</button><button class="mi sub" data-go="t2s1" type="button">Mua bán chính chủ</button><button class="mi sub" data-go="t2s2" type="button">Cho thuê chính chủ</button><button class="mi sub" data-go="t2s3" type="button">Mô hình «1 Tin – 1 Thửa đất»</button><button class="mi sub" data-go="t2s4" type="button">Đăng tin 1 Thửa đất Chính chủ</button></div><div class="mgrp"><div class="mgt"><span class="mn">5</span> Trụ 5 · Vay vốn &amp; Ngân hàng</div><button class="mi" data-go="tru-5" type="button">▸ Xem Trụ 5 · Vay vốn &amp; Ngân hàng</button><button class="mi sub" data-go="t3s6" type="button">🏦 Tư vấn Vay ngân hàng (Gửi hồ sơ 0đ)</button><button class="mi sub" data-go="nganhang" type="button">Sản phẩm dành cho Ngân hàng &amp; Thế chấp tự động</button></div><div class="mgrp"><div class="mgt"><span class="mn">6</span> Trụ 6 · Kho bản đồ – QĐ 63 tỉnh (Miễn phí)</div><button class="mi" data-go="tru-6" type="button">▸ Xem Trụ 6 · Kho bản đồ – QĐ 63 tỉnh</button><button class="mi sub" data-go="hc" type="button">Tra cứu Hành chính</button><button class="mi sub" data-go="map" type="button">Bản đồ quy hoạch 63 tỉnh</button><button class="mi sub" data-go="qd" type="button">Quyết định quy hoạch 63 tỉnh</button><button class="mi sub" data-go="gia" type="button">Bảng giá đất 2026</button></div><div class="mgrp"><div class="mgt"><span class="mn">7</span> Hướng dẫn &amp; Hỗ trợ</div><button class="mi" data-go="video" type="button">▶ Video hướng dẫn sử dụng (YouTube Gnhà)</button><button class="mi" data-go="nap" type="button">Hướng dẫn nạp tiền &amp; Bảng giá tra cứu</button><button class="mi" data-go="dangtin" type="button">Hướng dẫn đăng tin Chính chủ (1 Tin – 1 Thửa đất)</button><button class="mi" data-go="faq" type="button">Câu hỏi thường gặp &amp; Hỗ trợ trực tiếp (Hotline 1900 58 88 57 · Zalo Gnhà)</button><button class="mi" data-go="upd" type="button">Mới cập nhật &amp; Tin tức Gnhà</button><button class="mi" data-go="contact" type="button">Liên hệ</button></div> </div>
+ <div class="mfoot"><a class="mf-call" href="tel:1900588857">✆ Gọi Hotline 1900 58 88 57</a><a class="mf-zalo" href="#">Nhắn Zalo Gnhà</a></div>
 </aside>
 <script>
 // ===== Đầu trang 15:20: thông báo động, 2 dịch vụ đặc biệt, menu 3 gạch =====
@@ -2041,15 +2130,16 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
     var m = /^tru-?([1-6])$/.exec(g);
     if (m) { selTab(m[1]); scrollTo(document.getElementById('tru-' + m[1])); return; }
     if (/^t1s[1-5]$/.test(g)) { clickSel('.tierA .chip[data-sub="' + g + '"]'); selTab(1); scrollTo(document.getElementById('tang-1a')); return; }
-    if (['hc','map','qd','gia'].indexOf(g) >= 0) { clickSel('.hubcard[data-hub="' + g + '"]'); selTab(3); scrollTo(document.getElementById('tang-1b')); return; }
-    if (g === 'kho') { selTab(3); scrollTo(document.getElementById('tru-3')); return; }
+    if (['hc','map','qd','gia'].indexOf(g) >= 0) { clickSel('.hubcard[data-hub="' + g + '"]'); selTab(6); scrollTo(document.getElementById('tang-1b')); return; }
+    if (g === 'kho') { selTab(6); scrollTo(document.getElementById('tru-6')); return; }
     if (/^t2s[1-4]$/.test(g)) { clickSel('#lsCards .svcard[data-sub="' + g + '"]'); selTab(4); scrollTo(document.getElementById('tru-4')); return; }
-    if (/^t3s[1-5]$/.test(g)) { clickSel('#svCards .svcard[data-sub="' + g + '"]'); selTab(2); scrollTo(document.getElementById('tru-2')); return; }
-    if (g === 'mbsafe') { clickSel('#svCards .svcard[data-sub="t3s1"]'); selTab(2); scrollTo(document.getElementById('tru-2')); return; }
-    if (g === 't3s6' || g === 'vay') { selTab(6); scrollTo(document.getElementById('tru-6')); return; }
-    if (g === 'nganhang') { selTab(6); scrollTo(document.getElementById('sp-ngan-hang')); return; }
+    if (/^t3s[1-5]$/.test(g)) { clickSel('#svCards .svcard[data-sub="' + g + '"]'); selTab(3); scrollTo(document.getElementById('tru-3')); return; }
+    if (g === 'mbsafe') { clickSel('#svCards .svcard[data-sub="t3s1"]'); selTab(3); scrollTo(document.getElementById('tru-3')); return; }
+    if (g === 't3s6' || g === 'vay') { selTab(5); scrollTo(document.getElementById('tru-5')); return; }
+    if (g === 'nganhang') { selTab(5); scrollTo(document.getElementById('sp-ngan-hang')); return; }
     if (g === 't2' || g === 't4') { selTab(4); scrollTo(document.getElementById('tru-4')); return; }
-    if (g === 'upd' || g === 'hoivien') { if (g === 'hoivien') clickSel('#tru-5 .chip[data-sub="t4s1"]'); selTab(5); scrollTo(document.getElementById('tru-5')); return; }
+    if (g === 'hoivien') { clickSel('#tru-2 .chip[data-sub="t4s1"]'); selTab(2); scrollTo(document.getElementById('tru-2')); return; }
+    if (g === 'upd') { scrollTo(document.getElementById('moi-cap-nhat')); return; }
     if (g === 'press') { scrollTo(document.querySelector('section.press')); return; }
     if (g === 'contact') { var f = document.querySelector('footer'); scrollTo(f); return; }
     if (g === 'video' || g === 'faq') { scrollTo(g === 'video' ? document.querySelector('section.press') : document.querySelector('footer')); return; }
@@ -2091,11 +2181,11 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
 (function(){
   var TRU = [
     {n:1, short:'1. Tra cứu pháp lý BĐS', full:'Tra cứu Quy hoạch &amp; Pháp lý', desc:'5 công cụ & báo cáo theo từng thửa đất.'},
-    {n:2, short:'2. Pháp lý BĐS', full:'Dịch vụ Pháp lý &amp; Gỡ vướng', desc:'Luật sư Gnhà gỡ vướng hồ sơ đến khi nhận kết quả.'},
-    {n:3, short:'3. Kho bản đồ – QĐ 63 tỉnh', full:'Kho bản đồ – Quyết định 63 tỉnh (Miễn phí)', desc:'4 bộ tra cứu miễn phí 63 tỉnh thành.'},
+    {n:2, short:'2. Hội viên Gnhà', full:'Hội viên Gnhà', desc:'Gói Hội viên Môi giới — giá sáng lập 990.000 đ/năm đầu.'},
+    {n:3, short:'3. Pháp lý BĐS', full:'Pháp lý BĐS · Dịch vụ &amp; Gỡ vướng', desc:'Luật sư Gnhà gỡ vướng hồ sơ đến khi nhận kết quả.'},
     {n:4, short:'4. Tin chính chủ', full:'Tin đăng Chính chủ · «1 Tin – 1 Thửa»', desc:'Mua bán & Cho thuê Chính chủ, kiểm chứng pháp lý.'},
-    {n:5, short:'5. Hội viên', full:'Hội viên &amp; Kiến thức', desc:'Mới cập nhật · Hội viên Môi giới · Báo chí.'},
-    {n:6, short:'6. Vay ngân hàng', full:'Vay vốn &amp; Ngân hàng', desc:'Tư vấn chọn ngân hàng, gửi hồ sơ vay 0đ.'}
+    {n:5, short:'5. Vay ngân hàng', full:'Vay vốn &amp; Ngân hàng', desc:'Tư vấn chọn ngân hàng, gửi hồ sơ vay 0đ.'},
+    {n:6, short:'6. Kho bản đồ – QĐ 63 tỉnh', full:'Kho bản đồ – Quyết định 63 tỉnh (Miễn phí)', desc:'4 bộ tra cứu miễn phí 63 tỉnh thành.'}
   ];
   var wrap = document.getElementById('ecoWheelWrap'), grid = document.querySelector('.tabs.tabs6');
   var b1 = document.getElementById('styleBtn1'), b2 = document.getElementById('styleBtn2');
