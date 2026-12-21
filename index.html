@@ -1108,6 +1108,18 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
  .hvt{flex-wrap:wrap}
  .hvt .btn{margin-left:0}
 }
+/* 21/12 17:12: 3 mức gói tra cứu Trụ 1 */
+.t1pkgs{margin:12px 0 8px}
+.t1pkghd{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:7px}
+.t1pkggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.t1pkg{background:#FFF3ED;border:2px solid #FFD5C4;border-radius:14px;padding:10px 12px;text-align:center;min-width:0}
+.t1pkg.hot{border-color:#FD6D41;background:#FFE9DF}
+.t1pkg .t1pk{display:block;font-size:15px;font-weight:800;color:#241F1F;line-height:1.25}
+.t1pkg b{display:block;font-size:24px;font-weight:900;color:#C2410C;line-height:1.2;margin:3px 0}
+.t1pkg .t1pd{display:block;font-size:13.5px;color:#44403C;line-height:1.35}
+.t1pkg .t1pd b{display:inline;font-size:inherit;color:#241F1F;margin:0}
+.t1pkgmeta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:7px;font-size:14px;font-weight:700;color:#065F46}
+@media (max-width:820px){.t1pkggrid{grid-template-columns:1fr}.t1pkg{text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center}.t1pkg b{grid-row:1 / span 2;grid-column:2;font-size:22px;margin:0}.t1pkg .t1pd{grid-column:1}}
 </style>
 </head>
 <body>
@@ -1237,7 +1249,7 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
 <button aria-selected="false" class="tab core" data-tab="t2" id="tab-t2" role="tab">
 <span class="pill-col">TRỤ 2 · HỘI VIÊN</span>
 <span class="tt"><span class="tnum">2</span><svg class="ic" viewbox="0 0 24 24"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .8 3.2 2.6 3.6 5.2"></path></svg> Hội viên Gnhà</span>
-<span class="sub">Gói Hội viên Môi giới Gnhà · giá sáng lập 990.000 đ/năm đầu · ưu đãi tra cứu, đăng tin &amp; đào tạo</span>
+<span class="sub">Gói Hội viên Môi giới Gnhà · giá sáng lập 990.000 đ/năm đầu · trang web riêng có bộ tra cứu &amp; kho tin chính chủ · giảm 20% gói lượt tra</span>
 </button>
 <button aria-selected="false" class="tab core" data-tab="t3" id="tab-t3" role="tab">
 <span class="pill-col">TRỤ 3 · PHÁP LÝ</span>
@@ -1266,11 +1278,11 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
 <main class="panel-zone"><div class="wrap">
 <!-- ============ TRỤ 1 (thứ tự mới 21/12 16:59) ============ -->
 <section aria-labelledby="tab-t1" class="panel on" data-panel="panel-t1" id="tru-1" role="tabpanel">
-<div class="truhead"><span class="truno">1</span><div class="trutxt"><div class="truk">TRỤ 1 · SẢN PHẨM KIẾM TIỀN LÕI</div><h2 class="trutitle">Tra cứu Quy hoạch &amp; Pháp lý</h2><p class="trudesc">5 công cụ &amp; báo cáo chuyên sâu theo từng thửa đất.</p></div><span class="truhint">Kéo xuống để xem tiếp Trụ 2 ↓</span></div>
+<div class="truhead"><span class="truno">1</span><div class="trutxt"><div class="truk">TRỤ 1 · CÔNG CỤ TRA CỨU PHÁP LÝ</div><h2 class="trutitle">Tra cứu Quy hoạch &amp; Pháp lý</h2><p class="trudesc">5 công cụ &amp; báo cáo chuyên sâu theo từng thửa đất.</p></div><span class="truhint">Kéo xuống để xem tiếp Trụ 2 ↓</span></div>
 <!-- TẦNG 1A · Sản phẩm kiếm tiền lõi (anh Thắng 15:08) -->
 <div class="tierA" id="tang-1a">
 <div class="tierA-head">
-<span class="tierpill">SẢN PHẨM LÕI · TRẢ KẾT QUẢ THEO TỪNG THỬA ĐẤT</span>
+<span class="tierpill">CÔNG CỤ TRA CỨU · TRẢ KẾT QUẢ THEO TỪNG THỬA ĐẤT</span>
 <h3>Bộ Công cụ Tra cứu &amp; Xuất Báo cáo Chuyên sâu Gnhà</h3>
 <div class="t1search"><label><span class="mg">⌕</span><input aria-label="Số tờ, số thửa hoặc địa chỉ" placeholder="Nhập số tờ, số thửa hoặc địa chỉ thửa đất"/></label><button class="up" type="button">⬆ Tải ảnh sổ đỏ</button><button class="go" type="button">Tra cứu ngay</button></div>
 </div>
@@ -1294,7 +1306,7 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
 <li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg><span>Chức năng sử dụng đất theo quy hoạch</span></li>
 <li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg><span>Lộ giới, chỉ giới đường đỏ</span></li>
 </ul>
-<div class="t1kpis"><div><b>Từ 99.000đ</b><span>mỗi lần tra cứu</span></div><div><b>Trả kết quả ngay</b><span>báo cáo online / PDF</span></div><div><b>Chuẩn từng m²</b><span>dữ liệu quy hoạch số hoá</span></div></div><div class="t1price t1pl"><a href="#">Xem bảng giá →</a></div>
+<div class="t1pkgs" aria-label="3 mức gói tra cứu"><div class="t1pkghd">3 mức gói tra cứu — chọn theo nhu cầu</div><div class="t1pkggrid"><div class="t1pkg"><span class="t1pk">Tự tra trên web</span><b>Từ 99.000đ</b><span class="t1pd">Có <b>gói lượt</b> và <b>gói tháng</b></span></div><div class="t1pkg hot"><span class="t1pk">Gói Chuyên gia 1-1</span><b>1.000.000đ</b><span class="t1pd">1 triệu · chuyên gia hỗ trợ trực tiếp 1-1</span></div><div class="t1pkg"><span class="t1pk">Gói Trọn gói</span><b>3.000.000đ</b><span class="t1pd">3 triệu · Gnhà làm trọn cho bạn</span></div></div><div class="t1pkgmeta"><span>✓ Trả kết quả ngay — báo cáo online / PDF</span><span>✓ Chuẩn từng m² — dữ liệu quy hoạch số hoá</span></div></div><div class="t1price t1pl"><a href="#">Xem bảng giá →</a></div>
 <div class="row-cta">
 <a class="btn btn-primary" href="#">Mở công cụ Tra cứu quy hoạch →</a>
 <a class="btn btn-outline" href="#">Xem báo cáo mẫu</a><a class="btn btn-call" href="tel:1900588857">✆ Gọi 1900 58 88 57 nhờ tra hộ</a>
@@ -1333,7 +1345,7 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
 <li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg><span>Thế chấp ngân hàng</span></li>
 <li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg><span>Dấu hiệu tranh chấp, khiếu nại</span></li>
 </ul>
-<div class="t1kpis"><div><b>Từ 99.000đ</b><span>mỗi lần tra cứu</span></div><div><b>Trả kết quả ngay</b><span>báo cáo online / PDF</span></div><div><b>Chuẩn từng m²</b><span>dữ liệu quy hoạch số hoá</span></div></div><div class="t1price t1pl"><a href="#">Xem bảng giá →</a></div>
+<div class="t1pkgs" aria-label="3 mức gói tra cứu"><div class="t1pkghd">3 mức gói tra cứu — chọn theo nhu cầu</div><div class="t1pkggrid"><div class="t1pkg"><span class="t1pk">Tự tra trên web</span><b>Từ 99.000đ</b><span class="t1pd">Có <b>gói lượt</b> và <b>gói tháng</b></span></div><div class="t1pkg hot"><span class="t1pk">Gói Chuyên gia 1-1</span><b>1.000.000đ</b><span class="t1pd">1 triệu · chuyên gia hỗ trợ trực tiếp 1-1</span></div><div class="t1pkg"><span class="t1pk">Gói Trọn gói</span><b>3.000.000đ</b><span class="t1pd">3 triệu · Gnhà làm trọn cho bạn</span></div></div><div class="t1pkgmeta"><span>✓ Trả kết quả ngay — báo cáo online / PDF</span><span>✓ Chuẩn từng m² — dữ liệu quy hoạch số hoá</span></div></div><div class="t1price t1pl"><a href="#">Xem bảng giá →</a></div>
 <div class="row-cta"><a class="btn btn-primary" href="#">Mở công cụ Kiểm tra ngăn chặn →</a><a class="btn btn-call" href="tel:1900588857">✆ Gọi 1900 58 88 57 nhờ tra hộ</a></div>
 </div>
 <div class="card soft"><div class="report"><div class="rh"><span>Báo cáo kiểm tra ngăn chặn</span><span class="s note">Ví dụ minh hoạ bố cục báo cáo mẫu</span></div><div class="rb"><div class="repmeta"><span>Thửa số … · Tờ số … · Phường Xuân Hòa, TP.HCM</span><span>Ngày xuất: …/…/2026</span></div><div class="rs">Tình trạng pháp lý tại thời điểm kiểm tra</div><div class="st"><div class="s ok"><span>Ngăn chặn giao dịch</span><b>✓ Không ghi nhận ngăn chặn</b></div><div class="s ok"><span>Tranh chấp / kê biên</span><b>✓ Chưa ghi nhận tranh chấp</b></div><div class="s warn"><span>Thế chấp ngân hàng</span><b>! Đang thế chấp — cần giải chấp trước công chứng</b></div></div>
@@ -1349,7 +1361,7 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
 <li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg><span>Đối chiếu Bảng giá đất 2026</span></li>
 <li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg><span>Tách giá trị đất &amp; xây dựng</span></li>
 </ul>
-<div class="t1kpis"><div><b>Từ 99.000đ</b><span>mỗi lần tra cứu</span></div><div><b>Trả kết quả ngay</b><span>báo cáo online / PDF</span></div><div><b>Chuẩn từng m²</b><span>dữ liệu quy hoạch số hoá</span></div></div><div class="t1price t1pl"><a href="#">Xem bảng giá →</a></div>
+<div class="t1pkgs" aria-label="3 mức gói tra cứu"><div class="t1pkghd">3 mức gói tra cứu — chọn theo nhu cầu</div><div class="t1pkggrid"><div class="t1pkg"><span class="t1pk">Tự tra trên web</span><b>Từ 99.000đ</b><span class="t1pd">Có <b>gói lượt</b> và <b>gói tháng</b></span></div><div class="t1pkg hot"><span class="t1pk">Gói Chuyên gia 1-1</span><b>1.000.000đ</b><span class="t1pd">1 triệu · chuyên gia hỗ trợ trực tiếp 1-1</span></div><div class="t1pkg"><span class="t1pk">Gói Trọn gói</span><b>3.000.000đ</b><span class="t1pd">3 triệu · Gnhà làm trọn cho bạn</span></div></div><div class="t1pkgmeta"><span>✓ Trả kết quả ngay — báo cáo online / PDF</span><span>✓ Chuẩn từng m² — dữ liệu quy hoạch số hoá</span></div></div><div class="t1price t1pl"><a href="#">Xem bảng giá →</a></div>
 <div class="row-cta"><a class="btn btn-primary" href="#">Mở công cụ Định giá →</a><a class="btn btn-call" href="tel:1900588857">✆ Gọi 1900 58 88 57 nhờ tra hộ</a></div>
 </div>
 <div class="card soft"><div class="report"><div class="rh"><span>Báo cáo định giá tham khảo</span><span class="s note">Ví dụ minh hoạ bố cục báo cáo mẫu</span></div><div class="rb"><div class="repmeta"><span>Thửa số … · Tờ số … · Phường Xuân Hòa, TP.HCM</span><span>Ngày xuất: …/…/2026</span></div><div class="valhero"><div class="t">TỔNG GIÁ TRỊ THỊ TRƯỜNG ƯỚC TÍNH</div><div class="v">9,85 tỷ đồng <small>· ≈ 81,7 triệu VNĐ/m²</small></div>
@@ -1366,7 +1378,7 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
 <li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg><span>Lệ phí trước bạ</span></li>
 <li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg><span>Phí thẩm định, công chứng &amp; miễn thuế</span></li>
 </ul>
-<div class="t1kpis"><div><b>Từ 99.000đ</b><span>mỗi lần tra cứu</span></div><div><b>Trả kết quả ngay</b><span>báo cáo online / PDF</span></div><div><b>Chuẩn từng m²</b><span>dữ liệu quy hoạch số hoá</span></div></div><div class="t1price t1pl"><a href="#">Xem bảng giá →</a></div>
+<div class="t1pkgs" aria-label="3 mức gói tra cứu"><div class="t1pkghd">3 mức gói tra cứu — chọn theo nhu cầu</div><div class="t1pkggrid"><div class="t1pkg"><span class="t1pk">Tự tra trên web</span><b>Từ 99.000đ</b><span class="t1pd">Có <b>gói lượt</b> và <b>gói tháng</b></span></div><div class="t1pkg hot"><span class="t1pk">Gói Chuyên gia 1-1</span><b>1.000.000đ</b><span class="t1pd">1 triệu · chuyên gia hỗ trợ trực tiếp 1-1</span></div><div class="t1pkg"><span class="t1pk">Gói Trọn gói</span><b>3.000.000đ</b><span class="t1pd">3 triệu · Gnhà làm trọn cho bạn</span></div></div><div class="t1pkgmeta"><span>✓ Trả kết quả ngay — báo cáo online / PDF</span><span>✓ Chuẩn từng m² — dữ liệu quy hoạch số hoá</span></div></div><div class="t1price t1pl"><a href="#">Xem bảng giá →</a></div>
 <div class="row-cta"><a class="btn btn-primary" href="#">Mở công cụ Tính thuế &amp; phí →</a><a class="btn btn-call" href="tel:1900588857">✆ Gọi 1900 58 88 57 nhờ tra hộ</a></div>
 </div>
 <div class="card soft"><div class="report"><div class="rh"><span>Bảng dự toán thuế &amp; phí sang tên</span><span class="s note">Ví dụ minh hoạ bố cục báo cáo mẫu</span></div><div class="rb"><div class="repmeta"><span>Thửa số … · Tờ số … · Phường Xuân Hòa, TP.HCM</span><span>Ngày xuất: …/…/2026</span></div><div class="rs">Dự toán thuế, phí khi sang tên</div><div class="mt"><table><thead><tr><th>Khoản thu</th><th>Cách tính</th><th>Dự kiến</th></tr></thead><tbody><tr><td>Thuế TNCN</td><td>2% giá tính thuế</td><td>… đ</td></tr><tr><td>Lệ phí trước bạ</td><td>0,5% giá tính lệ phí</td><td>… đ</td></tr><tr><td>Phí công chứng</td><td>Theo giá trị hợp đồng</td><td>… đ</td></tr><tr><td>Lệ phí thẩm định / cấp đổi sổ</td><td>Theo mức thu địa phương</td><td>… đ</td></tr><tr><td>Tiền sử dụng đất chuyển mục đích (nếu có)</td><td>Theo Bảng giá đất 2026</td><td>… đ</td></tr></tbody></table></div>
@@ -1382,7 +1394,7 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
 <li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg><span>Khoảng lùi, lộ giới</span></li>
 <li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg><span>Điều kiện xin giấy phép xây dựng</span></li>
 </ul>
-<div class="t1kpis"><div><b>Từ 99.000đ</b><span>mỗi lần tra cứu</span></div><div><b>Trả kết quả ngay</b><span>báo cáo online / PDF</span></div><div><b>Chuẩn từng m²</b><span>dữ liệu quy hoạch số hoá</span></div></div><div class="t1price t1pl"><a href="#">Xem bảng giá →</a></div>
+<div class="t1pkgs" aria-label="3 mức gói tra cứu"><div class="t1pkghd">3 mức gói tra cứu — chọn theo nhu cầu</div><div class="t1pkggrid"><div class="t1pkg"><span class="t1pk">Tự tra trên web</span><b>Từ 99.000đ</b><span class="t1pd">Có <b>gói lượt</b> và <b>gói tháng</b></span></div><div class="t1pkg hot"><span class="t1pk">Gói Chuyên gia 1-1</span><b>1.000.000đ</b><span class="t1pd">1 triệu · chuyên gia hỗ trợ trực tiếp 1-1</span></div><div class="t1pkg"><span class="t1pk">Gói Trọn gói</span><b>3.000.000đ</b><span class="t1pd">3 triệu · Gnhà làm trọn cho bạn</span></div></div><div class="t1pkgmeta"><span>✓ Trả kết quả ngay — báo cáo online / PDF</span><span>✓ Chuẩn từng m² — dữ liệu quy hoạch số hoá</span></div></div><div class="t1price t1pl"><a href="#">Xem bảng giá →</a></div>
 <div class="row-cta"><a class="btn btn-primary" href="#">Mở công cụ Thông tin xây dựng →</a><a class="btn btn-call" href="tel:1900588857">✆ Gọi 1900 58 88 57 nhờ tra hộ</a></div>
 </div>
 <div class="card soft"><div class="report"><div class="rh"><span>Báo cáo chỉ tiêu xây dựng</span><span class="s note">Ví dụ minh hoạ bố cục báo cáo mẫu</span></div><div class="rb"><div class="repmeta"><span>Thửa số … · Tờ số … · Phường Xuân Hòa, TP.HCM</span><span>Ngày xuất: …/…/2026</span></div><div class="pmap"><svg viewbox="0 0 360 170">
@@ -1410,40 +1422,39 @@ body.notes .s.note,body.notes .lc-demo.note,body.notes .slot2.note,body.notes .l
 </section>
 <!-- ============ TRỤ 2 (thứ tự mới 21/12 16:59) ============ -->
 <section aria-labelledby="tab-t2" class="panel" data-panel="panel-t2" id="tru-2" role="tabpanel">
-<div class="truhead"><span class="truno">2</span><div class="trutxt"><div class="truk">TRỤ 2 · GÓI CHÍNH RA TIỀN NGAY</div><h2 class="trutitle">Hội viên Gnhà</h2><p class="trudesc">Gói Hội viên Môi giới Gnhà — giá sáng lập 990.000 đ/năm đầu.</p></div><span class="truhint">Kéo xuống để xem tiếp Trụ 3 ↓</span></div>
+<div class="truhead"><span class="truno">2</span><div class="trutxt"><div class="truk">TRỤ 2 · HỘI VIÊN MÔI GIỚI</div><h2 class="trutitle">Hội viên Gnhà</h2><p class="trudesc">Gói Hội viên Môi giới Gnhà — giá sáng lập 990.000 đ/năm đầu.</p></div><span class="truhint">Kéo xuống để xem tiếp Trụ 3 ↓</span></div>
 <div class="membwrap" id="goi-hoi-vien">
 <div aria-label="Mục con Hội viên" class="subtabs" role="tablist" style="display:none">
 <button class="chip on" data-sub="t4s1">Gói Hội viên Môi giới</button>
 </div>
 <div class="sub on" id="t4s1"><div class="member hv2">
 <div class="m-card">
-<div class="hvpill">GÓI CHÍNH · RA TIỀN NGAY</div>
+<div class="hvpill">GÓI NỔI BẬT · DÀNH CHO MÔI GIỚI</div>
 <div class="kicker" style="color:#FFB59A;position:relative">GÓI HỘI VIÊN</div>
 <h3>Hội viên Môi giới Gnhà</h3>
-<p>Công cụ &amp; ưu đãi cho môi giới làm thật.</p>
+<p>Trang web riêng cho môi giới, gắn sẵn bộ công cụ tra cứu &amp; kho tin chính chủ.</p>
 <div class="hvprice" id="foundingPrice"><small>Giá sáng lập</small><b>990.000 đ<span>/năm đầu</span></b><em>≈ 82.500 đ/tháng · áp dụng đến hết 31/12/2026</em></div>
 <ul>
-<li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Tra cứu quy hoạch, ngăn chặn, định giá cho thửa của khách</li>
-<li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Báo cáo thông tin quy hoạch của Gnhà để trình bày với khách</li>
-<li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Ưu đãi khi đăng tin chính chủ</li>
-<li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Kho tin đăng chính chủ đã kiểm chứng để tư vấn khách</li>
-<li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Lớp đào tạo môi giới thực chiến từ LS Thắng</li>
+<li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg><b>Trang web riêng mang thương hiệu của bạn</b> tích hợp sẵn bộ công cụ tra cứu Gnhà</li>
+<li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg><b>Kho tin đăng chính chủ</b> đã kiểm chứng ngay trên web riêng để tư vấn khách</li>
+<li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg><b>Giảm 20% khi mua gói lượt tra cứu</b> quy hoạch, ngăn chặn, định giá (nạp gói lượt như bình thường)</li>
+<li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg><b>Ưu đãi khi đăng tin chính chủ</b> &amp; báo cáo thông tin quy hoạch trình bày khách</li>
+<li><svg class="ic" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg><b>Lớp đào tạo môi giới thực chiến</b> từ LS Thắng</li>
 </ul>
 <div class="hvcta"><a class="btn btn-primary hvbig" href="#">Trở thành Hội viên ngay →</a><a class="hvcall" href="tel:1900588857">✆ Gọi 1900 58 88 57</a></div>
 </div>
 <div class="card hvcmp">
-<div class="kicker">So sánh để chọn gói</div>
-<h2 class="sec">Mua lẻ từng lượt vs Gói Hội viên Sáng lập</h2>
-<div class="hvtable" role="table" aria-label="So sánh mua lẻ từng lượt với Gói Hội viên Sáng lập">
-<div class="hvr hvh" role="row"><div role="columnheader">Nội dung</div><div role="columnheader">Mua lẻ từng lượt</div><div role="columnheader" class="hvc">Hội viên Sáng lập</div></div>
-<div class="hvr" role="row"><div class="hvk" role="cell">Chi phí</div><div role="cell" data-l="Mua lẻ từng lượt"><b>Từ 99.000đ</b> mỗi lần tra cứu</div><div role="cell" class="hvc" data-l="Hội viên Sáng lập"><b>990.000 đ/năm đầu</b> ≈ 82.500 đ/tháng</div></div>
-<div class="hvr" role="row"><div class="hvk" role="cell">Tra cứu quy hoạch, ngăn chặn, định giá cho thửa của khách</div><div role="cell" data-l="Mua lẻ từng lượt">Trả tiền theo từng lượt tra cứu</div><div role="cell" class="hvc" data-l="Hội viên Sáng lập"><span class="hvok">✓</span> Có trong quyền lợi Hội viên</div></div>
-<div class="hvr" role="row"><div class="hvk" role="cell">Báo cáo thông tin quy hoạch của Gnhà để trình bày với khách</div><div role="cell" data-l="Mua lẻ từng lượt">Tự chuẩn bị khi gặp khách</div><div role="cell" class="hvc" data-l="Hội viên Sáng lập"><span class="hvok">✓</span> Có báo cáo để trình bày với khách</div></div>
-<div class="hvr" role="row"><div class="hvk" role="cell">Đăng tin chính chủ</div><div role="cell" data-l="Mua lẻ từng lượt">Theo giá đăng tin thông thường</div><div role="cell" class="hvc" data-l="Hội viên Sáng lập"><span class="hvok">✓</span> Ưu đãi khi đăng tin chính chủ</div></div>
-<div class="hvr" role="row"><div class="hvk" role="cell">Kho tin đăng chính chủ đã kiểm chứng</div><div role="cell" data-l="Mua lẻ từng lượt">—</div><div role="cell" class="hvc" data-l="Hội viên Sáng lập"><span class="hvok">✓</span> Dùng để tư vấn khách</div></div>
-<div class="hvr" role="row"><div class="hvk" role="cell">Đào tạo môi giới</div><div role="cell" data-l="Mua lẻ từng lượt">—</div><div role="cell" class="hvc" data-l="Hội viên Sáng lập"><span class="hvok">✓</span> Lớp đào tạo môi giới thực chiến từ LS Thắng</div></div>
+<div class="kicker">So sánh quyền lợi</div>
+<h2 class="sec">Khách dùng lẻ vs Hội viên Môi giới Gnhà</h2>
+<div class="hvtable" role="table" aria-label="So sánh khách dùng lẻ với Hội viên Môi giới Gnhà">
+<div class="hvr hvh" role="row"><div role="columnheader">Nội dung</div><div role="columnheader">Khách dùng lẻ</div><div role="columnheader" class="hvc">Hội viên Sáng lập</div></div>
+<div class="hvr" role="row"><div class="hvk" role="cell">Phí tham gia</div><div role="cell" data-l="Khách dùng lẻ">0đ <span style="color:#57534E">(chỉ trả theo gói/lượt tra)</span></div><div role="cell" class="hvc" data-l="Hội viên Sáng lập"><b>990.000 đ/năm đầu</b> ≈ 82.500 đ/tháng</div></div>
+<div class="hvr" role="row"><div class="hvk" role="cell">Trang web riêng có bộ công cụ &amp; kho tin</div><div role="cell" data-l="Khách dùng lẻ">– <span style="color:#57534E">(dùng chung trên gnha.vn)</span></div><div role="cell" class="hvc" data-l="Hội viên Sáng lập"><span class="hvok">✓</span> <b>Có trang web riêng</b> tích hợp sẵn bộ tra cứu &amp; kho tin chính chủ</div></div>
+<div class="hvr" role="row"><div class="hvk" role="cell">Mua gói lượt tra cứu (QH, ngăn chặn, định giá)</div><div role="cell" data-l="Khách dùng lẻ">Nạp tiền mua gói/lượt giá niêm yết <b>(từ 99.000đ)</b></div><div role="cell" class="hvc" data-l="Hội viên Sáng lập"><span class="hvok">✓</span> Nạp gói lượt như bình thường — <b>được giảm 20% gói lượt tra</b></div></div>
+<div class="hvr" role="row"><div class="hvk" role="cell">Đăng tin chính chủ &amp; kho tin kiểm chứng</div><div role="cell" data-l="Khách dùng lẻ">Theo giá đăng tin thông thường</div><div role="cell" class="hvc" data-l="Hội viên Sáng lập"><span class="hvok">✓</span> <b>Ưu đãi đăng tin chính chủ</b> &amp; dùng kho tin kiểm chứng để tư vấn khách</div></div>
+<div class="hvr" role="row"><div class="hvk" role="cell">Đào tạo môi giới thực chiến</div><div role="cell" data-l="Khách dùng lẻ">–</div><div role="cell" class="hvc" data-l="Hội viên Sáng lập"><span class="hvok">✓</span> Lớp đào tạo môi giới thực chiến từ LS Thắng</div></div>
 </div>
-<div class="hvsum">Môi giới làm thật dùng thường xuyên cả năm: tra cứu cho khách, báo cáo trình khách, đăng tin và học nghề cùng LS Thắng — gom trong <b>một gói Hội viên</b> thay vì mua lẻ từng lần.</div>
+<div class="hvsum">Chỉ 990.000 đ/năm để có ngay <b>trang web riêng</b> gắn sẵn bộ tra cứu &amp; kho tin chính chủ làm nghề chuyên nghiệp — cộng thêm ưu đãi <b>giảm 20% mỗi lần mua gói lượt tra cứu</b> trên web của mình.</div>
 <div class="row-cta hvcmpcta"><a class="btn btn-primary" href="#">Xem chi tiết quyền lợi →</a><a class="btn btn-zalo" href="#">Nhắn Zalo tư vấn gói</a></div>
 </div>
 </div></div>
