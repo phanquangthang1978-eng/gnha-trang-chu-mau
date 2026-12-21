@@ -941,6 +941,71 @@ footer{font-size:14.5px}
 #tru-6 .svgrid select,#tru-6 .svgrid input{max-width:100%;min-width:0}
 #tru-6 .svgrid .btn{white-space:normal;text-align:center;max-width:100%}
 @media (max-width:820px){ .b2bgrid{grid-template-columns:1fr} .bankb2b{padding:16px} .bankb2b h3{font-size:20px} }
+
+/* ===== 21/12 16:2x: Ý tưởng 2 — Vòng tròn Hệ sinh thái động 6 cánh + nút gạt Kiểu 1/Kiểu 2 ===== */
+.styletoggle{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.styletoggle .stl{font-size:15px;font-weight:700;color:#F3EEEC;margin-right:4px}
+.stbtn{font-family:inherit;font-size:15.5px;font-weight:800;color:#fff;background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 18px;min-height:46px;cursor:pointer}
+.stbtn:hover{background:rgba(255,255,255,.18)}
+.stbtn.on{background:#fff;color:#241F1F;border-color:#FD6D41;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.stbtn .stnew{display:inline-block;margin-left:6px;background:#FD6D41;color:#fff;font-size:11px;border-radius:999px;padding:2px 7px;vertical-align:middle}
+.styletoggle + .eco6lbl{margin-top:14px}
+.tabs.tabs6[hidden],.ecowheel[hidden]{display:none!important}
+.ecowheel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:26px;align-items:center;margin-top:14px;padding:22px;border-radius:24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
+.ew-left{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+.wheelbox{position:relative;width:min(100%,500px);aspect-ratio:1/1}
+.wheel{width:100%;height:100%;display:block;overflow:visible}
+.wedge{cursor:pointer;outline:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .35s}
+.wedge path{stroke:#1E1919;stroke-width:2;transition:stroke .3s,stroke-width .3s}
+.wedge text{font-family:inherit;text-anchor:middle;pointer-events:none;font-weight:800}
+.wedge .wnum{font-size:34px;font-weight:900}
+.wedge .wlab{font-size:21px}
+.wedge.hov path{stroke:#fff;stroke-width:3}
+.wedge.on{transform:translate(var(--ox),var(--oy));filter:drop-shadow(0 0 10px rgba(253,109,65,.95)) drop-shadow(0 0 22px rgba(253,109,65,.55))}
+.wedge.on path{stroke:#FFF7F3;stroke-width:5}
+.wedge:focus-visible path{stroke:#fff;stroke-width:5}
+.warr{fill:#FFF7ED;opacity:.92;pointer-events:none;stroke:#1E1919;stroke-width:1}
+.wcenter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.wlogo{width:62%;max-width:130px;height:auto;display:block}
+.wcenter .wcur{font-size:17px;font-weight:800;color:#fff;line-height:1.25}
+.wgo{font-family:inherit;font-size:14.5px;font-weight:800;color:#fff;background:linear-gradient(145deg,#FD6D41,#FB4114);border:0;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;white-space:nowrap}
+.wctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+.wcycle{font-size:14.5px;font-weight:700;color:#FED7AA}
+.wtoggle{font-family:inherit;font-size:14px;font-weight:800;color:#fff;background:rgba(255,255,255,.10);border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer}
+.ew-right{display:flex;flex-direction:column;gap:12px;min-width:0}
+.wdetail{background:#fff;color:#241F1F;border-radius:20px;padding:20px 22px;border:3px solid #FD6D41;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.wdetail .wdk{font-size:12.5px;font-weight:800;letter-spacing:.8px;color:#C2410C}
+.wdetail h3{margin:4px 0 8px;font-size:26px;font-weight:900;line-height:1.25;color:#241F1F}
+.wdetail p{margin:0 0 14px;font-size:16.5px;line-height:1.55;color:#3F3A38;font-weight:500}
+.wdgo{font-size:18px!important;min-height:54px;padding:12px 22px!important;font-weight:800}
+.wqhint{font-size:15px;font-weight:700;color:#F3EEEC;margin-top:2px}
+.wqgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.wqbtn{display:flex;align-items:center;gap:10px;text-align:left;font-family:inherit;font-size:16px;font-weight:800;color:#fff;background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.30);border-radius:14px;padding:10px 12px;min-height:58px;cursor:pointer}
+.wqbtn .wqn{flex:none;width:34px;height:34px;border-radius:10px;background:#FD6D41;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900}
+.wqbtn:hover,.wqbtn.hov{border-color:#fff;background:rgba(255,255,255,.18)}
+.wqbtn.on{background:#fff;color:#241F1F;border-color:#FD6D41;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.wsupport{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:15px;font-weight:700;color:#F3EEEC;margin-top:2px}
+.wsupport a{display:inline-flex;align-items:center;border-radius:999px;padding:8px 14px;min-height:42px;font-weight:800;text-decoration:none}
+.wsupport .sp-call{background:var(--brand);color:#fff}
+.wsupport .sp-zalo{background:var(--zalo,#0068FF);color:#fff}
+@media (prefers-reduced-motion:reduce){.wedge{transition:none}}
+@media (max-width:820px){
+  .styletoggle{margin-top:16px;gap:6px}
+  .styletoggle .stl{width:100%;text-align:center;font-size:14px}
+  .stbtn{font-size:14px;padding:9px 12px;min-height:44px}
+  .ecowheel{grid-template-columns:minmax(0,1fr);gap:16px;padding:12px 10px;border-radius:18px}
+  .wheelbox{width:min(100%,380px)}
+  .wedge .wnum{font-size:36px}
+  .wedge .wlab{font-size:22px}
+  .wcenter .wcur{font-size:14px}
+  .wgo{font-size:13px;padding:6px 10px;min-height:36px}
+  .wdetail{padding:16px}
+  .wdetail h3{font-size:22px}
+  .wdetail p{font-size:15.5px}
+  .wdgo{width:100%;justify-content:center;font-size:17px!important}
+  .wqgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .wqbtn{font-size:15px;min-height:54px;padding:8px 10px}
+}
 </style>
 </head>
 <body>
@@ -1041,8 +1106,37 @@ footer{font-size:14.5px}
   </div>
   <div class="note"><span class="k">KT-2</span><div><b>3 bảo chứng</b> thu thành <b>1 hàng ngang ngay dưới ô tra cứu</b> (kể cả trên điện thoại). Bản đầy đủ có ảnh/hồ sơ đặt phía dưới trang, chỉ bật khi anh Thắng duyệt bằng chứng được công bố. Không dùng chữ «Chứng chỉ TTQH» (dễ hiểu là văn bản nhà nước) → dùng «Báo cáo thông tin quy hoạch của Gnhà».</div></div>
 
+  <div class="styletoggle" role="group" aria-label="Chọn kiểu hiển thị 6 Trụ">
+    <span class="stl">Chọn kiểu hiển thị 6 Trụ:</span>
+    <button type="button" class="stbtn" id="styleBtn1" data-style="grid" aria-pressed="false">Kiểu 1 · 6 ô lưới (2×3)</button>
+    <button type="button" class="stbtn on" id="styleBtn2" data-style="wheel" aria-pressed="true">Kiểu 2 · Vòng tròn Hệ sinh thái động 6 cánh <span class="stnew">MỚI</span></button>
+  </div>
   <div class="eco6lbl"><span>HỆ SINH THÁI GNHÀ · 6 TRỤ KHÉP KÍN TỪ ĐẦU TỚI CUỐI</span><small>Bấm vào Trụ nào để xem ngay Trụ đó · kéo xuống để xem nối tiếp đủ 6 Trụ</small></div>
-  <div class="tabs tabs6 noted" role="tablist" aria-label="6 Trụ Hệ sinh thái Gnhà">
+  <div class="ecowheel" id="ecoWheelWrap">
+    <div class="ew-left">
+      <div class="wheelbox">
+        <svg class="wheel" id="ecoWheel" viewBox="-14 -14 548 548" role="group" aria-label="Vòng tròn Hệ sinh thái Gnhà 6 cánh"><circle cx="260" cy="260" r="256" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="2" stroke-dasharray="3 7"/><g class="wedge" data-w="1" tabindex="0" role="button" aria-label="Trụ 1: Tra cứu Quy hoạch &amp; Pháp lý" style="--ox:0.0px;--oy:-9.0px"><path d="M142.05,41.85 A248,248 0 0 1 377.95,41.85 L320.88,147.40 A128,128 0 0 0 199.12,147.40 Z" fill="#FFE0D1"/><text class="wnum" x="260.00" y="60.00" fill="#241F1F">1</text><text class="wlab" x="260.00" y="90.00" fill="#241F1F">Tra cứu</text></g><g class="wedge" data-w="2" tabindex="0" role="button" aria-label="Trụ 2: Dịch vụ Pháp lý &amp; Gỡ vướng" style="--ox:7.8px;--oy:-4.5px"><path d="M389.95,48.77 A248,248 0 0 1 507.90,253.08 L387.95,256.43 A128,128 0 0 0 327.07,150.98 Z" fill="#FDBA74"/><text class="wnum" x="422.81" y="154.00" fill="#241F1F">2</text><text class="wlab" x="422.81" y="184.00" fill="#241F1F">Pháp lý</text></g><g class="wedge" data-w="3" tabindex="0" role="button" aria-label="Trụ 3: Kho Giá trị 63 tỉnh (Miễn phí)" style="--ox:7.8px;--oy:4.5px"><path d="M507.90,266.92 A248,248 0 0 1 389.95,471.23 L327.07,369.02 A128,128 0 0 0 387.95,263.57 Z" fill="#F2C14E"/><text class="wnum" x="422.81" y="342.00" fill="#241F1F">3</text><text class="wlab" x="422.81" y="372.00" fill="#241F1F">Kho 63 tỉnh</text></g><g class="wedge" data-w="4" tabindex="0" role="button" aria-label="Trụ 4: Tin đăng Chính chủ · «1 Tin – 1 Thửa»" style="--ox:0.0px;--oy:9.0px"><path d="M377.95,478.15 A248,248 0 0 1 142.05,478.15 L199.12,372.60 A128,128 0 0 0 320.88,372.60 Z" fill="#FD6D41"/><text class="wnum" x="260.00" y="436.00" fill="#241F1F">4</text><text class="wlab" x="260.00" y="466.00" fill="#241F1F">Tin chính chủ</text></g><g class="wedge" data-w="5" tabindex="0" role="button" aria-label="Trụ 5: Hội viên &amp; Kiến thức" style="--ox:-7.8px;--oy:4.5px"><path d="M130.05,471.23 A248,248 0 0 1 12.10,266.92 L132.05,263.57 A128,128 0 0 0 192.93,369.02 Z" fill="#C2410C"/><text class="wnum" x="97.19" y="342.00" fill="#FFFFFF">5</text><text class="wlab" x="97.19" y="372.00" fill="#FFFFFF">Hội viên</text></g><g class="wedge" data-w="6" tabindex="0" role="button" aria-label="Trụ 6: Vay vốn &amp; Ngân hàng" style="--ox:-7.8px;--oy:-4.5px"><path d="M12.10,253.08 A248,248 0 0 1 130.05,48.77 L192.93,150.98 A128,128 0 0 0 132.05,256.43 Z" fill="#4A3B36"/><text class="wnum" x="97.19" y="154.00" fill="#FFFFFF">6</text><text class="wlab" x="97.19" y="184.00" fill="#FFFFFF">Vay ngân hàng</text></g><polygon class="warr" points="385.53,64.58 373.94,48.65 365.94,62.51"/><polygon class="warr" points="492.00,271.00 500.00,253.00 484.00,253.00"/><polygon class="warr" points="366.47,466.42 386.06,464.35 378.06,450.49"/><polygon class="warr" points="134.47,455.42 146.06,471.35 154.06,457.49"/><polygon class="warr" points="28.00,249.00 20.00,267.00 36.00,267.00"/><polygon class="warr" points="153.53,53.58 133.94,55.65 141.94,69.51"/><circle class="wcore" cx="260" cy="260" r="120" fill="#1B1615" stroke="#FD6D41" stroke-width="3"/></svg>
+        <div class="wcenter">
+          <img class="wlogo" id="wheelLogo" alt="GNHÀ">
+          <div class="wcur" id="wheelCur">Trụ 1 · Tra cứu</div>
+          <button type="button" class="wgo" id="wheelGo">Xem Trụ này ↓</button>
+        </div>
+      </div>
+      <div class="wctl"><span class="wcycle">↻ Vòng hệ sinh thái từ đầu tới cuối</span><button type="button" class="wtoggle" id="wheelToggle" aria-pressed="false">⏸ Dừng xoay</button></div>
+    </div>
+    <div class="ew-right">
+      <div class="wdetail" id="wheelDetail" aria-live="polite">
+        <div class="wdk" id="wdK">TRỤ 1 · HỆ SINH THÁI GNHÀ</div>
+        <h3 id="wdTitle">Tra cứu Quy hoạch &amp; Pháp lý</h3>
+        <p id="wdDesc"></p>
+        <button type="button" class="btn btn-primary wdgo" id="wdGo">Đi tới Trụ 1 ngay ↓</button>
+      </div>
+      <div class="wqhint">Bấm nhanh một Trụ:</div>
+      <div class="wqgrid"><button type="button" class="wqbtn" data-w="1"><span class="wqn">1</span><span>Tra cứu</span></button><button type="button" class="wqbtn" data-w="2"><span class="wqn">2</span><span>Pháp lý</span></button><button type="button" class="wqbtn" data-w="3"><span class="wqn">3</span><span>Kho 63 tỉnh</span></button><button type="button" class="wqbtn" data-w="4"><span class="wqn">4</span><span>Tin chính chủ</span></button><button type="button" class="wqbtn" data-w="5"><span class="wqn">5</span><span>Hội viên</span></button><button type="button" class="wqbtn" data-w="6"><span class="wqn">6</span><span>Vay ngân hàng</span></button></div>
+      <div class="wsupport"><span>Cần người hỗ trợ?</span><a class="sp-call" href="tel:1900588857">✆ Gọi 1900 58 88 57</a><a class="sp-zalo" href="#">Nhắn Zalo Gnhà</a></div>
+    </div>
+  </div>
+  <div class="tabs tabs6 noted" role="tablist" hidden aria-label="6 Trụ Hệ sinh thái Gnhà">
     <button class="tab core" role="tab" aria-selected="true" data-tab="t1" id="tab-t1">
       <span class="pill-col">TRỤ 1 · TRA CỨU</span>
       <span class="tt"><span class="tnum">1</span><svg class="ic" viewBox="0 0 24 24"><path d="M11 4a7 7 0 100 14 7 7 0 000-14z"/><path d="M20 20l-4-4"/></svg> Tra cứu Quy hoạch &amp; Pháp lý</span>
@@ -2040,6 +2134,77 @@ footer{font-size:14.5px}
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !dr.hidden) openM(false); });
     dr.querySelectorAll('.mi').forEach(function(b){ b.addEventListener('click', function(){ openM(false); }); });
   }
+})();
+</script>
+
+<script>
+// ===== Ý tưởng 2: Vòng tròn Hệ sinh thái động 6 cánh + nút gạt Kiểu 1 / Kiểu 2 =====
+(function(){
+  var TRU = [
+    {n:1, short:'1. Tra cứu', full:'Tra cứu Quy hoạch &amp; Pháp lý', desc:'5 công cụ &amp; báo cáo theo từng thửa đất: Quy hoạch từng m² · Ngăn chặn · Định giá · Thuế &amp; Phí · Xây dựng.'},
+    {n:2, short:'2. Pháp lý', full:'Dịch vụ Pháp lý &amp; Gỡ vướng', desc:'Nội lực Luật sư Gnhà: Kiểm tra pháp lý trọn gói, Mua bán an toàn, Thừa kế, Hoàn công, Cấp phép, Sang tên.'},
+    {n:3, short:'3. Kho 63 tỉnh', full:'Kho Giá trị 63 tỉnh (Miễn phí)', desc:'4 bộ tra cứu miễn phí 63 tỉnh: Hành chính · Bản đồ quy hoạch · Quyết định quy hoạch · Bảng giá đất 2026.'},
+    {n:4, short:'4. Tin chính chủ', full:'Tin đăng Chính chủ · «1 Tin – 1 Thửa»', desc:'Mua bán &amp; Cho thuê Chính chủ có kiểm chứng pháp lý; Gnhà gỡ vướng trước khi bán để không đổ kèo, không phải đền cọc.'},
+    {n:5, short:'5. Hội viên', full:'Hội viên &amp; Kiến thức', desc:'Gnhà Mới cập nhật dữ liệu quy hoạch, giá đất · quyền lợi Hội viên Môi giới · Báo chí viết về LS Thắng.'},
+    {n:6, short:'6. Vay ngân hàng', full:'Vay vốn &amp; Ngân hàng', desc:'Tư vấn chọn ngân hàng, gửi hồ sơ vay miễn phí 0đ · mở sẵn cho Sản phẩm Ngân hàng &amp; Thế chấp tự động.'}
+  ];
+  var wrap = document.getElementById('ecoWheelWrap'), grid = document.querySelector('.tabs.tabs6');
+  var b1 = document.getElementById('styleBtn1'), b2 = document.getElementById('styleBtn2');
+  if (!wrap || !grid || !b1 || !b2) return;
+  var logo = document.querySelector('header img.logo'), wl = document.getElementById('wheelLogo');
+  if (logo && wl) wl.src = logo.src;
+  function setStyle(st){
+    var wheel = st === 'wheel';
+    wrap.hidden = !wheel; grid.hidden = wheel;
+    b1.classList.toggle('on', !wheel); b2.classList.toggle('on', wheel);
+    b1.setAttribute('aria-pressed', wheel ? 'false' : 'true'); b2.setAttribute('aria-pressed', wheel ? 'true' : 'false');
+  }
+  b1.addEventListener('click', function(){ setStyle('grid'); });
+  b2.addEventListener('click', function(){ setStyle('wheel'); });
+  var q = new URLSearchParams(location.search).get('kieu');
+  setStyle(q === '1' ? 'grid' : 'wheel');
+
+  var wedges = Array.prototype.slice.call(wrap.querySelectorAll('.wedge'));
+  var qbtns = Array.prototype.slice.call(wrap.querySelectorAll('.wqbtn'));
+  var cur = 1, timer = null, stopped = false, hovering = false;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tog = document.getElementById('wheelToggle');
+  function paint(n){
+    wedges.forEach(function(w){ w.classList.toggle('on', +w.dataset.w === n); });
+    qbtns.forEach(function(b){ b.classList.toggle('on', +b.dataset.w === n); });
+    var t = TRU[n-1];
+    document.getElementById('wheelCur').textContent = 'Trụ ' + n + ' · ' + t.short.split(' ').slice(1).join(' ');
+    document.getElementById('wdK').textContent = 'TRỤ ' + n + ' · HỆ SINH THÁI GNHÀ';
+    document.getElementById('wdTitle').innerHTML = t.full;
+    document.getElementById('wdDesc').innerHTML = t.desc;
+    document.getElementById('wdGo').textContent = 'Đi tới Trụ ' + n + ' ngay ↓';
+  }
+  function goTru(n){
+    cur = n; paint(n);
+    document.querySelectorAll('.tabs .tab').forEach(function(t){ t.setAttribute('aria-selected', t.dataset.tab === 't' + n ? 'true' : 'false'); });
+    var el = document.getElementById('tru-' + n);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function start(){ if (timer || stopped || reduce || hovering) return; timer = setInterval(function(){ cur = cur % 6 + 1; paint(cur); }, 3500); }
+  function stopTimer(){ if (timer) { clearInterval(timer); timer = null; } }
+  function setStopped(v){ stopped = v; tog.textContent = v ? '▶ Tự xoay' : '⏸ Dừng xoay'; tog.setAttribute('aria-pressed', v ? 'true' : 'false'); if (v) stopTimer(); else start(); }
+  tog.addEventListener('click', function(){ setStopped(!stopped); });
+  var shown = 1;
+  function bind(el, isWedge){
+    var n = +el.dataset.w;
+    el.addEventListener('mouseenter', function(){ hovering = true; stopTimer(); cur = n; shown = n; paint(n); el.classList.add('hov'); });
+    el.addEventListener('mouseleave', function(){ hovering = false; el.classList.remove('hov'); shown = cur; paint(cur); start(); });
+    el.addEventListener('focus', function(){ hovering = true; stopTimer(); shown = n; paint(n); });
+    el.addEventListener('blur', function(){ hovering = false; shown = cur; paint(cur); start(); });
+    el.addEventListener('click', function(){ setStopped(true); goTru(n); });
+    if (isWedge) el.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setStopped(true); goTru(n); } });
+  }
+  wedges.forEach(function(w){ bind(w, true); });
+  qbtns.forEach(function(b){ bind(b, false); });
+  document.getElementById('wheelGo').addEventListener('click', function(){ setStopped(true); goTru(shown); });
+  document.getElementById('wdGo').addEventListener('click', function(){ setStopped(true); goTru(shown); });
+  paint(1);
+  if (reduce) setStopped(true); else start();
 })();
 </script>
 </body>
