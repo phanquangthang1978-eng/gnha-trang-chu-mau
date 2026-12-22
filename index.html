@@ -2055,6 +2055,46 @@ details.rt-note span{display:block;margin-top:2px}
 @media (max-width:640px){.qh2leg{font-size:12px}}
 .lvsres .qh2c .n{font-size:26px}
 @media (max-width:640px){.qh2cards{grid-template-columns:1fr}.qh2c .n{font-size:28px}}
+
+/* fullqh: danh sach manh danh so xo chi tiet + bang dien tich quy hoach to mau ke khung */
+.fqlist{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}
+.fqitem{border-radius:10px;overflow:hidden}
+.fqhd{width:100%;display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:9px 12px;font:inherit;font-size:14.5px;font-weight:700;color:#241F1F;cursor:pointer;text-align:left;border-radius:10px}
+.fqitem.gt .fqhd{background:#FFF7F3;border:1.5px solid #FDBA9A}
+.fqitem.do .fqhd{background:#FBD3C0;border:1.5px solid #F6B79B}
+.fqitem.gt{border:1.5px solid #E7E5E4;background:#fff}
+.fqitem.do{border:1.5px solid #F6B79B;background:#FFF1EA}
+.fqitem.gt .fqhd,.fqitem.do .fqhd{border:0}
+.fqn{flex:none;width:26px;height:26px;border-radius:8px;background:#FD5D32;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.fqt{flex:1;min-width:0}
+.fqhd b{font-weight:800;white-space:nowrap}
+.fqar{flex:none;color:#78716C;font-size:16px;transition:transform .15s;display:inline-block}
+.fqitem.open .fqar{transform:rotate(180deg)}
+.fqbd{display:none;padding:6px 12px 9px 48px;font-size:13.5px;color:#3A3333}
+.fqitem.open .fqbd{display:block}
+.fqr{display:flex;gap:14px;padding:2px 0}.fqr span{min-width:86px;color:#57534E}.fqr b{font-weight:600}
+.fqnote{margin-top:4px;font-size:12.5px;font-style:italic;font-weight:700}
+.fqitem.gt .fqnote{color:#B91C1C}.fqitem.do .fqnote{color:#15803D}
+.fqbar{height:20px;margin-top:8px}.fqbar .g{font-size:12px}
+.fqtb{width:calc(100% - 20px);margin:4px 10px 6px;border-collapse:separate;border-spacing:0 6px;font-size:13.5px}
+.fqtb th{background:#FAF7F5;color:#5C5250;font-size:12px;font-weight:700;padding:5px 6px;text-align:center;border-top:1px solid #E7E5E4;border-bottom:1px solid #E7E5E4}
+.fqtb th:first-child{text-align:left;border-left:1px solid #E7E5E4;border-radius:8px 0 0 8px}
+.fqtb th:last-child{border-right:1px solid #E7E5E4;border-radius:0 8px 8px 0}
+.fqtb td{padding:7px 6px;text-align:center;vertical-align:middle;font-weight:700;border-top:2px solid;border-bottom:2px solid}
+.fqtb td:first-child{text-align:left;border-left:2px solid;border-radius:9px 0 0 9px;padding-left:9px}
+.fqtb td:last-child{border-right:2px solid;border-radius:0 9px 9px 0;white-space:nowrap}
+.fqtb td:nth-child(2),.fqtb td:nth-child(3){white-space:nowrap}
+.fqtb td:first-child{min-width:92px}
+@media (max-width:420px){.fqtb{width:calc(100% - 12px);margin-left:6px;margin-right:6px}.fqtb td,.fqtb th{padding-left:4px;padding-right:4px}.fqtb td:first-child{padding-left:6px;min-width:84px}}
+.fqtb td small{display:block;font-size:11px;font-weight:700;font-style:italic;line-height:1.3;margin-top:2px}
+.fqtb td:last-child small{display:inline;margin-left:2px}
+.fqtb tr.safe td{background:#ECFDF5;border-color:#16A34A;color:#14532D}
+.fqtb tr.safe td small{color:#15803D}
+.fqtb tr.danger td{background:#FEF2F2;border-color:#DC2626;color:#991B1B}
+.fqtb tr.danger td b{color:#DC2626;font-size:15px}
+.fqtb tr.danger td small{color:#B91C1C}
+.lvsres .fqtb,.fqtb{font-size:13px}
+@media (max-width:420px){.fqtb{font-size:12.5px}.fqtb td small{font-size:10.5px}.fqbd{padding-left:14px}}
 </style>
 </head>
 <body>
@@ -2273,10 +2313,10 @@ details.rt-note span{display:block;margin-top:2px}
 <polygon fill="#FED7AA" points="120,62 240,62 240,206 120,206"></polygon>
 <polygon fill="none" points="120,46 240,46 240,206 120,206" stroke="#241F1F" stroke-width="2.5"></polygon>
 <line stroke="#DC2626" stroke-dasharray="7 5" stroke-width="2" x1="104" x2="256" y1="62" y2="62"></line>
-<circle cx="131" cy="38" r="7" fill="#FD5D32"></circle><text x="131" y="41.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">1</text>
-<circle cx="229" cy="38" r="7" fill="#FD5D32"></circle><text x="229" y="41.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">2</text>
-<text fill="#B91C1C" font-size="8.5" font-weight="800" text-anchor="middle" x="180" y="57">Lộ giới 5,14 m²</text>
-<text fill="#7C2D12" font-size="12" font-weight="800" text-anchor="middle" x="180" y="118">THỬA 69 · TỜ 11</text>
+<circle cx="128" cy="54" r="7" fill="#FD5D32"></circle><text x="128" y="57.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">1</text>
+<circle cx="180" cy="104" r="8" fill="#FD5D32"></circle><text x="180" y="107.5" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">2</text><circle cx="232" cy="54" r="7" fill="#FD5D32"></circle><text x="232" y="57.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">3</text>
+<text fill="#B91C1C" font-size="8.5" font-weight="800" text-anchor="middle" x="180" y="56">Lộ giới 5,14 m²</text>
+<text fill="#7C2D12" font-size="12" font-weight="800" text-anchor="middle" x="180" y="122">THỬA 69 · TỜ 11</text>
 <text fill="#7C2D12" font-size="10.5" font-weight="700" text-anchor="middle" x="180" y="135">Không quy hoạch 43,84 m²</text>
 <text fill="#7C2D12" font-size="10" font-weight="700" text-anchor="middle" x="180" y="151">rộng 3,53 m · dài 12,41 m</text>
 <text fill="#7C2D12" font-size="10" font-weight="700" text-anchor="middle" x="180" y="172">48,99 m² · Hẻm · Tây Bắc</text>
@@ -2284,24 +2324,20 @@ details.rt-note span{display:block;margin-top:2px}
 <text fill="#57534E" font-size="9" font-weight="700" x="10" y="222">Ra đầu đường Trường Sa: 36,98 m →</text>
 </svg>
 <div class="wm">VN-2000 · minh hoạ</div>
-<div class="lg"><span><i style="background:#FED7AA;border:1px solid #241F1F"></i>Không quy hoạch 43,84 m²</span><span><i style="background:#FCA5A5"></i>1, 2 Đất giao thông 0,69 + 4,46 m²</span><span><i style="width:10px;height:0;border-top:2px dashed #DC2626;vertical-align:middle"></i>Chỉ giới lộ giới 5 m</span></div>
+<div class="lg"><span><i style="background:#FED7AA;border:1px solid #241F1F"></i>Không quy hoạch 43,84 m²</span><span><i style="background:#FCA5A5"></i>1, 3 Đất giao thông 0,69 + 4,46 m² · 2 Đất ở 43,75 m²</span><span><i style="width:10px;height:0;border-top:2px dashed #DC2626;vertical-align:middle"></i>Chỉ giới lộ giới 5 m</span></div>
 </div>
 <div class="bar" role="img" aria-label="89,5% không quy hoạch 43,84 m2, 10,5% thuộc phạm vi lộ giới hẻm 5 m 5,14 m2"><div style="width:89.5%;background:#86EFAC"></div><div style="width:10.5%;background:#FCA5A5;min-width:6px"></div></div>
 <div class="barpct"><span style="color:#166534">89,5% Không quy hoạch (43,84 m²)</span><span>10,5% Phạm vi lộ giới hẻm 5 m (5,14 m²)</span></div>
 <div class="rs">Thông tin chức năng loại đất</div>
-<div class="kpis">
-<div class="k"><small>Tổng diện tích thửa</small><b>48,99 m²</b></div>
-<div class="k"><small>2 · Đất ở</small><b style="color:var(--green)">43,75 m²</b></div>
-<div class="k"><small>1 + 3 · Đất giao thông</small><b style="color:#B91C1C">5,15 m²</b><small>gồm 0,69 m² + 4,46 m²</small></div>
-</div>
-<div class="lvsbox lvsqh"><div class="lvsbh"><span class="lvstag">⭐ Độc quyền Gnhà · Số hóa BĐS / Định danh BĐS</span><b>Diện tích quy hoạch (Chuẩn Chứng chỉ quy hoạch online)</b><small>Dữ liệu số hóa cấp Phường · Tham khảo cấp Chứng chỉ quy hoạch online</small></div>
-<div class="qh2bar" role="img" aria-label="89,5% an toàn không quy hoạch, 10,5% nguy hiểm bị quy hoạch"><div class="g" style="width:89.5%"><span>89,5% (An toàn)</span></div><div class="r" style="width:10.5%"></div></div>
-<div class="qh2leg"><span class="g">🟢 89,5% (An toàn)</span><span class="r">🔴 10,5% (Nguy hiểm)</span></div>
-<div class="qh2cards">
-<div class="qh2c safe"><div class="k">🟢 AN TOÀN ·<br class="qh2br"> KHÔNG QUY HOẠCH</div><div class="n">43,84 m² <small>(89,5%)</small></div><div class="d">Rộng 3,53 m × Dài 12,41 m</div><div class="c">Được cấp phép xây dựng · Định giá đủ 100%</div></div>
-<div class="qh2c danger"><div class="k">🔴 NGUY HIỂM ·<br class="qh2br"> BỊ QUY HOẠCH</div><div class="n">5,14 m² <small>(10,5%)</small></div><div class="d">Rộng 3,53 m × Dài 1,46 m <em>(lộ giới hẻm 5 m)</em></div><div class="c">Không được xây dựng · Giá trị giảm 35–40%</div></div>
-</div>
-<div class="qh2kl"><b>⚠️ Cảnh báo nhẹ:</b> mất 5,14 m² (10,5%) vào lộ giới hẻm 5 m — vẫn xây dựng bình thường trên 43,84 m² đất ở an toàn, nhưng cần trừ phần này khi thương lượng giá.</div>
+<div class="fqlist"><div class="fqitem gt open"><button type="button" class="fqhd" aria-expanded="true" onclick="fqToggle(this)"><span class="fqn">1</span><span class="fqt">Đất giao thông</span><b>0,69 m²</b><span class="fqar" aria-hidden="true">⌄</span></button><div class="fqbd"><div class="fqr"><span>Chức năng:</span><b>Đất giao thông</b></div><div class="fqr"><span>Diện tích:</span><b>0,69 m²</b></div><div class="fqnote">Phần lộ giới mở rộng hẻm 5 m · Không được xây dựng</div></div></div><div class="fqitem do open"><button type="button" class="fqhd" aria-expanded="true" onclick="fqToggle(this)"><span class="fqn">2</span><span class="fqt">Đất ở</span><b>43,75 m²</b><span class="fqar" aria-hidden="true">⌄</span></button><div class="fqbd"><div class="fqr"><span>Chức năng:</span><b>Đất ở</b></div><div class="fqr"><span>Diện tích:</span><b>43,75 m²</b></div><div class="fqnote">Phần đất ở không quy hoạch · Được cấp phép xây dựng</div></div></div><div class="fqitem gt open"><button type="button" class="fqhd" aria-expanded="true" onclick="fqToggle(this)"><span class="fqn">3</span><span class="fqt">Đất giao thông</span><b>4,46 m²</b><span class="fqar" aria-hidden="true">⌄</span></button><div class="fqbd"><div class="fqr"><span>Chức năng:</span><b>Đất giao thông</b></div><div class="fqr"><span>Diện tích:</span><b>4,46 m²</b></div><div class="fqnote">Phần lộ giới mở rộng hẻm 5 m · Không được xây dựng</div></div></div></div>
+<div class="lvsbox fqbox"><div class="lvsbh"><span class="lvstag">⭐ Độc quyền Gnhà · Số hóa BĐS / Định danh BĐS</span><b>Thông tin diện tích quy hoạch</b><small>Dữ liệu số hóa cấp Phường · Tham khảo cấp Chứng chỉ quy hoạch online</small></div>
+<div class="qh2bar fqbar" role="img" aria-label="89,5% không quy hoạch, 10,5% bị quy hoạch"><div class="g" style="width:89.5%"><span>89,5% Không QH</span></div><div class="r" style="width:10.5%"></div></div>
+<div class="qh2leg"><span class="g">🟢 89,5% Không QH</span><span class="r">🔴 10,5% Bị QH</span></div>
+<table class="fqtb"><thead><tr><th>Loại</th><th>Chiều rộng</th><th>Chiều dài</th><th>Diện tích</th></tr></thead><tbody>
+<tr class="safe"><td>Không quy hoạch<small>An toàn · Được xây &amp; định giá 100%</small></td><td>3,53 m</td><td>12,41 m</td><td><b>43,84 m²</b> <small>(89,5%)</small></td></tr>
+<tr class="danger"><td>Bị quy hoạch<small>Lộ giới hẻm 5 m · Không xây · Giảm 35–40% giá trị</small></td><td>3,53 m</td><td>1,46 m</td><td><b>5,14 m²</b> <small>(10,5%)</small></td></tr>
+</tbody></table>
+<div class="qh2kl"><b>⚠️ Cảnh báo nhẹ:</b> mất 5,14 m² (10,5%) vào lộ giới hẻm 5 m — phần 43,84 m² (89,5%) còn lại an toàn, được cấp phép xây dựng.</div>
 <div class="lvsnote">Đất nông nghiệp &amp; đất trồng cây: 0 m² (tự động ẩn) · Thửa 1046/17 là <b>đất ở không bị quy hoạch</b>; phần 5,14 m² là phạm vi lộ giới hẻm 5 m.</div></div>
 <div class="lvsbox"><div class="lvsbh"><span class="lvstag">⭐ Độc quyền Gnhà · Bảng 2</span><b>Thông tin lộ giới và vị trí</b><small>Bộ thông số định giá cho Môi giới, Công ty thẩm định, Ngân hàng &amp; người mua kiểm tra trước khi xuống tiền</small></div>
 <div class="rr lvsvt">
@@ -2849,15 +2885,15 @@ details.rt-note span{display:block;margin-top:2px}
 <div class="bar" role="img" aria-label="89,5% không quy hoạch 43,84 m2, 10,5% thuộc phạm vi lộ giới hẻm 5 m 5,14 m2"><div style="width:89.5%;background:#86EFAC"></div><div style="width:10.5%;background:#FCA5A5;min-width:6px"></div></div>
 <div class="barpct"><span style="color:#166534">89,5% Không quy hoạch (43,84 m²)</span><span>10,5% Phạm vi lộ giới hẻm 5 m (5,14 m²)</span></div>
 <div class="rs" style="margin-top:8px">Thông tin chức năng loại đất</div>
-<div class="kpis"><div class="k"><small>1 · Đất giao thông</small><b style="color:#B91C1C">0,69 m²</b></div><div class="k"><small>2 · Đất ở</small><b style="color:var(--green)">43,75 m²</b></div><div class="k"><small>3 · Đất giao thông</small><b style="color:#B91C1C">4,46 m²</b></div></div>
-<div class="lvsbox lvsqh"><div class="lvsbh"><span class="lvstag">⭐ Độc quyền Gnhà · Số hóa BĐS / Định danh BĐS</span><b>Diện tích quy hoạch (Chuẩn Chứng chỉ quy hoạch online)</b><small>Dữ liệu số hóa cấp Phường · Tham khảo cấp Chứng chỉ quy hoạch online</small></div>
-<div class="qh2bar" role="img" aria-label="89,5% an toàn không quy hoạch, 10,5% nguy hiểm bị quy hoạch"><div class="g" style="width:89.5%"><span>89,5% (An toàn)</span></div><div class="r" style="width:10.5%"></div></div>
-<div class="qh2leg"><span class="g">🟢 89,5% (An toàn)</span><span class="r">🔴 10,5% (Nguy hiểm)</span></div>
-<div class="qh2cards">
-<div class="qh2c safe"><div class="k">🟢 AN TOÀN ·<br class="qh2br"> KHÔNG QUY HOẠCH</div><div class="n">43,84 m² <small>(89,5%)</small></div><div class="d">Rộng 3,53 m × Dài 12,41 m</div><div class="c">Được cấp phép xây dựng · Định giá đủ 100%</div></div>
-<div class="qh2c danger"><div class="k">🔴 NGUY HIỂM ·<br class="qh2br"> BỊ QUY HOẠCH</div><div class="n">5,14 m² <small>(10,5%)</small></div><div class="d">Rộng 3,53 m × Dài 1,46 m <em>(lộ giới hẻm 5 m)</em></div><div class="c">Không được xây dựng · Giá trị giảm 35–40%</div></div>
-</div>
-<div class="qh2kl"><b>⚠️ Cảnh báo nhẹ:</b> mất 5,14 m² (10,5%) vào lộ giới hẻm 5 m — vẫn xây dựng bình thường trên 43,84 m² đất ở an toàn, nhưng cần trừ phần này khi thương lượng giá.</div>
+<div class="fqlist"><div class="fqitem gt open"><button type="button" class="fqhd" aria-expanded="true" onclick="fqToggle(this)"><span class="fqn">1</span><span class="fqt">Đất giao thông</span><b>0,69 m²</b><span class="fqar" aria-hidden="true">⌄</span></button><div class="fqbd"><div class="fqr"><span>Chức năng:</span><b>Đất giao thông</b></div><div class="fqr"><span>Diện tích:</span><b>0,69 m²</b></div><div class="fqnote">Phần lộ giới mở rộng hẻm 5 m · Không được xây dựng</div></div></div><div class="fqitem do open"><button type="button" class="fqhd" aria-expanded="true" onclick="fqToggle(this)"><span class="fqn">2</span><span class="fqt">Đất ở</span><b>43,75 m²</b><span class="fqar" aria-hidden="true">⌄</span></button><div class="fqbd"><div class="fqr"><span>Chức năng:</span><b>Đất ở</b></div><div class="fqr"><span>Diện tích:</span><b>43,75 m²</b></div><div class="fqnote">Phần đất ở không quy hoạch · Được cấp phép xây dựng</div></div></div><div class="fqitem gt open"><button type="button" class="fqhd" aria-expanded="true" onclick="fqToggle(this)"><span class="fqn">3</span><span class="fqt">Đất giao thông</span><b>4,46 m²</b><span class="fqar" aria-hidden="true">⌄</span></button><div class="fqbd"><div class="fqr"><span>Chức năng:</span><b>Đất giao thông</b></div><div class="fqr"><span>Diện tích:</span><b>4,46 m²</b></div><div class="fqnote">Phần lộ giới mở rộng hẻm 5 m · Không được xây dựng</div></div></div></div>
+<div class="lvsbox fqbox"><div class="lvsbh"><span class="lvstag">⭐ Độc quyền Gnhà · Số hóa BĐS / Định danh BĐS</span><b>Thông tin diện tích quy hoạch</b><small>Dữ liệu số hóa cấp Phường · Tham khảo cấp Chứng chỉ quy hoạch online</small></div>
+<div class="qh2bar fqbar" role="img" aria-label="89,5% không quy hoạch, 10,5% bị quy hoạch"><div class="g" style="width:89.5%"><span>89,5% Không QH</span></div><div class="r" style="width:10.5%"></div></div>
+<div class="qh2leg"><span class="g">🟢 89,5% Không QH</span><span class="r">🔴 10,5% Bị QH</span></div>
+<table class="fqtb"><thead><tr><th>Loại</th><th>Chiều rộng</th><th>Chiều dài</th><th>Diện tích</th></tr></thead><tbody>
+<tr class="safe"><td>Không quy hoạch<small>An toàn · Được xây &amp; định giá 100%</small></td><td>3,53 m</td><td>12,41 m</td><td><b>43,84 m²</b> <small>(89,5%)</small></td></tr>
+<tr class="danger"><td>Bị quy hoạch<small>Lộ giới hẻm 5 m · Không xây · Giảm 35–40% giá trị</small></td><td>3,53 m</td><td>1,46 m</td><td><b>5,14 m²</b> <small>(10,5%)</small></td></tr>
+</tbody></table>
+<div class="qh2kl"><b>⚠️ Cảnh báo nhẹ:</b> mất 5,14 m² (10,5%) vào lộ giới hẻm 5 m — phần 43,84 m² (89,5%) còn lại an toàn, được cấp phép xây dựng.</div>
 <div class="lvsnote">Đất nông nghiệp &amp; đất trồng cây: 0 m² (tự động ẩn) · Thửa 1046/17 là <b>đất ở không bị quy hoạch</b>; phần 5,14 m² là phạm vi lộ giới hẻm 5 m.</div></div>
 <div class="lvsbox"><div class="lvsbh"><span class="lvstag">⭐ Độc quyền Gnhà · Bảng 2</span><b>Thông tin lộ giới và vị trí</b><small>Bộ thông số định giá cho Môi giới, Công ty thẩm định, Ngân hàng &amp; người mua kiểm tra trước khi xuống tiền</small></div>
 <div class="rr lvsvt">
@@ -3890,13 +3926,14 @@ details.rt-note span{display:block;margin-top:2px}
 <li><b>Giá trị dùng thật:</b> tham khảo cấp Chứng chỉ quy hoạch online theo chuẩn số hóa cấp Phường; bộ thông số hẻm &amp; khoảng cách ra mặt tiền dùng cho môi giới, công ty thẩm định giá, ngân hàng định giá và người mua xem vị trí hẻm trước khi xuống tiền.</li>
 <li><b>Tách bạch 2 phần diện tích:</b> luôn ghi rõ <b>43,84 m² Không quy hoạch</b> (đất ở được xây 100%, định giá đủ) và <b>5,14 m²</b> thuộc phạm vi lộ giới hẻm 5 m; <b>không kết luận mơ hồ «thửa 1046/17 bị quy hoạch»</b> — thửa này là đất ở không bị quy hoạch.</li>
 <li><b>🧭 Giá trị gốc:</b> <b>Quy hoạch số hóa là chuẩn đầu tiên</b> quyết định Định giá (phần bị quy hoạch giá thấp hơn 35–40%) và Xây dựng (chỉ được xây trên phần không quy hoạch) — không có quy hoạch số hóa thì không thể làm được Định giá tự động và Xây dựng tự động, kể cả cấp Phường.</li>
-<li><b>🟩🟥 Thiết kế mới anh Thắng duyệt (22/12) cho bảng «Thông tin diện tích quy hoạch» — 2 thẻ Xanh – Đỏ đối lập</b> (đồng bộ Tab 1 Trang chủ + panel kết quả bên trái màn hình Bản đồ):
+<li><b>✅ Anh Thắng chốt lại (22/12 tối) — GIỮ ĐẦY ĐỦ 100% THÔNG TIN QUY HOẠCH ĐANG CÓ TRÊN <code>gnha.vn</code>, CHỈ TÔ MÀU VÀ KẺ KHUNG BẢNG «THÔNG TIN DIỆN TÍCH QUY HOẠCH»</b> (đồng bộ Tab 1 Trang chủ + panel kết quả bên trái màn hình Bản đồ). Mẫu 2 thẻ Xanh – Đỏ trước đó đã thay thế bảng nên làm mất thông tin — <b>không dùng nữa</b>. Thứ tự hiển thị đúng như <code>gnha.vn/tra-cuu/thong-tin-quy-hoach</code>:
 <ol style="margin:4px 0 0 18px;padding:0">
-<li>Tiêu đề khối: <b>«Diện tích quy hoạch (Chuẩn Chứng chỉ quy hoạch online)»</b>.</li>
-<li>Thanh tỷ lệ 2 màu ngay đầu khối: Xanh <b>89,5% (An toàn)</b> | Đỏ <b>10,5% (Nguy hiểm)</b>.</li>
-<li>2 thẻ trực quan <b>xếp cạnh nhau trên desktop</b>, <b>xếp dọc trong panel bản đồ và trên mobile</b>: thẻ nền xanh nhạt viền xanh «AN TOÀN · KHÔNG QUY HOẠCH» — số to <b>43,84 m² (89,5%)</b>, «Rộng 3,53 m × Dài 12,41 m», <i>Được cấp phép xây dựng · Định giá đủ 100%</i>; thẻ nền đỏ nhạt viền đỏ nổi bật «NGUY HIỂM · BỊ QUY HOẠCH» — số to đỏ <b>5,14 m² (10,5%)</b>, «Rộng 3,53 m × Dài 1,46 m (lộ giới hẻm 5 m)», <i>Không được xây dựng · Giá trị giảm 35–40%</i>.</li>
-<li>1 dòng kết luận tự động theo % nguy hiểm ngay dưới 2 thẻ. Với thửa 1046/17 Trường Sa (10,5%): <i>«Cảnh báo nhẹ: mất 5,14 m² (10,5%) vào lộ giới hẻm 5 m — vẫn xây dựng bình thường trên 43,84 m² đất ở an toàn, nhưng cần trừ phần này khi thương lượng giá.»</i><br><b>👨‍💻 3 mốc Frontend tự nhảy (tính tại chỗ từ % diện tích nguy hiểm, không đổi API):</b> <b>0%</b> → «An toàn hoàn toàn» · <b>1–20%</b> → «Cảnh báo nhẹ» · <b>&gt;20%</b> → «Cảnh báo rủi ro cao: mất lớn diện tích xây dựng, nên kiểm tra pháp lý trọn gói trước khi xuống cọc».</li>
-<li>Giữ nguyên đầy đủ Bảng 2 <b>«Thông tin lộ giới và vị trí»</b> (7 chỉ số: Vị trí · Hướng · Lộ giới · Hẻm hiện hữu · Hẻm nhỏ nhất · Hẻm lớn nhất · Khoảng cách ra đầu đường) và hộp nhấn mạnh <b>«Số hóa BĐS / Định danh BĐS»</b>.</li>
+<li><b>Phần 1 — «Thông tin chức năng loại đất»:</b> giữ đầy đủ danh sách từng mảnh đánh số <b>1, 2, 3…</b> khớp số trên bản đồ, mỗi dòng có mũi tên <b>⌄</b> bấm xổ / thu gọn chi tiết (Chức năng · Diện tích). Thửa 1046/17: <b>1</b> Đất giao thông 0,69 m² · <b>2</b> Đất ở 43,75 m² · <b>3</b> Đất giao thông 4,46 m² (đúng số thứ tự trên gnha.vn thật). Thửa lớn nhiều mảnh như <b>8 Nguyễn Thế Truyện (4.583 m², rã 15 mảnh)</b> thì giữ nguyên cả 15 dòng.</li>
+<li><b>Phần 2 — Bảng «Thông tin diện tích quy hoạch»</b> giữ nguyên tiêu đề và đủ 4 cột <b>Loại | Chiều rộng | Chiều dài | Diện tích</b>; <b>chỉ tô thêm màu và kẻ khung rõ ràng</b>: phía trên có thanh tỷ lệ 2 màu nhỏ gọn «89,5% Không QH | 10,5% Bị QH»; dòng <b>Không quy hoạch</b> nền xanh lá nhạt <code>#ECFDF5</code>, khung xanh <code>#16A34A</code>, chữ xanh đậm — 3,53 m | 12,41 m | <b>43,84 m² (89,5%)</b>, nhãn nhỏ <i>An toàn · Được xây &amp; định giá 100%</i>; dòng <b>Bị quy hoạch</b> nền đỏ hồng nhạt <code>#FEF2F2</code>, khung đỏ nổi bật <code>#DC2626</code>, chữ đỏ đậm — 3,53 m | 1,46 m | <b>5,14 m² (10,5%)</b>, nhãn nhỏ <i>Lộ giới hẻm 5 m · Không xây · Giảm 35–40% giá trị</i>. Dòng 0 m² (Đất nông nghiệp, Đất trồng cây) vẫn ẩn gọn trên Frontend.</li>
+<li>1 dòng kết luận ngắn ngay dưới bảng, Frontend tự nhảy theo 3 mốc % bị quy hoạch (không đổi API): <b>0%</b> → «An toàn hoàn toàn» · <b>1–20%</b> → «Cảnh báo nhẹ» · <b>&gt;20%</b> → «Cảnh báo rủi ro cao: mất lớn diện tích xây dựng, nên kiểm tra pháp lý trọn gói trước khi xuống cọc». Với thửa 1046/17 (10,5%): <i>«⚠️ Cảnh báo nhẹ: mất 5,14 m² (10,5%) vào lộ giới hẻm 5 m — phần 43,84 m² (89,5%) còn lại an toàn, được cấp phép xây dựng.»</i></li>
+<li><b>Phần 3 — Bảng «Thông tin lộ giới và vị trí»</b> giữ nguyên đầy đủ 7 chỉ số kẻ khung sạch sẽ: Vị trí Hẻm · Hướng Tây Bắc · Lộ giới đường (5 m) · Hẻm hiện hữu 2,6 m · Hẻm nhỏ nhất 1,69 m · Hẻm lớn nhất 4,05 m · Khoảng cách từ BĐS ra đầu đường 36,98 m. Giữ hộp nhấn mạnh <b>«Số hóa BĐS / Định danh BĐS»</b> và cụm nút tải báo cáo.</li>
+<li><b>🧩 Nguyên tắc rã thửa 2 lớp:</b> Gnhà rã từng thửa đất ra rồi mới áp lớp QHSDĐ chi tiết và lớp lộ giới vào thửa đó. <b>Diện tích bị quy hoạch = phần chi tiết QHSDĐ không phải đất ở (giáo dục, y tế, cây xanh, hành chính…) + phần lộ giới / giao thông.</b> Ví dụ thửa 100 m² gồm 50 m² dân cư hiện hữu + 30 m² đất giáo dục + 20 m² lộ giới → bị quy hoạch <b>50 m²</b>. Thửa 8 Nguyễn Thế Truyện rã 15 mảnh: 1.843,79 m² không quy hoạch (40,2%) · 2.739,21 m² bị quy hoạch (59,8%). Vì vậy danh sách mảnh đánh số ở Phần 1 là căn cứ để khách đối chiếu từng mảnh trên bản đồ — <b>không được bỏ</b>.</li>
+<li><b>Chị Ngân &amp; anh Nam:</b> không cắt bỏ bất kỳ thông tin quy hoạch nào; chỉ tô màu Xanh/Đỏ và kẻ khung cho bảng «Thông tin diện tích quy hoạch» (kèm thanh tỷ lệ % và dòng kết luận 3 mốc), chỉ chỉnh nhẹ Frontend, <b>không đổi API của anh Nam</b>.</li>
 </ol></li>
 <li><b>👨‍💻 Anh Nam:</b> giữ nguyên quy ước chỉ chỉnh nhẹ tầng hiển thị Frontend, không đụng Backend/API; 2 bảng này đã có sẵn trong dữ liệu trả về của công cụ Thông tin quy hoạch, chỉ cần giữ hiển thị và làm nổi bật (viền cam, nhãn «Độc quyền Gnhà»).</li>
 </ul>
@@ -4145,13 +4182,14 @@ if (location.hash === '#ux') wxMode('ux');
 <li><b>Giá trị dùng thật:</b> tham khảo cấp Chứng chỉ quy hoạch online theo chuẩn số hóa cấp Phường; bộ thông số hẻm &amp; khoảng cách ra mặt tiền dùng cho môi giới, công ty thẩm định giá, ngân hàng định giá và người mua xem vị trí hẻm trước khi xuống tiền.</li>
 <li><b>Tách bạch 2 phần diện tích:</b> luôn ghi rõ <b>43,84 m² Không quy hoạch</b> (đất ở được xây 100%, định giá đủ) và <b>5,14 m²</b> thuộc phạm vi lộ giới hẻm 5 m; <b>không kết luận mơ hồ «thửa 1046/17 bị quy hoạch»</b> — thửa này là đất ở không bị quy hoạch.</li>
 <li><b>🧭 Giá trị gốc:</b> <b>Quy hoạch số hóa là chuẩn đầu tiên</b> quyết định Định giá (phần bị quy hoạch giá thấp hơn 35–40%) và Xây dựng (chỉ được xây trên phần không quy hoạch) — không có quy hoạch số hóa thì không thể làm được Định giá tự động và Xây dựng tự động, kể cả cấp Phường.</li>
-<li><b>🟩🟥 Thiết kế mới anh Thắng duyệt (22/12) cho bảng «Thông tin diện tích quy hoạch» — 2 thẻ Xanh – Đỏ đối lập</b> (đồng bộ Tab 1 Trang chủ + panel kết quả bên trái màn hình Bản đồ):
+<li><b>✅ Anh Thắng chốt lại (22/12 tối) — GIỮ ĐẦY ĐỦ 100% THÔNG TIN QUY HOẠCH ĐANG CÓ TRÊN <code>gnha.vn</code>, CHỈ TÔ MÀU VÀ KẺ KHUNG BẢNG «THÔNG TIN DIỆN TÍCH QUY HOẠCH»</b> (đồng bộ Tab 1 Trang chủ + panel kết quả bên trái màn hình Bản đồ). Mẫu 2 thẻ Xanh – Đỏ trước đó đã thay thế bảng nên làm mất thông tin — <b>không dùng nữa</b>. Thứ tự hiển thị đúng như <code>gnha.vn/tra-cuu/thong-tin-quy-hoach</code>:
 <ol style="margin:4px 0 0 18px;padding:0">
-<li>Tiêu đề khối: <b>«Diện tích quy hoạch (Chuẩn Chứng chỉ quy hoạch online)»</b>.</li>
-<li>Thanh tỷ lệ 2 màu ngay đầu khối: Xanh <b>89,5% (An toàn)</b> | Đỏ <b>10,5% (Nguy hiểm)</b>.</li>
-<li>2 thẻ trực quan <b>xếp cạnh nhau trên desktop</b>, <b>xếp dọc trong panel bản đồ và trên mobile</b>: thẻ nền xanh nhạt viền xanh «AN TOÀN · KHÔNG QUY HOẠCH» — số to <b>43,84 m² (89,5%)</b>, «Rộng 3,53 m × Dài 12,41 m», <i>Được cấp phép xây dựng · Định giá đủ 100%</i>; thẻ nền đỏ nhạt viền đỏ nổi bật «NGUY HIỂM · BỊ QUY HOẠCH» — số to đỏ <b>5,14 m² (10,5%)</b>, «Rộng 3,53 m × Dài 1,46 m (lộ giới hẻm 5 m)», <i>Không được xây dựng · Giá trị giảm 35–40%</i>.</li>
-<li>1 dòng kết luận tự động theo % nguy hiểm ngay dưới 2 thẻ. Với thửa 1046/17 Trường Sa (10,5%): <i>«Cảnh báo nhẹ: mất 5,14 m² (10,5%) vào lộ giới hẻm 5 m — vẫn xây dựng bình thường trên 43,84 m² đất ở an toàn, nhưng cần trừ phần này khi thương lượng giá.»</i><br><b>👨‍💻 3 mốc Frontend tự nhảy (tính tại chỗ từ % diện tích nguy hiểm, không đổi API):</b> <b>0%</b> → «An toàn hoàn toàn» · <b>1–20%</b> → «Cảnh báo nhẹ» · <b>&gt;20%</b> → «Cảnh báo rủi ro cao: mất lớn diện tích xây dựng, nên kiểm tra pháp lý trọn gói trước khi xuống cọc».</li>
-<li>Giữ nguyên đầy đủ Bảng 2 <b>«Thông tin lộ giới và vị trí»</b> (7 chỉ số: Vị trí · Hướng · Lộ giới · Hẻm hiện hữu · Hẻm nhỏ nhất · Hẻm lớn nhất · Khoảng cách ra đầu đường) và hộp nhấn mạnh <b>«Số hóa BĐS / Định danh BĐS»</b>.</li>
+<li><b>Phần 1 — «Thông tin chức năng loại đất»:</b> giữ đầy đủ danh sách từng mảnh đánh số <b>1, 2, 3…</b> khớp số trên bản đồ, mỗi dòng có mũi tên <b>⌄</b> bấm xổ / thu gọn chi tiết (Chức năng · Diện tích). Thửa 1046/17: <b>1</b> Đất giao thông 0,69 m² · <b>2</b> Đất ở 43,75 m² · <b>3</b> Đất giao thông 4,46 m² (đúng số thứ tự trên gnha.vn thật). Thửa lớn nhiều mảnh như <b>8 Nguyễn Thế Truyện (4.583 m², rã 15 mảnh)</b> thì giữ nguyên cả 15 dòng.</li>
+<li><b>Phần 2 — Bảng «Thông tin diện tích quy hoạch»</b> giữ nguyên tiêu đề và đủ 4 cột <b>Loại | Chiều rộng | Chiều dài | Diện tích</b>; <b>chỉ tô thêm màu và kẻ khung rõ ràng</b>: phía trên có thanh tỷ lệ 2 màu nhỏ gọn «89,5% Không QH | 10,5% Bị QH»; dòng <b>Không quy hoạch</b> nền xanh lá nhạt <code>#ECFDF5</code>, khung xanh <code>#16A34A</code>, chữ xanh đậm — 3,53 m | 12,41 m | <b>43,84 m² (89,5%)</b>, nhãn nhỏ <i>An toàn · Được xây &amp; định giá 100%</i>; dòng <b>Bị quy hoạch</b> nền đỏ hồng nhạt <code>#FEF2F2</code>, khung đỏ nổi bật <code>#DC2626</code>, chữ đỏ đậm — 3,53 m | 1,46 m | <b>5,14 m² (10,5%)</b>, nhãn nhỏ <i>Lộ giới hẻm 5 m · Không xây · Giảm 35–40% giá trị</i>. Dòng 0 m² (Đất nông nghiệp, Đất trồng cây) vẫn ẩn gọn trên Frontend.</li>
+<li>1 dòng kết luận ngắn ngay dưới bảng, Frontend tự nhảy theo 3 mốc % bị quy hoạch (không đổi API): <b>0%</b> → «An toàn hoàn toàn» · <b>1–20%</b> → «Cảnh báo nhẹ» · <b>&gt;20%</b> → «Cảnh báo rủi ro cao: mất lớn diện tích xây dựng, nên kiểm tra pháp lý trọn gói trước khi xuống cọc». Với thửa 1046/17 (10,5%): <i>«⚠️ Cảnh báo nhẹ: mất 5,14 m² (10,5%) vào lộ giới hẻm 5 m — phần 43,84 m² (89,5%) còn lại an toàn, được cấp phép xây dựng.»</i></li>
+<li><b>Phần 3 — Bảng «Thông tin lộ giới và vị trí»</b> giữ nguyên đầy đủ 7 chỉ số kẻ khung sạch sẽ: Vị trí Hẻm · Hướng Tây Bắc · Lộ giới đường (5 m) · Hẻm hiện hữu 2,6 m · Hẻm nhỏ nhất 1,69 m · Hẻm lớn nhất 4,05 m · Khoảng cách từ BĐS ra đầu đường 36,98 m. Giữ hộp nhấn mạnh <b>«Số hóa BĐS / Định danh BĐS»</b> và cụm nút tải báo cáo.</li>
+<li><b>🧩 Nguyên tắc rã thửa 2 lớp:</b> Gnhà rã từng thửa đất ra rồi mới áp lớp QHSDĐ chi tiết và lớp lộ giới vào thửa đó. <b>Diện tích bị quy hoạch = phần chi tiết QHSDĐ không phải đất ở (giáo dục, y tế, cây xanh, hành chính…) + phần lộ giới / giao thông.</b> Ví dụ thửa 100 m² gồm 50 m² dân cư hiện hữu + 30 m² đất giáo dục + 20 m² lộ giới → bị quy hoạch <b>50 m²</b>. Thửa 8 Nguyễn Thế Truyện rã 15 mảnh: 1.843,79 m² không quy hoạch (40,2%) · 2.739,21 m² bị quy hoạch (59,8%). Vì vậy danh sách mảnh đánh số ở Phần 1 là căn cứ để khách đối chiếu từng mảnh trên bản đồ — <b>không được bỏ</b>.</li>
+<li><b>Chị Ngân &amp; anh Nam:</b> không cắt bỏ bất kỳ thông tin quy hoạch nào; chỉ tô màu Xanh/Đỏ và kẻ khung cho bảng «Thông tin diện tích quy hoạch» (kèm thanh tỷ lệ % và dòng kết luận 3 mốc), chỉ chỉnh nhẹ Frontend, <b>không đổi API của anh Nam</b>.</li>
 </ol></li>
 <li><b>👨‍💻 Anh Nam:</b> giữ nguyên quy ước chỉ chỉnh nhẹ tầng hiển thị Frontend, không đụng Backend/API; 2 bảng này đã có sẵn trong dữ liệu trả về của công cụ Thông tin quy hoạch, chỉ cần giữ hiển thị và làm nổi bật (viền cam, nhãn «Độc quyền Gnhà»).</li>
 </ul>
@@ -4681,6 +4719,9 @@ function nganOpen(s){
     window[fn] = function(){ var r = o ? o.apply(this, arguments) : undefined; build(); return r; };
   });
 })();
+</script>
+<script>
+function fqToggle(b){var it=b.parentElement;var o=it.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');}
 </script>
 </body>
 </html>
