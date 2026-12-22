@@ -2391,6 +2391,127 @@ details.rt-note span{display:block;margin-top:2px}
 .ups-mx th,.ups-mx td{border:1px solid #E7E5E4;padding:6px 8px;text-align:left;vertical-align:top}
 .ups-mx th{background:#FFF1EA;color:#C2410C}
 </style>
+<style id="lkCss">
+/* ===== Luồng 3 bước tra cứu + Bảng giá + Hướng dẫn (23/12) ===== */
+.lk-bar{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:0 0 14px;padding:12px;border-radius:18px;background:linear-gradient(135deg,#FFF3ED,#FFE4D6);border:2px solid #FDBA9E}
+.lk-lab{flex:1 0 100%;font-size:13px;font-weight:900;letter-spacing:.04em;color:#9A3412;text-transform:uppercase}
+.lk-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1 1 640px;min-width:0}
+.lk-st{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid #E7D9D2;background:#fff;border-radius:14px;padding:9px 12px;cursor:pointer;color:#241F1F;min-width:0}
+.lk-st .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:900;background:#F5F5F4;color:#57534E}
+.lk-st b{display:block;font-size:15.5px;font-weight:900;line-height:1.2}
+.lk-st small{display:block;font-size:12.5px;color:#57534E;font-weight:700;line-height:1.25;margin-top:2px}
+.lk-st.on{background:#FD5D32;border-color:#C2410C;color:#fff;box-shadow:0 6px 16px rgba(253,93,50,.28)}
+.lk-st.on small{color:#FFF1EA}
+.lk-st.on .n{background:#fff;color:#C2410C}
+.lk-quick{display:flex;flex-direction:column;gap:6px;flex:0 0 auto;justify-content:center}
+.lk-q{border:2px solid #241F1F;background:#241F1F;color:#fff;border-radius:12px;padding:9px 14px;font-weight:900;font-size:14.5px;cursor:pointer;white-space:nowrap}
+.lk-q.o{background:#fff;color:#C2410C;border-color:#FD5D32}
+#tang-1a.ps-lock .tierA-body > .hubmode, #tang-1a.ps-lock .tierA-head .t1search{display:none!important}
+#tang-1a.ps-pre .tierA-body > .lk-lock, #tang-1a .tierA-body > .lk-lock{display:none}
+#bgThang[hidden],#bgLuot[hidden],#bgMain[hidden],#bgCfm[hidden],.lk-toast[hidden]{display:none!important}
+#tang-1a{scroll-margin-top:120px}
+#tang-1a.ps-lock .tierA-body > .lk-lock{display:grid}
+.ps-new{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:start}
+.ps-new .ps-box{height:100%}
+.ps-drop{margin-top:10px;border:2px dashed #FDBA9E;border-radius:12px;padding:12px;text-align:center;font-size:14px;color:#57534E;background:#FFF8F5}
+.ps-drop b{color:#C2410C}
+.ps-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lk-btn{border:0;border-radius:12px;padding:11px 16px;font-weight:900;font-size:15px;cursor:pointer;line-height:1.25}
+.lk-btn.o{background:#FD5D32;color:#fff}
+.lk-btn.d{background:#241F1F;color:#fff}
+.lk-btn.w{background:#fff;color:#C2410C;border:2px solid #FD5D32}
+.lk-btn.g{background:#F5F5F4;color:#241F1F;border:1.5px solid #D6D3D1}
+.ps-guide{margin-top:14px;border-top:1px dashed #E7D9D2;padding-top:12px}
+.ps-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.ps-3 div{background:#FFF8F5;border:1.5px solid #FDBA9E;border-radius:12px;padding:9px 10px;font-size:13.5px;line-height:1.35;color:#44403C}
+.ps-3 b{display:block;color:#C2410C;font-size:14px;margin-bottom:2px}
+.ps-intro{background:#fff;border:1.5px solid #E7D9D2;border-radius:18px;padding:16px}
+.ps-intro h4{font-size:19px;font-weight:900;margin:0 0 6px;color:#241F1F}
+.ps-intro p{font-size:14.5px;line-height:1.5;color:#44403C;margin:0 0 10px}
+.ps-intro .ps-grid{grid-template-columns:1fr 1fr}
+.lk-lock{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.lk-card{background:#fff;border:1.5px solid #E7D9D2;border-radius:18px;padding:14px}
+.lk-ok{display:inline-flex;gap:6px;align-items:center;background:#ECFDF5;color:#065F46;border:1.5px solid #86EFAC;border-radius:999px;padding:4px 10px;font-weight:800;font-size:13.5px}
+.lk-card h4{font-size:18px;font-weight:900;margin:8px 0 4px}
+.lk-meta{font-size:14px;color:#44403C;line-height:1.45}
+.lk-map{margin-top:10px;border-radius:14px;overflow:hidden;border:1.5px solid #E7D9D2;position:relative;background:linear-gradient(135deg,#FCE7D6,#F5EFEA 60%,#DBEAFE)}
+.lk-map svg{display:block;width:100%;height:auto}
+.lk-right .rs{font-size:16px;font-weight:900;margin:0 0 8px;color:#241F1F}
+.lk-right .sec2{margin-top:14px}
+.lk-fn{display:flex;align-items:center;gap:10px;border:1.5px solid #E7D9D2;border-radius:10px;padding:9px 12px;margin-bottom:6px;background:#FAFAF9;font-weight:700}
+.lk-fn i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:900}
+.lk-fn .lkc{margin-left:auto}
+.lk-tb{width:100%;border-collapse:collapse;font-size:14px}
+.lk-tb th,.lk-tb td{border:1px solid #E7D9D2;padding:7px 8px;text-align:center}
+.lk-tb th{background:#F5F5F4;font-size:13px}
+.lk-tb td:first-child{text-align:left;font-weight:700}
+.lk-vt{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lk-vt div{display:flex;justify-content:space-between;gap:8px;border:1px solid #E7D9D2;border-radius:9px;padding:7px 10px;font-size:14px;background:#FAFAF9}
+.lk-pay{margin-top:14px;border:2px solid #FD5D32;border-radius:16px;padding:14px;background:#FFF8F5}
+.lk-pay h4{margin:0 0 2px;font-size:17px;font-weight:900;color:#241F1F}
+.lk-pay p{margin:0 0 10px;font-size:14px;color:#57534E}
+.lk-opt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.lk-opt label{display:flex;gap:8px;align-items:flex-start;border:2px solid #E7D9D2;border-radius:12px;padding:9px 10px;background:#fff;cursor:pointer}
+.lk-opt label:has(input:checked){border-color:#FD5D32;background:#FFF1EA}
+.lk-opt b{display:block;font-size:14.5px}
+.lk-opt .pr{display:block;font-size:19px;font-weight:900;color:#C2410C}
+.lk-opt small{display:block;font-size:12.5px;color:#57534E;line-height:1.3}
+.lk-buy{width:100%;background:#FD5D32;color:#fff;border:0;border-radius:12px;padding:13px;font-size:17px;font-weight:900;cursor:pointer}
+.lk-payrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bg-modal{position:fixed;inset:0;background:rgba(36,31,31,.66);z-index:10070;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}
+.bg-modal[hidden]{display:none!important}
+.bg-dlg{background:#FAFAF9;border-radius:18px;max-width:1080px;width:100%;padding:20px 22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.3);position:relative}
+.bg-hd{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;border-bottom:1px solid #E7D9D2;padding-bottom:12px}
+.bg-hd h3{margin:0;font-size:22px;font-weight:900;color:#241F1F;flex:1 1 320px}
+.bg-hd h3 span{color:#EA580C}
+.bg-hd a,.bg-hd button.lnk{color:#C2410C;font-weight:900;font-size:14px;background:none;border:0;cursor:pointer;text-decoration:none}
+.bg-hd .hot{color:#241F1F;font-weight:900}
+.bg-x{border:0;background:#E7E5E4;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer}
+.bg-tabs{display:flex;justify-content:center;margin:16px 0 18px}
+.bg-tabs div{display:inline-flex;background:#EFEDEB;border-radius:999px;padding:4px;gap:4px}
+.bg-tab{border:0;background:transparent;border-radius:999px;padding:8px 20px;font-weight:800;font-size:15px;cursor:pointer;color:#44403C}
+.bg-tab.on{background:#fff;color:#241F1F;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.bg-tab small{color:#EA580C;font-weight:800;margin-left:4px}
+.bg-cols{display:grid;gap:14px;align-items:stretch}
+.bg-cols.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bg-cols.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bg-c{background:#fff;border:1.5px solid #E7D9D2;border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;position:relative;min-width:0}
+.bg-c.hot{border:2px solid #FD5D32}
+.bg-rib{position:absolute;top:-2px;left:-2px;right:-2px;background:#FD5D32;color:#fff;text-align:center;font-weight:900;font-size:14px;border-radius:16px 16px 0 0;padding:5px}
+.bg-c.rib{padding-top:40px}
+.bg-tag{position:absolute;top:-12px;right:14px;background:#FD5D32;color:#fff;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:900}
+.bg-c h4{font-size:17px;font-weight:900;margin:0 0 6px;line-height:1.25}
+.bg-c .d{font-size:13px;color:#57534E;line-height:1.4;margin:0 0 8px}
+.bg-old{text-decoration:line-through;color:#A8A29E;font-size:15px;font-weight:700}
+.bg-pr{font-size:32px;font-weight:900;color:#241F1F;line-height:1.1;margin:4px 0}
+.bg-pr small{font-size:14px;font-weight:700;color:#57534E}
+.bg-sub{font-size:13px;color:#57534E;line-height:1.4}
+.bg-buy{margin-top:12px;border:0;border-radius:10px;padding:11px;font-weight:900;font-size:15.5px;cursor:pointer;background:#5B4A45;color:#fff}
+.bg-c.hot .bg-buy{background:#FD5D32}
+.bg-smp{display:block;text-align:center;margin-top:6px;color:#C2410C;font-weight:800;font-size:13px;background:none;border:0;cursor:pointer;width:100%}
+.bg-mt{margin-top:12px;border-top:1px solid #E7D9D2;padding-top:10px;font-size:13.5px}
+.bg-mt b{display:block;margin-bottom:4px}
+.bg-mt ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.bg-mt li{display:flex;gap:6px;line-height:1.35;color:#44403C}
+.bg-mt li::before{content:"✓";color:#16A34A;font-weight:900;flex:none}
+.bg-note{margin-top:14px;font-size:13.5px;color:#57534E;text-align:center}
+.bg-cfm{max-width:520px;margin:20px auto;background:#fff;border:2px solid #FD5D32;border-radius:16px;padding:22px;text-align:center}
+.bg-cfm h4{font-size:20px;margin:0 0 8px}
+.bg-cfm p{font-size:15px;color:#44403C;margin:0 0 14px}
+.bg-cfm .lk-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.hd-vid{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#241F1F,#5B2A1A);aspect-ratio:16/7;display:grid;place-items:center;color:#fff;text-align:center;margin:14px 0}
+.hd-vid .pl{width:68px;height:68px;border-radius:50%;background:#FD5D32;display:grid;place-items:center;font-size:28px;margin:0 auto 8px}
+.hd-vid small{display:block;opacity:.85;margin-top:4px}
+.hd-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hd-3 div{background:#fff;border:1.5px solid #FDBA9E;border-radius:14px;padding:12px}
+.hd-3 b{display:block;color:#C2410C;font-size:15px;margin-bottom:4px}
+.hd-3 span{font-size:14px;color:#44403C;line-height:1.4}
+.lk-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#065F46;color:#fff;padding:12px 18px;border-radius:12px;font-weight:800;font-size:15px;z-index:10100;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+.lk-toast[hidden]{display:none}
+@media (max-width:980px){.ps-new,.lk-lock{grid-template-columns:1fr}.bg-cols.c3,.bg-cols.c4{grid-template-columns:1fr 1fr}.lk-quick{flex-direction:row;flex-wrap:wrap;flex:1 0 100%}}
+@media (max-width:760px){.lk-steps{grid-template-columns:1fr;flex-basis:100%}.lk-st{padding:8px 10px}.bg-cols.c3,.bg-cols.c4{grid-template-columns:1fr}.ps-3,.hd-3,.lk-opt,.lk-vt{grid-template-columns:1fr}.ps-intro .ps-grid{grid-template-columns:1fr}.bg-dlg{padding:16px 12px 18px}.bg-hd h3{font-size:18px}.lk-quick .lk-q{flex:1;white-space:normal}}
+@media (max-width:760px){.lk-tb{font-size:12.5px}.lk-tb th,.lk-tb td{padding:6px 3px;white-space:nowrap}.lk-tb td:first-child{white-space:normal}.bg-hd .bg-x{position:absolute;top:12px;right:12px}.bg-hd{padding-right:40px}}
+</style>
 </head>
 <body>
 <div id="webUiRoot">
@@ -2569,9 +2690,68 @@ details.rt-note span{display:block;margin-top:2px}
 <h3>Bộ Công cụ Tra cứu &amp; Xuất Báo cáo Chuyên sâu Gnhà</h3>
 <div class="t1search"><label><span class="mg">⌕</span><input aria-label="Số tờ, số thửa hoặc địa chỉ" placeholder="Nhập số tờ, số thửa hoặc địa chỉ thửa đất"/></label><button class="up" type="button">⬆ Tải ảnh sổ đỏ</button><button class="go" type="button">Tra cứu ngay</button></div>
 </div>
-<div class="psw-wrap"><div class="psw" role="group" aria-label="Trạng thái tra cứu" data-psw="home"><button type="button" class="psw-b" data-ps="pre" aria-pressed="false">Chưa tra cứu (Pre-search)</button><button type="button" class="psw-b on" data-ps="res" aria-pressed="true">Đã ra kết quả (1046/17 Trường Sa)</button></div></div>
+<div class="lk-bar" id="lkBar">
+ <div class="lk-lab">Trải nghiệm tra cứu của khách · bấm từng bước để xem</div>
+ <div class="lk-steps" role="group" aria-label="3 bước tra cứu">
+  <button type="button" class="lk-st" data-lk="pre" aria-pressed="false"><span class="n">①</span><span><b>Chưa tra cứu</b><small>Giới thiệu &amp; Hướng dẫn</small></span></button>
+  <button type="button" class="lk-st" data-lk="lock" aria-pressed="false"><span class="n">②</span><span><b>Đã chọn thửa</b><small>Bấm mua lượt trả tiền 🔒</small></span></button>
+  <button type="button" class="lk-st on" data-lk="res" aria-pressed="true"><span class="n">③</span><span><b>Đã mở khóa</b><small>Xem kết quả đầy đủ ✅</small></span></button>
+ </div>
+ <div class="lk-quick"><button type="button" class="lk-q" data-hd-open>▶ Hướng dẫn tra cứu</button><button type="button" class="lk-q o" data-bg-open="luot">💳 Bảng giá mua lượt / gói tháng</button></div>
+</div>
 <div class="tierA-body">
-<div class="presearch" id="pre-home" hidden><div class="ps-box"><div class="ps-h">⌕ Tra cứu pháp lý &amp; giá trị thửa đất</div><div class="ps-modes" role="tablist" aria-label="Cách nhập"><button type="button" class="ps-m on" data-ph="VD: 1046/17 Trường Sa, Phường Nhiêu Lộc, TP.HCM">📍 Địa chỉ</button><button type="button" class="ps-m" data-ph="VD: Tờ 11, Thửa 69, Phường Nhiêu Lộc">🔢 Số tờ – Số thửa</button><button type="button" class="ps-m" data-ph="Chấm vào thửa đất trên bản đồ bên cạnh">🗺️ Chấm trên bản đồ</button></div><div class="ps-row"><input type="text" class="ps-in" aria-label="Ô tra cứu" placeholder="VD: 1046/17 Trường Sa, Phường Nhiêu Lộc, TP.HCM"><button type="button" class="ps-go" data-go-res="home">Tra cứu ngay</button></div><div class="ps-try"><span>Xem thử 1 chạm:</span><button type="button" class="ps-chip" data-go-res="home">▶ 1046/17 Trường Sa</button></div></div><div class="ps-outh">1 lần tra — anh/chị nhận được 6 đầu ra:</div><div class="ps-grid"><div class="ps-o"><b><i>1</i> Quy hoạch</b><span>Bóc tách đất ở vs. dính QH + 7 chỉ số lộ giới/hẻm</span></div><div class="ps-o"><b><i>2</i> Định giá</b><span>Giá trị đất + Giá trị xây dựng &amp; hạn mức vay 70%</span></div><div class="ps-o"><b><i>3</i> Giá khai thuế</b><span>Tính sẵn 2% TNCN + 0,5% trước bạ, cảnh báo khai hai giá</span></div><div class="ps-o"><b><i>4</i> Giá Nhà nước</b><span>Bảng giá đất mới, tính nghĩa vụ chuyển mục đích/cấp sổ</span></div><div class="ps-o"><b><i>5</i> Xây dựng</b><span>Chỉ tiêu trên đất an toàn + đối chiếu GPXD nhà lân cận</span></div><div class="ps-o"><b><i>6</i> Ngăn chặn</b><span>Kiểm tra 3/3 chỉ tiêu sạch trước khi đặt cọc</span></div></div><div class="ps-price">Mỗi lần tra tính theo số lượt tra (gói lượt / gói tháng) · Môi giới dùng thường xuyên: <b>Gói Hội viên 1.990.000 đ/năm</b></div><div class="ps-recent"><span class="ps-rl">🕘 Thửa vừa tra gần đây:</span><button type="button" class="ps-rc" data-go-res="home">1046/17 Trường Sa · Thửa 69, Tờ 11</button><small>Tự ẩn với khách mới chưa có lịch sử.</small></div></div>
+<div class="presearch" id="pre-home" hidden><div class="ps-new">
+<div class="ps-box"><div class="ps-h">⌕ Tra cứu pháp lý &amp; giá trị thửa đất</div>
+<div class="ps-modes" role="tablist" aria-label="Cách nhập"><button type="button" class="ps-m on" data-ph="VD: Tờ 11, Thửa 69, Phường Nhiêu Lộc">🔢 Số tờ / Số thửa</button><button type="button" class="ps-m" data-ph="VD: 1046/17 Trường Sa, Phường Nhiêu Lộc, TP.HCM">📍 Địa chỉ nhà đất</button><button type="button" class="ps-m" data-ph="Chọn ảnh Sổ hồng — Gnhà tự đọc số tờ / số thửa">📷 Tải ảnh Sổ hồng (tự đọc tờ/thửa)</button></div>
+<div class="ps-row"><input type="text" class="ps-in" aria-label="Ô tra cứu" placeholder="VD: Tờ 11, Thửa 69, Phường Nhiêu Lộc"><button type="button" class="ps-go" data-lk="lock">Tra cứu ngay</button></div>
+<div class="ps-drop" data-so-open role="button" tabindex="0">📷 <b>Tải ảnh Sổ hồng</b> — Gnhà tự đọc số tờ / số thửa · <u>xem Sổ hồng mẫu đã che bảo mật</u></div>
+<div class="ps-try"><span>Thử nhanh:</span><button type="button" class="ps-chip" data-lk="lock">Dùng thửa mẫu 1046/17 Trường Sa (Thửa 69, Tờ 11) →</button><button type="button" class="ps-chip" data-lk="res">Xem thẳng kết quả mẫu ③</button></div>
+<div class="ps-acts"><button type="button" class="lk-btn d" data-hd-open>▶ Video hướng dẫn tra cứu (60 giây)</button><button type="button" class="lk-btn w" data-bg-open="luot">💳 Xem bảng giá lượt / tháng</button></div>
+<div class="ps-guide"><b>Hướng dẫn tra cứu trong 3 bước</b><div class="ps-3"><div><b>B1 · Nhập thửa</b>Nhập số tờ / số thửa, địa chỉ hoặc tải ảnh Sổ hồng.</div><div><b>B2 · Mở khóa</b>Chọn gói theo lượt 99.000 đ hoặc gói tháng để mở khóa.</div><div><b>B3 · Nhận báo cáo</b>Nhận báo cáo 6 lớp thông tin &amp; tải PDF.</div></div></div>
+</div>
+<div class="ps-intro"><h4>Vì sao cần kiểm tra thửa đất trước khi đặt cọc?</h4><p>Một thửa đất có thể dính lộ giới, bị quy hoạch một phần, đang bị ngăn chặn hoặc sai lệch diện tích xây dựng. Gnhà trả kết quả <b>theo từng thửa đất</b> để người mua, người bán kiểm tra trước khi xuống tiền, và giúp định giá đúng giá trị thật.</p>
+<div class="ps-outh">Khách sẽ nhận được 6 lớp thông tin:</div><div class="ps-grid" style="margin-top:8px"><div class="ps-o"><b><i>1</i> Quy hoạch</b><span>Diện tích bị / không bị quy hoạch từng m², lộ giới, hẻm</span></div><div class="ps-o"><b><i>2</i> Định giá Đất + Xây dựng</b><span>Giá trị đất + giá trị xây dựng, hạn mức vay 70%</span></div><div class="ps-o"><b><i>3</i> Thuế 2% + 0,5%</b><span>Tính sẵn 2% TNCN + 0,5% trước bạ, cảnh báo khai hai giá</span></div><div class="ps-o"><b><i>4</i> Giá Nhà nước</b><span>Theo Bảng giá đất mới của Nhà nước</span></div><div class="ps-o"><b><i>5</i> Xây dựng</b><span>Chỉ tiêu xây dựng, đối chiếu GPXD nhà lân cận</span></div><div class="ps-o"><b><i>6</i> Ngăn chặn</b><span>Kiểm tra 3/3 chỉ tiêu sạch trước khi đặt cọc</span></div></div>
+<div class="ps-acts"><button type="button" class="lk-btn o" data-lk="res">Xem báo cáo mẫu (thửa 1046/17)</button><button type="button" class="lk-btn w" data-bg-open="thang">Xem bảng giá lượt / tháng</button></div>
+<div class="ps-price" style="margin-top:10px">Mỗi lần tra tính theo số lượt tra (gói lượt / gói tháng). Riêng <b>Môi giới</b> dùng thường xuyên: Gói Hội viên 1.990.000 đ/năm.</div>
+</div></div></div>
+<div class="lk-lock" id="lock-home">
+ <div class="lk-card"><span class="lk-ok">✓ Đã định vị được thửa đất</span><h4>Thửa 69 · Tờ 11</h4>
+  <div class="lk-meta">1046/17 Trường Sa (địa chỉ cũ: 453KA/42 Đ. Lê Văn Sỹ), Phường Nhiêu Lộc, TP. Hồ Chí Minh · <b>48,99 m²</b><br>Các con số chi tiết đang khóa 🔒 — mở khóa bằng gói lượt hoặc gói tháng.</div>
+  <div class="lk-map"><svg viewBox="0 0 360 230" aria-label="Bản đồ thửa 69 tờ 11 đã định vị, số liệu đang khóa">
+   <rect fill="#F5EFEA" width="360" height="230"/><rect fill="#E7E5E4" width="360" height="46"/><line stroke="#fff" stroke-dasharray="10 8" stroke-width="2" x1="0" x2="360" y1="22" y2="22"/>
+   <text fill="#44403C" font-size="10.5" font-weight="800" text-anchor="middle" x="180" y="18">Hẻm phía trước thửa</text>
+   <g fill="#FDE68A" opacity=".6"><rect height="150" width="78" x="10" y="56"/><rect height="150" width="78" x="272" y="56"/></g>
+   <polygon fill="#FED7AA" points="104,46 256,46 256,206 104,206"/><polygon fill="none" points="104,46 256,46 256,206 104,206" stroke="#241F1F" stroke-width="2.5"/>
+   <circle cx="119" cy="54" r="7" fill="#FD5D32"/><text x="119" y="57.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">1</text>
+   <circle cx="180" cy="104" r="8" fill="#FD5D32"/><text x="180" y="107.5" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">2</text>
+   <circle cx="241" cy="54" r="7" fill="#FD5D32"/><text x="241" y="57.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">3</text>
+   <text fill="#7C2D12" font-size="12" font-weight="800" text-anchor="middle" x="180" y="135">THỬA 69 · TỜ 11</text>
+   <text fill="#7C2D12" font-size="11" font-weight="700" text-anchor="middle" x="180" y="152">🔒 Số liệu đang khóa</text>
+  </svg></div>
+  <div class="ps-acts"><button type="button" class="so-btn" data-so-open>📕 Xem Sổ hồng mẫu đối chiếu (đã che thông tin cá nhân)</button></div>
+ </div>
+ <div class="lk-card lk-right">
+  <div class="rs">Thông tin chức năng loại đất</div>
+  <div class="lk-fn"><i style="background:#F87171">1</i>Đất giao thông<span class="lkc">🔒</span></div>
+  <div class="lk-fn"><i style="background:#FDBA74">2</i>Đất ở<span class="lkc">🔒</span></div>
+  <div class="lk-fn"><i style="background:#F87171">3</i>Đất giao thông<span class="lkc">🔒</span></div>
+  <div class="rs sec2">Thông tin diện tích quy hoạch</div>
+  <table class="lk-tb"><thead><tr><th>Loại</th><th>Chiều rộng</th><th>Chiều dài</th><th>Diện tích</th></tr></thead><tbody>
+   <tr><td>Không quy hoạch</td><td>🔒</td><td>🔒</td><td>🔒</td></tr>
+   <tr><td>Bị quy hoạch</td><td>🔒</td><td>🔒</td><td>🔒</td></tr>
+   <tr><td>Đất nông nghiệp</td><td>🔒</td><td>🔒</td><td>🔒</td></tr>
+   <tr><td>Đất trồng cây</td><td>🔒</td><td>🔒</td><td>🔒</td></tr>
+  </tbody></table>
+  <div class="rs sec2">Thông tin lộ giới và vị trí</div>
+  <div class="lk-vt"><div><span>Vị trí</span><b>🔒</b></div><div><span>Hướng</span><b>🔒</b></div><div><span>Lộ giới</span><b>🔒</b></div><div><span>Hẻm hiện hữu</span><b>🔒</b></div><div><span>Hẻm nhỏ nhất</span><b>🔒</b></div><div><span>Khoảng cách ra đầu đường</span><b>🔒</b></div></div>
+  <div class="lk-pay"><h4>🔒 Nội dung yêu cầu trả phí</h4><p>Nâng cấp để xem đầy đủ Thông tin quy hoạch</p>
+   <div class="lk-opt"><label><input type="radio" name="lkopt" value="Gói theo lượt · 99.000 đ" checked><span><b>Gói theo lượt</b><span class="pr">99.000 đ</span><small>Xem 1 thông tin</small></span></label>
+   <label><input type="radio" name="lkopt" value="Gói theo tháng · 300.000 đ"><span><b>Gói theo tháng</b><span class="pr">300.000 đ</span><small>Tiết kiệm hơn — từ 125.000 đ/tháng khi mua 12 tháng</small></span></label></div>
+   <button type="button" class="lk-buy" data-bg-open="auto">Mua ngay để mở khóa →</button>
+   <div class="lk-payrow"><button type="button" class="lk-btn g" data-hd-open>▶ Video hướng dẫn</button><button type="button" class="lk-btn w" data-lk="res">📄 Xem kết quả mẫu</button></div>
+  </div>
+ </div>
+</div>
 <div class="hubmode on" id="hub-tool">
 <div aria-label="Mục con Bộ công cụ" class="subtabs h6tabs" role="tablist">
 <span class="lbl">Chọn thông tin cần kiểm tra:</span>
@@ -4590,6 +4770,19 @@ if (location.hash === '#ux') wxMode('ux');
 <tr><td><b>5 · Cả 2 bên Mua &amp; Bán</b></td><td>Ngăn chi tiết tin mua bán (Trụ 4) · nút đáy ngăn</td><td><b>Gói Mua bán an toàn</b> — đồng hành &amp; bảo vệ pháp lý từ đặt cọc đến sang tên.</td></tr>
 </tbody></table>
 
+
+  <h2>🧭 Luồng 3 bước tra cứu Trụ 1 + Popup Bảng giá + Hướng dẫn (anh Thắng phản hồi 23/12 02:15)</h2>
+  <ul>
+    <li><b>Thanh 3 bước nổi bật ngay đầu Trụ 1</b> (thay nút gạt 2 trạng thái nhỏ cũ): <b>① Chưa tra cứu · Giới thiệu &amp; Hướng dẫn</b> · <b>② Đã chọn thửa · Bấm mua lượt trả tiền 🔒</b> · <b>③ Đã mở khóa · Xem kết quả đầy đủ ✅</b>. Mặc định mở trang là bước ③ để thấy ngay 2 cột gọn. Bên cạnh có 2 nút nhanh: <b>▶ Hướng dẫn tra cứu</b> và <b>💳 Bảng giá mua lượt / gói tháng</b>.</li>
+    <li><b>Bước ①:</b> 2 khối cân đối. Trái: khung tra cứu 3 cách nhập (Số tờ / Số thửa · Địa chỉ nhà đất · Tải ảnh Sổ hồng tự đọc tờ/thửa), nút «Dùng thửa mẫu 1046/17 Trường Sa (Thửa 69, Tờ 11) →» chuyển sang bước ②, nút «▶ Video hướng dẫn tra cứu (60 giây)» và 3 bước B1 Nhập → B2 Chọn gói lượt/tháng → B3 Nhận báo cáo 6 lớp &amp; tải PDF. Phải: khối minh họa giới thiệu vì sao cần kiểm tra trước khi đặt cọc + lưới 6 lớp thông tin (Quy hoạch · Định giá Đất+Xây dựng · Thuế 2%+0,5% · Giá Nhà nước · Xây dựng · Ngăn chặn) + nút «Xem báo cáo mẫu (thửa 1046/17)» và «Xem bảng giá lượt / tháng».</li>
+    <li><b>Bước ②:</b> giống màn hình khóa của gnha.vn. Trái: đã định vị Thửa 69 · Tờ 11 (1046/17 Trường Sa · 48,99 m²) trên bản đồ. Phải: «Thông tin chức năng loại đất» (1 Đất giao thông 🔒, 2 Đất ở 🔒, 3 Đất giao thông 🔒), bảng «Thông tin diện tích quy hoạch» 4 cột Loại | Chiều rộng | Chiều dài | Diện tích với 🔒, «Thông tin lộ giới và vị trí» 🔒, rồi hộp «🔒 Nội dung yêu cầu trả phí — Nâng cấp để xem đầy đủ Thông tin quy hoạch» với 2 lựa chọn <b>Gói theo lượt · 99.000 đ</b> / <b>Gói theo tháng · 300.000 đ</b>, nút cam «Mua ngay để mở khóa →» mở Popup Bảng giá, và 2 nút «▶ Video hướng dẫn» · «📄 Xem kết quả mẫu» (sang bước ③).</li>
+    <li><b>Popup «BẢNG GIÁ KIỂM TRA THÔNG TIN QUY HOẠCH»:</b> góc phải có «XEM HƯỚNG DẪN →» và hotline 1900 58 88 57; 2 tab <b>Theo lượt</b> | <b>Theo tháng (Tiết kiệm hơn)</b>. Mở từ nút nhanh, «Xem bảng giá →», 3 thẻ giá bên trái Trụ 1 hoặc «Mua ngay» ở bước ②.
+      <br>· <b>Theo lượt (3 cột):</b> Gói Tự kiểm tra 1 thông tin <s>200.000 đ</s> → <b>99.000 đ</b> · Gói Chuyên Gia Tư vấn 1 thông tin <b>1.000.000 đ</b> (hoàn 100% nếu không chính xác) · Gói Chuyên Gia Tư vấn Trọn gói Thông Tin <b>3.000.000 đ</b> (nhãn «Sử dụng nhiều nhất», 6 thông tin + Luật sư trực tiếp tư vấn MIỄN PHÍ). Mỗi cột có «Mua Ngay» + «Xem kết quả mẫu».
+      <br>· <b>Theo tháng (4 cột, phù hợp Môi giới / Ngân hàng / Công ty thẩm định):</b> 1 tháng 30 ngày · 10 lượt <b>300.000 đ/tháng</b> · 3 tháng 90 ngày · 36 lượt <b>250.000 đ/tháng</b> (Phổ biến, −17%) · 6 tháng 180 ngày · 90 lượt <b>200.000 đ/tháng</b> (−33%) · 12 tháng 365 ngày · 240 lượt <b>125.000 đ/tháng</b> (Tiết kiệm, −58%).
+      <br>· Bấm «Mua Ngay» / «Mua gói …» → bước xác nhận mẫu → «Giả lập đã thanh toán → Mở kết quả ③» kèm thông báo «Đã mở khóa thành công bằng gói …».</li>
+    <li><b>Hộp «Hướng dẫn tra cứu»:</b> khung minh họa video 60 giây + 3 bước thao tác, có nút chuyển sang bước ①, bước ② hoặc mở Bảng giá.</li>
+  </ul>
+
   <h2>✅ Bảng tự kiểm 1 phút trước khi gửi anh Thắng duyệt</h2>
     <label class="ng-ck"><input type="checkbox" onchange="this.parentNode.classList.toggle('done', this.checked)"><span><b>1.</b> Đủ 5 màn hình, mỗi màn hình có cả bản máy tính và bản điện thoại.</span></label>
     <label class="ng-ck"><input type="checkbox" onchange="this.parentNode.classList.toggle('done', this.checked)"><span><b>2.</b> Gói Hội viên ghi đúng giá niêm yết công khai 1.990.000đ/năm, không còn giá sáng lập cũ hay hạn ưu đãi cũ.</span></label>
@@ -5235,6 +5428,76 @@ function fqToggle(b){var it=b.parentElement;var o=it.classList.toggle('open');b.
     e.preventDefault();
     if (window.gnhaGo) window.gnhaGo(a.dataset.go);
   });
+})();
+</script>
+
+<div class="bg-modal" id="bgModal" hidden>
+ <div class="bg-dlg" role="dialog" aria-modal="true" aria-label="Bảng giá kiểm tra thông tin quy hoạch">
+  <div class="bg-hd"><h3>BẢNG GIÁ KIỂM TRA <span>THÔNG TIN QUY HOẠCH</span></h3>
+   <button type="button" class="lnk" data-hd-open data-bg-close>XEM HƯỚNG DẪN →</button>
+   <a class="hot" href="tel:1900588857">📞 1900 58 88 57</a>
+   <button type="button" class="bg-x" data-bg-close aria-label="Đóng">✕</button></div>
+  <div id="bgMain">
+  <div class="bg-tabs"><div role="tablist"><button type="button" class="bg-tab on" data-bg-tab="luot">Theo lượt</button><button type="button" class="bg-tab" data-bg-tab="thang">Theo tháng <small>Tiết kiệm hơn</small></button></div></div>
+  <div class="bg-cols c3" id="bgLuot"><div class="bg-c"><h4>Gói Tự kiểm tra 1 thông tin</h4><p class="d">Kết quả có thể không chính xác do bạn nhập sai thông tin hoặc hệ thống chưa cập nhật dữ liệu. Để đảm bảo chắc chắn, hãy kiểm tra lại thông tin đã nhập hoặc liên hệ Gnhà để được hỗ trợ chi tiết.</p><div class="bg-old">200.000 đ</div><div class="bg-pr">99.000 <small>đ</small></div><button type="button" class="bg-buy" data-bg-buy="Gói Tự kiểm tra 1 thông tin · 99.000 đ">Mua Ngay</button><button type="button" class="bg-smp" data-lk="res" data-bg-close>⤓ XEM KẾT QUẢ MẪU</button><div class="bg-mt"><b>Mô tả:</b><ul><li>Diện tích cụ thể bị quy hoạch bao nhiêu mét.</li><li>Diện tích cụ thể không bị quy hoạch bao nhiêu mét.</li><li>Vị trí: trong hẻm, mặt tiền đường.</li><li>Hướng bất động sản.</li><li>Độ rộng lộ giới, độ rộng hẻm hiện hữu/trước nhà, độ rộng đoạn hẻm nhỏ nhất, độ rộng đoạn hẻm lớn nhất.</li><li>Khoảng cách tính từ bất động sản ra đầu đường.</li></ul></div></div><div class="bg-c"><h4>Gói Chuyên Gia Tư vấn 1 thông tin 👑</h4><p class="d">GNha cam kết hoàn trả 100% phí kiểm tra nếu kết quả không chính xác.</p><div class="bg-pr">1.000.000 <small>đ</small></div><button type="button" class="bg-buy" data-bg-buy="Gói Chuyên Gia Tư vấn 1 thông tin · 1.000.000 đ">Mua Ngay</button><button type="button" class="bg-smp" data-lk="res" data-bg-close>⤓ XEM KẾT QUẢ MẪU</button><div class="bg-mt"><b>Mô tả:</b><ul><li>Chuyên gia kiểm tra chính xác toàn bộ thông tin quy hoạch.</li><li>Chuyên gia tư vấn, giải thích kết quả kiểm tra, nhận định rủi ro.</li></ul></div></div><div class="bg-c hot rib"><div class="bg-rib">Sử dụng nhiều nhất</div><h4>Gói Chuyên Gia Tư vấn Trọn gói Thông Tin 👑</h4><p class="d">GNha cam kết hoàn trả 100% phí kiểm tra nếu kết quả không chính xác.</p><div class="bg-pr">3.000.000 <small>đ</small></div><button type="button" class="bg-buy" data-bg-buy="Gói Chuyên Gia Tư vấn Trọn gói Thông Tin · 3.000.000 đ">Mua Ngay</button><button type="button" class="bg-smp" data-lk="res" data-bg-close>⤓ XEM KẾT QUẢ MẪU</button><div class="bg-mt"><b>Mô tả:</b><ul><li>Kiểm tra toàn bộ thông tin</li><li>Thông tin quy hoạch.</li><li>Định giá bất động sản.</li><li>Giá tính thuế trên hợp đồng mua bán.</li><li>Giá trị bất động sản theo khung giá Nhà nước.</li><li>Hạn mức giấy phép xây dựng.</li><li>Thông tin ngăn chặn và lịch sử giao dịch bất động sản.</li><li>Luật sư trực tiếp tư vấn kết quả MIỄN PHÍ, giải đáp toàn bộ thắc mắc về tài sản đang kiểm tra, nhận định rủi ro.</li></ul></div></div></div>
+  <div id="bgThang" hidden><div class="bg-cols c4" style="padding-top:12px"><div class="bg-c"><h4>Gói tra cứu tự dùng · 1 tháng</h4><p class="d">30 ngày · 10 lượt</p><div class="bg-pr">300.000 <small>đ/tháng</small></div><div class="bg-sub">Thanh toán 300.000 đ cho 1 tháng</div><button type="button" class="bg-buy" data-bg-buy="Gói tra cứu tự dùng · 1 tháng · 300.000 đ/tháng">Mua gói 1 tháng</button><div class="bg-mt"><b>Quyền lợi:</b><ul><li>30.000 đ / lượt, ≈ 10 lượt mỗi tháng</li><li>Rẻ hơn mua lẻ ~70%</li><li>10 lượt, mỗi lượt 1 thông tin</li><li>Dùng trong 30 ngày, không cộng dồn</li><li>Tặng 2 tin đăng thường, hiển thị 30 ngày</li></ul></div></div><div class="bg-c"><div class="bg-tag">Phổ biến</div><h4>Gói tra cứu tự dùng · 3 tháng</h4><p class="d">90 ngày · 36 lượt</p><div class="bg-pr">250.000 <small>đ/tháng</small></div><div class="bg-old">Giá niêm yết 300.000 đ/tháng ·</div><div class="bg-sub">Giảm 17%<br>Thanh toán 750.000 đ cho 3 tháng</div><button type="button" class="bg-buy" data-bg-buy="Gói tra cứu tự dùng · 3 tháng · 250.000 đ/tháng">Mua gói 3 tháng</button><div class="bg-mt"><b>Quyền lợi:</b><ul><li>≈ 20.800 đ / lượt, ≈ 12 lượt mỗi tháng</li><li>Rẻ hơn gói 1 tháng ~31%/lượt</li><li>36 lượt, mỗi lượt 1 thông tin</li><li>Dùng trong 90 ngày, không cộng dồn</li><li>Tặng 6 tin đăng thường, hiển thị 30 ngày</li></ul></div></div><div class="bg-c"><h4>Gói tra cứu tự dùng · 6 tháng</h4><p class="d">180 ngày · 90 lượt</p><div class="bg-pr">200.000 <small>đ/tháng</small></div><div class="bg-old">Giá niêm yết 300.000 đ/tháng ·</div><div class="bg-sub">Giảm 33%<br>Thanh toán 1.200.000 đ cho 6 tháng</div><button type="button" class="bg-buy" data-bg-buy="Gói tra cứu tự dùng · 6 tháng · 200.000 đ/tháng">Mua gói 6 tháng</button><div class="bg-mt"><b>Quyền lợi:</b><ul><li>≈ 13.300 đ / lượt, ≈ 15 lượt mỗi tháng</li><li>Rẻ hơn gói 1 tháng ~56%/lượt</li><li>90 lượt, mỗi lượt 1 thông tin</li><li>Dùng trong 180 ngày, không cộng dồn</li><li>Tặng 15 tin đăng thường, hiển thị 30 ngày</li></ul></div></div><div class="bg-c"><div class="bg-tag">Tiết kiệm</div><h4>Gói tra cứu tự dùng · 12 tháng</h4><p class="d">365 ngày · 240 lượt</p><div class="bg-pr">125.000 <small>đ/tháng</small></div><div class="bg-old">Giá niêm yết 300.000 đ/tháng ·</div><div class="bg-sub">Giảm 58%<br>Thanh toán 1.500.000 đ cho 12 tháng</div><button type="button" class="bg-buy" data-bg-buy="Gói tra cứu tự dùng · 12 tháng · 125.000 đ/tháng">Mua gói 12 tháng</button><div class="bg-mt"><b>Quyền lợi:</b><ul><li>≈ 6.300 đ / lượt, ≈ 20 lượt mỗi tháng</li><li>Rẻ hơn gói 1 tháng ~79%/lượt</li><li>240 lượt, mỗi lượt 1 thông tin</li><li>Dùng trong 365 ngày, không cộng dồn</li><li>Tặng 30 tin đăng thường, hiển thị 30 ngày</li></ul></div></div></div>
+   <div class="bg-note">Gói theo tháng phù hợp <b>Môi giới</b>, <b>Ngân hàng</b> và <b>Công ty thẩm định giá</b> tra cứu thường xuyên. Riêng Môi giới dùng lâu dài: Gói Hội viên 1.990.000 đ/năm.</div></div>
+  </div>
+  <div id="bgCfm" hidden><div class="bg-cfm"><h4>Xác nhận mở khóa (bản mẫu)</h4><p>Anh/chị chọn: <b id="bgCfmPkg"></b><br>Bản mẫu không thu tiền thật. Bấm giả lập thanh toán để xem kết quả đầy đủ.</p>
+   <div class="lk-acts"><button type="button" class="lk-btn o" data-bg-sim>Giả lập đã thanh toán → Mở kết quả ③</button><button type="button" class="lk-btn g" data-bg-back>← Quay lại bảng giá</button></div></div></div>
+ </div>
+</div>
+<div class="bg-modal" id="hdModal" hidden>
+ <div class="bg-dlg" role="dialog" aria-modal="true" aria-label="Hướng dẫn tra cứu" style="max-width:860px">
+  <div class="bg-hd"><h3>▶ HƯỚNG DẪN <span>TRA CỨU</span></h3><a class="hot" href="tel:1900588857">📞 1900 58 88 57</a><button type="button" class="bg-x" data-hd-close aria-label="Đóng">✕</button></div>
+  <div class="hd-vid"><div><div class="pl">▶</div><b>Video hướng dẫn tra cứu (60 giây)</b><small>Khung minh họa — video thật sẽ gắn khi có bản dựng</small></div></div>
+  <div class="hd-3"><div><b>B1 · Nhập thửa</b><span>Nhập số tờ / số thửa hoặc địa chỉ, hoặc tải ảnh Sổ hồng để Gnhà tự đọc tờ/thửa.</span></div>
+  <div><b>B2 · Chọn gói mở khóa</b><span>Chọn gói theo lượt 99.000 đ hoặc gói tháng (từ 125.000 đ/tháng) để mở khóa kết quả.</span></div>
+  <div><b>B3 · Nhận kết quả</b><span>Tải PDF báo cáo 6 lớp; cần thì đặt chuyên gia tư vấn hoặc Gói Mua bán an toàn.</span></div></div>
+  <div class="ps-acts" style="justify-content:center"><button type="button" class="lk-btn g" data-lk="pre" data-hd-close>Xem bước ① Chưa tra cứu</button><button type="button" class="lk-btn o" data-lk="lock" data-hd-close>Xem bước ② Đã chọn thửa · mua lượt 🔒</button><button type="button" class="lk-btn w" data-bg-open="luot" data-hd-close>💳 Bảng giá mua lượt / gói tháng</button></div>
+ </div>
+</div>
+<div class="lk-toast" id="lkToast" hidden></div>
+<script id="lkJs">
+(function(){
+ function goStep(m){
+  var t=document.getElementById('tang-1a'); if(!t) return;
+  t.classList.toggle('ps-pre', m==='pre');
+  t.classList.toggle('ps-lock', m==='lock');
+  var p=document.getElementById('pre-home'); if(p) p.hidden = m!=='pre';
+  document.querySelectorAll('#lkBar .lk-st').forEach(function(b){var on=b.dataset.lk===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+  var y=t.getBoundingClientRect().top+window.pageYOffset-((document.querySelector('.wx-bar')||{}).offsetHeight||60)-12; window.scrollTo({top:y,behavior:'smooth'});
+ }
+ window.lkGoStep=goStep;
+ var bg=document.getElementById('bgModal'), hd=document.getElementById('hdModal');
+ function tab(k){
+  document.querySelectorAll('#bgModal .bg-tab').forEach(function(b){b.classList.toggle('on',b.dataset.bgTab===k);});
+  document.getElementById('bgLuot').hidden = k!=='luot';
+  document.getElementById('bgThang').hidden = k!=='thang';
+ }
+ function openBg(k){
+  if(k==='auto'){ var r=document.querySelector('input[name="lkopt"]:checked'); k=(r && /tháng/.test(r.value))?'thang':'luot'; }
+  document.getElementById('bgMain').hidden=false; document.getElementById('bgCfm').hidden=true;
+  tab(k||'luot'); hd.hidden=true; bg.hidden=false; bg.scrollTop=0;
+ }
+ var toastT;
+ function toast(msg){ var t=document.getElementById('lkToast'); t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(function(){t.hidden=true;},5000); }
+ document.addEventListener('click', function(e){
+  var el;
+  if(e.target.closest('#lkBar .lk-st')){ goStep(e.target.closest('.lk-st').dataset.lk); return; }
+  if((el=e.target.closest('[data-lk]')) && !el.classList.contains('lk-st')){ if(el.hasAttribute('data-bg-close')) bg.hidden=true; if(el.hasAttribute('data-hd-close')) hd.hidden=true; goStep(el.dataset.lk); return; }
+  if((el=e.target.closest('[data-bg-open]')) || (el=e.target.closest('.t1pl a, #tang-1a .t1pkg'))){ e.preventDefault(); openBg(el.dataset ? (el.dataset.bgOpen||'luot') : 'luot'); return; }
+  if((el=e.target.closest('[data-hd-open]'))){ if(el.hasAttribute('data-bg-close')) bg.hidden=true; bg.hidden = el.hasAttribute('data-bg-close') ? true : bg.hidden; hd.hidden=false; return; }
+  if(e.target.closest('[data-bg-tab]')){ tab(e.target.closest('[data-bg-tab]').dataset.bgTab); return; }
+  if((el=e.target.closest('[data-bg-buy]'))){ document.getElementById('bgCfmPkg').textContent=el.dataset.bgBuy; document.getElementById('bgMain').hidden=true; document.getElementById('bgCfm').hidden=false; return; }
+  if(e.target.closest('[data-bg-back]')){ document.getElementById('bgMain').hidden=false; document.getElementById('bgCfm').hidden=true; return; }
+  if(e.target.closest('[data-bg-sim]')){ var pk=document.getElementById('bgCfmPkg').textContent; bg.hidden=true; goStep('res'); toast('✅ Đã mở khóa thành công bằng '+pk); return; }
+  if(e.target.closest('[data-bg-close]') || e.target===bg){ bg.hidden=true; return; }
+  if(e.target.closest('[data-hd-close]') || e.target===hd){ hd.hidden=true; return; }
+ }, false);
+ // ô "Tra cứu ngay" ở đầu Trụ 1 -> bước ②
+ document.addEventListener('click', function(e){ if(e.target.closest('#tang-1a .t1search button.go')){ e.preventDefault(); goStep('lock'); } });
+ document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ bg.hidden=true; hd.hidden=true; } });
 })();
 </script>
 </body>
