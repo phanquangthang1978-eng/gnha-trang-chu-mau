@@ -1325,6 +1325,22 @@ table.wx-t th{background:#FFF7F3;color:#4A3B39}
 .km-unlock a span{font-size:14.5px;font-weight:600}
 .km-u1{background:#FD5D32;color:#fff}.km-u2{background:#4A3B39;color:#fff}
 @media (max-width:640px){.km-unlock{grid-template-columns:1fr}.km-lock-list div{flex-direction:column}}
+
+.km-giaacts{grid-template-columns:1fr 1fr}
+.km-giadinh{margin-top:10px}
+.km-giadinh a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;border-radius:14px;background:#15803D;color:#fff;text-decoration:none;padding:10px 14px;text-align:center}
+.km-giadinh a b{font-size:17px}.km-giadinh a span{font-size:15px;font-weight:600}
+.km-street .km-acts{max-width:560px;justify-content:flex-end}
+.km-up{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.km-up-card{border:1.5px solid #EFE4DF;border-radius:16px;padding:16px 18px;background:#fff;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.km-up-card.mg{border-top:6px solid #FD5D32;background:#FFF7F3}
+.km-up-card.dn{border-top:6px solid #4A3B39;background:#FAF8F7}
+.km-up-tag{font-size:13.5px;font-weight:800;color:#E0441B;background:#fff;border:1px solid #FFD8C7;border-radius:8px;padding:3px 9px}
+.km-up-card.dn .km-up-tag{color:#4A3B39;border-color:#D9CBC4}
+.km-up-card b{font-size:19px;color:#241F1F}
+.km-up-card p{margin:0;font-size:16px;line-height:1.5;color:#241F1F}
+.km-up-card .km-a{display:inline-flex;align-items:center;text-decoration:none;margin-top:4px}
+@media (max-width:860px){.km-up{grid-template-columns:1fr}}
 </style>
 
 </head>
@@ -1938,6 +1954,20 @@ table.wx-t th{background:#FFF7F3;color:#4A3B39}
   </div>
   <div class="km-count" id="kmCount"></div>
   <div class="km-list" id="kmList"></div>
+  <div class="km-up">
+    <div class="km-up-card mg">
+      <span class="km-up-tag">Dành cho Môi giới BĐS</span>
+      <b>Gói Hội viên Gnhà 1.990.000đ/năm</b>
+      <p>Website thương hiệu riêng + Kho tin chính chủ + Công cụ tra cứu phục vụ khách.</p>
+      <a class="km-a p" href="#goi-hoi-vien">Xem Gói Hội viên →</a>
+    </div>
+    <div class="km-up-card dn">
+      <span class="km-up-tag">Dành cho Ngân hàng · Công ty Thẩm định giá · Đo đạc</span>
+      <b>Gói Doanh nghiệp / Tổ chức</b>
+      <p>Tra cứu liên tục cả 3 kho (Bản đồ QH · QĐ · Bảng giá &amp; Định giá thị trường), nhiều nhân viên dùng chung, xuất phiếu sạch &amp; hợp đồng VAT.</p>
+      <a class="km-a x" href="https://zalo.me/0901627939">Đăng ký tư vấn gói Doanh nghiệp</a>
+    </div>
+  </div>
 </div>
 
 <div class="km-modal km-full" id="kmMapModal" onclick="if(event.target===this)kmClose('kmMapModal')">
@@ -1984,8 +2014,8 @@ table.wx-t th{background:#FFF7F3;color:#4A3B39}
   <div class="km-dlg wide" role="dialog" aria-modal="true">
     <div class="km-dh"><div><h3 id="kmTxTitle">Trích xuất nhanh</h3><small>Xuất 1 trang Phiếu trích xuất cho hồ sơ thẩm định · chọn 1 trong 3 lối vào</small></div><button class="km-close" type="button" onclick="kmClose('kmTxModal')">✕</button></div>
     <div class="km-tabs" role="tablist">
-      <button type="button" class="km-tab on" data-km="td" onclick="kmTab('td')"><b>1 · Tọa độ / Chấm bản đồ</b><span>Khuyên dùng · chạy mọi khu vực có bản đồ QH</span></button>
-      <button type="button" class="km-tab" data-km="tt" onclick="kmTab('tt')"><b>2 · Số tờ / Số thửa</b><span>Khu vực đã có lớp địa chính</span></button>
+      <button type="button" class="km-tab on" data-km="td" onclick="kmTab('td')"><b>1 · Tọa độ / Chấm bản đồ</b><span>Khuyên dùng · Chính xác nhất · dùng được mọi tỉnh đã có bản đồ QH</span></button>
+      <button type="button" class="km-tab" data-km="tt" onclick="kmTab('tt')"><b>2 · Số tờ / Số thửa</b><span>Hiện có trên 14 tỉnh đã số hoá lớp địa chính</span></button>
       <button type="button" class="km-tab" data-km="dd" onclick="kmTab('dd')"><b>3 · Phường/Xã &amp; Tuyến đường</b><span>Chạy mọi khu vực có QĐ &amp; Bảng giá đất</span></button>
     </div>
     <div class="km-pane" id="kmPane-td">
@@ -2008,7 +2038,7 @@ table.wx-t th{background:#FFF7F3;color:#4A3B39}
         <div class="km-field"><label for="kmThua">Số thửa</label><input id="kmThua" placeholder="VD: 345" inputmode="numeric"/></div>
       </div>
       <div class="km-status" id="kmTtStatus"></div>
-      <div class="km-note2">Nếu phường chưa cập nhật lớp địa chính, anh/chị chỉ cần chuyển sang tab Tọa độ / Chấm bản đồ để trích ngay.</div>
+      <div class="km-note2"><b>Hiện có trên 14 tỉnh đã số hoá lớp địa chính — các tỉnh khác vui lòng dùng tab Tọa độ để có kết quả chính xác nhất.</b></div>
     </div>
     <div class="km-pane" id="kmPane-dd" style="display:none">
       <div class="km-two">
@@ -2037,8 +2067,8 @@ table.wx-t th{background:#FFF7F3;color:#4A3B39}
         <div class="km-lock-note">Mở khóa để xem đầy đủ và tải phiếu sạch không che mờ.</div>
       </div>
       <div class="km-unlock">
-        <a class="km-u1" href="#goi-hoi-vien" onclick="kmClose('kmTxModal')"><b>🔓 Mở khóa thông số chi tiết &amp; tải phiếu sạch</b><span>Gói Tra cứu theo lượt hoặc Gói Hội viên 1.990.000đ/năm</span></a>
-        <a class="km-u2" href="#tru-1" onclick="kmClose('kmTxModal')"><b>⚖️ Kiểm tra pháp lý 1-1 / Trọn gói trước đặt cọc</b><span>Chuyên viên &amp; Luật sư Gnhà · Hotline 1900 58 88 57 · Zalo 090 162 7939</span></a>
+        <a class="km-u1" href="#tru-1" onclick="kmClose('kmTxModal')"><b>🔓 Mở khóa đầy đủ thông số &amp; QĐ của thửa</b><span>Gói Tra cứu theo lượt / Gói tháng</span></a>
+        <a class="km-u2" href="#tru-1" onclick="kmClose('kmTxModal')"><b>⚖️ Kiểm tra pháp lý 1-1 / Chuyên sâu trước đặt cọc</b><span>Chuyên viên &amp; Luật sư Gnhà · Hotline 1900 58 88 57 · Zalo 090 162 7939</span></a>
       </div>
       <div class="km-dlqd" id="kmDlQdWrap" style="display:none"><button class="km-a p" type="button" onclick="kmClose('kmTxModal');kmOpenDl(kmCur)">📄 Tải QĐ gốc của phường/xã (Miễn phí)</button></div>
       <div class="km-note">Dữ liệu minh hoạ trên bản mẫu · số hiệu Quyết định, chỉ tiêu và đơn giá sẽ nối dữ liệu thật khi triển khai (thí điểm TP.HCM trước).</div>
@@ -2055,9 +2085,10 @@ table.wx-t th{background:#FFF7F3;color:#4A3B39}
     </table></div>
     <div class="km-note" style="font-size:14.5px">⚠️ Số liệu minh họa giao diện — không phải số liệu pháp lý thật. Khi triển khai sẽ nối đúng Bảng giá đất 2026 do UBND tỉnh/thành ban hành.</div>
     <div class="km-giaacts">
-      <button class="km-a p" type="button" onclick="kmClose('kmGiaModal');kmOpenDl(kmCur)">📄 Tải QĐ Bảng giá đất 2026 của tỉnh (Miễn phí)</button>
-      <a class="km-a x" href="#tru-1" onclick="kmClose('kmGiaModal')">Ước tính giá thị trường &amp; Thuế sang tên (Gói Tra cứu / Pháp lý 1-1) →</a>
+      <button class="km-a p" type="button" onclick="kmClose('kmGiaModal');kmOpenGiaPhuongDl(kmGiaCur)">📄 Tải Bảng giá đất 2026 của Phường (PDF/Excel · Miễn phí)</button>
+      <button class="km-a" type="button" onclick="kmClose('kmGiaModal');kmOpenGiaDl(kmGiaCur)">📄 Tải QĐ Bảng giá đất 2026 của tỉnh (Miễn phí)</button>
     </div>
+    <div class="km-giadinh"><a href="#tru-1" onclick="kmClose('kmGiaModal')"><b>Định giá thửa đất theo giá thị trường &amp; tính thuế</b><span>Xem từng thửa · Gói lượt/tháng →</span></a></div>
     <div class="km-note">Cấp Phường/Quận: xem và tải miễn phí sau khi đăng nhập SĐT/Zalo · có dấu chìm theo tài khoản · giới hạn lượt/ngày.</div>
   </div>
 </div>
@@ -2734,7 +2765,7 @@ table.wx-t th{background:#FFF7F3;color:#4A3B39}
       <div><b>2 · Trang chủ Trụ 6</b>Tìm Tỉnh/Phường → vào Kho trung tâm.</div>
       <div><b>3 · Kho dữ liệu</b>10 file mẫu + tìm 3 cấp mặc định / 2 cấp mới → Mở trên Map Gnhà (toàn màn hình) / Tải QĐ phường (miễn phí, đăng nhập). Bộ 3 Bảng giá đất 2026: danh sách tuyến đường → bảng VT1–VT4.</div>
       <div><b>4 · Trích xuất nhanh (cấp thửa)</b>3 lối vào → Xem trước miễn phí 3 thông tin bề mặt + thông số chi tiết bị khóa/làm mờ.</div>
-      <div><b>5 · Mở khóa</b>Gói Tra cứu theo lượt / Hội viên 1.990.000đ/năm · Kiểm tra pháp lý 1-1 / Trọn gói.</div>
+      <div><b>5 · Mở khóa đúng nhu cầu</b>Bộ 1 &amp; 2: Gói Tra cứu theo lượt / Gói tháng · Pháp lý 1-1 / Chuyên sâu. Bộ 3: Định giá thửa theo giá thị trường &amp; tính thuế.</div>
     </div>
   </div>
 
@@ -2750,17 +2781,32 @@ table.wx-t th{background:#FFF7F3;color:#4A3B39}
     </table>
     <div class="wx-note"><b>3 lối vào «Trích xuất nhanh» (thay cho bắt buộc Số tờ / Số thửa):</b>
       <ol class="wx-ul" style="margin:6px 0 0">
-        <li><b>Tọa độ VN-2000 / Chấm điểm trên bản đồ — mặc định, khuyên dùng:</b> nhập X, Y trên sổ hồng, dán tọa độ Google Maps hoặc chấm 1 điểm trên bản đồ → cắt đúng khung bản đồ quy hoạch quanh vị trí + QĐ phân khu + đơn giá đất 2026 + dấu chìm. Chạy ở mọi nơi đã có bản đồ quy hoạch, không phụ thuộc lớp Số tờ/Số thửa.</li>
-        <li><b>Số tờ / Số thửa — chỉ bật nơi đã có lớp ThuaDat:</b> tự bo đúng ranh thửa; phường chưa có lớp địa chính thì hiện dòng gợi ý chuyển sang tab Tọa độ / Chấm bản đồ.</li>
+        <li><b>Tọa độ VN-2000 / Chấm điểm trên bản đồ — mặc định, «Khuyên dùng · Chính xác nhất»:</b> nhập X, Y trên sổ hồng, dán tọa độ Google Maps hoặc chấm 1 điểm trên bản đồ → cắt đúng khung bản đồ quy hoạch quanh vị trí + QĐ phân khu + đơn giá đất 2026 + dấu chìm. Chạy ở mọi nơi đã có bản đồ quy hoạch, không phụ thuộc lớp Số tờ/Số thửa.</li>
+        <li><b>Số tờ / Số thửa — hiện có trên 14 tỉnh đã số hoá lớp địa chính:</b> tự bo đúng ranh thửa; ghi chú trên tab: «Hiện có trên 14 tỉnh đã số hoá lớp địa chính — các tỉnh khác vui lòng dùng tab Tọa độ để có kết quả chính xác nhất».</li>
         <li><b>Phường/Xã &amp; Tuyến đường — chạy 100% khu vực có QĐ &amp; Bảng giá đất:</b> chọn phường/xã + gõ tuyến đường → Phiếu tóm tắt Quyết định QHPK + Bảng giá đất 2026 theo đúng tuyến đường + nút tải QĐ gốc.</li>
       </ol>
-      Kết quả ở cả 3 lối vào là bản Xem trước miễn phí; thông số chi tiết từng thửa bị khóa/làm mờ, mở khóa qua Gói Tra cứu theo lượt / Hội viên 1.990.000đ/năm hoặc Kiểm tra pháp lý 1-1 / Trọn gói.</div>
+      Kết quả ở cả 3 lối vào là bản Xem trước miễn phí; thông số chi tiết từng thửa bị khóa/làm mờ, mở khóa qua «Mở khóa đầy đủ thông số &amp; QĐ của thửa (Gói Tra cứu theo lượt / Gói tháng)» hoặc «Kiểm tra pháp lý 1-1 / Chuyên sâu trước đặt cọc». Không đặt Gói Hội viên ở phiếu thửa vì Hội viên là gói cho môi giới.</div>
     <div class="wx-note"><b>3 quy tắc mới (anh Thắng góp ý 22/12 tối):</b>
       <ol class="wx-ul" style="margin:6px 0 0">
         <li><b>Mở trên Map Gnhà (Bộ 1 Bản đồ QH &amp; Bộ 2 Quyết định QH):</b> nút «Mở trên Map Gnhà →» chuyển thẳng sang Bản đồ tương tác thật của Gnhà, mở toàn màn hình, phóng sẵn đúng ranh Phường/Xã (đường dẫn dạng <code>gnha.vn/ban-do?tinh=…&amp;phuong=…</code>). Thanh công cụ bản đồ có «Tải QĐ gốc của phường (Miễn phí)» và «Xem trước thông tin thửa đất». Chỉ stream map tile theo phiên, không trả GeoJSON/SHP gốc.</li>
-        <li><b>Bộ 3 Bảng giá đất Nhà nước 2026 dùng mẫu riêng:</b> lọc Tỉnh/TP → Quận/Huyện (3 cấp) hoặc Phường/Xã (2 cấp) + ô gõ Tuyến đường / Đoạn đường. Mỗi dòng là Tuyến đường · Đoạn đường · Phường/Quận, có 2 nút «Xem bảng giá VT1–VT4» và «Tải QĐ Bảng giá đất 2026 (PDF)»; không dùng «Mở trên Map Gnhà» hay «Trích xuất nhanh». Bảng giá có 4 vị trí (VT1 mặt tiền, VT2, VT3, VT4) × Đất ở đô thị / Đất TMDV / Đất nông nghiệp, ghi rõ số liệu minh họa giao diện; kèm nút tải QĐ Bảng giá của tỉnh (miễn phí) và nút «Ước tính giá thị trường &amp; Thuế sang tên (Gói Tra cứu / Pháp lý 1-1)».</li>
-        <li><b>Ranh giới bảo vệ doanh thu:</b> cấp Phường/Quận (QĐ quy hoạch PDF, bản đồ phường, Bảng giá đất 2026) vẫn xem và tải miễn phí sau khi đăng nhập SĐT/Zalo, có dấu chìm theo tài khoản và giới hạn lượt/ngày. Cấp từng thửa («Trích xuất nhanh», cả 3 lối vào): bỏ «Miễn phí 2 lượt đầu»; phần xem trước miễn phí chỉ hiện (1) vị trí ghim trên nền bản đồ, (2) tên đồ án / số QĐ quy hoạch áp dụng, (3) nhóm chức năng đất chung. Các thông số ăn tiền (lộ giới chi tiết, diện tích dính quy hoạch, chỉ tiêu xây dựng, đơn giá thị trường &amp; thuế sang tên, rà soát tranh chấp/ngăn chặn) bị khóa và làm mờ. Mở khóa bằng 2 phễu: «Mở khóa thông số chi tiết &amp; tải phiếu sạch» (Gói Tra cứu theo lượt hoặc Hội viên 1.990.000đ/năm) và «Kiểm tra pháp lý 1-1 / Trọn gói trước đặt cọc» (Hotline 1900 58 88 57 · Zalo 090 162 7939). Thông số bị khóa không được trả về trình duyệt trước khi mở khóa.</li>
+        <li><b>Bộ 3 Bảng giá đất Nhà nước 2026 dùng mẫu riêng:</b> lọc Tỉnh/TP → Quận/Huyện (3 cấp) hoặc Phường/Xã (2 cấp) + ô gõ Tuyến đường / Đoạn đường. Mỗi dòng là Tuyến đường · Đoạn đường · Phường/Quận, có 3 nút «Xem bảng giá VT1–VT4», «Tải Bảng giá đất 2026 của Phường (PDF/Excel · Miễn phí)» và «Tải QĐ Bảng giá đất 2026 (PDF)»; không dùng «Mở trên Map Gnhà» hay «Trích xuất nhanh». Bảng giá có 4 vị trí (VT1 mặt tiền, VT2, VT3, VT4) × Đất ở đô thị / Đất TMDV / Đất nông nghiệp, ghi rõ số liệu minh họa giao diện; trong cửa sổ bảng giá có nút «Tải Bảng giá đất 2026 của Phường (PDF/Excel · Miễn phí)» cạnh nút tải QĐ gốc của tỉnh, và nút chốt tiền «Định giá thửa đất theo giá thị trường &amp; tính thuế (Xem từng thửa · Gói lượt/tháng)».</li>
+        <li><b>Ranh giới bảo vệ doanh thu:</b> cấp Phường/Quận (QĐ quy hoạch PDF, bản đồ phường, Bảng giá đất 2026) vẫn xem và tải miễn phí sau khi đăng nhập SĐT/Zalo, có dấu chìm theo tài khoản và giới hạn lượt/ngày. Cấp từng thửa («Trích xuất nhanh», cả 3 lối vào): bỏ «Miễn phí 2 lượt đầu»; phần xem trước miễn phí chỉ hiện (1) vị trí ghim trên nền bản đồ, (2) tên đồ án / số QĐ quy hoạch áp dụng, (3) nhóm chức năng đất chung. Các thông số ăn tiền (lộ giới chi tiết, diện tích dính quy hoạch, chỉ tiêu xây dựng, đơn giá thị trường &amp; thuế sang tên, rà soát tranh chấp/ngăn chặn) bị khóa và làm mờ. Mở khóa bằng 2 phễu: «Mở khóa đầy đủ thông số &amp; QĐ của thửa (Gói Tra cứu theo lượt / Gói tháng)» và «Kiểm tra pháp lý 1-1 / Chuyên sâu trước đặt cọc» (Hotline 1900 58 88 57 · Zalo 090 162 7939). Thông số bị khóa không được trả về trình duyệt trước khi mở khóa.</li>
       </ol></div>
+    <div class="wx-note"><b>Đường đi 4 màn hình &amp; ma trận phễu Kho dữ liệu (anh Thắng chốt 22/12):</b>
+      <ol class="wx-ul" style="margin:6px 0 0">
+        <li><b>Màn 1 · Kho dữ liệu (dưới 5 trụ ra tiền):</b> khách từ Google / bài viết / Zalo / Trang chủ → chọn Tỉnh (Đã có dữ liệu / Đang bổ sung) → tìm 3 cấp mặc định hoặc 2 cấp mới. Bộ 1 &amp; 2 hiện danh sách theo <b>Phường/Xã</b>; Bộ 3 đổi sang danh sách theo <b>Tuyến đường / Đoạn đường</b>.</li>
+        <li><b>Màn 2A · Map Gnhà (từ Bộ 1 &amp; 2):</b> «Mở trên Map Gnhà →» nhảy sang bản đồ tương tác thật toàn màn hình, phóng đúng ranh phường; có «Tải QĐ gốc của phường (Miễn phí)» và «Xem trước thông tin thửa đất».</li>
+        <li><b>Màn 2B · Bảng đơn giá VT1–VT4 (từ Bộ 3):</b> xem bảng 4 vị trí miễn phí; tải Bảng giá đất 2026 của Phường (PDF/Excel) và QĐ gốc của tỉnh; mồi sang «Định giá thửa đất theo giá thị trường &amp; tính thuế (Xem từng thửa · Gói lượt/tháng)».</li>
+        <li><b>Màn 3 · Phiếu xem trước thửa (từ Trích xuất nhanh, 3 lối vào; Tọa độ chính xác nhất):</b> trên hiện 3 thông tin bề mặt miễn phí, dưới khóa/làm mờ thông số ăn tiền; mở khóa bằng Gói Tra cứu theo lượt / Gói tháng hoặc Kiểm tra pháp lý 1-1 / Chuyên sâu.</li>
+      </ol>
+      <table class="wx-t" style="margin-top:10px">
+        <tr><th>Bộ giá trị</th><th>Miễn phí (cấp Phường)</th><th>Mồi bán đúng nhu cầu</th></tr>
+        <tr><td><b>Bộ 1 · Bản đồ quy hoạch</b><br><b>Bộ 2 · Quyết định quy hoạch</b></td><td>Mở Map Gnhà xem ranh phường + tải QĐ quy hoạch của Phường/Xã.</td><td>Gói Tra cứu thông tin quy hoạch theo lượt / Gói tháng (đầy đủ thông số + QĐ gắn riêng từng thửa) · Kiểm tra pháp lý 1-1 / Chuyên sâu trước đặt cọc.</td></tr>
+        <tr><td><b>Bộ 3 · Bảng giá đất Nhà nước 2026</b></td><td>Xem theo tuyến đường VT1–VT4 + tải Bảng giá đất 2026 của Phường (PDF/Excel) + QĐ gốc của tỉnh.</td><td>Định giá thửa đất theo giá thị trường &amp; tính thuế sang tên, xem từng thửa (Gói lượt/tháng) — tách khỏi gói tra quy hoạch và gói 1-1.</td></tr>
+        <tr><td><b>Upsell · Môi giới BĐS</b></td><td colspan="2">Gói Hội viên Gnhà 1.990.000đ/năm: Website thương hiệu riêng + Kho tin chính chủ + Công cụ tra cứu phục vụ khách. Chỉ đặt ở dải upsell chân Trụ 6, không đặt trong phiếu thửa.</td></tr>
+        <tr><td><b>Upsell · Ngân hàng · Thẩm định giá · Đo đạc</b></td><td colspan="2">Gói Doanh nghiệp / Tổ chức: tra cứu liên tục cả 3 kho, nhiều nhân viên dùng chung, xuất phiếu sạch &amp; hợp đồng VAT → nút «Đăng ký tư vấn gói Doanh nghiệp».</td></tr>
+      </table>
+      <b>Mốc dữ liệu:</b> hiện Gnhà mới có 14 tỉnh có lớp Số tờ / Số thửa; tra bằng tọa độ (VN-2000 / Google Maps / chấm bản đồ) là lối chính xác nhất và dùng chung toàn hệ thống.</div>
     <div class="wx-note"><b>Lộ trình:</b> thí điểm TP.HCM trước (10 file mẫu), ổn rồi nhân tự động ra 62 tỉnh còn lại mà không phải sửa code. Phần backend (đăng nhập, Signed URL, watermark, quota) do anh Nam triển khai sau khi lên xong Trang chủ 6 Trụ.</div>
   </div>
 
@@ -2916,7 +2962,7 @@ if (location.hash === '#ux') wxMode('ux');
     list.innerHTML = arr.map(function(o){
       var id = 'g:' + pk + ':' + o.i;
       return '<div class="km-row km-street"><div><div class="nm">' + esc(o.r[0]) + ' <small>· ' + esc(o.r[1]) + '</small></div><div class="mt"><em>Bảng giá đất 2026</em>' + esc(o.r[2]) + ' · ' + esc(p.name) + ' · <span style="color:#8C7F7C">dữ liệu mẫu</span></div></div>' +
-        '<div class="km-acts"><button type="button" class="km-a p" onclick="kmOpenGia(\'' + id + '\')">Xem bảng giá VT1–VT4</button><button type="button" class="km-a" onclick="kmOpenGiaDl(\'' + id + '\')">Tải QĐ Bảng giá đất 2026 (PDF)</button></div></div>';
+        '<div class="km-acts"><button type="button" class="km-a p" onclick="kmOpenGia(\'' + id + '\')">Xem bảng giá VT1–VT4</button><button type="button" class="km-a" onclick="kmOpenGiaPhuongDl(\'' + id + '\')">Tải Bảng giá đất 2026 của Phường (PDF/Excel · Miễn phí)</button><button type="button" class="km-a" onclick="kmOpenGiaDl(\'' + id + '\')">Tải QĐ Bảng giá đất 2026 (PDF)</button></div></div>';
     }).join('');
   }
   function ginfo(id){ var a=(id||'g:hcm:0').split(':'); var p=DATA[a[1]]; var r=(STREETS[a[1]]||[])[+a[2]]; return { pk:a[1], r:r, prov:p.name }; }
@@ -2925,6 +2971,11 @@ if (location.hash === '#ux') wxMode('ux');
     document.getElementById('kmGiaSub').textContent = g.r[1] + ' · ' + g.r[2] + ' · ' + g.prov;
     document.getElementById('kmGiaBody').innerHTML = GIA[g.r[4]].map(function(r){ return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td></tr>'; }).join('');
     open('kmGiaModal'); };
+  window.kmOpenGiaPhuongDl = function(id){ var g=ginfo(id); kmCur = g.pk + ':0';
+    document.getElementById('kmDlTitle').textContent = 'Tải Bảng giá đất 2026 của Phường (PDF/Excel · Miễn phí) · ' + g.r[2];
+    ['kmDl1','kmDl2','kmDl3'].forEach(function(s,i){ var e=document.getElementById(s); e.classList.remove('done'); e.classList.toggle('on', i===0); });
+    document.getElementById('kmDlOk').style.display='none';
+    open('kmDlModal'); };
   window.kmOpenGiaDl = function(id){ var g=ginfo(id); kmCur = g.pk + ':0';
     document.getElementById('kmDlTitle').textContent = 'Tải QĐ Bảng giá đất 2026 (PDF) · ' + g.prov;
     ['kmDl1','kmDl2','kmDl3'].forEach(function(s,i){ var e=document.getElementById(s); e.classList.remove('done'); e.classList.toggle('on', i===0); });
