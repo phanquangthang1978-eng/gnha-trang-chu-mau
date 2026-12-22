@@ -2134,6 +2134,105 @@ details.rt-note span{display:block;margin-top:2px}
  .sd5g,.dg2g{grid-template-columns:1fr}
 }
 </style>
+<style id="dgxdCss">
+.dgf{display:flex;align-items:stretch;gap:6px;margin-top:8px}
+.dgf .p{flex:1;background:rgba(255,255,255,.08);border-radius:8px;padding:6px 8px;text-align:center}
+.dgf .p small{display:block;font-size:11.5px;color:#D6D3D1}
+.dgf .p b{display:block;font-size:17px;color:#fff}
+.dgf .p.tot{background:#FD5D32}
+.dgf .op{align-self:center;font-size:20px;font-weight:900;color:#FFB59A}
+.dgxd .xdf{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.dgxd .xdf span{flex:1 1 90px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:5px 7px;font-size:12px;line-height:1.35;color:#334155;text-align:center}
+.dgxd .xdf span b{display:block;font-size:14px;color:#0F172A}
+.dgxd .xdf span.r{background:#FFF1EA;border-color:#FDBA9E}
+.dgxd .xdf span.r b{color:#C2410C}
+.dgxd .xdf i{font-style:normal;font-weight:900;color:#78716C}
+.dgtot{margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#241F1F;color:#fff;border-radius:12px;padding:9px 12px;font-size:13.5px;font-weight:700}
+.dgtot b{font-size:20px;color:#FFB59A;white-space:nowrap}
+@media (max-width:560px){.dgf{flex-wrap:wrap}.dgf .p{flex:1 1 40%}}
+</style>
+<style id="preSearchCss">
+.psw-wrap{display:flex;justify-content:flex-end;margin:0 0 10px}
+.psw-wrap.mappsw{margin:0 0 8px}
+.psw{display:inline-flex;background:#F5F5F4;border:1.5px solid #E7D9D2;border-radius:999px;padding:3px;gap:3px;max-width:100%}
+.psw-b{border:0;background:transparent;border-radius:999px;padding:7px 12px;font-weight:800;font-size:13.5px;color:#57534E;cursor:pointer;line-height:1.25}
+.psw-b.on{background:#FD5D32;color:#fff}
+.presearch{display:grid;gap:12px}
+.presearch[hidden]{display:none!important}
+.ps-box{background:#fff;border:2px solid #FD5D32;border-radius:18px;padding:16px;box-shadow:0 10px 28px rgba(253,93,50,.12)}
+.ps-h{font-size:19px;font-weight:900;color:#241F1F;margin-bottom:10px}
+.ps-modes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ps-m{border:1.5px solid #E7D9D2;background:#fff;border-radius:999px;padding:7px 12px;font-weight:800;font-size:14px;cursor:pointer;color:#241F1F}
+.ps-m.on{background:#241F1F;color:#fff;border-color:#241F1F}
+.ps-row{display:flex;gap:8px}
+.ps-in{flex:1;min-width:0;height:52px;border:1.5px solid #D6D3D1;border-radius:12px;padding:0 14px;font-size:16px}
+.ps-go{border:0;background:#FD5D32;color:#fff;border-radius:12px;padding:0 20px;font-weight:900;font-size:16px;cursor:pointer;white-space:nowrap}
+.ps-try{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:14px;font-weight:700;color:#57534E}
+.ps-chip{border:1.5px solid #FD5D32;background:#FFF1EA;color:#C2410C;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px;cursor:pointer}
+.ps-outh{font-weight:900;font-size:16px;color:#241F1F}
+.ps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ps-o{background:#fff;border:1.5px solid #E7D9D2;border-radius:12px;padding:9px 10px;display:flex;flex-direction:column;gap:3px}
+.ps-o b{font-size:14.5px;color:#241F1F;display:flex;align-items:center;gap:6px}
+.ps-o b i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#FD5D32;color:#fff;font-size:12px;flex:none}
+.ps-o span{font-size:13px;color:#44403C;line-height:1.4}
+.ps-price{font-size:13px;color:#57534E}
+.ps-recent{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-top:1px dashed #E7D9D2;padding-top:10px}
+.ps-rl{font-weight:800;font-size:14px}
+.ps-rc{border:1px solid #D6D3D1;background:#FAFAF9;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer}
+.ps-recent small{font-size:12px;color:#78716C;font-style:italic}
+#fmPanelBody .ps-grid{grid-template-columns:1fr 1fr}
+#fmPanelBody .ps-h{font-size:16px}
+#tang-1a.ps-pre .tierA-body > .hubmode, #tang-1a.ps-pre .tierA-head .t1search{display:none!important}
+#fmPanelBody.ps-pre > *:not(.psw-wrap):not(.presearch){display:none!important}
+@media (max-width:760px){.ps-grid,#fmPanelBody .ps-grid{grid-template-columns:1fr 1fr}.psw-wrap{justify-content:flex-start}.psw-b{font-size:12.5px;padding:6px 9px}}
+@media (max-width:420px){.ps-grid,#fmPanelBody .ps-grid{grid-template-columns:1fr}.ps-row{flex-direction:column}.ps-go{height:48px}}
+.psw-wrap.mappsw .psw{display:flex;width:100%;border-radius:12px}
+.psw-wrap.mappsw .psw-b{flex:1;font-size:12.5px;padding:6px 6px;border-radius:9px}
+#fmPanelBody .ps-row{flex-direction:column}
+#fmPanelBody .ps-go{height:46px}
+#fmPanelBody .ps-box{padding:12px}
+#fmPanelBody .ps-o{padding:7px 8px}
+#fmPanelBody .ps-o span{font-size:12.5px}
+</style>
+<style id="tinCss">
+.tin-filters{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.tf{border:1.5px solid #E7D9D2;background:#fff;border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px;cursor:pointer;color:#241F1F}
+.tf.on{background:#241F1F;color:#fff;border-color:#241F1F}
+.tin-hint{font-size:13px;color:#57534E;margin:0 0 8px}
+.lc-bc{border:1.5px solid #86EFAC;background:#F0FDF4;border-radius:12px;padding:8px}
+.lc-bcb{display:inline-block;background:#15803D;color:#fff;font-weight:800;font-size:12.5px;border-radius:999px;padding:3px 9px;margin-bottom:6px}
+.lc-k3{display:grid;gap:4px}
+.lc-k3 span{display:flex;justify-content:space-between;gap:6px;font-size:13px;line-height:1.35}
+.lc-k3 small{color:#57534E;font-size:12.5px}
+.lc-k3 b{color:#14532D;text-align:right}
+.listing.lc2[data-sale]{cursor:pointer}
+.tin-modal{position:fixed;inset:0;background:rgba(20,16,16,.55);z-index:9999;display:flex;justify-content:flex-end}
+.tin-modal[hidden]{display:none!important}
+.tin-drawer{width:min(560px,100%);height:100%;background:#fff;overflow:auto;box-shadow:-10px 0 30px rgba(0,0,0,.2);animation:tinIn .25s ease}
+@keyframes tinIn{from{transform:translateX(30px);opacity:.4}to{transform:none;opacity:1}}
+.tin-top{position:sticky;top:0;background:#241F1F;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;z-index:2}
+.tin-x{border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:8px;width:36px;height:36px;font-size:18px;cursor:pointer}
+.tin-body{padding:14px 16px 24px;display:grid;gap:12px}
+.tin-blk{border:1.5px solid #E7D9D2;border-radius:14px;padding:12px}
+.tin-blk h4{margin:0 0 8px;font-size:15px;color:#9A3412}
+.tin-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tin-badges span{background:#DCFCE7;color:#14532D;border-radius:999px;padding:3px 9px;font-size:12.5px;font-weight:800}
+.tin-cmp .row{display:grid;grid-template-columns:110px 1fr auto;gap:8px;align-items:center;font-size:13.5px;margin:5px 0}
+.tin-cmp .bar{height:14px;background:#F5F5F4;border-radius:999px;overflow:hidden}
+.tin-cmp .bar i{display:block;height:100%}
+.tin-6{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tin-6 div{background:#FFF8F5;border:1px solid #FFD0BC;border-radius:10px;padding:7px 8px;font-size:13px;line-height:1.35}
+.tin-6 b{display:block;color:#9A3412}
+.tin-sum{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:#57534E;margin-top:6px}.tin-sum .g{color:#14532D;font-weight:800}.tin-sum b{color:#241F1F}
+.tin-hem{margin-top:8px;font-size:13px;line-height:1.45;color:#3A3333}
+.tin-more{display:inline-block;margin-top:8px;font-weight:800;color:#C2410C;text-decoration:none;font-size:14px}
+.tin-acts{display:grid;gap:8px}
+.tin-acts a,.tin-acts button{min-height:48px;border-radius:12px;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;text-decoration:none;border:1.5px solid #FD5D32;cursor:pointer}
+.tin-acts .p{background:#FD5D32;color:#fff}
+.tin-acts .o{background:#fff;color:#C2410C}
+@media (max-width:640px){.tin-modal{align-items:flex-end}.tin-drawer{width:100%;height:92%;border-radius:18px 18px 0 0;animation:tinUp .25s ease}.tin-6{grid-template-columns:1fr}.tin-cmp .row{grid-template-columns:84px 1fr auto;font-size:12.5px}}
+@keyframes tinUp{from{transform:translateY(40px)}to{transform:none}}
+</style>
 </head>
 <body>
 <div id="webUiRoot">
@@ -2312,7 +2411,9 @@ details.rt-note span{display:block;margin-top:2px}
 <h3>Bộ Công cụ Tra cứu &amp; Xuất Báo cáo Chuyên sâu Gnhà</h3>
 <div class="t1search"><label><span class="mg">⌕</span><input aria-label="Số tờ, số thửa hoặc địa chỉ" placeholder="Nhập số tờ, số thửa hoặc địa chỉ thửa đất"/></label><button class="up" type="button">⬆ Tải ảnh sổ đỏ</button><button class="go" type="button">Tra cứu ngay</button></div>
 </div>
+<div class="psw-wrap"><div class="psw" role="group" aria-label="Trạng thái tra cứu" data-psw="home"><button type="button" class="psw-b" data-ps="pre" aria-pressed="false">Chưa tra cứu (Pre-search)</button><button type="button" class="psw-b on" data-ps="res" aria-pressed="true">Đã ra kết quả (1046/17 Trường Sa)</button></div></div>
 <div class="tierA-body">
+<div class="presearch" id="pre-home" hidden><div class="ps-box"><div class="ps-h">⌕ Tra cứu pháp lý &amp; giá trị thửa đất</div><div class="ps-modes" role="tablist" aria-label="Cách nhập"><button type="button" class="ps-m on" data-ph="VD: 1046/17 Trường Sa, Phường Nhiêu Lộc, TP.HCM">📍 Địa chỉ</button><button type="button" class="ps-m" data-ph="VD: Tờ 11, Thửa 69, Phường Nhiêu Lộc">🔢 Số tờ – Số thửa</button><button type="button" class="ps-m" data-ph="Chấm vào thửa đất trên bản đồ bên cạnh">🗺️ Chấm trên bản đồ</button></div><div class="ps-row"><input type="text" class="ps-in" aria-label="Ô tra cứu" placeholder="VD: 1046/17 Trường Sa, Phường Nhiêu Lộc, TP.HCM"><button type="button" class="ps-go" data-go-res="home">Tra cứu ngay</button></div><div class="ps-try"><span>Xem thử 1 chạm:</span><button type="button" class="ps-chip" data-go-res="home">▶ 1046/17 Trường Sa</button><button type="button" class="ps-chip" data-go-res="home">▶ 8 Nguyễn Thế Truyện — 4.583 m²</button></div></div><div class="ps-outh">1 lần tra — anh/chị nhận được 6 đầu ra:</div><div class="ps-grid"><div class="ps-o"><b><i>1</i> Quy hoạch</b><span>Bóc tách đất ở vs. dính QH + 7 chỉ số lộ giới/hẻm</span></div><div class="ps-o"><b><i>2</i> Định giá</b><span>Giá trị đất + Giá trị xây dựng &amp; hạn mức vay 70%</span></div><div class="ps-o"><b><i>3</i> Giá khai thuế</b><span>Tính sẵn 2% TNCN + 0,5% trước bạ, cảnh báo khai hai giá</span></div><div class="ps-o"><b><i>4</i> Giá Nhà nước</b><span>Bảng giá đất mới, tính nghĩa vụ chuyển mục đích/cấp sổ</span></div><div class="ps-o"><b><i>5</i> Xây dựng</b><span>Chỉ tiêu trên đất an toàn + đối chiếu GPXD nhà lân cận</span></div><div class="ps-o"><b><i>6</i> Ngăn chặn</b><span>Kiểm tra 3/3 chỉ tiêu sạch trước khi đặt cọc</span></div></div><div class="ps-price">Mỗi lần tra tính theo số lượt tra (gói lượt / gói tháng) · Môi giới dùng thường xuyên: <b>Gói Hội viên 1.990.000 đ/năm</b></div><div class="ps-recent"><span class="ps-rl">🕘 Thửa vừa tra gần đây:</span><button type="button" class="ps-rc" data-go-res="home">1046/17 Trường Sa · Thửa 69, Tờ 11</button><button type="button" class="ps-rc" data-go-res="home">8 Nguyễn Thế Truyện · 4.583 m²</button><small>Tự ẩn với khách mới chưa có lịch sử.</small></div></div>
 <div class="hubmode on" id="hub-tool">
 <div aria-label="Mục con Bộ công cụ" class="subtabs h6tabs" role="tablist">
 <span class="lbl">Chọn thông tin cần kiểm tra:</span>
@@ -2409,12 +2510,11 @@ details.rt-note span{display:block;margin-top:2px}
 <div class="row-cta"><a class="btn btn-primary" href="#">Mở công cụ Định giá →</a><a class="btn btn-outline" href="#">Xem báo cáo mẫu</a><a class="btn btn-call" href="tel:1900588857">✆ Gọi 1900 58 88 57 nhờ tra hộ</a></div>
 </div>
 <div class="card soft"><div class="report"><div class="rh"><span>Báo cáo định giá BĐS</span><span class="s note">Báo cáo mẫu của Gnhà</span></div><div class="rb"><div class="repmeta"><span><b>Thửa 69 · Tờ 11</b> · 1046/17 Trường Sa, Phường Nhiêu Lộc, TP. Hồ Chí Minh</span><span>Địa chỉ cũ: 453KA/42 Đ. Lê Văn Sỹ, P.12, Q.3 · 48,99 m²</span></div>
-<div class="h6kl "><span class="ic">💰</span><span><b>Định giá thị trường tham khảo ~8,17 tỷ đ</b> · hạn mức vay ngân hàng tối đa 80% ≈ <b>6,54 tỷ đ</b></span></div>
-<div class="valhero"><div class="t">ĐỊNH GIÁ THỊ TRƯỜNG · TỔNG GIÁ TRỊ ĐỊNH GIÁ</div><div class="v">≈ 8,17 tỷ đ <small>· 8.171.818.174 đ</small></div><span class="w">Bằng chữ: tám tỉ một trăm bảy mươi mốt triệu tám trăm mười tám nghìn một trăm bảy mươi tư đồng</span>
-<div class="g g3"><div><small>Giá trị đất</small><b>8.171.818.174 đ</b></div><div><small>Đơn giá bình quân / 48,99 m²</small><b>~166,8 triệu/m²</b></div><div><small>Đơn giá / 43,84 m² không quy hoạch</small><b>~186,4 triệu/m²</b></div></div></div></div>
-<div class="dg2"><div class="dg2h">📐 Tách giá trị theo quy hoạch số hóa <small>· tham khảo chuẩn Chứng thư thẩm định giá</small></div><div class="dg2g"><div class="ok"><small>Phần đất ở an toàn · 43,84 m²</small><b>100% đơn giá thị trường</b><span>≈ 7,61 tỷ đ</span><em>Được xây dựng &amp; thế chấp đủ giá trị</em></div><div class="bad"><small>Phần lộ giới hẻm 5 m · 5,14 m²</small><b>Chiết khấu 35–40%</b><span>≈ 0,56 tỷ đ</span><em>Không xây kiên cố · giá trị thấp hơn</em></div></div><div class="dg2n">Đơn giá thị trường tham khảo phần đất ở ≈ 173,7 triệu/m² · bình quân cả thửa ≈ 166,8 triệu/m² (đã gồm phần lộ giới chiết khấu).</div></div><div class="h6loan"><div class="t"><span>🏦 Hạn mức vay ngân hàng tối đa 80%</span><b>≈ 6,54 tỷ đ</b></div><div class="tr"><i style="width:80%"></i></div><a class="loan24" href="#tru-5">→ Vay vốn &amp; Ngân hàng 24 giờ: kiểm tra hạn mức vay</a></div>
+<div class="h6kl "><span class="ic">💰</span><span><b>Tổng định giá tài sản ≈ 8,85 tỷ đ</b> = Giá trị đất ≈ 8,17 tỷ + Giá trị xây dựng ≈ 0,68 tỷ · hạn mức vay ngân hàng 70% ≈ <b>6,19 tỷ đ</b></span></div>
+<div class="valhero"><div class="t">TỔNG ĐỊNH GIÁ TÀI SẢN = GIÁ TRỊ ĐẤT + GIÁ TRỊ XÂY DỰNG</div><div class="v">≈ 8,85 tỷ đ <small>· 8.847.818.174 đ</small></div><span class="w">Bằng chữ: tám tỉ tám trăm bốn mươi bảy triệu tám trăm mười tám nghìn một trăm bảy mươi tư đồng</span><div class="dgf" aria-label="Tổng định giá bằng giá trị đất cộng giá trị xây dựng"><div class="p"><small>1 · Giá trị đất</small><b>≈ 8,17 tỷ</b></div><span class="op">+</span><div class="p"><small>2 · Giá trị xây dựng</small><b>≈ 0,68 tỷ</b></div><span class="op">=</span><div class="p tot"><small>Tổng định giá</small><b>≈ 8,85 tỷ</b></div></div></div></div>
+<div class="dg2"><div class="dg2h">1 · Giá trị quyền sử dụng đất ≈ 8,17 tỷ đ <small>· 8.171.818.174 đ · tách theo quy hoạch số hóa, tham khảo chuẩn Chứng thư thẩm định giá</small></div><div class="dg2g"><div class="ok"><small>Phần đất ở an toàn · 43,84 m² (mảnh 2: 43,75 m²)</small><b>100% đơn giá thị trường</b><span>≈ 7,61 tỷ đ</span><em>Được xây dựng &amp; thế chấp đủ giá trị</em></div><div class="bad"><small>Phần dính lộ giới hẻm 5 m · 5,14 m² (mảnh 1 + 3: 5,15 m²)</small><b>Chiết khấu 35–40%</b><span>≈ 0,56 tỷ đ</span><em>Không xây kiên cố · giá trị thấp hơn</em></div></div><div class="dg2n">Đơn giá thị trường tham khảo phần đất ở ≈ 173,7 triệu/m² · bình quân cả thửa ≈ 166,8 triệu/m² (đã gồm phần lộ giới chiết khấu).</div></div><div class="dg2 dgxd"><div class="dg2h">2 · Giá trị công trình xây dựng trên đất ≈ 0,68 tỷ đ <small>· 676.000.000 đ</small></div><div class="xdf"><span>Diện tích sàn xây dựng<br><b>~130 m²</b></span><i>×</i><span>Đơn giá xây dựng mới<br><b>6.500.000 đ/m²</b></span><i>×</i><span>Chất lượng còn lại<br><b>80%</b></span><i>=</i><span class="r">Giá trị xây dựng<br><b>≈ 0,68 tỷ đ</b></span></div><div class="dg2n">Công thức tham chiếu chuẩn Chứng thư thẩm định giá. Minh họa căn nhà hiện hữu trên thửa 1046/17: nhà 1 trệt 2 lầu, diện tích sàn thực tế ~130 m². <b>Nếu đất trống chưa có công trình</b>, hệ thống tự ẩn dòng giá trị xây dựng 0 đ và Tổng định giá = Giá trị đất.</div></div><div class="dgtot"><span>Tổng định giá tài sản = Giá trị đất ≈ 8,17 tỷ + Giá trị xây dựng ≈ 0,68 tỷ</span><b>≈ 8,85 tỷ đ</b></div><div class="h6loan"><div class="t"><span>🏦 Hạn mức vay ngân hàng 70% × Tổng định giá (≈ 8,85 tỷ đ)</span><b>≈ 6,19 tỷ đ</b></div><div class="tr"><i style="width:70%"></i></div><a class="loan24" href="#tru-5">→ Vay vốn &amp; Ngân hàng 24 giờ: kiểm tra hạn mức vay</a></div>
 <div class="h6cc">📌 <b>Căn cứ tham khảo:</b> Tham khảo từ <b>Chứng thư thẩm định giá thực tế</b> kết hợp bộ thông số hẻm số hóa của Gnhà (hẻm hiện hữu 2,6 m, nhỏ nhất 1,69 m, cách đầu đường 36,98 m).</div>
-<div class="h6kn"><div class="kh">✅ Khuyến nghị hành động</div><ul><li><b>Đàm phán giá mua:</b> lấy ~8,17 tỷ làm khung giá, trừ phần lộ giới đã chiết khấu 35–40%.</li><li><b>Vay vốn:</b> kiểm tra hạn mức vay 24 giờ — tối đa 80% ≈ 6,54 tỷ đ, tính từ định giá &amp; quy hoạch số hóa.</li><li><b>Cần hồ sơ chính thức</b> nộp ngân hàng, góp vốn hoặc tòa án: nâng cấp lên Chứng thư thẩm định giá.</li></ul></div><div class="repfoot"><span class="a note">Dữ liệu thật Gnhà của thửa 1046/17 Trường Sa (cũ: 453KA/42 Lê Văn Sỹ) · minh họa</span><span class="b">Xuất PDF chuẩn Gnhà ↓</span></div></div></div></div>
+<div class="h6kn"><div class="kh">✅ Khuyến nghị hành động</div><ul><li><b>Đàm phán giá mua:</b> lấy Tổng định giá ≈ 8,85 tỷ (đất ≈ 8,17 tỷ + xây dựng ≈ 0,68 tỷ) làm khung giá; phần lộ giới đã chiết khấu 35–40%.</li><li><b>Vay vốn:</b> kiểm tra hạn mức vay 24 giờ — 70% × Tổng định giá ≈ 6,19 tỷ đ.</li><li><b>Cần hồ sơ chính thức</b> nộp ngân hàng, góp vốn hoặc tòa án: nâng cấp lên Chứng thư thẩm định giá.</li></ul></div><div class="repfoot"><span class="a note">Dữ liệu thật Gnhà của thửa 1046/17 Trường Sa (cũ: 453KA/42 Lê Văn Sỹ) · minh họa</span><span class="b">Xuất PDF chuẩn Gnhà ↓</span></div></div></div></div>
 </div></div>
 <!-- 3 Thuế mua bán -->
 <div class="sub" id="t1s4"><div class="tool">
@@ -2432,7 +2532,7 @@ details.rt-note span{display:block;margin-top:2px}
 <div class="card soft"><div class="report"><div class="rh"><span>Báo cáo giá khai thuế &amp; nghĩa vụ tài chính</span><span class="s note">Báo cáo mẫu của Gnhà</span></div><div class="rb"><div class="repmeta"><span><b>Thửa 69 · Tờ 11</b> · 1046/17 Trường Sa, Phường Nhiêu Lộc, TP. Hồ Chí Minh</span><span>Địa chỉ cũ: 453KA/42 Đ. Lê Văn Sỹ, P.12, Q.3 · 48,99 m²</span></div>
 <div class="h6kl "><span class="ic">🧾</span><span><b>Tổng giá trị tính thuế 5,5 tỷ</b> · thuế + lệ phí sang tên dự kiến 137,5 triệu đ</span></div>
 <div class="valhero"><div class="t">THUẾ MUA BÁN · TỔNG GIÁ TRỊ TÍNH THUẾ</div><div class="v">5,5 tỷ đ <small>· 5.500.000.000 đ</small></div><span class="w">Bằng chữ: năm tỉ năm trăm triệu đồng</span></div>
-<div class="h6cmp"><div class="tr"><i style="width:67.3%"></i></div><div class="lb"><span>Bằng 67,3% giá thị trường (8,17 tỷ)</span><span>Gấp 2,13 lần giá Nhà nước (2,58 tỷ)</span></div></div>
+<div class="h6cmp"><div class="tr"><i style="width:67.3%"></i></div><div class="lb"><span>Bằng 67,3% giá thị trường phần đất (8,17 tỷ)</span><span>Gấp 2,13 lần giá Nhà nước (2,58 tỷ)</span></div></div>
 <div class="rs">Tính tự động thuế, lệ phí khi mua bán</div>
 <div class="h6two h6three"><div class="x"><small>Thuế TNCN 2%</small><b>110.000.000 đ</b><em>2% × 5.500.000.000 đ</em></div><div class="x"><small>Lệ phí trước bạ 0,5%</small><b>27.500.000 đ</b><em>0,5% × 5.500.000.000 đ</em></div><div class="x hot"><small>Tổng thuế &amp; lệ phí dự kiến (2,5%)</small><b>137.500.000 đ</b><em>110.000.000 + 27.500.000 đ</em></div></div>
 <div class="h6warn"><b>⚠️ Cảnh báo chống khai hai giá — rủi ro truy thu thuế &amp; phạt chậm nộp khi sang tên:</b> Khai giá hợp đồng công chứng thấp hơn giá tham khảo (khai hai giá) dễ gặp 4 rủi ro: <b>Bị truy thu thuế</b> · <b>Hủy hợp đồng mua bán</b> · <b>Bị gán tội trốn thuế</b> · <b>Bị từ chối sang tên</b>.</div>
@@ -2453,10 +2553,10 @@ details.rt-note span{display:block;margin-top:2px}
 <div class="row-cta"><a class="btn btn-primary" href="#">Mở công cụ Giá Nhà nước →</a><a class="btn btn-outline" href="#">Xem báo cáo mẫu</a><a class="btn btn-call" href="tel:1900588857">✆ Gọi 1900 58 88 57 nhờ tra hộ</a></div>
 </div>
 <div class="card soft"><div class="report"><div class="rh"><span>Báo cáo giá BĐS theo Bảng giá Nhà nước</span><span class="s note">Báo cáo mẫu của Gnhà</span></div><div class="rb"><div class="repmeta"><span><b>Thửa 69 · Tờ 11</b> · 1046/17 Trường Sa, Phường Nhiêu Lộc, TP. Hồ Chí Minh</span><span>Địa chỉ cũ: 453KA/42 Đ. Lê Văn Sỹ, P.12, Q.3 · 48,99 m²</span></div>
-<div class="h6kl "><span class="ic">🏛️</span><span><b>Giá theo Bảng giá đất mới ~2,58 tỷ đ</b> · bằng 31,6% giá thị trường (8,17 tỷ đ)</span></div>
+<div class="h6kl "><span class="ic">🏛️</span><span><b>Giá theo Bảng giá đất mới ~2,58 tỷ đ</b> · bằng 31,6% giá thị trường phần đất (8,17 tỷ đ)</span></div>
 <div class="valhero"><div class="t">GIÁ BĐS THEO BẢNG GIÁ NHÀ NƯỚC</div><div class="v">≈ 2,58 tỷ đ <small>· 2.584.888.564 đ</small></div><span class="w">Bằng chữ: hai tỉ năm trăm tám mươi tư triệu tám trăm tám mươi tám nghìn năm trăm sáu mươi tư đồng</span></div>
 <div class="h6two"><div class="x"><small>Đơn giá đất ở theo Bảng giá đất mới · hẻm Trường Sa</small><b>~52,8 triệu/m²</b><em>2.584.888.564 đ ÷ 48,99 m²</em></div><div class="x"><small>So với giá thị trường</small><b>31,6%</b><em>Thấp hơn giá thị trường 3,16 lần</em></div></div>
-<div class="h6cmp"><div class="tr"><i style="width:31.6%"></i></div><div class="lb"><span>31,6% giá thị trường</span><span>Giá thị trường 8,17 tỷ đ</span></div></div>
+<div class="h6cmp"><div class="tr"><i style="width:31.6%"></i></div><div class="lb"><span>31,6% giá thị trường</span><span>Giá thị trường phần đất 8,17 tỷ đ</span></div></div>
 <div class="sd5box"><div class="sd5h">📌 Bảng giá đất mới dùng để làm gì?</div><div class="sd5t"><span>🔄 Tiền sử dụng đất khi chuyển mục đích</span><span>📜 Cấp sổ lần đầu</span><span>🧾 Lệ phí trước bạ</span></div></div><div class="h6cc">📌 <b>Căn cứ tham khảo:</b> Bảng giá đất mới của Nhà nước.</div>
 <div class="h6kn"><div class="kh">✅ Khuyến nghị hành động</div><ul><li><b>Chuyển mục đích:</b> dự trù tiền sử dụng đất theo Bảng giá đất mới trước khi nộp hồ sơ.</li><li><b>Cấp sổ lần đầu / trước bạ:</b> dùng ~2,58 tỷ làm căn cứ tính nghĩa vụ tài chính.</li><li><b>Mua bán:</b> không dùng giá Nhà nước làm giá thị trường — giá thị trường tham khảo cao hơn khoảng 3,16 lần.</li></ul></div><div class="repfoot"><span class="a note">Dữ liệu thật Gnhà của thửa 1046/17 Trường Sa (cũ: 453KA/42 Lê Văn Sỹ) · minh họa</span><span class="b">Xuất PDF chuẩn Gnhà ↓</span></div></div></div></div>
 </div></div>
@@ -2633,6 +2733,7 @@ details.rt-note span{display:block;margin-top:2px}
 </div>
 <div class="ls-sugs"><span>Gợi ý:</span><button data-lq="Nhà phố" type="button">Nhà phố</button><button data-lq="Đất nền" type="button">Đất nền</button><button data-lq="Mặt tiền" type="button">Mặt tiền</button><button data-lq="Hẻm xe hơi" type="button">Hẻm xe hơi</button></div>
 <div class="rentnote" hidden="" id="rentNote"><b>Thuê an toàn:</b> ghi rõ giá thuê/tháng, tiền cọc, hợp đồng chính chủ; pháp lý &amp; PCCC được kiểm tra trước.</div>
+<div class="tin-filters" id="tinFilters" role="group" aria-label="Bộ lọc nhanh tin mua bán"><button type="button" class="tf on" data-f="all">Tất cả</button><button type="button" class="tf" data-f="sach">Sạch QH 0%</button><button type="button" class="tf" data-f="tot">Giá tốt hơn định giá</button><button type="button" class="tf" data-f="cc">Chính chủ xác thực</button><button type="button" class="tf" data-f="vay">Hỗ trợ vay 24h</button></div><div class="tin-hint">👆 Bấm vào thẻ tin để xem mẫu trang chi tiết tin đăng có gắn 6 lớp pháp lý.</div>
 <div class="carousel" id="carousel"></div>
 <div class="vb-note note"><span class="sq"></span><span><b>Huy hiệu «✓✓✓ Kiểm chứng xác thực bởi Gnhà»</b> chỉ hiển thị khi API có trường xác thực thật (trạng thái + ngày kiểm chứng) và đã lọc sạch tin môi giới gắn nhãn chính chủ. Thẻ minh hoạ dưới đây chỉ để xem bố cục.</span></div>
 <div class="t2-actions">
@@ -2854,6 +2955,13 @@ details.rt-note span{display:block;margin-top:2px}
 </div>
 
 <!-- BCLM-238: Map Gnhà toàn màn hình liền mạch -->
+
+<div class="tin-modal" id="tinModal" hidden onclick="if(event.target===this)tinClose()">
+ <div class="tin-drawer" role="dialog" aria-modal="true" aria-labelledby="tinTitle">
+  <div class="tin-top"><b id="tinTitle">Chi tiết tin mua bán BĐS</b><button type="button" class="tin-x" onclick="tinClose()" aria-label="Đóng">✕</button></div>
+  <div class="tin-body" id="tinBody"></div>
+ </div>
+</div>
 <div class="km-modal km-full" id="kmMapModal" onclick="if(event.target===this)kmClose('kmMapModal')">
   <div class="km-mapwin fm rt" role="dialog" aria-modal="true" aria-label="Trang tra cứu thông tin quy hoạch Gnhà">
     <span id="kmMapTitle" hidden></span>
@@ -2876,6 +2984,8 @@ details.rt-note span{display:block;margin-top:2px}
       <div class="rt-pw">
       <aside class="fm-panel rt-panel" id="fmPanel" aria-label="Tra cứu thông tin quy hoạch">
         <div class="fm-pb" id="fmPanelBody">
+<div class="psw-wrap mappsw"><div class="psw" role="group" aria-label="Trạng thái tra cứu" data-psw="map"><button type="button" class="psw-b" data-ps="pre" aria-pressed="false">Chưa tra cứu (Pre-search)</button><button type="button" class="psw-b on" data-ps="res" aria-pressed="true">Đã ra kết quả (1046/17 Trường Sa)</button></div></div>
+<div class="presearch" id="pre-map" hidden><div class="ps-box"><div class="ps-h">⌕ Tra cứu pháp lý &amp; giá trị thửa đất</div><div class="ps-modes" role="tablist" aria-label="Cách nhập"><button type="button" class="ps-m on" data-ph="VD: 1046/17 Trường Sa, Phường Nhiêu Lộc, TP.HCM">📍 Địa chỉ</button><button type="button" class="ps-m" data-ph="VD: Tờ 11, Thửa 69, Phường Nhiêu Lộc">🔢 Số tờ – Số thửa</button><button type="button" class="ps-m" data-ph="Chấm vào thửa đất trên bản đồ bên cạnh">🗺️ Chấm trên bản đồ</button></div><div class="ps-row"><input type="text" class="ps-in" aria-label="Ô tra cứu" placeholder="VD: 1046/17 Trường Sa, Phường Nhiêu Lộc, TP.HCM"><button type="button" class="ps-go" data-go-res="map">Tra cứu ngay</button></div><div class="ps-try"><span>Xem thử 1 chạm:</span><button type="button" class="ps-chip" data-go-res="map">▶ 1046/17 Trường Sa</button><button type="button" class="ps-chip" data-go-res="map">▶ 8 Nguyễn Thế Truyện — 4.583 m²</button></div></div><div class="ps-outh">1 lần tra — anh/chị nhận được 6 đầu ra:</div><div class="ps-grid"><div class="ps-o"><b><i>1</i> Quy hoạch</b><span>Bóc tách đất ở vs. dính QH + 7 chỉ số lộ giới/hẻm</span></div><div class="ps-o"><b><i>2</i> Định giá</b><span>Giá trị đất + Giá trị xây dựng &amp; hạn mức vay 70%</span></div><div class="ps-o"><b><i>3</i> Giá khai thuế</b><span>Tính sẵn 2% TNCN + 0,5% trước bạ, cảnh báo khai hai giá</span></div><div class="ps-o"><b><i>4</i> Giá Nhà nước</b><span>Bảng giá đất mới, tính nghĩa vụ chuyển mục đích/cấp sổ</span></div><div class="ps-o"><b><i>5</i> Xây dựng</b><span>Chỉ tiêu trên đất an toàn + đối chiếu GPXD nhà lân cận</span></div><div class="ps-o"><b><i>6</i> Ngăn chặn</b><span>Kiểm tra 3/3 chỉ tiêu sạch trước khi đặt cọc</span></div></div><div class="ps-price">Mỗi lần tra tính theo số lượt tra (gói lượt / gói tháng) · Môi giới dùng thường xuyên: <b>Gói Hội viên 1.990.000 đ/năm</b></div><div class="ps-recent"><span class="ps-rl">🕘 Thửa vừa tra gần đây:</span><button type="button" class="ps-rc" data-go-res="map">1046/17 Trường Sa · Thửa 69, Tờ 11</button><button type="button" class="ps-rc" data-go-res="map">8 Nguyễn Thế Truyện · 4.583 m²</button><small>Tự ẩn với khách mới chưa có lịch sử.</small></div></div>
           <div>
             <h2 class="rt-h">Tra cứu thông tin quy hoạch</h2>
             <p class="rt-sub">Nhập thông tin bên dưới hoặc <b>chọn trực tiếp thửa trên bản đồ</b>. <a href="#tru-1" onclick="kmClose('kmMapModal')">Xem dịch vụ kiểm tra pháp lý nhà đất trọn gói.</a></p>
@@ -3415,10 +3525,10 @@ details.rt-note span{display:block;margin-top:2px}
   // Carousel tin (dữ liệu minh hoạ bố cục)
   var house = function(c1, c2){ return '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><rect width="320" height="150" fill="'+c1+'"/><circle cx="270" cy="32" r="18" fill="#fff" opacity=".55"/><rect x="60" y="55" width="120" height="80" fill="#fff" opacity=".9"/><polygon points="50,58 120,18 190,58" fill="'+c2+'"/><rect x="105" y="90" width="28" height="45" fill="'+c2+'" opacity=".8"/><rect x="72" y="72" width="24" height="22" fill="#BFDBFE"/><rect x="145" y="72" width="24" height="22" fill="#BFDBFE"/><rect x="200" y="80" width="70" height="55" fill="#fff" opacity=".75"/><polygon points="194,82 235,52 276,82" fill="'+c2+'" opacity=".85"/><rect x="0" y="134" width="320" height="16" fill="#D6D3D1"/></svg>'; };
   var sale = [
-    { t:'Nhà phố chính chủ, hẻm xe hơi', kv:'Khu vực mẫu A · TP.HCM', gia:'Giá mẫu: 6,x tỷ', dt:'m² mẫu', mt:'Hẻm xe hơi', kw:'nhà phố hẻm xe hơi', c:['#FFE4D5','#FD6D41'] },
-    { t:'Đất nền chính chủ, gần mặt tiền đường lớn', kv:'Khu vực mẫu B · TP.HCM', gia:'Giá mẫu: 3,x tỷ', dt:'m² mẫu', mt:'Mặt tiền', kw:'đất nền mặt tiền', c:['#E0F2FE','#1E3A8A'] },
-    { t:'Nhà cấp 4 chính chủ, khu dân cư hiện hữu', kv:'Khu vực mẫu C · Long An', gia:'Giá mẫu: 2,x tỷ', dt:'m² mẫu', mt:'Hẻm ba gác', kw:'nhà cấp 4', c:['#DCFCE7','#15803D'] },
-    { t:'Nhà 2 tầng chính chủ, mặt tiền kinh doanh', kv:'Khu vực mẫu D · Bình Dương', gia:'Giá mẫu: 8,x tỷ', dt:'m² mẫu', mt:'Mặt tiền', kw:'nhà 2 tầng mặt tiền', c:['#FEF3C7','#B7791F'] }
+    { id:0, t:'Nhà 1 trệt 2 lầu chính chủ · 1046/17 Trường Sa', kv:'P. Nhiêu Lộc · TP.HCM (cũ: P.12, Q.3)', gia:'Giá rao: 8,50 tỷ', dt:'48,99 m²', mt:'Hẻm 2,6 m', kw:'nhà phố trường sa nhiêu lộc', c:['#FFE4D5','#FD6D41'], ma:'GN-1046-17', thua:'Thửa 69 · Tờ 11', pct:'89,5% đất ở · 5,15 m² lộ giới', pctn:89.5, cmp:'Thấp hơn định giá 4%', tot:'≈ 8,85 tỷ', rao:'8,50 tỷ', vay:'Vay 70% ≈ 6,19 tỷ', f:['tot','cc','vay'], dat:'≈ 8,17 tỷ', xd:'≈ 0,68 tỷ', hem:true },
+    { id:1, t:'Đất nền chính chủ, gần mặt tiền đường lớn', kv:'Khu vực mẫu B · TP.HCM', gia:'Giá mẫu: 3,4 tỷ', dt:'m² mẫu', mt:'Mặt tiền', kw:'đất nền mặt tiền', c:['#E0F2FE','#1E3A8A'], ma:'GN-MAU-B', thua:'Thửa mẫu · Tờ mẫu', pct:'100% đất ở · Sạch QH 0%', pctn:100, cmp:'Sát giá thị trường', tot:'≈ 3,40 tỷ', rao:'3,4 tỷ', vay:'Vay 70% ≈ 2,38 tỷ', f:['sach','cc','vay'], dat:'≈ 3,40 tỷ', xd:'Đất trống · không có công trình', hem:false },
+    { id:2, t:'Nhà cấp 4 chính chủ, khu dân cư hiện hữu', kv:'Khu vực mẫu C · Long An', gia:'Giá mẫu: 2,3 tỷ', dt:'m² mẫu', mt:'Hẻm ba gác', kw:'nhà cấp 4', c:['#DCFCE7','#15803D'], ma:'GN-MAU-C', thua:'Thửa mẫu · Tờ mẫu', pct:'94% đất ở · phần còn lại lộ giới', pctn:94, cmp:'Thấp hơn định giá 6%', tot:'≈ 2,45 tỷ', rao:'2,3 tỷ', vay:'Vay 70% ≈ 1,72 tỷ', f:['tot','cc','vay'], dat:'≈ 2,20 tỷ', xd:'≈ 0,25 tỷ', hem:false },
+    { id:3, t:'Nhà 2 tầng chính chủ, mặt tiền kinh doanh', kv:'Khu vực mẫu D · Bình Dương', gia:'Giá mẫu: 8,6 tỷ', dt:'m² mẫu', mt:'Mặt tiền', kw:'nhà 2 tầng mặt tiền', c:['#FEF3C7','#B7791F'], ma:'GN-MAU-D', thua:'Thửa mẫu · Tờ mẫu', pct:'100% đất ở · Sạch QH 0%', pctn:100, cmp:'Sát giá thị trường', tot:'≈ 8,55 tỷ', rao:'8,6 tỷ', vay:'Vay 70% ≈ 5,99 tỷ', f:['sach','cc','vay'], dat:'≈ 7,60 tỷ', xd:'≈ 0,95 tỷ', hem:false }
   ];
   var rent = [
     { t:'Nhà nguyên căn cho thuê chính chủ', kv:'Khu vực mẫu A · TP.HCM', gia:'Giá thuê mẫu: xx triệu/tháng', coc:'Cọc: x tháng', dt:'m² mẫu', mt:'Hẻm xe hơi', kw:'nhà nguyên căn', c:['#E0F2FE','#1E3A8A'] },
@@ -3428,6 +3538,8 @@ details.rt-note span{display:block;margin-top:2px}
   ];
   var car = document.getElementById('carousel');
   var curTrade = 'sale';
+  var tinFilter = 'all';
+  window.__saleList = sale;
   var L5 = ['1. Sổ đỏ chính chủ','2. Quy hoạch từng m² &amp; xây dựng','3. Không ngăn chặn / tranh chấp','4. Định giá &amp; Bảng giá đất 2026','5. Giá giao dịch tham chiếu'];
   var R5 = ['1. Chủ nhà chính chủ cho thuê','2. Xây dựng &amp; PCCC minh bạch','3. Không ngăn chặn / tranh chấp','4. Giá thuê &amp; tiền cọc rõ ràng','5. Hợp đồng thuê chính chủ an toàn'];
   function norm(x){ return (x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'); }
@@ -3435,6 +3547,10 @@ details.rt-note span{display:block;margin-top:2px}
     curTrade = trade;
     var q = norm((document.getElementById('lsQ') || {}).value || '');
     var shown = list.filter(function(x){ return !q || norm(x.t + ' ' + x.kv + ' ' + x.mt + ' ' + x.kw + ' ' + x.gia).indexOf(q) >= 0; });
+    if (window.__tinFilter) tinFilter = window.__tinFilter;
+    if (trade === 'sale' && tinFilter !== 'all') shown = shown.filter(function(x){ return (x.f || []).indexOf(tinFilter) >= 0; });
+    var tfb = document.getElementById('tinFilters'); if (tfb) tfb.parentNode && (tfb.style.display = trade === 'sale' ? '' : 'none');
+    var th = document.querySelector('.tin-hint'); if (th) th.style.display = trade === 'sale' ? '' : 'none';
     var rent_ = trade === 'rent';
     car.innerHTML = shown.length ? shown.map(function(x){
       return '<article class="listing lc2">' +
@@ -3448,7 +3564,8 @@ details.rt-note span{display:block;margin-top:2px}
           '<div class="loc">⌖ ' + x.kv + '</div>' +
           '<div class="lc-specs"><span>Diện tích: <b>' + x.dt + '</b></span><span>' + x.mt + '</span>' + (rent_ ? '<span>' + x.coc + '</span>' : '') + '</div>' +
           '<div class="lc-l5"><div class="lc-l5t">5 lớp thông tin thật' + (rent_ ? ' · thông tin thuê' : '') + '</div>' + (rent_ ? R5 : L5).map(function(l){ return '<span title="' + l + '">✓ ' + l.replace(/^\d+\.\s*/, '') + '</span>'; }).join('') + '</div>' +
-          '<div class="lc-cta"><a class="btn btn-primary" href="#">Xem hồ sơ 5 lớp →</a><a class="btn btn-outline" href="#">Liên hệ / Đặt lịch xem</a></div>' +
+          (rent_ ? '' : '<div class="lc-bc"><span class="lc-bcb">✓ Bảo chứng pháp lý tự động</span><div class="lc-k3"><span><small>% đất ở an toàn</small><b>' + x.pct + '</b></span><span><small>So với định giá Gnhà</small><b>' + x.cmp + '</b></span><span><small>Hạn mức vay 70%</small><b>' + x.vay + '</b></span></div></div>') +
+          '<div class="lc-cta">' + (rent_ ? '<a class="btn btn-primary" href="#">Xem hồ sơ 5 lớp →</a><a class="btn btn-outline" href="#">Liên hệ / Đặt lịch xem</a>' : '<button type="button" class="btn btn-primary" data-tin="' + x.id + '">Xem chi tiết tin &amp; 6 lớp pháp lý →</button><a class="btn btn-outline" href="#">Liên hệ / Đặt lịch xem</a>') + '</div>' +
         '</div></article>';
     }).join('') : '<div class="lc-empty">Chưa có tin mẫu khớp từ khoá này. Gọi <b>1900 58 88 57</b> để Gnhà tìm giúp anh/chị.</div>';
     document.getElementById('carTitle').textContent = rent_ ? 'Tin đăng Cho thuê chính chủ' : 'Tin đăng Mua bán chính chủ';
@@ -3940,13 +4057,13 @@ details.rt-note span{display:block;margin-top:2px}
   <div class="wx-card" id="wx-hub6">
     <h2>9. Trang chủ · Khối «Bộ Công cụ Tra cứu &amp; Xuất Báo cáo Chuyên sâu Gnhà» — 6 công cụ báo cáo mẫu (anh Thắng chốt 22/12 20:34–20:38)</h2>
     <p>Khối «Bộ Công cụ Tra cứu &amp; Xuất Báo cáo Chuyên sâu Gnhà» trên Trang chủ (Trụ 1) đã ghép đủ <b>6 công cụ thật</b>; thẻ «Báo cáo mẫu của Gnhà» bên phải dùng dữ liệu thật thửa <b>1046/17 Trường Sa (địa chỉ cũ: 453KA/42 Đ. Lê Văn Sỹ, P.12, Q.3), Phường Nhiêu Lộc, TP. Hồ Chí Minh · Thửa 69, Tờ 11 · 48,99 m²</b>, giữ nền báo cáo cũ và thêm một ít cải tiến trực quan + căn cứ tham khảo 2026. Khối minh họa riêng trước đây đã gộp vào khối này (không vẽ khối thứ hai). Giữ nguyên cột trái: mô tả + 3 mức gói (Tự tra từ 99.000đ · Chuyên gia 1-1 1.000.000đ, riêng Ngăn chặn 1.500.000đ · Trọn gói 3.000.000đ -60% dùng cả 7 dịch vụ) + nút «Mở công cụ tra cứu», «Xem báo cáo mẫu», «Gọi 1900 58 88 57 nhờ tra hộ». Vẽ đúng theo bản mẫu live: 6 tab nằm 1 hàng trên máy tính, 2 cột × 3 hàng trên điện thoại.</p>
-    <ol class="h6list" style="margin:8px 0 8px 20px;padding:0;font-size:15px;line-height:1.5"><li style="margin:4px 0"><b>Quy hoạch từng m²:</b> Thửa 69, Tờ 11 · 48,99 m² · kết luận đầu thẻ <b>«Thửa 1046/17 là đất ở không bị quy hoạch — tách rõ 2 phần: 43,84 m² (89,5%) Không quy hoạch: đất ở được xây 100%, định giá đủ · 5,14 m² (10,5%) thuộc phạm vi lộ giới hẻm 5 m»</b> + thanh %. Chức năng loại đất: Đất ở 43,75 m² · Đất giao thông 5,15 m² (0,69 + 4,46 m²). <b>Bắt buộc hiện đủ 2 bảng «Số hóa BĐS / Định danh BĐS»</b>: (1) «Thông tin diện tích quy hoạch» — Không quy hoạch 3,53 m × 12,41 m = 43,84 m² · Bị quy hoạch 3,53 m × 1,46 m = <b>5,14 m²</b> (tô cam/đỏ); ẩn 2 dòng 0 m² Đất nông nghiệp, Đất trồng cây; (2) «Thông tin lộ giới và vị trí» — Vị trí Hẻm · Hướng Tây Bắc · Lộ giới đường (5 m) · Hẻm hiện hữu 2,6 m · Hẻm nhỏ nhất 1,69 m · Hẻm lớn nhất 4,05 m · Khoảng cách ra đầu đường 36,98 m. Kèm hộp «🏆 Số hóa BĐS / Định danh BĐS — Bộ dữ liệu số hóa chuẩn quy hoạch cho từng thửa đất».</li><li style="margin:4px 0"><b>Định giá BĐS (thị trường):</b> <b>8.171.818.174 đ</b> (≈ 8,17 tỷ đ, có dòng bằng chữ) · đơn giá ~166,8 triệu/m² trên 48,99 m² · ~186,4 triệu/m² trên 43,84 m² không quy hoạch · hạn mức vay ngân hàng tham khảo 70%–80% ~5,72 – 6,54 tỷ đ · ẩn các dòng 0 đ (xây dựng, đất nông nghiệp, đất trồng cây). Căn cứ: <b>Chứng thư thẩm định giá thực tế</b> kết hợp bộ thông số hẻm số hóa của Gnhà (hẻm 2,6 m, nhỏ nhất 1,69 m, cách đầu đường 36,98 m).</li><li style="margin:4px 0"><b>Thuế mua bán:</b> ô ra giá chính «Tổng giá trị tính thuế» = <b>5.500.000.000 đ</b> (năm tỉ năm trăm triệu đồng) · Thuế TNCN 2% = 110.000.000 đ · Lệ phí trước bạ 0,5% = 27.500.000 đ · Tổng thuế &amp; lệ phí dự kiến (2,5%) = 137.500.000 đ · bằng 67,3% giá thị trường (8,17 tỷ) · gấp 2,13 lần giá Nhà nước (2,58 tỷ). Giữ cảnh báo <b>chống khai hai giá</b>.</li><li style="margin:4px 0"><b>Giá BĐS theo Bảng giá Nhà nước:</b> <b>2.584.888.564 đ</b> (≈ 2,58 tỷ đ) · ~52,8 triệu/m² theo Bảng giá đất mới · bằng 31,6% giá thị trường (thấp hơn 3,16 lần) · ẩn các dòng 0 đ. Dùng dự trù bồi thường tham khảo cho phần 5,14 m² thuộc phạm vi lộ giới khi mở rộng hẻm theo lộ giới 5 m.</li><li style="margin:4px 0"><b>Thông tin xây dựng:</b> kết luận «Được xây 100% trên 43,84 m² không quy hoạch · Quy mô Trệt, 2 lầu, sân thượng (~153 – 175 m² sàn)» · Mật độ 100% · Chỉ tiêu Trệt, 2 lầu, sân thượng · Không có lùi · Không có ban công + hình mặt cắt SVG Trệt + Lầu 1 + Lầu 2 + Sân thượng. Căn cứ: <b>Giấy phép xây dựng thực tế lân cận</b> tuyến hẻm 1046 Trường Sa / 453 Lê Văn Sỹ.</li><li style="margin:4px 0"><b>Ngăn chặn:</b> thanh <b>3/3 tiêu chí sạch</b> — Không ngăn chặn giao dịch · Không kê biên thi hành án · Chưa ghi nhận tranh chấp công chứng tại thời điểm tra cứu, cho Thửa 69, Tờ 11 · 1046/17 Trường Sa (453KA/42 Lê Văn Sỹ), P. Nhiêu Lộc, TP.HCM.</li></ol>
-    <div class="wx-note"><b>Kỹ thuật:</b> giữ component báo cáo mẫu hiện có của từng công cụ, chỉ thay dữ liệu mẫu bằng thửa 1046/17 Trường Sa (cũ: 453KA/42 Lê Văn Sỹ) và thêm các dòng cải tiến (thanh %, đơn giá/m², hạn mức vay 80%, 2 ô thuế, tổng sàn, thanh 3/3 sạch, dòng căn cứ tham khảo). Thêm tab «Giá Nhà nước» thành tab thứ 4; thứ tự mới 1 Quy hoạch · 2 Định giá · 3 Thuế mua bán · 4 Giá Nhà nước · 5 Xây dựng · 6 Ngăn chặn.</div>
+    <ol class="h6list" style="margin:8px 0 8px 20px;padding:0;font-size:15px;line-height:1.5"><li style="margin:4px 0"><b>Quy hoạch từng m²:</b> Thửa 69, Tờ 11 · 48,99 m² · kết luận đầu thẻ <b>«Thửa 1046/17 là đất ở không bị quy hoạch — tách rõ 2 phần: 43,84 m² (89,5%) Không quy hoạch: đất ở được xây 100%, định giá đủ · 5,14 m² (10,5%) thuộc phạm vi lộ giới hẻm 5 m»</b> + thanh %. Chức năng loại đất: Đất ở 43,75 m² · Đất giao thông 5,15 m² (0,69 + 4,46 m²). <b>Bắt buộc hiện đủ 2 bảng «Số hóa BĐS / Định danh BĐS»</b>: (1) «Thông tin diện tích quy hoạch» — Không quy hoạch 3,53 m × 12,41 m = 43,84 m² · Bị quy hoạch 3,53 m × 1,46 m = <b>5,14 m²</b> (tô cam/đỏ); ẩn 2 dòng 0 m² Đất nông nghiệp, Đất trồng cây; (2) «Thông tin lộ giới và vị trí» — Vị trí Hẻm · Hướng Tây Bắc · Lộ giới đường (5 m) · Hẻm hiện hữu 2,6 m · Hẻm nhỏ nhất 1,69 m · Hẻm lớn nhất 4,05 m · Khoảng cách ra đầu đường 36,98 m. Kèm hộp «🏆 Số hóa BĐS / Định danh BĐS — Bộ dữ liệu số hóa chuẩn quy hoạch cho từng thửa đất».</li><li style="margin:4px 0"><b>Định giá BĐS (thị trường):</b> <b>8.171.818.174 đ</b> (≈ 8,17 tỷ đ, có dòng bằng chữ) · đơn giá ~166,8 triệu/m² trên 48,99 m² · ~186,4 triệu/m² trên 43,84 m² không quy hoạch · hạn mức vay ngân hàng 70% Tổng định giá · ẩn các dòng 0 đ (xây dựng, đất nông nghiệp, đất trồng cây). Căn cứ: <b>Chứng thư thẩm định giá thực tế</b> kết hợp bộ thông số hẻm số hóa của Gnhà (hẻm 2,6 m, nhỏ nhất 1,69 m, cách đầu đường 36,98 m).</li><li style="margin:4px 0"><b>Thuế mua bán:</b> ô ra giá chính «Tổng giá trị tính thuế» = <b>5.500.000.000 đ</b> (năm tỉ năm trăm triệu đồng) · Thuế TNCN 2% = 110.000.000 đ · Lệ phí trước bạ 0,5% = 27.500.000 đ · Tổng thuế &amp; lệ phí dự kiến (2,5%) = 137.500.000 đ · bằng 67,3% giá thị trường (8,17 tỷ) · gấp 2,13 lần giá Nhà nước (2,58 tỷ). Giữ cảnh báo <b>chống khai hai giá</b>.</li><li style="margin:4px 0"><b>Giá BĐS theo Bảng giá Nhà nước:</b> <b>2.584.888.564 đ</b> (≈ 2,58 tỷ đ) · ~52,8 triệu/m² theo Bảng giá đất mới · bằng 31,6% giá thị trường (thấp hơn 3,16 lần) · ẩn các dòng 0 đ. Dùng dự trù bồi thường tham khảo cho phần 5,14 m² thuộc phạm vi lộ giới khi mở rộng hẻm theo lộ giới 5 m.</li><li style="margin:4px 0"><b>Thông tin xây dựng:</b> kết luận «Được xây 100% trên 43,84 m² không quy hoạch · Quy mô Trệt, 2 lầu, sân thượng (~153 – 175 m² sàn)» · Mật độ 100% · Chỉ tiêu Trệt, 2 lầu, sân thượng · Không có lùi · Không có ban công + hình mặt cắt SVG Trệt + Lầu 1 + Lầu 2 + Sân thượng. Căn cứ: <b>Giấy phép xây dựng thực tế lân cận</b> tuyến hẻm 1046 Trường Sa / 453 Lê Văn Sỹ.</li><li style="margin:4px 0"><b>Ngăn chặn:</b> thanh <b>3/3 tiêu chí sạch</b> — Không ngăn chặn giao dịch · Không kê biên thi hành án · Chưa ghi nhận tranh chấp công chứng tại thời điểm tra cứu, cho Thửa 69, Tờ 11 · 1046/17 Trường Sa (453KA/42 Lê Văn Sỹ), P. Nhiêu Lộc, TP.HCM.</li></ol>
+    <div class="wx-note"><b>Kỹ thuật:</b> giữ component báo cáo mẫu hiện có của từng công cụ, chỉ thay dữ liệu mẫu bằng thửa 1046/17 Trường Sa (cũ: 453KA/42 Lê Văn Sỹ) và thêm các dòng cải tiến (thanh %, đơn giá/m², hạn mức vay 70%, 2 ô thuế, tổng sàn, thanh 3/3 sạch, dòng căn cứ tham khảo). Thêm tab «Giá Nhà nước» thành tab thứ 4; thứ tự mới 1 Quy hoạch · 2 Định giá · 3 Thuế mua bán · 4 Giá Nhà nước · 5 Xây dựng · 6 Ngăn chặn.</div>
     <div class="h6rules" style="margin-top:12px;background:#FFF8F5;border:1.5px solid #FFD0BC;border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.5">
       <b>🧩 1 mẫu thẻ dùng chung 2 nơi:</b> Thẻ «Báo cáo mẫu của Gnhà» 6 tab trên Trang chủ <b>chính là layout chuẩn của Bảng kết quả tự động</b> trả về khi khách tra cứu thật trong <code>gnha.vn/tra-cuu/...</code>. Chị Ngân chỉ cần vẽ <b>1 bộ component 6 tab</b> dùng lại cho cả Trang chủ và trang kết quả tra cứu.
       <div style="margin-top:6px"><b>3 quy tắc chỉnh nhẹ hiển thị kết quả:</b></div>
       <ol style="margin:4px 0 4px 20px;padding:0">
-        <li><b>Đẩy kết luận 1 dòng lên đầu thẻ</b> + thanh %: «Thửa 1046/17 là đất ở không bị quy hoạch — 43,84 m² (89,5%) Không quy hoạch · 5,14 m² (10,5%) thuộc phạm vi lộ giới hẻm 5 m», «Định giá thị trường tham khảo ~8,17 tỷ · hạn mức vay 70–80% ~5,72 – 6,54 tỷ», «3/3 tiêu chí sạch».</li>
+        <li><b>Đẩy kết luận 1 dòng lên đầu thẻ</b> + thanh %: «Thửa 1046/17 là đất ở không bị quy hoạch — 43,84 m² (89,5%) Không quy hoạch · 5,14 m² (10,5%) thuộc phạm vi lộ giới hẻm 5 m», «Tổng định giá tài sản ≈ 8,85 tỷ = Giá trị đất ≈ 8,17 tỷ + Giá trị xây dựng ≈ 0,68 tỷ · hạn mức vay 70% ≈ 6,19 tỷ», «3/3 tiêu chí sạch».</li>
         <li><b>Ẩn các dòng giá trị 0</b> (Đất nông nghiệp 0 m², Giá trị xây dựng 0 đ…) và <b>làm tròn gọn số tiền</b>, bỏ lỗi «,9» (ví dụ giá thuế 2.843.377.420,4 → làm tròn gọn; minh họa mới dùng 5.500.000.000 đ), giữ dòng đọc bằng chữ.</li>
         <li><b>Đổi khối Khuyến nghị</b> từ văn định nghĩa dài sang 2–3 gạch «Khuyến nghị hành động» ngắn, đúng nhu cầu 2026.</li>
       </ol>
@@ -3954,7 +4071,7 @@ details.rt-note span{display:block;margin-top:2px}
       <div style="margin-top:6px"><b>👨‍💻 Quy ước code cực nhẹ cho anh Nam (không sửa Backend, không đổi cấu trúc API):</b></div>
       <ol style="margin:4px 0 0 20px;padding:0">
         <li>Dùng nguyên JSON API cũ của 6 công cụ đang chạy.</li>
-        <li>Chỉ xử lý ở tầng hiển thị Frontend: ẩn dòng giá trị <code>= 0</code>; làm tròn số tiền bằng <code>Math.round</code> (bỏ lỗi «,9»); tính tại chỗ các chỉ số phụ (% tỷ lệ đất, đơn giá /m², hạn mức vay 80%, thuế TNCN 2% + lệ phí trước bạ 0,5%, % so với giá thị trường, tổng diện tích sàn ước tính); đổi khối text tĩnh «Khuyến nghị» sang 2–3 gạch hành động mới.</li>
+        <li>Chỉ xử lý ở tầng hiển thị Frontend: ẩn dòng giá trị <code>= 0</code>; làm tròn số tiền bằng <code>Math.round</code> (bỏ lỗi «,9»); tính tại chỗ các chỉ số phụ (% tỷ lệ đất, đơn giá /m², hạn mức vay 70%, thuế TNCN 2% + lệ phí trước bạ 0,5%, % so với giá thị trường, tổng diện tích sàn ước tính); đổi khối text tĩnh «Khuyến nghị» sang 2–3 gạch hành động mới.</li>
       </ol>
     </div>
 <div class="lvsmust" style="margin-top:10px;background:#F5F8FF;border:2px solid #1D4ED8;border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.5">
@@ -4197,12 +4314,12 @@ if (location.hash === '#ux') wxMode('ux');
   <div class="ng-check" id="ng-minhhoa" style="margin-top:22px">
     <h2>🧰 Khối «Bộ Công cụ Tra cứu &amp; Xuất Báo cáo Chuyên sâu Gnhà» trên Trang chủ — 6 công cụ báo cáo mẫu</h2>
     <p class="ng-txt">Khối «Bộ Công cụ Tra cứu &amp; Xuất Báo cáo Chuyên sâu Gnhà» trên Trang chủ (Trụ 1) đã ghép đủ <b>6 công cụ thật</b>; thẻ «Báo cáo mẫu của Gnhà» bên phải dùng dữ liệu thật thửa <b>1046/17 Trường Sa (địa chỉ cũ: 453KA/42 Đ. Lê Văn Sỹ, P.12, Q.3), Phường Nhiêu Lộc, TP. Hồ Chí Minh · Thửa 69, Tờ 11 · 48,99 m²</b>, giữ nền báo cáo cũ và thêm một ít cải tiến trực quan + căn cứ tham khảo 2026. Khối minh họa riêng trước đây đã gộp vào khối này (không vẽ khối thứ hai). Giữ nguyên cột trái: mô tả + 3 mức gói (Tự tra từ 99.000đ · Chuyên gia 1-1 1.000.000đ, riêng Ngăn chặn 1.500.000đ · Trọn gói 3.000.000đ -60% dùng cả 7 dịch vụ) + nút «Mở công cụ tra cứu», «Xem báo cáo mẫu», «Gọi 1900 58 88 57 nhờ tra hộ». Vẽ đúng theo bản mẫu live: 6 tab nằm 1 hàng trên máy tính, 2 cột × 3 hàng trên điện thoại.</p>
-    <ol class="h6list" style="margin:8px 0 8px 20px;padding:0;font-size:15px;line-height:1.5"><li style="margin:4px 0"><b>Quy hoạch từng m²:</b> Thửa 69, Tờ 11 · 48,99 m² · kết luận đầu thẻ <b>«Thửa 1046/17 là đất ở không bị quy hoạch — tách rõ 2 phần: 43,84 m² (89,5%) Không quy hoạch: đất ở được xây 100%, định giá đủ · 5,14 m² (10,5%) thuộc phạm vi lộ giới hẻm 5 m»</b> + thanh %. Chức năng loại đất: Đất ở 43,75 m² · Đất giao thông 5,15 m² (0,69 + 4,46 m²). <b>Bắt buộc hiện đủ 2 bảng «Số hóa BĐS / Định danh BĐS»</b>: (1) «Thông tin diện tích quy hoạch» — Không quy hoạch 3,53 m × 12,41 m = 43,84 m² · Bị quy hoạch 3,53 m × 1,46 m = <b>5,14 m²</b> (tô cam/đỏ); ẩn 2 dòng 0 m² Đất nông nghiệp, Đất trồng cây; (2) «Thông tin lộ giới và vị trí» — Vị trí Hẻm · Hướng Tây Bắc · Lộ giới đường (5 m) · Hẻm hiện hữu 2,6 m · Hẻm nhỏ nhất 1,69 m · Hẻm lớn nhất 4,05 m · Khoảng cách ra đầu đường 36,98 m. Kèm hộp «🏆 Số hóa BĐS / Định danh BĐS — Bộ dữ liệu số hóa chuẩn quy hoạch cho từng thửa đất».</li><li style="margin:4px 0"><b>Định giá BĐS (thị trường):</b> <b>8.171.818.174 đ</b> (≈ 8,17 tỷ đ, có dòng bằng chữ) · đơn giá ~166,8 triệu/m² trên 48,99 m² · ~186,4 triệu/m² trên 43,84 m² không quy hoạch · hạn mức vay ngân hàng tham khảo 70%–80% ~5,72 – 6,54 tỷ đ · ẩn các dòng 0 đ (xây dựng, đất nông nghiệp, đất trồng cây). Căn cứ: <b>Chứng thư thẩm định giá thực tế</b> kết hợp bộ thông số hẻm số hóa của Gnhà (hẻm 2,6 m, nhỏ nhất 1,69 m, cách đầu đường 36,98 m).</li><li style="margin:4px 0"><b>Thuế mua bán:</b> ô ra giá chính «Tổng giá trị tính thuế» = <b>5.500.000.000 đ</b> (năm tỉ năm trăm triệu đồng) · Thuế TNCN 2% = 110.000.000 đ · Lệ phí trước bạ 0,5% = 27.500.000 đ · Tổng thuế &amp; lệ phí dự kiến (2,5%) = 137.500.000 đ · bằng 67,3% giá thị trường (8,17 tỷ) · gấp 2,13 lần giá Nhà nước (2,58 tỷ). Giữ cảnh báo <b>chống khai hai giá</b>.</li><li style="margin:4px 0"><b>Giá BĐS theo Bảng giá Nhà nước:</b> <b>2.584.888.564 đ</b> (≈ 2,58 tỷ đ) · ~52,8 triệu/m² theo Bảng giá đất mới · bằng 31,6% giá thị trường (thấp hơn 3,16 lần) · ẩn các dòng 0 đ. Dùng dự trù bồi thường tham khảo cho phần 5,14 m² thuộc phạm vi lộ giới khi mở rộng hẻm theo lộ giới 5 m.</li><li style="margin:4px 0"><b>Thông tin xây dựng:</b> kết luận «Được xây 100% trên 43,84 m² không quy hoạch · Quy mô Trệt, 2 lầu, sân thượng (~153 – 175 m² sàn)» · Mật độ 100% · Chỉ tiêu Trệt, 2 lầu, sân thượng · Không có lùi · Không có ban công + hình mặt cắt SVG Trệt + Lầu 1 + Lầu 2 + Sân thượng. Căn cứ: <b>Giấy phép xây dựng thực tế lân cận</b> tuyến hẻm 1046 Trường Sa / 453 Lê Văn Sỹ.</li><li style="margin:4px 0"><b>Ngăn chặn:</b> thanh <b>3/3 tiêu chí sạch</b> — Không ngăn chặn giao dịch · Không kê biên thi hành án · Chưa ghi nhận tranh chấp công chứng tại thời điểm tra cứu, cho Thửa 69, Tờ 11 · 1046/17 Trường Sa (453KA/42 Lê Văn Sỹ), P. Nhiêu Lộc, TP.HCM.</li></ol>
+    <ol class="h6list" style="margin:8px 0 8px 20px;padding:0;font-size:15px;line-height:1.5"><li style="margin:4px 0"><b>Quy hoạch từng m²:</b> Thửa 69, Tờ 11 · 48,99 m² · kết luận đầu thẻ <b>«Thửa 1046/17 là đất ở không bị quy hoạch — tách rõ 2 phần: 43,84 m² (89,5%) Không quy hoạch: đất ở được xây 100%, định giá đủ · 5,14 m² (10,5%) thuộc phạm vi lộ giới hẻm 5 m»</b> + thanh %. Chức năng loại đất: Đất ở 43,75 m² · Đất giao thông 5,15 m² (0,69 + 4,46 m²). <b>Bắt buộc hiện đủ 2 bảng «Số hóa BĐS / Định danh BĐS»</b>: (1) «Thông tin diện tích quy hoạch» — Không quy hoạch 3,53 m × 12,41 m = 43,84 m² · Bị quy hoạch 3,53 m × 1,46 m = <b>5,14 m²</b> (tô cam/đỏ); ẩn 2 dòng 0 m² Đất nông nghiệp, Đất trồng cây; (2) «Thông tin lộ giới và vị trí» — Vị trí Hẻm · Hướng Tây Bắc · Lộ giới đường (5 m) · Hẻm hiện hữu 2,6 m · Hẻm nhỏ nhất 1,69 m · Hẻm lớn nhất 4,05 m · Khoảng cách ra đầu đường 36,98 m. Kèm hộp «🏆 Số hóa BĐS / Định danh BĐS — Bộ dữ liệu số hóa chuẩn quy hoạch cho từng thửa đất».</li><li style="margin:4px 0"><b>Định giá BĐS (thị trường):</b> <b>8.171.818.174 đ</b> (≈ 8,17 tỷ đ, có dòng bằng chữ) · đơn giá ~166,8 triệu/m² trên 48,99 m² · ~186,4 triệu/m² trên 43,84 m² không quy hoạch · hạn mức vay ngân hàng 70% Tổng định giá · ẩn các dòng 0 đ (xây dựng, đất nông nghiệp, đất trồng cây). Căn cứ: <b>Chứng thư thẩm định giá thực tế</b> kết hợp bộ thông số hẻm số hóa của Gnhà (hẻm 2,6 m, nhỏ nhất 1,69 m, cách đầu đường 36,98 m).</li><li style="margin:4px 0"><b>Thuế mua bán:</b> ô ra giá chính «Tổng giá trị tính thuế» = <b>5.500.000.000 đ</b> (năm tỉ năm trăm triệu đồng) · Thuế TNCN 2% = 110.000.000 đ · Lệ phí trước bạ 0,5% = 27.500.000 đ · Tổng thuế &amp; lệ phí dự kiến (2,5%) = 137.500.000 đ · bằng 67,3% giá thị trường (8,17 tỷ) · gấp 2,13 lần giá Nhà nước (2,58 tỷ). Giữ cảnh báo <b>chống khai hai giá</b>.</li><li style="margin:4px 0"><b>Giá BĐS theo Bảng giá Nhà nước:</b> <b>2.584.888.564 đ</b> (≈ 2,58 tỷ đ) · ~52,8 triệu/m² theo Bảng giá đất mới · bằng 31,6% giá thị trường (thấp hơn 3,16 lần) · ẩn các dòng 0 đ. Dùng dự trù bồi thường tham khảo cho phần 5,14 m² thuộc phạm vi lộ giới khi mở rộng hẻm theo lộ giới 5 m.</li><li style="margin:4px 0"><b>Thông tin xây dựng:</b> kết luận «Được xây 100% trên 43,84 m² không quy hoạch · Quy mô Trệt, 2 lầu, sân thượng (~153 – 175 m² sàn)» · Mật độ 100% · Chỉ tiêu Trệt, 2 lầu, sân thượng · Không có lùi · Không có ban công + hình mặt cắt SVG Trệt + Lầu 1 + Lầu 2 + Sân thượng. Căn cứ: <b>Giấy phép xây dựng thực tế lân cận</b> tuyến hẻm 1046 Trường Sa / 453 Lê Văn Sỹ.</li><li style="margin:4px 0"><b>Ngăn chặn:</b> thanh <b>3/3 tiêu chí sạch</b> — Không ngăn chặn giao dịch · Không kê biên thi hành án · Chưa ghi nhận tranh chấp công chứng tại thời điểm tra cứu, cho Thửa 69, Tờ 11 · 1046/17 Trường Sa (453KA/42 Lê Văn Sỹ), P. Nhiêu Lộc, TP.HCM.</li></ol>
     <div class="h6rules" style="margin-top:12px;background:#FFF8F5;border:1.5px solid #FFD0BC;border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.5">
       <b>🧩 1 mẫu thẻ dùng chung 2 nơi:</b> Thẻ «Báo cáo mẫu của Gnhà» 6 tab trên Trang chủ <b>chính là layout chuẩn của Bảng kết quả tự động</b> trả về khi khách tra cứu thật trong <code>gnha.vn/tra-cuu/...</code>. Chị Ngân chỉ cần vẽ <b>1 bộ component 6 tab</b> dùng lại cho cả Trang chủ và trang kết quả tra cứu.
       <div style="margin-top:6px"><b>3 quy tắc chỉnh nhẹ hiển thị kết quả:</b></div>
       <ol style="margin:4px 0 4px 20px;padding:0">
-        <li><b>Đẩy kết luận 1 dòng lên đầu thẻ</b> + thanh %: «Thửa 1046/17 là đất ở không bị quy hoạch — 43,84 m² (89,5%) Không quy hoạch · 5,14 m² (10,5%) thuộc phạm vi lộ giới hẻm 5 m», «Định giá thị trường tham khảo ~8,17 tỷ · hạn mức vay 70–80% ~5,72 – 6,54 tỷ», «3/3 tiêu chí sạch».</li>
+        <li><b>Đẩy kết luận 1 dòng lên đầu thẻ</b> + thanh %: «Thửa 1046/17 là đất ở không bị quy hoạch — 43,84 m² (89,5%) Không quy hoạch · 5,14 m² (10,5%) thuộc phạm vi lộ giới hẻm 5 m», «Tổng định giá tài sản ≈ 8,85 tỷ = Giá trị đất ≈ 8,17 tỷ + Giá trị xây dựng ≈ 0,68 tỷ · hạn mức vay 70% ≈ 6,19 tỷ», «3/3 tiêu chí sạch».</li>
         <li><b>Ẩn các dòng giá trị 0</b> (Đất nông nghiệp 0 m², Giá trị xây dựng 0 đ…) và <b>làm tròn gọn số tiền</b>, bỏ lỗi «,9» (ví dụ giá thuế 2.843.377.420,4 → làm tròn gọn; minh họa mới dùng 5.500.000.000 đ), giữ dòng đọc bằng chữ.</li>
         <li><b>Đổi khối Khuyến nghị</b> từ văn định nghĩa dài sang 2–3 gạch «Khuyến nghị hành động» ngắn, đúng nhu cầu 2026.</li>
       </ol>
@@ -4210,7 +4327,7 @@ if (location.hash === '#ux') wxMode('ux');
       <div style="margin-top:6px"><b>👨‍💻 Quy ước code cực nhẹ cho anh Nam (không sửa Backend, không đổi cấu trúc API):</b></div>
       <ol style="margin:4px 0 0 20px;padding:0">
         <li>Dùng nguyên JSON API cũ của 6 công cụ đang chạy.</li>
-        <li>Chỉ xử lý ở tầng hiển thị Frontend: ẩn dòng giá trị <code>= 0</code>; làm tròn số tiền bằng <code>Math.round</code> (bỏ lỗi «,9»); tính tại chỗ các chỉ số phụ (% tỷ lệ đất, đơn giá /m², hạn mức vay 80%, thuế TNCN 2% + lệ phí trước bạ 0,5%, % so với giá thị trường, tổng diện tích sàn ước tính); đổi khối text tĩnh «Khuyến nghị» sang 2–3 gạch hành động mới.</li>
+        <li>Chỉ xử lý ở tầng hiển thị Frontend: ẩn dòng giá trị <code>= 0</code>; làm tròn số tiền bằng <code>Math.round</code> (bỏ lỗi «,9»); tính tại chỗ các chỉ số phụ (% tỷ lệ đất, đơn giá /m², hạn mức vay 70%, thuế TNCN 2% + lệ phí trước bạ 0,5%, % so với giá thị trường, tổng diện tích sàn ước tính); đổi khối text tĩnh «Khuyến nghị» sang 2–3 gạch hành động mới.</li>
       </ol>
     </div>
 <div class="lvsmust" style="margin-top:10px;background:#F5F8FF;border:2px solid #1D4ED8;border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.5">
@@ -4240,7 +4357,7 @@ if (location.hash === '#ux') wxMode('ux');
   <!-- TỰ KIỂM -->
   <div class="ng-check" id="ng-bclm241" style="margin-top:22px;border-color:#FDBA9E">
     <h2>🧭 Cập nhật 22/12 tối — Mặt tiền Trang chủ &amp; đầu ra giá trị 6 công cụ</h2>
-    <p><b>Nguyên tắc bắt buộc:</b> chỉ chỉnh <b>tầng hiển thị Frontend</b>, giữ nguyên 100% <b>API/Backend của anh Nam</b>. Các chỉ số phụ (tỷ lệ %, tách giá trị theo quy hoạch, hạn mức vay 80%, thuế TNCN 2% + lệ phí trước bạ 0,5%, tổng sàn) tính tại chỗ từ dữ liệu API cũ trả về.</p>
+    <p><b>Nguyên tắc bắt buộc:</b> chỉ chỉnh <b>tầng hiển thị Frontend</b>, giữ nguyên 100% <b>API/Backend của anh Nam</b>. Các chỉ số phụ (tỷ lệ %, tách giá trị theo quy hoạch, hạn mức vay 70%, thuế TNCN 2% + lệ phí trước bạ 0,5%, tổng sàn) tính tại chỗ từ dữ liệu API cũ trả về.</p>
     <h3>1 · Mặt tiền Trang chủ</h3>
     <ul>
       <li><b>Hero ghi rõ mũi nhọn khác biệt:</b> «<b>Số hóa BĐS &amp; Định danh thửa đất — 1 gốc quy hoạch, tự động trả lời 6 lớp pháp lý &amp; giá trị</b>». Dòng phụ: bóc tách từng mảnh đất ở và phần dính quy hoạch / lộ giới, đo tự động 7 chỉ số lộ giới &amp; hẻm.</li>
@@ -4259,12 +4376,32 @@ if (location.hash === '#ux') wxMode('ux');
     <h3>3 · Đặc tả từng tab (thửa mẫu 1046/17 Trường Sa · Thửa 69, Tờ 11 · 48,99 m²)</h3>
     <ol>
       <li><b>Tab 1 · Quy hoạch:</b> giữ nguyên 100% cấu trúc 3 phần đã chốt: (1) danh sách mảnh đánh số trùng ghim bản đồ — 1 Đất giao thông 0,69 m² · 2 Đất ở 43,75 m² · 3 Đất giao thông 4,46 m², bấm ⌄ mở chi tiết; (2) bảng «Thông tin diện tích quy hoạch» đủ 4 cột Loại | Chiều rộng | Chiều dài | Diện tích, tô Xanh–Đỏ, kẻ khung, thanh tỷ lệ 2 màu, kết luận 3 mốc 0% / 1–20% / &gt;20%; (3) bảng «Thông tin lộ giới và vị trí» đủ 7 chỉ số. <b>Mới:</b> hình minh họa thửa đất đã nới rộng khung thửa để chữ bên trong không bị viền cắt (desktop &amp; điện thoại); thêm khối «Từ 1 gốc quy hoạch số hóa — liên kết 5 trụ cột pháp lý»: phần đất ở an toàn (mảnh 2: 43,75 m²) đủ điều kiện cấp phép xây dựng / định giá 100% / thế chấp; phần lộ giới (mảnh 1 + 3: 5,15 m²) không cấp phép xây kiên cố và chiết khấu 35–40% khi định giá. Khuyến nghị 3 gạch: trước khi đặt cọc · đàm phán giá · xây dựng.</li>
-      <li><b>Tab 2 · Định giá thị trường:</b> kết luận «Định giá thị trường tham khảo ~8,17 tỷ đ · hạn mức vay tối đa 80% ≈ 6,54 tỷ đ». Khối tách giá trị theo chuẩn Chứng thư thẩm định giá: phần đất ở an toàn 43,84 m² = 100% đơn giá thị trường ≈ 7,61 tỷ đ; phần lộ giới 5,14 m² chiết khấu 35–40% ≈ 0,56 tỷ đ. Có liên kết «Vay vốn &amp; Ngân hàng 24 giờ». Khuyến nghị: đàm phán giá mua · kiểm tra hạn mức vay 24 giờ · nâng cấp Chứng thư khi cần hồ sơ chính thức.</li>
+      <li><b>Tab 2 · Định giá thị trường:</b> công thức bắt buộc: <b>Tổng định giá = Giá trị đất (đất ở an toàn 100% + đất dính QH/lộ giới chiết khấu 35–40%) + Giá trị xây dựng (diện tích sàn × đơn giá xây dựng mới × chất lượng còn lại; tự ẩn nếu đất trống 0 đ)</b>. Kết luận đầu thẻ: «Tổng định giá tài sản ≈ 8,85 tỷ đ = Giá trị đất ≈ 8,17 tỷ + Giá trị xây dựng ≈ 0,68 tỷ · hạn mức vay 70% ≈ 6,19 tỷ đ», kèm thanh công thức Đất + Xây dựng = Tổng. Khối 1 · Giá trị quyền sử dụng đất ≈ 8,17 tỷ đ: phần đất ở an toàn 43,84 m² (mảnh 2: 43,75 m²) = 100% đơn giá thị trường ≈ 7,61 tỷ đ; phần dính lộ giới 5,14 m² (mảnh 1 + 3: 5,15 m²) chiết khấu 35–40% ≈ 0,56 tỷ đ. Khối 2 · Giá trị công trình xây dựng ≈ 0,68 tỷ đ: ~130 m² sàn thực tế × 6.500.000 đ/m² × chất lượng còn lại 80% (số minh họa). Dòng tổng: 8,17 + 0,68 = 8,85 tỷ. <b>Hạn mức vay ngân hàng = 70% × Tổng định giá tài sản</b> ≈ 6,19 tỷ đ (anh Thắng chốt 22/12 23:33). Có liên kết «Vay vốn &amp; Ngân hàng 24 giờ». Khuyến nghị: đàm phán giá mua · kiểm tra hạn mức vay 24 giờ · nâng cấp Chứng thư khi cần hồ sơ chính thức. Các chỗ so sánh với 8,17 tỷ ở Tab 3 và Tab 4 ghi rõ «giá thị trường phần đất» để không mâu thuẫn với Tổng định giá.</li>
       <li><b>Tab 3 · Giá khai thuế:</b> tính sẵn Thuế TNCN 2% (110 triệu đ) + Lệ phí trước bạ 0,5% (27,5 triệu đ) = tổng nghĩa vụ ~137,5 triệu đ trên giá khai 5,5 tỷ đ. Khối cảnh báo đỏ chống khai hai giá / rủi ro truy thu thuế &amp; phạt chậm nộp khi sang tên. Khuyến nghị riêng cho bên mua, bên bán và cả hai bên.</li>
       <li><b>Tab 4 · Giá Nhà nước:</b> theo Bảng giá đất mới — đơn giá đất ở theo tuyến đường / vị trí hẻm (~52,8 triệu/m²), tổng ≈ 2,58 tỷ đ, bằng 31,6% giá thị trường. Khối «Bảng giá đất mới dùng để làm gì?»: tiền sử dụng đất khi chuyển mục đích · cấp sổ lần đầu · lệ phí trước bạ. Khuyến nghị 3 gạch tương ứng.</li>
       <li><b>Tab 5 · Thông tin xây dựng:</b> chỉ tiêu tính trên phần đất ở không dính quy hoạch (43,75 m²): mật độ 100%, Trệt, 2 lầu, sân thượng, không khoảng lùi, không ban công, tổng sàn ước tính ~153–175 m². Thêm khối «Đối chiếu GPXD thực tế nhà lân cận» cùng hẻm / tuyến Trường Sa. Khuyến nghị: xin GPXD · kiểm tra hoàn công · dự toán chi phí xây.</li>
       <li><b>Tab 6 · Ngăn chặn &amp; Pháp lý:</b> nổi bật «3/3 chỉ tiêu sạch»: Không tranh chấp/khiếu kiện · Không kê biên/ngăn chặn giao dịch · Không phong tỏa/hạn chế chuyển nhượng. Khuyến nghị an toàn trước khi đặt cọc: đối chiếu sổ gốc · kiểm tra lại tại thời điểm công chứng · ghi rõ điều kiện hoàn cọc.</li>
     </ol>
+  </div>
+
+  <div class="ng-check" id="ng-bclm241b" style="margin-top:22px;border-color:#FDBA9E">
+    <h2>🆕 Bổ sung 22/12 khuya — Trạng thái chưa tra cứu &amp; Tin mua bán BĐS</h2>
+    <p><b>Nguyên tắc:</b> chỉ chỉnh tầng hiển thị Frontend, giữ nguyên API/Backend của anh Nam. <b>Hạn mức vay ngân hàng = 70% × Tổng định giá</b> (anh Thắng chốt 22/12 23:33), không ghi 80%.</p>
+    <h3>A · Trạng thái chưa tra cứu (Pre-search)</h3>
+    <ul>
+      <li>Góc trên khung Bộ công cụ (Trang chủ) và panel bản đồ tra cứu có <b>nút gạt 2 trạng thái</b>: «Chưa tra cứu (Pre-search)» ↔ «Đã ra kết quả (1046/17 Trường Sa)».</li>
+      <li><b>Ô tìm kiếm tâm điểm</b> với 3 cách nhập: «Địa chỉ» · «Số tờ – Số thửa» · «Chấm trên bản đồ». Kèm 2 nút <b>«Xem thử 1 chạm»</b>: «1046/17 Trường Sa» và «8 Nguyễn Thế Truyện — 4.583 m²»; bấm vào chuyển thẳng sang trạng thái Đã ra kết quả.</li>
+      <li><b>Lưới xem trước 6 đầu ra:</b> 1 Quy hoạch — bóc tách đất ở vs. dính QH + 7 chỉ số lộ giới/hẻm · 2 Định giá — Giá trị đất + Giá trị xây dựng &amp; hạn mức vay 70% · 3 Giá khai thuế — tính sẵn 2% TNCN + 0,5% trước bạ, cảnh báo khai hai giá · 4 Giá Nhà nước — Bảng giá đất mới, tính nghĩa vụ chuyển mục đích/cấp sổ · 5 Xây dựng — chỉ tiêu trên đất an toàn + đối chiếu GPXD nhà lân cận · 6 Ngăn chặn — kiểm tra 3/3 chỉ tiêu sạch trước khi đặt cọc.</li>
+      <li>Dòng nhẹ bên dưới: mỗi lần tra tính theo số lượt tra (gói lượt / gói tháng) · Gói Hội viên <b>1.990.000 đ/năm</b>.</li>
+      <li>Hàng <b>«Thửa vừa tra gần đây»</b>: 2 chip lịch sử mẫu gọn 1 dòng; tự ẩn với khách mới chưa có lịch sử.</li>
+    </ul>
+    <h3>B · Tin mua bán BĐS — Thẻ tin + Trang chi tiết tin gắn 6 lớp số hóa</h3>
+    <ul>
+      <li><b>Lớp 1 · Thẻ tin (Trụ 4):</b> ngay trên dải tin có bộ lọc nhanh dạng chip bấm được: «Tất cả» · «Sạch QH 0%» · «Giá tốt hơn định giá» · «Chính chủ xác thực» · «Hỗ trợ vay 24h».</li>
+      <li>Mỗi thẻ tin mua bán có huy hiệu xanh <b>«✓ Bảo chứng pháp lý tự động»</b> và 3 chỉ số: <b>% đất ở an toàn</b> (VD: 89,5% đất ở · 5,15 m² lộ giới) · <b>So với định giá Gnhà</b> (VD: Thấp hơn định giá 4% / Sát giá thị trường) · <b>Hạn mức vay 70%</b> (VD: Vay 70% ≈ 6,19 tỷ). Ghi chú nhỏ: bấm vào thẻ để xem mẫu trang chi tiết tin có gắn 6 lớp pháp lý.</li>
+      <li><b>Lớp 2 · Chi tiết tin:</b> bấm thẻ tin mở ngăn chi tiết (trượt từ phải trên máy tính, trượt từ dưới trên điện thoại), gồm 4 khối: (1) Định danh &amp; bảo chứng — mã tin + số tờ/số thửa đã đối chiếu sổ đỏ tự động + huy hiệu «3/3 chỉ tiêu ngăn chặn sạch»; (2) Thanh so sánh Giá rao vs. Định giá Gnhà (Đất + Xây dựng); (3) Tóm tắt 6 lớp số hóa + 7 chỉ số hẻm/lộ giới, có nút «Mở bản đầy đủ 6 công cụ — 1 lượt hoặc Hội viên 1.990.000 đ/năm»; (4) 3 nút ra tiền: «Gọi / Nhắn chính chủ» · «Kiểm tra pháp lý trước khi cọc» · «Kiểm tra hạn mức vay 24h».</li>
+      <li>Tin mẫu trên Trang chủ là dữ liệu minh họa bố cục; khi triển khai lấy từ API tin đăng, các chỉ số số hóa lấy từ kết quả 6 công cụ theo thửa.</li>
+    </ul>
   </div>
 
   <div class="ng-check" id="ng-check">
@@ -4790,6 +4927,101 @@ function nganOpen(s){
 </script>
 <script>
 function fqToggle(b){var it=b.parentElement;var o=it.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');}
+</script>
+<script id="preSearchJs">
+(function(){
+  function setHome(mode){
+    var t=document.getElementById('tang-1a'); if(!t) return;
+    t.classList.toggle('ps-pre', mode==='pre');
+    var p=document.getElementById('pre-home'); if(p) p.hidden = mode!=='pre';
+    sync('home', mode);
+  }
+  function setMap(mode){
+    var b=document.getElementById('fmPanelBody'); if(!b) return;
+    if(mode==='res'){
+      if (typeof window.fmBackSearch==='function' && b.classList.contains('ps-pre')) {
+        b.classList.remove('ps-pre');
+      }
+      b.classList.remove('ps-pre');
+      var rv=document.getElementById('fmResView');
+      // show result view
+      Array.prototype.forEach.call(b.children, function(ch){ if (ch.id !== 'fmResView' && !ch.classList.contains('rt-docs') && !ch.classList.contains('psw-wrap')) { if (ch.dataset.lvsDisp === undefined) ch.dataset.lvsDisp = ch.style.display || ''; ch.style.display = 'none'; } });
+      if(rv) rv.style.display='';
+    } else {
+      if (typeof window.fmBackSearch==='function') window.fmBackSearch();
+      b.classList.add('ps-pre');
+    }
+    var p=document.getElementById('pre-map'); if(p) p.hidden = mode!=='pre';
+    sync('map', mode);
+  }
+  function sync(scope, mode){
+    document.querySelectorAll('.psw[data-psw="'+scope+'"] .psw-b').forEach(function(x){ var on=x.dataset.ps===mode; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on?'true':'false'); });
+  }
+  document.addEventListener('click', function(e){
+    var b=e.target.closest('.psw-b');
+    if(b){ var sc=b.parentNode.dataset.psw; (sc==='map'?setMap:setHome)(b.dataset.ps); return; }
+    var g=e.target.closest('[data-go-res]');
+    if(g){ (g.dataset.goRes==='map'?setMap:setHome)('res'); return; }
+    var m=e.target.closest('.ps-m');
+    if(m){ var box=m.closest('.ps-box'); box.querySelectorAll('.ps-m').forEach(function(x){x.classList.toggle('on', x===m);}); box.querySelector('.ps-in').placeholder=m.dataset.ph; }
+  }, true);
+  // khi bấm quay lại tra cứu trong panel bản đồ thì giữ nút gạt đúng trạng thái
+  document.addEventListener('click', function(e){
+    if(e.target.closest('.lvsres-back')) setTimeout(function(){ setMap('pre'); }, 0);
+  }, true);
+  window.psSetHome=setHome; window.psSetMap=setMap;
+})();
+</script>
+<script id="tinJs">
+(function(){
+  function data(){ return window.__saleList || []; }
+  window.tinClose=function(){ var m=document.getElementById('tinModal'); if(m){ m.hidden=true; document.body.style.overflow=''; } };
+  function openTin(id){
+    var x=data()[+id]; if(!x) return;
+    var hem = x.hem ? 'Vị trí Hẻm · Hướng Tây Bắc · Lộ giới 5 m · Hẻm hiện hữu 2,6 m · Hẻm nhỏ nhất 1,69 m · Hẻm lớn nhất 4,05 m · Cách đầu đường 36,98 m' : 'Bộ 7 chỉ số lộ giới/hẻm của thửa được gắn tự động từ dữ liệu số hóa (minh họa).';
+    var pctRao = 100;
+    document.getElementById('tinBody').innerHTML =
+      '<div class="tin-blk"><h4>Định danh &amp; bảo chứng</h4><div style="font-size:18px;font-weight:900">' + x.t + '</div><div style="color:#57534E;font-size:14px">' + x.kv + ' · ' + x.dt + '</div>' +
+      '<div class="tin-badges"><span>Mã tin ' + x.ma + '</span><span>' + x.thua + ' · đã đối chiếu sổ đỏ tự động</span><span>✓ 3/3 chỉ tiêu ngăn chặn sạch</span><span>✓ Bảo chứng pháp lý tự động</span></div></div>' +
+      '<div class="tin-blk tin-cmp"><h4>Giá rao vs. Định giá Gnhà (Đất + Xây dựng)</h4>' +
+      '<div class="row"><span>Giá rao</span><div class="bar"><i style="width:' + (x.cmp.indexOf('Thấp')>=0 ? '96%' : '100%') + ';background:#FD5D32"></i></div><b>' + x.rao + '</b></div>' +
+      '<div class="row"><span>Định giá Gnhà</span><div class="bar"><i style="width:100%;background:#15803D"></i></div><b>' + x.tot + '</b></div>' +
+      '<div class="tin-sum"><span>Đất <b>' + x.dat + '</b></span><span>Xây dựng <b>' + x.xd + '</b></span><span class="g">' + x.cmp + '</span><span>Hạn mức vay 70% <b>' + x.vay.replace('Vay 70% ','') + '</b></span></div></div>' +
+      '<div class="tin-blk"><h4>Tóm tắt 6 lớp số hóa</h4><div class="tin-6">' +
+      '<div><b>1 · Quy hoạch</b>' + x.pct + '</div>' +
+      '<div><b>2 · Định giá</b>Tổng ' + x.tot + ' (Đất + Xây dựng)</div>' +
+      '<div><b>3 · Giá khai thuế</b>Tính sẵn 2% TNCN + 0,5% trước bạ</div>' +
+      '<div><b>4 · Giá Nhà nước</b>Theo Bảng giá đất mới</div>' +
+      '<div><b>5 · Xây dựng</b>Chỉ tiêu trên phần đất ở an toàn</div>' +
+      '<div><b>6 · Ngăn chặn</b>3/3 chỉ tiêu sạch</div></div>' +
+      '<div class="tin-hem"><b>7 chỉ số lộ giới/hẻm:</b> ' + hem + '</div>' +
+      '<a class="tin-more" href="#tang-1a" onclick="tinClose()">Mở bản đầy đủ 6 công cụ — 1 lượt hoặc Hội viên 1.990.000 đ/năm →</a></div>' +
+      '<div class="tin-acts"><a class="p" href="tel:1900588857">📞 Gọi / Nhắn chính chủ</a><a class="o" href="#tru-3">⚖️ Kiểm tra pháp lý trước khi cọc</a><a class="o" href="#tru-5" onclick="tinClose()">🏦 Kiểm tra hạn mức vay 24h</a></div>' +
+      '<div style="font-size:12px;color:#78716C">Tin minh họa bố cục · số liệu mẫu.</div>';
+    document.getElementById('tinTitle').textContent = 'Chi tiết tin mua bán · ' + x.ma;
+    document.getElementById('tinModal').hidden=false;
+    document.body.style.overflow='hidden';
+  }
+  document.addEventListener('click', function(e){
+    var f=e.target.closest('.tf');
+    if(f){
+      tinFilterSet(f.dataset.f);
+      document.querySelectorAll('.tf').forEach(function(b){ b.classList.toggle('on', b===f); });
+      return;
+    }
+    var b=e.target.closest('[data-tin]');
+    if(b){ openTin(b.dataset.tin); return; }
+    var card=e.target.closest('article.listing.lc2');
+    if(card && card.querySelector('[data-tin]') && !e.target.closest('a')){ openTin(card.querySelector('[data-tin]').dataset.tin); }
+  });
+  function tinFilterSet(f){
+    // re-render by simulating: set variable via closure not accessible; dispatch through stored
+    window.__tinFilter = f;
+    var btn=document.querySelector('#segTrade button[data-trade="sale"]');
+    if(btn) btn.click();
+  }
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') tinClose(); });
+})();
 </script>
 </body>
 </html>
