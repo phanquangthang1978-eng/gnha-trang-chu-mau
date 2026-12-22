@@ -2371,6 +2371,26 @@ details.rt-note span{display:block;margin-top:2px}
 @media (max-width:900px){.dv12g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.dv12g{grid-template-columns:1fr}.dvdg{grid-template-columns:1fr}}
 </style>
+<style id="upsCss">
+.tin-ups{margin-top:10px}
+.tin-upsh{font-size:13px;font-weight:800;color:#57534E;margin-bottom:6px}
+.tin-upsg{display:grid;grid-template-columns:1fr;gap:8px}
+.tin-ups1{border:1.5px solid #E7E5E4;border-radius:12px;padding:9px 12px;background:#fff}
+.tin-ups1.ban{border-color:#FDBA74;background:#FFF7ED}
+.tin-ups1.mua{border-color:#93C5FD;background:#EFF6FF}
+.tin-ups1.ca2{border:2px solid #FD5D32;background:linear-gradient(135deg,#FFF1EA,#FFF8F5)}
+.tin-ups1 .uh{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.tin-ups1 .ut{font-size:11.5px;font-weight:900;border-radius:999px;padding:1px 8px;background:#241F1F;color:#fff}
+.tin-ups1.ban .ut{background:#C2410C}.tin-ups1.mua .ut{background:#1D4ED8}.tin-ups1.ca2 .ut{background:#FD5D32}
+.tin-ups1 b{font-size:14.5px;color:#241F1F}
+.tin-ups1 p{margin:4px 0 6px;font-size:13.5px;line-height:1.4;color:#44403C}
+.tin-ups1 .ub{display:inline-block;border:1.5px solid #C2410C;color:#C2410C;background:#fff;font-weight:800;font-size:13.5px;border-radius:9px;padding:5px 12px;text-decoration:none}
+.tin-ups1 .ub.p{background:#FD5D32;color:#fff;border-color:#FD5D32}
+.km-ups2{margin:6px 0;background:#FFF7ED;border:1.5px dashed #F59E0B;border-radius:9px;padding:5px 8px;font-size:13px;color:#78350F}
+.ups-mx{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.ups-mx th,.ups-mx td{border:1px solid #E7E5E4;padding:6px 8px;text-align:left;vertical-align:top}
+.ups-mx th{background:#FFF1EA;color:#C2410C}
+</style>
 </head>
 <body>
 <div id="webUiRoot">
@@ -3092,9 +3112,10 @@ details.rt-note span{display:block;margin-top:2px}
     </div>
     <div class="km-up-card dn">
       <span class="km-up-tag">Dành cho Ngân hàng · Công ty Thẩm định giá · Đo đạc</span>
-      <b>Gói Doanh nghiệp / Tổ chức</b>
-      <p>Tra cứu liên tục cả 3 kho (Bản đồ QH · QĐ · Bảng giá &amp; Định giá thị trường), nhiều nhân viên dùng chung, xuất phiếu sạch &amp; hợp đồng VAT.</p>
-      <a class="km-a x" href="https://zalo.me/0901627939">Đăng ký tư vấn gói Doanh nghiệp</a>
+      <b>Gói Bản đồ quy hoạch + Quyết định + Bảng giá đất</b>
+      <p>Dùng trọn 3 kho dữ liệu chuẩn cơ quan nhà nước cho hồ sơ thẩm định &amp; tờ trình ngân hàng · nhiều nhân viên dùng chung · xuất phiếu sạch &amp; hợp đồng VAT.</p>
+      <div class="km-ups2">⬆ <b>Upsale:</b> Gói tra cứu tháng cho Ngân hàng &amp; Công ty thẩm định giá — tra cứu liên tục theo tháng.</div>
+      <a class="km-a x" href="https://zalo.me/0901627939">Đăng ký Gói Bản đồ + QĐ + Bảng giá đất</a>
     </div>
   </div>
 </div>
@@ -4547,7 +4568,7 @@ if (location.hash === '#ux') wxMode('ux');
     <ul>
       <li><b>Lớp 1 · Thẻ tin (Trụ 4):</b> ngay trên dải tin có bộ lọc nhanh dạng chip bấm được: «Tất cả» · «Sạch QH 0%» · «Giá tốt hơn định giá» · «Chính chủ xác thực» · «Hỗ trợ vay 24h».</li>
       <li>Mỗi thẻ tin mua bán có huy hiệu xanh <b>«✓ Bảo chứng pháp lý tự động»</b> và 3 chỉ số: <b>% đất ở an toàn</b> (VD: 89,5% đất ở · 5,15 m² lộ giới) · <b>So với định giá Gnhà</b> (VD: Thấp hơn định giá 2,3% / Sát giá thị trường) · <b>Hạn mức vay 70%</b> (VD: Vay 70% ≈ 6,09 tỷ). Ghi chú nhỏ: bấm vào thẻ để xem mẫu trang chi tiết tin có gắn 6 lớp pháp lý.</li>
-      <li><b>Lớp 2 · Chi tiết tin:</b> bấm thẻ tin mở ngăn chi tiết (trượt từ phải trên máy tính, trượt từ dưới trên điện thoại), gồm 4 khối: (1) Định danh &amp; bảo chứng — mã tin + số tờ/số thửa đã đối chiếu sổ đỏ tự động + huy hiệu «3/3 chỉ tiêu ngăn chặn sạch»; (2) Thanh so sánh Giá rao vs. Định giá Gnhà (Đất + Xây dựng); (3) Tóm tắt 6 lớp số hóa + 7 chỉ số hẻm/lộ giới, có khối bán <b>«🛡️ Gói Mua bán an toàn &amp; Bảo vệ gỡ pháp lý»</b> (Cho Người mua: rà sạch 6 lớp pháp lý trước khi cọc, soạn HĐ cọc chặt chẽ, đồng hành công chứng sang tên an toàn · Cho Người bán: gắn dấu bảo chứng tin đăng, hỗ trợ gỡ vướng pháp lý/hoàn công để bán nhanh đúng giá định giá · CTA «Đăng ký Gói Mua bán an toàn →» · dòng phụ «Môi giới / xem nhiều căn? Mở full 6 công cụ bằng 1 lượt tra hoặc Gói Hội viên 1.990.000 đ/năm →»); (4) 3 nút ra tiền: «Gọi / Nhắn chính chủ» · «Đặt Gói Mua bán an toàn (Người mua / Người bán)» · «Kiểm tra hạn mức vay 70% (24 giờ)» · «Kiểm tra hạn mức vay 24h».</li>
+      <li><b>Lớp 2 · Chi tiết tin:</b> bấm thẻ tin mở ngăn chi tiết (trượt từ phải trên máy tính, trượt từ dưới trên điện thoại), gồm 4 khối: (1) Định danh &amp; bảo chứng — mã tin + số tờ/số thửa đã đối chiếu sổ đỏ tự động + huy hiệu «3/3 chỉ tiêu ngăn chặn sạch»; (2) Thanh so sánh Giá rao vs. Định giá Gnhà (Đất + Xây dựng); (3) Tóm tắt 6 lớp số hóa + 7 chỉ số hẻm/lộ giới, có khối upsale tách 3 luồng: <b>Người bán</b> → «Gói xử lý pháp lý vướng trước khi bán» · <b>Người mua</b> → «Gói Kiểm tra pháp lý trọn gói + Tư vấn hồ sơ &amp; kết nối vay ngân hàng (70%)» · <b>Cả 2 bên Mua &amp; Bán</b> → «🛡️ Gói Mua bán an toàn» (dòng phụ chỉ dành cho Môi giới: Gói Hội viên 1.990.000 đ/năm); trước đây là khối bán <b>«🛡️ Gói Mua bán an toàn &amp; Bảo vệ gỡ pháp lý»</b> (Cho Người mua: rà sạch 6 lớp pháp lý trước khi cọc, soạn HĐ cọc chặt chẽ, đồng hành công chứng sang tên an toàn · Cho Người bán: gắn dấu bảo chứng tin đăng, hỗ trợ gỡ vướng pháp lý/hoàn công để bán nhanh đúng giá định giá · CTA «Đăng ký Gói Mua bán an toàn →» · dòng phụ «Môi giới / xem nhiều căn? Mở full 6 công cụ bằng 1 lượt tra hoặc Gói Hội viên 1.990.000 đ/năm →»); (4) 3 nút ra tiền: «Gọi / Nhắn chính chủ» · «Đặt Gói Mua bán an toàn (Người mua / Người bán)» · «Kiểm tra hạn mức vay 70% (24 giờ)» · «Kiểm tra hạn mức vay 24h».</li>
       <li><b>Huy hiệu giá trị tin đăng (23/12):</b> trên thẻ tin mua bán và đầu ngăn chi tiết tin gắn thêm huy hiệu nổi bật <b>«🛡️ Tin có bảo vệ &amp; gỡ pháp lý Gnhà»</b> cạnh «✓ Bảo chứng pháp lý tự động».</li>
       <li><b>Sổ hồng mẫu đối chiếu (23/12):</b> dùng 2 trang Sổ hồng thật của thửa 1046/17 Trường Sa (Thửa 69, Tờ 11) đã che bảo mật: Trang 2 che «Số vào sổ cấp GCN», Trang 3 che kín toàn bộ Mục IV (thông tin cá nhân chủ sở hữu), giữ rõ Mục III sơ đồ thửa đất &amp; bảng kê tọa độ. Nút «📕 Xem Sổ hồng mẫu đối chiếu (đã che thông tin cá nhân)» đặt ở Trụ 1 và trong ngăn chi tiết tin. Thông số sổ: DT đất trên sổ <b>48,1 m²</b> (đo số hóa 48,99 m²) · Đất ở tại đô thị · Lâu dài · Nhà ở riêng lẻ <b>Cấp 2+3</b> · DT xây dựng <b>44,5 m²</b> · DT sàn <b>90,1 m²</b> (Tầng 1 + Tầng 2) — hiện ở Tab 2 Định giá, Tab 5 Xây dựng và ngăn chi tiết tin.</li>
       <li>Tin mẫu trên Trang chủ là dữ liệu minh họa bố cục; khi triển khai lấy từ API tin đăng, các chỉ số số hóa lấy từ kết quả 6 công cụ theo thửa.</li>
@@ -4559,6 +4580,15 @@ if (location.hash === '#ux') wxMode('ux');
 <p>Hiển thị đủ ở Trụ 3 (khối «Tất cả dịch vụ Gnhà») và menu thả xuống «Tất cả dịch vụ ▾» trên thanh điều hướng — lưới 4 cột trên máy tính, 2×2 trên máy tính bảng, xếp dọc trên điện thoại. Không bỏ sót dịch vụ nào.</p>
 <div class="dv12g" style="margin:8px 0"><div class="dv-col"><div class="dv-gh">Pháp lý BĐS</div><ul><li>Nhận di sản Thừa kế</li><li>Lập di chúc</li><li>Hợp thức hoá nhà đất</li><li>Cấp đổi mới giấy chứng nhận</li></ul></div><div class="dv-col"><div class="dv-gh">Mua bán an toàn</div><ul><li>Dịch vụ Mua bán An toàn (HOT)</li><li>Dịch vụ kiểm tra BĐS Trọn gói (BEST)</li><li>Khai thuế đăng bộ sang tên</li></ul></div><div class="dv-col"><div class="dv-gh">Xây dựng</div><ul><li>Xin phép xây dựng</li><li>Hoàn công sau xây dựng</li></ul></div><div class="dv-col"><div class="dv-gh">Các dịch vụ khác</div><ul><li>Tư vấn hồ sơ và kết nối vay vốn ngân hàng</li><li>Tố tụng dân sự</li><li>Dành cho môi giới</li></ul></div></div>
 <p>«Dịch vụ Mua bán An toàn (HOT)» mở khối nội dung Gói Mua bán an toàn &amp; Bảo vệ gỡ pháp lý (cho cả Người mua &amp; Người bán) ngay dưới danh mục ở Trụ 3, khớp với khối bán trong ngăn chi tiết tin Trụ 4; «Dịch vụ kiểm tra BĐS Trọn gói (BEST)» mở thẻ «Kiểm tra pháp lý trọn gói».</p>
+
+  <h2>🎯 Ma trận upsale phân tầng theo đối tượng (anh Thắng chốt 23/12)</h2>
+<table class="ups-mx"><thead><tr><th>Đối tượng</th><th>Điểm chạm trên web</th><th>Gói bán / upsale đúng đối tượng</th></tr></thead><tbody>
+<tr><td><b>1 · Môi giới BĐS</b></td><td>Trụ 2 Hội viên · thẻ «Dành cho Môi giới BĐS» cuối Kho bản đồ · dòng phụ cuối thẻ tin</td><td><b>Chỉ bán Gói Hội viên 1.990.000 đ/năm</b>. Không đẩy Gói Hội viên vào khách mua/bán lẻ.</td></tr>
+<tr><td><b>2 · Ngân hàng &amp; Công ty thẩm định giá</b></td><td>Kho bản đồ quy hoạch – QĐ 63 tỉnh – Bảng giá đất (thẻ «Dành cho Ngân hàng · Công ty Thẩm định giá · Đo đạc»)</td><td><b>Gói Bản đồ quy hoạch + Quyết định + Bảng giá đất</b> → upsale <b>Gói tra cứu tháng</b> cho Ngân hàng &amp; Công ty thẩm định giá.</td></tr>
+<tr><td><b>3 · Người bán</b></td><td>Ngăn chi tiết tin mua bán (Trụ 4)</td><td>Upsale <b>Gói xử lý pháp lý vướng trước khi bán</b> (hợp thức hóa, cấp đổi sổ, thừa kế, hoàn công, gỡ vướng để bán nhanh được giá).</td></tr>
+<tr><td><b>4 · Người mua</b></td><td>Ngăn chi tiết tin mua bán (Trụ 4)</td><td>Upsale <b>Gói Kiểm tra pháp lý trọn gói</b> + <b>Tư vấn hồ sơ &amp; kết nối vay ngân hàng (70%)</b>.</td></tr>
+<tr><td><b>5 · Cả 2 bên Mua &amp; Bán</b></td><td>Ngăn chi tiết tin mua bán (Trụ 4) · nút đáy ngăn</td><td><b>Gói Mua bán an toàn</b> — đồng hành &amp; bảo vệ pháp lý từ đặt cọc đến sang tên.</td></tr>
+</tbody></table>
 
   <h2>✅ Bảng tự kiểm 1 phút trước khi gửi anh Thắng duyệt</h2>
     <label class="ng-ck"><input type="checkbox" onchange="this.parentNode.classList.toggle('done', this.checked)"><span><b>1.</b> Đủ 5 màn hình, mỗi màn hình có cả bản máy tính và bản điện thoại.</span></label>
@@ -5150,8 +5180,8 @@ function fqToggle(b){var it=b.parentElement;var o=it.classList.toggle('open');b.
       '<div><b>5 · Xây dựng</b>Chỉ tiêu trên phần đất ở an toàn</div>' +
       '<div><b>6 · Ngăn chặn</b>3/3 chỉ tiêu sạch</div></div>' +
       '<div class="tin-hem"><b>7 chỉ số lộ giới/hẻm:</b> ' + hem + '</div>' +
-      '<div class="tin-mbs"><div class="tin-mbsh">🛡️ Gói Mua bán an toàn &amp; Bảo vệ gỡ pháp lý</div><ul><li><b>Cho Người mua:</b> rà sạch 6 lớp pháp lý trước khi cọc, soạn HĐ cọc chặt chẽ, đồng hành công chứng sang tên an toàn.</li><li><b>Cho Người bán:</b> gắn dấu bảo chứng tin đăng, hỗ trợ gỡ vướng pháp lý/hoàn công để bán nhanh đúng giá định giá.</li></ul><a class="tin-mbscta" href="#dv-mua-ban-an-toan" onclick="tinClose()" data-go="dv-mua-ban-an-toan"">Đăng ký Gói Mua bán an toàn →</a><div class="tin-mbssub">Môi giới / xem nhiều căn? Mở full 6 công cụ bằng 1 lượt tra hoặc Gói Hội viên <b>1.990.000 đ/năm</b> <a href="#tang-1a" onclick="tinClose()">→</a></div></div><div class="tin-so">' + (x.id===0 ? '<span>📕 Sổ hồng thật của thửa 1046/17 · DT đất trên sổ <b>48,1 m²</b> (đo số hóa 48,99 m²) · Nhà ở riêng lẻ <b>Cấp 2+3</b> · DT xây dựng <b>44,5 m²</b> · DT sàn <b>90,1 m²</b></span><button type="button" class="so-btn sm" data-so-open>Xem Sổ hồng mẫu đối chiếu (đã che thông tin cá nhân) →</button>' : '') + '</div></div>' +
-      '<div class="tin-acts"><a class="p" href="tel:1900588857">📞 Gọi / Nhắn chính chủ</a><a class="o" href="#dv-mua-ban-an-toan" onclick="tinClose()" data-go="dv-mua-ban-an-toan"">🛡️ Đặt Gói Mua bán an toàn (Người mua / Người bán)</a><a class="o" href="#tru-5" onclick="tinClose()">🏦 Kiểm tra hạn mức vay 70% (24 giờ)</a></div>' +
+      '<div class="tin-ups"><div class="tin-upsh">Chọn đúng nhu cầu của anh/chị</div><div class="tin-upsg"><div class="tin-ups1 ban"><div class="uh"><span class="ut">Người bán</span><b>Gói xử lý pháp lý vướng trước khi bán</b></div><p>Hợp thức hóa, cấp đổi sổ, thừa kế, hoàn công, gỡ vướng để bán nhanh được giá.</p><a class="ub" href="#tru-3" onclick="tinClose()" data-go="tru-3">Xử lý pháp lý trước khi bán →</a></div><div class="tin-ups1 mua"><div class="uh"><span class="ut">Người mua</span><b>Gói Kiểm tra pháp lý trọn gói + Tư vấn hồ sơ &amp; kết nối vay ngân hàng (70%)</b></div><p>Rà sạch 6 lớp pháp lý trước khi cọc · kiểm tra hồ sơ và kết nối ngân hàng vay tới 70% giá trị.</p><a class="ub" href="#tru-3" onclick="tinClose()" data-go="t3s4">Kiểm tra trọn gói &amp; tư vấn vay →</a></div><div class="tin-ups1 ca2"><div class="uh"><span class="ut">Cả 2 bên Mua &amp; Bán</span><b>🛡️ Gói Mua bán an toàn</b></div><p>Đồng hành &amp; bảo vệ pháp lý từ đặt cọc đến sang tên.</p><a class="ub p" href="#dv-mua-ban-an-toan" onclick="tinClose()" data-go="dv-mua-ban-an-toan">Đăng ký Gói Mua bán an toàn →</a><div class="tin-mbssub">Dành cho Môi giới / xem nhiều căn: mở full 6 công cụ bằng 1 lượt tra hoặc <a href="#tru-2" onclick="tinClose()" data-go="tru-2">Gói Hội viên 1.990.000 đ/năm →</a></div></div></div></div><div class="tin-so">' + (x.id===0 ? '<span>📕 Sổ hồng thật của thửa 1046/17 · DT đất trên sổ <b>48,1 m²</b> (đo số hóa 48,99 m²) · Nhà ở riêng lẻ <b>Cấp 2+3</b> · DT xây dựng <b>44,5 m²</b> · DT sàn <b>90,1 m²</b></span><button type="button" class="so-btn sm" data-so-open>Xem Sổ hồng mẫu đối chiếu (đã che thông tin cá nhân) →</button>' : '') + '</div></div>' +
+      '<div class="tin-acts"><a class="p" href="tel:1900588857">📞 Gọi / Nhắn chính chủ</a><a class="o" href="#dv-mua-ban-an-toan" onclick="tinClose()" data-go="dv-mua-ban-an-toan">🛡️ Đặt Gói Mua bán an toàn (Người mua / Người bán)</a><a class="o" href="#tru-5" onclick="tinClose()">🏦 Kiểm tra hạn mức vay 70% (24 giờ)</a></div>' +
       '<div style="font-size:12px;color:#78716C">Tin minh họa bố cục · số liệu mẫu.</div>';
     document.getElementById('tinTitle').textContent = 'Chi tiết tin mua bán · ' + x.ma;
     document.getElementById('tinModal').hidden=false;
