@@ -2045,6 +2045,14 @@ details.rt-note span{display:block;margin-top:2px}
 .qh2c.danger .n{color:#DC2626}
 .qh2kl{margin:4px 10px 6px;background:#FFFBEB;border:1.5px solid #FCD34D;border-left:5px solid #F59E0B;border-radius:10px;padding:7px 10px;font-size:13.5px;line-height:1.45;color:#78350F}
 .lvsres .qh2cards{grid-template-columns:1fr}
+.qh2cards{container-type:inline-size}
+@container (max-width:500px){.qh2cards{gap:8px;padding-left:8px;padding-right:8px}.qh2c{padding:9px 8px}.qh2c .k{font-size:11px;letter-spacing:0}.qh2c .n{font-size:25px;white-space:nowrap}.qh2c .n small{font-size:14px;display:block;margin-top:1px}.qh2c .d{font-size:12.5px}.qh2c .c{font-size:12px}}
+.qh2leg span{white-space:nowrap}
+.qh2br{display:none}
+.qh2c{container-type:inline-size}
+@container (max-width:215px){.qh2br{display:inline}}
+@container (max-width:500px){.qh2c .k{line-height:1.3}.qh2c .d{font-size:12px}}
+@media (max-width:640px){.qh2leg{font-size:12px}}
 .lvsres .qh2c .n{font-size:26px}
 @media (max-width:640px){.qh2cards{grid-template-columns:1fr}.qh2c .n{font-size:28px}}
 </style>
@@ -2290,8 +2298,8 @@ details.rt-note span{display:block;margin-top:2px}
 <div class="qh2bar" role="img" aria-label="89,5% an toàn không quy hoạch, 10,5% nguy hiểm bị quy hoạch"><div class="g" style="width:89.5%"><span>89,5% (An toàn)</span></div><div class="r" style="width:10.5%"></div></div>
 <div class="qh2leg"><span class="g">🟢 89,5% (An toàn)</span><span class="r">🔴 10,5% (Nguy hiểm)</span></div>
 <div class="qh2cards">
-<div class="qh2c safe"><div class="k">🟢 AN TOÀN · KHÔNG QUY HOẠCH</div><div class="n">43,84 m² <small>(89,5%)</small></div><div class="d">Rộng 3,53 m × Dài 12,41 m</div><div class="c">Được cấp phép xây dựng · Định giá đủ 100%</div></div>
-<div class="qh2c danger"><div class="k">🔴 NGUY HIỂM · BỊ QUY HOẠCH</div><div class="n">5,14 m² <small>(10,5%)</small></div><div class="d">Rộng 3,53 m × Dài 1,46 m <em>(lộ giới hẻm 5 m)</em></div><div class="c">Không được xây dựng · Giá trị giảm 35–40%</div></div>
+<div class="qh2c safe"><div class="k">🟢 AN TOÀN ·<br class="qh2br"> KHÔNG QUY HOẠCH</div><div class="n">43,84 m² <small>(89,5%)</small></div><div class="d">Rộng 3,53 m × Dài 12,41 m</div><div class="c">Được cấp phép xây dựng · Định giá đủ 100%</div></div>
+<div class="qh2c danger"><div class="k">🔴 NGUY HIỂM ·<br class="qh2br"> BỊ QUY HOẠCH</div><div class="n">5,14 m² <small>(10,5%)</small></div><div class="d">Rộng 3,53 m × Dài 1,46 m <em>(lộ giới hẻm 5 m)</em></div><div class="c">Không được xây dựng · Giá trị giảm 35–40%</div></div>
 </div>
 <div class="qh2kl"><b>⚠️ Cảnh báo nhẹ:</b> mất 5,14 m² (10,5%) vào lộ giới hẻm 5 m — vẫn xây dựng bình thường trên 43,84 m² đất ở an toàn, nhưng cần trừ phần này khi thương lượng giá.</div>
 <div class="lvsnote">Đất nông nghiệp &amp; đất trồng cây: 0 m² (tự động ẩn) · Thửa 1046/17 là <b>đất ở không bị quy hoạch</b>; phần 5,14 m² là phạm vi lộ giới hẻm 5 m.</div></div>
@@ -2846,8 +2854,8 @@ details.rt-note span{display:block;margin-top:2px}
 <div class="qh2bar" role="img" aria-label="89,5% an toàn không quy hoạch, 10,5% nguy hiểm bị quy hoạch"><div class="g" style="width:89.5%"><span>89,5% (An toàn)</span></div><div class="r" style="width:10.5%"></div></div>
 <div class="qh2leg"><span class="g">🟢 89,5% (An toàn)</span><span class="r">🔴 10,5% (Nguy hiểm)</span></div>
 <div class="qh2cards">
-<div class="qh2c safe"><div class="k">🟢 AN TOÀN · KHÔNG QUY HOẠCH</div><div class="n">43,84 m² <small>(89,5%)</small></div><div class="d">Rộng 3,53 m × Dài 12,41 m</div><div class="c">Được cấp phép xây dựng · Định giá đủ 100%</div></div>
-<div class="qh2c danger"><div class="k">🔴 NGUY HIỂM · BỊ QUY HOẠCH</div><div class="n">5,14 m² <small>(10,5%)</small></div><div class="d">Rộng 3,53 m × Dài 1,46 m <em>(lộ giới hẻm 5 m)</em></div><div class="c">Không được xây dựng · Giá trị giảm 35–40%</div></div>
+<div class="qh2c safe"><div class="k">🟢 AN TOÀN ·<br class="qh2br"> KHÔNG QUY HOẠCH</div><div class="n">43,84 m² <small>(89,5%)</small></div><div class="d">Rộng 3,53 m × Dài 12,41 m</div><div class="c">Được cấp phép xây dựng · Định giá đủ 100%</div></div>
+<div class="qh2c danger"><div class="k">🔴 NGUY HIỂM ·<br class="qh2br"> BỊ QUY HOẠCH</div><div class="n">5,14 m² <small>(10,5%)</small></div><div class="d">Rộng 3,53 m × Dài 1,46 m <em>(lộ giới hẻm 5 m)</em></div><div class="c">Không được xây dựng · Giá trị giảm 35–40%</div></div>
 </div>
 <div class="qh2kl"><b>⚠️ Cảnh báo nhẹ:</b> mất 5,14 m² (10,5%) vào lộ giới hẻm 5 m — vẫn xây dựng bình thường trên 43,84 m² đất ở an toàn, nhưng cần trừ phần này khi thương lượng giá.</div>
 <div class="lvsnote">Đất nông nghiệp &amp; đất trồng cây: 0 m² (tự động ẩn) · Thửa 1046/17 là <b>đất ở không bị quy hoạch</b>; phần 5,14 m² là phạm vi lộ giới hẻm 5 m.</div></div>
