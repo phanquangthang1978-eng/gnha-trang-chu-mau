@@ -1280,6 +1280,51 @@ table.wx-t th{background:#FFF7F3;color:#4A3B39}
 .km-search.mode3{grid-template-columns:230px 230px 1fr auto}
 .km-search.mode2{grid-template-columns:260px 1fr auto}
 @media (max-width:860px){.km-search.mode3,.km-search.mode2{grid-template-columns:1fr}}
+
+.km-full{padding:0;align-items:stretch;justify-content:stretch}
+.km-mapwin{background:#fff;width:100%;height:100%;display:flex;flex-direction:column;color:#241F1F}
+.km-browser{display:flex;align-items:center;gap:14px;background:#EDE7E4;padding:8px 14px}
+.km-dots{display:flex;gap:6px}.km-dots i{width:12px;height:12px;border-radius:50%;background:#C9BCB6;display:inline-block}
+.km-url{flex:1;background:#fff;border-radius:10px;padding:8px 14px;font-size:16px;font-weight:700;color:#4A3B39;border:1px solid #D9CBC4}
+.km-mapbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px;border-bottom:2px solid #FD5D32;background:#fff}
+.km-mapbrand{font-size:18px;font-weight:700;color:#4A3B39}.km-mapbrand b{color:#FD5D32;font-size:22px}
+.km-maptools{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.km-maptools span{background:#FAF8F7;border:1.5px solid #EFE4DF;border-radius:10px;padding:8px 12px;font-size:14.5px;font-weight:700;color:#4A3B39}
+.km-mapacts{display:flex;gap:8px;flex-wrap:wrap}
+.km-mapstage{position:relative;flex:1;min-height:320px;overflow:hidden;background:#EEF3EA}
+.km-mapstage svg{position:absolute;inset:0;width:100%;height:100%}
+.km-zoom{position:absolute;right:16px;top:16px;display:flex;flex-direction:column;gap:6px}
+.km-zoom span{width:46px;height:46px;background:#fff;border:1.5px solid #D9CBC4;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#4A3B39}
+.km-legend-float{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.94);border-radius:12px;padding:8px 12px;margin:0}
+.km-maptitle{position:absolute;left:16px;top:16px;background:rgba(255,255,255,.95);border-left:6px solid #FD5D32;border-radius:10px;padding:8px 14px;font-size:18px;font-weight:800;color:#4A3B39}
+.km-mapnote{padding:10px 16px;background:#FFF7F3;border-top:1.5px solid #FFD8C7;font-size:15px;line-height:1.5;color:#241F1F}
+.km-search.gia3{grid-template-columns:200px 200px 1fr 1fr auto}
+.km-search.gia2{grid-template-columns:240px 1fr 1fr auto}
+@media (max-width:860px){.km-search.gia3,.km-search.gia2{grid-template-columns:1fr}}
+.km-giatbl{overflow-x:auto;border:1.5px solid #EFE4DF;border-radius:14px}
+.km-giatbl table{width:100%;border-collapse:collapse;font-size:17px}
+.km-giatbl th,.km-giatbl td{padding:12px 14px;border-bottom:1px solid #EFE4DF;text-align:right}
+.km-giatbl th:first-child,.km-giatbl td:first-child{text-align:left;font-weight:800;color:#4A3B39}
+.km-giatbl thead th{background:#4A3B39;color:#fff;font-size:16px}
+.km-giatbl thead th small{font-weight:500}
+.km-giatbl tbody tr:nth-child(even){background:#FFF7F3}
+.km-giaacts{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin-top:12px}
+.km-giaacts .km-a{min-height:54px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;text-decoration:none;font-size:16px}
+@media (max-width:640px){.km-giaacts{grid-template-columns:1fr}}
+.km-prevtag{position:relative;display:inline-block;background:#F0FDF4;border:1.5px solid #86EFAC;color:#14532D;font-weight:800;font-size:14.5px;border-radius:8px;padding:4px 10px;margin-bottom:10px}
+.km-cap{font-size:13.5px;font-weight:700;color:#4A3B39;text-align:center;padding:6px}
+.km-lock{position:relative;margin-top:12px;border:2px dashed #C2410C;border-radius:14px;padding:12px 14px;background:#FFF7F3}
+.km-lock-h{font-size:17px;font-weight:800;color:#C2410C;margin-bottom:8px}
+.km-bl{filter:blur(5px);user-select:none;pointer-events:none;color:#4A3B39}
+.km-lock-list div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #FFD8C7;font-size:15.5px}
+.km-lock-list span{font-weight:700;color:#4A3B39}
+.km-lock-note{margin-top:8px;font-size:14.5px;color:#5C5250}
+.km-unlock{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.km-unlock a{min-height:72px;border-radius:14px;padding:12px 14px;text-decoration:none;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.km-unlock a b{font-size:17px;line-height:1.3}
+.km-unlock a span{font-size:14.5px;font-weight:600}
+.km-u1{background:#FD5D32;color:#fff}.km-u2{background:#4A3B39;color:#fff}
+@media (max-width:640px){.km-unlock{grid-template-columns:1fr}.km-lock-list div{flex-direction:column}}
 </style>
 
 </head>
@@ -1879,6 +1924,8 @@ table.wx-t th{background:#FFF7F3;color:#4A3B39}
       <select id="kmDist" onchange="kmRender()"></select></div>
     <div class="km-field"><label for="kmWard" id="kmWardLbl">Cấp 3 · Gõ tên Phường / Xã</label>
       <input id="kmWard" type="search" placeholder="Gõ tên phường/xã (tên cũ hoặc tên mới, VD: Hiệp Bình Chánh, Thủ Thiêm…)" oninput="kmRender()" /></div>
+    <div class="km-field" id="kmStreetWrap" style="display:none"><label for="kmStreet">Gõ tên Tuyến đường / Đoạn đường</label>
+      <input id="kmStreet" type="search" placeholder="VD: Võ Nguyên Giáp, Xa lộ Hà Nội, Phạm Văn Đồng, Nguyễn Huệ…" oninput="kmRender()" /></div>
     <button class="km-btn" type="button" onclick="kmRender()">Tìm kiếm</button>
   </div>
   <div class="km-hint km-hint-prov">Tỉnh ghi «Đang bổ sung» vẫn chọn được để yêu cầu ưu tiên.</div>
@@ -1893,22 +1940,30 @@ table.wx-t th{background:#FFF7F3;color:#4A3B39}
   <div class="km-list" id="kmList"></div>
 </div>
 
-<div class="km-modal" id="kmMapModal" onclick="if(event.target===this)kmClose('kmMapModal')">
-  <div class="km-dlg" role="dialog" aria-modal="true">
-    <div class="km-dh"><div><h3 id="kmMapTitle">Xem bản đồ quy hoạch</h3><small>Bản đồ tương tác minh hoạ · lớp Quy hoạch phân khu + Bảng giá đất</small></div><button class="km-close" type="button" onclick="kmClose('kmMapModal')">✕</button></div>
-    <div class="km-map">
-      <svg viewBox="0 0 600 320" aria-label="Bản đồ minh hoạ">
-        <rect width="600" height="320" fill="#E8F0E3"/>
-        <polygon points="20,30 220,20 240,150 30,170" fill="#FDE68A"/><polygon points="260,20 430,30 420,140 250,150" fill="#BBF7D0"/>
-        <polygon points="450,30 580,20 580,160 440,150" fill="#FDE68A"/><polygon points="30,190 250,180 260,300 20,300" fill="#DBEAFE"/>
-        <polygon points="280,180 580,180 580,300 270,300" fill="#FDE68A"/>
-        <path d="M0 175 L600 165" stroke="#FECACA" stroke-width="16"/><path d="M245 0 L265 320" stroke="#fff" stroke-width="12"/>
-        <polygon points="300,200 420,195 430,280 305,285" fill="rgba(253,93,50,.25)" stroke="#FD5D32" stroke-width="3" stroke-dasharray="8 5"/>
-      </svg>
+<div class="km-modal km-full" id="kmMapModal" onclick="if(event.target===this)kmClose('kmMapModal')">
+  <div class="km-mapwin" role="dialog" aria-modal="true">
+    <div class="km-browser"><span class="km-dots"><i></i><i></i><i></i></span><span class="km-url" id="kmMapUrl">gnha.vn/ban-do?tinh=hcm&amp;phuong=hiep-binh</span><button class="km-close" type="button" onclick="kmClose('kmMapModal')">✕</button></div>
+    <div class="km-mapbar">
+      <div class="km-mapbrand"><b>Gnhà</b> · Bản đồ tương tác</div>
+      <div class="km-maptools"><span>▦ Lớp: Quy hoạch phân khu</span><span>₫ Bảng giá đất 2026</span><span>＋ － Phóng to / thu nhỏ</span><span>⌖ Vị trí của tôi</span></div>
+      <div class="km-mapacts"><button class="km-a p" type="button" onclick="kmClose('kmMapModal');kmOpenDl(kmCur)">📄 Tải QĐ gốc của phường (Miễn phí)</button><button class="km-a x" type="button" onclick="kmClose('kmMapModal');kmOpenTx(kmCur)">🔍 Xem trước thông tin thửa đất</button></div>
     </div>
-    <div class="km-legend"><span><i style="background:#FDE68A"></i>Đất ở</span><span><i style="background:#BBF7D0"></i>Cây xanh</span><span><i style="background:#FECACA"></i>Giao thông</span><span><i style="background:#DBEAFE"></i>Mặt nước</span><span><i style="background:#FD5D32"></i>Ranh khu quy hoạch</span></div>
-    <p style="font-size:14.5px;color:#5C5250">Bản đồ chỉ tải ảnh ô bản đồ theo phiên; không trả dữ liệu vector gốc xuống trình duyệt.</p>
-    <div class="km-acts"><button class="km-a p" type="button" onclick="kmClose('kmMapModal');kmOpenDl(kmCur)">Tải QĐ PDF</button><button class="km-a x" type="button" onclick="kmClose('kmMapModal');kmOpenTx(kmCur)">Trích xuất nhanh</button></div>
+    <div class="km-mapstage">
+      <svg viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" aria-label="Bản đồ tương tác Gnhà minh hoạ">
+        <rect width="1200" height="620" fill="#EEF3EA"/>
+        <polygon points="0,0 330,0 350,250 0,270" fill="#FDE68A"/><polygon points="360,0 760,0 740,230 350,250" fill="#BBF7D0"/>
+        <polygon points="770,0 1200,0 1200,260 760,240" fill="#FDE68A"/><polygon points="0,300 360,290 380,620 0,620" fill="#DBEAFE"/>
+        <polygon points="400,290 820,270 840,620 390,620" fill="#FDE68A"/><polygon points="860,280 1200,290 1200,620 850,620" fill="#FBCFE8"/>
+        <path d="M0 285 L1200 265" stroke="#FECACA" stroke-width="26"/><path d="M345 0 L385 620" stroke="#fff" stroke-width="18"/><path d="M830 0 L845 620" stroke="#fff" stroke-width="14"/>
+        <path d="M120 40 C 300 120, 520 90, 700 180 S 1000 330, 1160 300" stroke="#93C5FD" stroke-width="22" fill="none"/>
+        <polygon points="470,330 760,320 790,540 480,560" fill="rgba(253,93,50,.10)" stroke="#FD5D32" stroke-width="5" stroke-dasharray="14 8"/>
+        <text x="630" y="450" text-anchor="middle" font-size="30" font-weight="800" fill="#C2410C" id="kmMapStageLbl">Ranh Phường Hiệp Bình</text>
+      </svg>
+      <div class="km-zoom"><span>＋</span><span>－</span></div>
+      <div class="km-legend km-legend-float"><span><i style="background:#FDE68A"></i>Đất ở</span><span><i style="background:#BBF7D0"></i>Cây xanh</span><span><i style="background:#FECACA"></i>Giao thông</span><span><i style="background:#DBEAFE"></i>Mặt nước</span><span><i style="background:#FD5D32"></i>Ranh phường/xã</span></div>
+      <div class="km-maptitle" id="kmMapTitle">Bản đồ quy hoạch · Phường Hiệp Bình</div>
+    </div>
+    <div class="km-mapnote"><b>Mô phỏng trên bản mẫu:</b> bấm «Mở trên Map Gnhà →» sẽ chuyển thẳng sang Bản đồ tương tác thật của Gnhà, mở toàn màn hình và phóng sẵn đúng ranh Phường/Xã.<br><b>Ghi chú kỹ thuật cho anh Nam &amp; chị Ngân:</b> Khi lên web thật: bấm nút này nhảy thẳng sang trang Map tương tác của Gnhà phóng đúng ranh phường, chỉ stream map tile theo phiên, không trả GeoJSON/SHP gốc.</div>
   </div>
 </div>
 
@@ -1965,19 +2020,45 @@ table.wx-t th{background:#FFF7F3;color:#4A3B39}
     <div class="km-phieu" id="kmPhieu">
       <div class="km-wm"><span>Gnhà.vn · ID người tải</span><span>Gnhà.vn · ID người tải</span><span>Gnhà.vn · ID người tải</span><span>Gnhà.vn · ID người tải</span><span>Gnhà.vn · ID người tải</span><span>Gnhà.vn · ID người tải</span></div>
       <div class="km-ph-head"><div><b>PHIẾU TRÍCH XUẤT THỬA ĐẤT · PHỤC VỤ THẨM ĐỊNH</b><small id="kmPhSub"></small></div><div style="font-weight:800;color:#FD5D32">Gnhà.vn</div></div>
+      <div class="km-prevtag">✓ XEM TRƯỚC MIỄN PHÍ · 3 thông tin bề mặt</div>
       <div class="km-ph-grid">
-        <div class="km-parcel"><svg viewBox="0 0 240 200" aria-label="Khung ranh thửa minh hoạ"><rect width="240" height="200" fill="#F3F6EF"/><path d="M0 150 L240 130" stroke="#fff" stroke-width="12"/><polygon points="60,35 180,28 195,120 70,135" fill="rgba(253,93,50,.28)" stroke="#FD5D32" stroke-width="3"/><text x="128" y="85" text-anchor="middle" font-size="14" font-weight="700" fill="#4A3B39" id="kmParcelLbl">Thửa</text></svg></div>
+        <div class="km-parcel"><svg viewBox="0 0 240 200" aria-label="Vị trí ghim trên bản đồ minh hoạ"><rect width="240" height="200" fill="#F3F6EF"/><path d="M0 150 L240 130" stroke="#fff" stroke-width="12"/><path d="M120 0 L120 200" stroke="#fff" stroke-width="10"/><polygon points="60,35 180,28 195,120 70,135" fill="rgba(253,93,50,.12)" stroke="#FD5D32" stroke-width="2" stroke-dasharray="6 4"/><text x="120" y="118" text-anchor="middle" font-size="40">📍</text><text x="120" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#4A3B39" id="kmParcelLbl">Vị trí ghim</text></svg><div class="km-cap">(1) Vị trí ghim trên nền bản đồ</div></div>
         <table class="km-tbl"><tbody id="kmPhBody"></tbody></table>
       </div>
-      <div class="km-free">Miễn phí 2 lượt đầu · Từ lượt 3 nâng Gói Hội viên 1.990.000đ/năm</div>
-      <div class="km-cta3">
-        <a href="#goi-hoi-vien" onclick="kmClose('kmTxModal')" style="background:#FD5D32;color:#fff">Nâng Hội viên 1,99tr</a>
-        <a href="#tru-1" onclick="kmClose('kmTxModal')" style="background:#4A3B39;color:#fff">Tra cứu pháp lý 99k–3tr</a>
-        <a href="#tru-5" onclick="kmClose('kmTxModal')" style="background:#15803D;color:#fff">Hồ sơ Vay vốn</a>
+      <div class="km-lock">
+        <div class="km-lock-h">🔒 Thông số chi tiết từng thửa (đang khóa)</div>
+        <div class="km-lock-list">
+          <div><span>Lộ giới chi tiết (mét)</span><b class="km-bl" aria-hidden="true">12,5 m · đường hiện hữu 8 m</b></div>
+          <div><span>Diện tích dính quy hoạch</span><b class="km-bl" aria-hidden="true">18,4 m² dính lộ giới</b></div>
+          <div><span>Chỉ tiêu xây dựng (mật độ, hệ số, tầng cao)</span><b class="km-bl" aria-hidden="true">MĐ 60% · HSSDĐ 3,2 · 5 tầng</b></div>
+          <div><span>Đơn giá thị trường &amp; thuế sang tên</span><b class="km-bl" aria-hidden="true">85.000.000 đ/m² · thuế 2%</b></div>
+          <div><span>Rà soát tranh chấp / ngăn chặn</span><b class="km-bl" aria-hidden="true">Không ghi nhận ngăn chặn</b></div>
+        </div>
+        <div class="km-lock-note">Mở khóa để xem đầy đủ và tải phiếu sạch không che mờ.</div>
       </div>
-      <div class="km-dlqd" id="kmDlQdWrap" style="display:none"><button class="km-a p" type="button" onclick="kmClose('kmTxModal');kmOpenDl(kmCur)">📄 Tải QĐ gốc của phường/xã</button></div>
+      <div class="km-unlock">
+        <a class="km-u1" href="#goi-hoi-vien" onclick="kmClose('kmTxModal')"><b>🔓 Mở khóa thông số chi tiết &amp; tải phiếu sạch</b><span>Gói Tra cứu theo lượt hoặc Gói Hội viên 1.990.000đ/năm</span></a>
+        <a class="km-u2" href="#tru-1" onclick="kmClose('kmTxModal')"><b>⚖️ Kiểm tra pháp lý 1-1 / Trọn gói trước đặt cọc</b><span>Chuyên viên &amp; Luật sư Gnhà · Hotline 1900 58 88 57 · Zalo 090 162 7939</span></a>
+      </div>
+      <div class="km-dlqd" id="kmDlQdWrap" style="display:none"><button class="km-a p" type="button" onclick="kmClose('kmTxModal');kmOpenDl(kmCur)">📄 Tải QĐ gốc của phường/xã (Miễn phí)</button></div>
       <div class="km-note">Dữ liệu minh hoạ trên bản mẫu · số hiệu Quyết định, chỉ tiêu và đơn giá sẽ nối dữ liệu thật khi triển khai (thí điểm TP.HCM trước).</div>
     </div>
+  </div>
+</div>
+
+<div class="km-modal" id="kmGiaModal" onclick="if(event.target===this)kmClose('kmGiaModal')">
+  <div class="km-dlg wide" role="dialog" aria-modal="true">
+    <div class="km-dh"><div><h3 id="kmGiaTitle">Bảng đơn giá đất Nhà nước 2026</h3><small id="kmGiaSub"></small></div><button class="km-close" type="button" onclick="kmClose('kmGiaModal')">✕</button></div>
+    <div class="km-giatbl"><table>
+      <thead><tr><th>Vị trí</th><th>Đất ở đô thị<br><small>(đồng/m²)</small></th><th>Đất TMDV<br><small>(đồng/m²)</small></th><th>Đất nông nghiệp<br><small>(đồng/m²)</small></th></tr></thead>
+      <tbody id="kmGiaBody"></tbody>
+    </table></div>
+    <div class="km-note" style="font-size:14.5px">⚠️ Số liệu minh họa giao diện — không phải số liệu pháp lý thật. Khi triển khai sẽ nối đúng Bảng giá đất 2026 do UBND tỉnh/thành ban hành.</div>
+    <div class="km-giaacts">
+      <button class="km-a p" type="button" onclick="kmClose('kmGiaModal');kmOpenDl(kmCur)">📄 Tải QĐ Bảng giá đất 2026 của tỉnh (Miễn phí)</button>
+      <a class="km-a x" href="#tru-1" onclick="kmClose('kmGiaModal')">Ước tính giá thị trường &amp; Thuế sang tên (Gói Tra cứu / Pháp lý 1-1) →</a>
+    </div>
+    <div class="km-note">Cấp Phường/Quận: xem và tải miễn phí sau khi đăng nhập SĐT/Zalo · có dấu chìm theo tài khoản · giới hạn lượt/ngày.</div>
   </div>
 </div>
 
@@ -2632,7 +2713,7 @@ table.wx-t th{background:#FFF7F3;color:#4A3B39}
         <div class="wx-seo-box">
           <div class="k">MẪU KHUNG HỘP NHÚNG ĐẦU BÀI VIẾT SEO (gắn vào gnha.vn/tin-tuc)</div>
           <h4>Kho dữ liệu Phường Hiệp Bình (Hiệp Bình Chánh cũ) · TP.HCM</h4>
-          <div class="wx-seo-btns"><span>🗺️ Xem bản đồ</span><span>📄 Tải QĐ PDF</span><span>📐 Trích xuất nhanh</span></div>
+          <div class="wx-seo-btns"><span>🗺️ Mở trên Map Gnhà →</span><span>📄 Tải QĐ PDF</span><span>📐 Trích xuất nhanh</span></div>
           <p style="margin:10px 0 0;font-size:14.5px;color:#5C5250">Mỗi nút mở Kho trung tâm với tham số sẵn: <code>?tinh=hcm&amp;phuong=hiep-binh&amp;bo=qd</code>. Giữ nguyên ảnh/nội dung bài cho SEO.</p>
         </div>
       </div>
@@ -2643,7 +2724,7 @@ table.wx-t th{background:#FFF7F3;color:#4A3B39}
           <li>Tiêu đề Kho: «Kho Bản đồ · QĐ Quy hoạch · Bảng giá đất (Cập nhật liên tục theo tỉnh/thành)» — không ghi cứng «đủ 63 tỉnh».</li>
           <li><b>Thanh tìm kiếm hỗ trợ chuyển đổi 3 cấp ↔ 2 cấp</b> bằng 2 nút «Cách tra» ngay trên thanh tìm:<br>• <b>Mặc định · 3 cấp (khớp dữ liệu gốc):</b> <b>Tỉnh/TP</b> → <b>Quận/Huyện</b> (ô chọn, có «Tất cả quận/huyện») → <b>ô gõ Phường/Xã</b> (tên cũ hoặc tên mới).<br>• <b>2 cấp mới sau sáp nhập:</b> <b>Tỉnh/TP</b> → <b>ô gõ Phường/Xã</b>; ẩn ô Quận/Huyện, ô gõ hiểu cả tên quận/huyện cũ lẫn tên phường/xã cũ và mới (tìm theo <code>tenMoi</code>, <code>tenCu</code>, <code>quanHuyenCu</code>). VD: gõ «quận 2» ra An Khánh (Thủ Thiêm), An Phú, Thảo Điền, Bình Trưng, Thạnh Mỹ Lợi; gõ «thủ đức» ra Hiệp Bình, Linh Xuân…</li>
           <li>Ô chọn Tỉnh/TP chia 2 nhóm: <b>«Đã có dữ liệu (Mở ngay)»</b> (TP.HCM mặc định, Bình Dương, Đồng Nai, Long An, Hà Nội, Đà Nẵng…) và <b>«Đang bổ sung (Nhận thông báo / Yêu cầu ưu tiên)»</b> (Cần Thơ, Khánh Hòa, Hải Phòng, Nghệ An, Gia Lai…). Chọn tỉnh đang bổ sung → hiện hộp «Tỉnh … đang được đội ngũ Gnhà số hóa và kiểm duyệt. Nhập SĐT/Zalo để nhận thông báo ngay khi lên dữ liệu hoặc ưu tiên số hóa trước» + nút gửi + nút quay về TP.HCM. Danh sách đăng ký giúp biết tỉnh nào cần số hóa trước.</li>
-          <li>Kho trung tâm: 1 khối giá trị ngắn, 10 file mẫu hiện sẵn (mặc định TP.HCM), mỗi dòng có Xem bản đồ · Tải QĐ PDF · <b>Trích xuất nhanh</b>.</li>
+          <li>Kho trung tâm: 1 khối giá trị ngắn, 10 file mẫu hiện sẵn (mặc định TP.HCM), mỗi dòng có <b>Mở trên Map Gnhà →</b> · Tải QĐ PDF · <b>Trích xuất nhanh</b>.</li>
           <li>Khách Kho chủ yếu vào để lấy file, nên ưu tiên tìm nhanh và nút tải, không bắt đọc bài dài.</li>
         </ul>
       </div>
@@ -2651,9 +2732,9 @@ table.wx-t th{background:#FFF7F3;color:#4A3B39}
     <div class="wx-chain">
       <div><b>1 · Bài viết SEO</b>Hộp 3 nút đầu bài → mở Kho đúng phường.</div>
       <div><b>2 · Trang chủ Trụ 6</b>Tìm Tỉnh/Phường → vào Kho trung tâm.</div>
-      <div><b>3 · Kho dữ liệu</b>10 file mẫu + tìm 3 cấp mặc định / 2 cấp mới (hiểu tên quận/phường cũ) → Xem bản đồ / Tải QĐ (đăng nhập).</div>
-      <div><b>4 · Trích xuất nhanh</b>3 lối vào → Phiếu 1 trang cho thẩm định · miễn phí 2 lượt đầu.</div>
-      <div><b>5 · Chốt tiền</b>Hội viên 1.990.000đ/năm · Tra cứu pháp lý 99k–3tr · Hồ sơ Vay vốn.</div>
+      <div><b>3 · Kho dữ liệu</b>10 file mẫu + tìm 3 cấp mặc định / 2 cấp mới → Mở trên Map Gnhà (toàn màn hình) / Tải QĐ phường (miễn phí, đăng nhập). Bộ 3 Bảng giá đất 2026: danh sách tuyến đường → bảng VT1–VT4.</div>
+      <div><b>4 · Trích xuất nhanh (cấp thửa)</b>3 lối vào → Xem trước miễn phí 3 thông tin bề mặt + thông số chi tiết bị khóa/làm mờ.</div>
+      <div><b>5 · Mở khóa</b>Gói Tra cứu theo lượt / Hội viên 1.990.000đ/năm · Kiểm tra pháp lý 1-1 / Trọn gói.</div>
     </div>
   </div>
 
@@ -2673,7 +2754,13 @@ table.wx-t th{background:#FFF7F3;color:#4A3B39}
         <li><b>Số tờ / Số thửa — chỉ bật nơi đã có lớp ThuaDat:</b> tự bo đúng ranh thửa; phường chưa có lớp địa chính thì hiện dòng gợi ý chuyển sang tab Tọa độ / Chấm bản đồ.</li>
         <li><b>Phường/Xã &amp; Tuyến đường — chạy 100% khu vực có QĐ &amp; Bảng giá đất:</b> chọn phường/xã + gõ tuyến đường → Phiếu tóm tắt Quyết định QHPK + Bảng giá đất 2026 theo đúng tuyến đường + nút tải QĐ gốc.</li>
       </ol>
-      Cuối mọi phiếu giữ khối chốt tiền: miễn phí 2 lượt đầu → Hội viên 1.990.000đ/năm · Tra cứu pháp lý 99k–3tr · Hồ sơ Vay vốn.</div>
+      Kết quả ở cả 3 lối vào là bản Xem trước miễn phí; thông số chi tiết từng thửa bị khóa/làm mờ, mở khóa qua Gói Tra cứu theo lượt / Hội viên 1.990.000đ/năm hoặc Kiểm tra pháp lý 1-1 / Trọn gói.</div>
+    <div class="wx-note"><b>3 quy tắc mới (anh Thắng góp ý 22/12 tối):</b>
+      <ol class="wx-ul" style="margin:6px 0 0">
+        <li><b>Mở trên Map Gnhà (Bộ 1 Bản đồ QH &amp; Bộ 2 Quyết định QH):</b> nút «Mở trên Map Gnhà →» chuyển thẳng sang Bản đồ tương tác thật của Gnhà, mở toàn màn hình, phóng sẵn đúng ranh Phường/Xã (đường dẫn dạng <code>gnha.vn/ban-do?tinh=…&amp;phuong=…</code>). Thanh công cụ bản đồ có «Tải QĐ gốc của phường (Miễn phí)» và «Xem trước thông tin thửa đất». Chỉ stream map tile theo phiên, không trả GeoJSON/SHP gốc.</li>
+        <li><b>Bộ 3 Bảng giá đất Nhà nước 2026 dùng mẫu riêng:</b> lọc Tỉnh/TP → Quận/Huyện (3 cấp) hoặc Phường/Xã (2 cấp) + ô gõ Tuyến đường / Đoạn đường. Mỗi dòng là Tuyến đường · Đoạn đường · Phường/Quận, có 2 nút «Xem bảng giá VT1–VT4» và «Tải QĐ Bảng giá đất 2026 (PDF)»; không dùng «Mở trên Map Gnhà» hay «Trích xuất nhanh». Bảng giá có 4 vị trí (VT1 mặt tiền, VT2, VT3, VT4) × Đất ở đô thị / Đất TMDV / Đất nông nghiệp, ghi rõ số liệu minh họa giao diện; kèm nút tải QĐ Bảng giá của tỉnh (miễn phí) và nút «Ước tính giá thị trường &amp; Thuế sang tên (Gói Tra cứu / Pháp lý 1-1)».</li>
+        <li><b>Ranh giới bảo vệ doanh thu:</b> cấp Phường/Quận (QĐ quy hoạch PDF, bản đồ phường, Bảng giá đất 2026) vẫn xem và tải miễn phí sau khi đăng nhập SĐT/Zalo, có dấu chìm theo tài khoản và giới hạn lượt/ngày. Cấp từng thửa («Trích xuất nhanh», cả 3 lối vào): bỏ «Miễn phí 2 lượt đầu»; phần xem trước miễn phí chỉ hiện (1) vị trí ghim trên nền bản đồ, (2) tên đồ án / số QĐ quy hoạch áp dụng, (3) nhóm chức năng đất chung. Các thông số ăn tiền (lộ giới chi tiết, diện tích dính quy hoạch, chỉ tiêu xây dựng, đơn giá thị trường &amp; thuế sang tên, rà soát tranh chấp/ngăn chặn) bị khóa và làm mờ. Mở khóa bằng 2 phễu: «Mở khóa thông số chi tiết &amp; tải phiếu sạch» (Gói Tra cứu theo lượt hoặc Hội viên 1.990.000đ/năm) và «Kiểm tra pháp lý 1-1 / Trọn gói trước đặt cọc» (Hotline 1900 58 88 57 · Zalo 090 162 7939). Thông số bị khóa không được trả về trình duyệt trước khi mở khóa.</li>
+      </ol></div>
     <div class="wx-note"><b>Lộ trình:</b> thí điểm TP.HCM trước (10 file mẫu), ổn rồi nhân tự động ra 62 tỉnh còn lại mà không phải sửa code. Phần backend (đăng nhập, Signed URL, watermark, quota) do anh Nam triển khai sau khi lên xong Trang chủ 6 Trụ.</div>
   </div>
 
@@ -2722,12 +2809,35 @@ if (location.hash === '#ux') wxMode('ux');
     la: { name:'Tỉnh Long An', dc:false, rows:[['Xã Đức Hòa','Đức Hòa (cũ)','Huyện Đức Hòa (cũ)','QĐ phê duyệt QH (minh hoạ)'],['Xã Bến Lức','Bến Lức (cũ)','Huyện Bến Lức (cũ)','QĐ phê duyệt QH (minh hoạ)'],['Xã Cần Giuộc','Cần Giuộc (cũ)','Huyện Cần Giuộc (cũ)','QĐ phê duyệt QH (minh hoạ)']] },
     dng: { name:'TP. Đà Nẵng', dc:false, rows:[['Phường Hải Châu','Hải Châu (cũ)','Quận Hải Châu (cũ)','QĐ phê duyệt QHPK (minh hoạ)'],['Phường Sơn Trà','An Hải (cũ)','Quận Sơn Trà (cũ)','QĐ phê duyệt QHPK (minh hoạ)'],['Phường Liên Chiểu','Hòa Khánh (cũ)','Quận Liên Chiểu (cũ)','QĐ phê duyệt QHPK (minh hoạ)']] }
   };
+  var STREETS = {
+    hcm: [
+      ['Đường Võ Nguyên Giáp / Xa lộ Hà Nội','Đoạn qua Phường Thảo Điền','Phường Thảo Điền · Quận 2 (cũ)','Quận 2 (cũ) · TP. Thủ Đức (cũ)',0],
+      ['Đường Phạm Văn Đồng','Đoạn qua Phường Hiệp Bình','Phường Hiệp Bình · TP. Thủ Đức (cũ)','TP. Thủ Đức (cũ)',0],
+      ['Đường Nguyễn Duy Trinh','Đoạn qua Phường Bình Trưng','Phường Bình Trưng · Quận 2 (cũ)','Quận 2 (cũ) · TP. Thủ Đức (cũ)',1],
+      ['Đường Thảo Điền','Toàn tuyến','Phường Thảo Điền · Quận 2 (cũ)','Quận 2 (cũ) · TP. Thủ Đức (cũ)',1],
+      ['Đường Lê Lợi','Toàn tuyến · Quận 1 (cũ)','Phường Bến Nghé / Phường Tân Định · Quận 1 (cũ)','Quận 1 (cũ)',2],
+      ['Đường Nguyễn Huệ','Toàn tuyến · Quận 1 (cũ)','Phường Bến Nghé · Quận 1 (cũ)','Quận 1 (cũ)',2],
+      ['Đường Nguyễn Văn Linh','Đoạn qua Phường Phú Mỹ Hưng','Phường Phú Mỹ Hưng · Quận 7 (cũ)','Quận 7 (cũ)',1],
+      ['Đường Xuân Thủy','Đoạn qua Phường An Khánh (Thủ Thiêm cũ)','Phường An Khánh · Quận 2 (cũ)','Quận 2 (cũ) · TP. Thủ Đức (cũ)',0]
+    ],
+    hn: [['Phố Tràng Tiền','Toàn tuyến','Phường Hoàn Kiếm · Quận Hoàn Kiếm (cũ)','Quận Hoàn Kiếm (cũ)',0],['Phố Cầu Giấy','Đoạn qua Phường Cầu Giấy','Phường Cầu Giấy · Quận Cầu Giấy (cũ)','Quận Cầu Giấy (cũ)',1]],
+    bd: [['Đại lộ Bình Dương','Đoạn qua Phường Thủ Dầu Một','Phường Thủ Dầu Một · TP. Thủ Dầu Một (cũ)','TP. Thủ Dầu Một (cũ)',1],['Đường Cách Mạng Tháng Tám','Đoạn qua Phường Thuận An','Phường Thuận An · TP. Thuận An (cũ)','TP. Thuận An (cũ)',1]],
+    dn: [['Đường Phạm Văn Thuận','Đoạn qua Phường Trấn Biên','Phường Trấn Biên · TP. Biên Hòa (cũ)','TP. Biên Hòa (cũ)',1],['Quốc lộ 51','Đoạn qua Xã Long Thành','Xã Long Thành · Huyện Long Thành (cũ)','Huyện Long Thành (cũ)',0]],
+    la: [['Quốc lộ 1','Đoạn qua Xã Bến Lức','Xã Bến Lức · Huyện Bến Lức (cũ)','Huyện Bến Lức (cũ)',0],['Đường tỉnh 824','Đoạn qua Xã Đức Hòa','Xã Đức Hòa · Huyện Đức Hòa (cũ)','Huyện Đức Hòa (cũ)',1]],
+    dng: [['Đường Bạch Đằng','Đoạn qua Phường Hải Châu','Phường Hải Châu · Quận Hải Châu (cũ)','Quận Hải Châu (cũ)',2],['Đường Ngô Quyền','Đoạn qua Phường Sơn Trà','Phường Sơn Trà · Quận Sơn Trà (cũ)','Quận Sơn Trà (cũ)',1]]
+  };
+  var GIA = [
+    [['VT1 · mặt tiền','120.000.000','96.000.000','3.200.000'],['VT2','72.000.000','57.600.000','2.400.000'],['VT3','48.000.000','38.400.000','1.900.000'],['VT4','32.000.000','25.600.000','1.500.000']],
+    [['VT1 · mặt tiền','85.000.000','68.000.000','2.600.000'],['VT2','51.000.000','40.800.000','2.000.000'],['VT3','34.000.000','27.200.000','1.600.000'],['VT4','23.000.000','18.400.000','1.200.000']],
+    [['VT1 · mặt tiền','210.000.000','168.000.000','—'],['VT2','126.000.000','100.800.000','—'],['VT3','84.000.000','67.200.000','—'],['VT4','56.000.000','44.800.000','—']]
+  ];
   var DS = { map:'Bản đồ quy hoạch', qd:'Quyết định quy hoạch', gia:'Bảng giá đất 2026' };
   window.kmCur = null;
   var kmMode = 'td';
   var kmPickedPt = null;
   var kmLevel = 3;
   var kmDistProv = null;
+  window.kmGiaCur = null;
   function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); }
   function curDs(){ var c=document.querySelector('#hub4 .hubcard.on'); var k=c?c.dataset.hub:'map'; return DS[k]?k:'map'; }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
@@ -2763,6 +2873,7 @@ if (location.hash === '#ux') wxMode('ux');
       document.getElementById('kmPendText').textContent = 'Nhập SĐT/Zalo để nhận thông báo ngay khi lên dữ liệu hoặc ưu tiên số hóa trước.';
       document.getElementById('kmPendOk').style.display = 'none';
       list.innerHTML = ''; cnt.textContent = '';
+      document.getElementById('kmStreetWrap').style.display = 'none';
       return;
     }
     pend.style.display = 'none';
@@ -2771,6 +2882,12 @@ if (location.hash === '#ux') wxMode('ux');
     var q = norm(document.getElementById('kmWard').value);
     var dq = (kmLevel===3) ? document.getElementById('kmDist').value : '';
     var ds = curDs();
+    var gia = (ds === 'gia');
+    var sw = document.getElementById('kmStreetWrap');
+    sw.style.display = gia ? '' : 'none';
+    var box = document.getElementById('kmSearchBox');
+    box.classList.toggle('gia3', gia && kmLevel===3); box.classList.toggle('gia2', gia && kmLevel===2);
+    if (gia) { renderStreets(pk, p, q, dq); return; }
     var rows = p.rows.map(function(r,i){ return {r:r,i:i}; }).filter(function(o){
       if (dq && o.r[2].split(' · ').indexOf(dq) < 0) return false;
       var hay = (kmLevel===3) ? o.r[0]+' '+o.r[1] : o.r[0]+' '+o.r[1]+' '+o.r[2];
@@ -2781,15 +2898,49 @@ if (location.hash === '#ux') wxMode('ux');
     list.innerHTML = rows.map(function(o){
       var id = pk + ':' + o.i;
       return '<div class="km-row"><div><div class="nm">' + esc(o.r[0]) + ' <small>· ' + esc(oldLabel(o.r)) + '</small></div><div class="mt"><em>' + esc(DS[ds]) + '</em>' + esc(o.r[3]) + ' · ' + esc(p.name) + ' · <span style="color:#8C7F7C">dữ liệu mẫu</span></div></div>' +
-        '<div class="km-acts"><button type="button" class="km-a" onclick="kmOpenMap(\'' + id + '\')">Xem bản đồ</button><button type="button" class="km-a p" onclick="kmOpenDl(\'' + id + '\')">Tải QĐ PDF</button><button type="button" class="km-a x" onclick="kmOpenTx(\'' + id + '\')">Trích xuất nhanh</button></div></div>';
+        '<div class="km-acts"><button type="button" class="km-a" onclick="kmOpenMap(\'' + id + '\')">Mở trên Map Gnhà →</button><button type="button" class="km-a p" onclick="kmOpenDl(\'' + id + '\')">Tải QĐ PDF</button><button type="button" class="km-a x" onclick="kmOpenTx(\'' + id + '\')">Trích xuất nhanh</button></div></div>';
     }).join('');
   };
+  function renderStreets(pk, p, q, dq){
+    var list = document.getElementById('kmList');
+    var cnt = document.getElementById('kmCount');
+    var sq = norm(document.getElementById('kmStreet').value);
+    var arr = (STREETS[pk] || []).map(function(r,i){ return {r:r,i:i}; }).filter(function(o){
+      if (dq && o.r[3].split(' · ').indexOf(dq) < 0) return false;
+      var hay = o.r[0]+' '+o.r[1]+' '+o.r[2]+' '+o.r[3];
+      if (q && norm(hay).indexOf(q) < 0) return false;
+      return !sq || norm(o.r[0]+' '+o.r[1]).indexOf(sq) >= 0;
+    });
+    cnt.textContent = arr.length + ' tuyến đường mẫu · ' + p.name + (dq ? ' · ' + dq : '') + ' · Đang tra ' + kmLevel + ' cấp · Bộ đang chọn: Bảng giá đất 2026 (theo tuyến đường)' + (sq ? ' · tuyến «' + document.getElementById('kmStreet').value.trim() + '»' : '');
+    if(!arr.length){ list.innerHTML = '<div class="km-empty">Chưa thấy tuyến đường khớp. Thử gõ tên đường khác (VD: Phạm Văn Đồng, Nguyễn Huệ) hoặc bỏ lọc quận/huyện.</div>'; return; }
+    list.innerHTML = arr.map(function(o){
+      var id = 'g:' + pk + ':' + o.i;
+      return '<div class="km-row km-street"><div><div class="nm">' + esc(o.r[0]) + ' <small>· ' + esc(o.r[1]) + '</small></div><div class="mt"><em>Bảng giá đất 2026</em>' + esc(o.r[2]) + ' · ' + esc(p.name) + ' · <span style="color:#8C7F7C">dữ liệu mẫu</span></div></div>' +
+        '<div class="km-acts"><button type="button" class="km-a p" onclick="kmOpenGia(\'' + id + '\')">Xem bảng giá VT1–VT4</button><button type="button" class="km-a" onclick="kmOpenGiaDl(\'' + id + '\')">Tải QĐ Bảng giá đất 2026 (PDF)</button></div></div>';
+    }).join('');
+  }
+  function ginfo(id){ var a=(id||'g:hcm:0').split(':'); var p=DATA[a[1]]; var r=(STREETS[a[1]]||[])[+a[2]]; return { pk:a[1], r:r, prov:p.name }; }
+  window.kmOpenGia = function(id){ kmGiaCur=id; var g=ginfo(id);
+    document.getElementById('kmGiaTitle').textContent = 'Bảng đơn giá đất Nhà nước 2026 · ' + g.r[0];
+    document.getElementById('kmGiaSub').textContent = g.r[1] + ' · ' + g.r[2] + ' · ' + g.prov;
+    document.getElementById('kmGiaBody').innerHTML = GIA[g.r[4]].map(function(r){ return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td></tr>'; }).join('');
+    open('kmGiaModal'); };
+  window.kmOpenGiaDl = function(id){ var g=ginfo(id); kmCur = g.pk + ':0';
+    document.getElementById('kmDlTitle').textContent = 'Tải QĐ Bảng giá đất 2026 (PDF) · ' + g.prov;
+    ['kmDl1','kmDl2','kmDl3'].forEach(function(s,i){ var e=document.getElementById(s); e.classList.remove('done'); e.classList.toggle('on', i===0); });
+    document.getElementById('kmDlOk').style.display='none';
+    open('kmDlModal'); };
   window.kmPendSend = function(){ document.getElementById('kmPendOk').style.display = 'block'; };
   window.kmBackHcm = function(){ document.getElementById('kmProv').value = 'hcm'; document.getElementById('kmWard').value=''; kmRender(); };
   function info(id){ var a=(id||'hcm:0').split(':'); var p=DATA[a[0]]; var r=p.rows[+a[1]]; return { pk:a[0], name:r[0], old:oldLabel(r), qd:r[3], prov:p.name, dc:p.dc }; }
   window.kmClose = function(id){ document.getElementById(id).classList.remove('open'); };
   function open(id){ document.getElementById(id).classList.add('open'); }
-  window.kmOpenMap = function(id){ kmCur=id; var f=info(id); document.getElementById('kmMapTitle').textContent = 'Bản đồ quy hoạch · ' + f.name + ' (' + f.old + ')'; open('kmMapModal'); };
+  function slug(t){ return norm(t).replace(/ /g,'-'); }
+  window.kmOpenMap = function(id){ kmCur=id; var f=info(id);
+    document.getElementById('kmMapTitle').textContent = 'Bản đồ quy hoạch · ' + f.name + ' (' + f.old + ')';
+    document.getElementById('kmMapStageLbl').textContent = 'Ranh ' + f.name;
+    document.getElementById('kmMapUrl').textContent = 'gnha.vn/ban-do?tinh=' + f.pk + '&phuong=' + slug(f.name.replace(/^(Phường|Xã) /,''));
+    open('kmMapModal'); };
   window.kmOpenDl = function(id){ kmCur=id; var f=info(id);
     document.getElementById('kmDlTitle').textContent = 'Tải Quyết định PDF · ' + f.name;
     ['kmDl1','kmDl2','kmDl3'].forEach(function(s,i){ var e=document.getElementById(s); e.classList.remove('done'); e.classList.toggle('on', i===0); });
@@ -2826,25 +2977,19 @@ if (location.hash === '#ux') wxMode('ux');
     kmTab('td');
     open('kmTxModal'); };
   window.kmExtract = function(){
-    var f=info(kmCur); var rows, lbl;
-    var common = [['Quyết định áp dụng', f.qd + ' · ' + f.name],['Phân khu / chức năng đất','Khu ở hiện hữu · Đất ở đô thị (minh hoạ)'],['Mật độ xây dựng','Theo quy định QHPK của khu đất (minh hoạ)'],['Tầng cao','Theo quy định QHPK của khu đất (minh hoạ)'],['Lộ giới đường','Theo bản đồ chỉ giới đường đỏ (minh hoạ)']];
+    var f=info(kmCur); var rows, lbl, cach;
     if (kmMode === 'td') {
       var X=(document.getElementById('kmX').value||'').trim(), Y=(document.getElementById('kmY').value||'').trim(), G=(document.getElementById('kmG').value||'').trim();
-      var loc = (X && Y) ? 'VN-2000 · X ' + X + ' · Y ' + Y : (G ? 'Google Maps · ' + G : (kmPickedPt ? 'Điểm đã chấm trên bản đồ (minh hoạ)' : 'VN-2000 · X 1196234.12 · Y 607812.45 (minh hoạ)'));
-      lbl = 'Vị trí theo tọa độ';
-      rows = [['Lối trích xuất','Tọa độ / Chấm bản đồ (khuyên dùng)'], ['Vị trí', loc]].concat(common);
-      rows.push(['Phạm vi bản đồ','Cắt khung bản đồ quy hoạch quanh vị trí (minh hoạ)']);
-      rows.push(['Đơn giá Bảng giá đất 2026','Theo vị trí / tuyến đường tại tọa độ (minh hoạ)']);
+      cach = (X && Y) ? 'Tọa độ VN-2000 · X ' + X + ' · Y ' + Y : (G ? 'Tọa độ Google Maps · ' + G : (kmPickedPt ? 'Điểm đã chấm trên bản đồ (minh hoạ)' : 'Tọa độ VN-2000 · X 1196234.12 · Y 607812.45 (minh hoạ)'));
+      lbl = f.name;
     } else if (kmMode === 'tt') {
       var to=(document.getElementById('kmTo').value||'12').trim(); var th=(document.getElementById('kmThua').value||'345').trim();
-      lbl = 'Tờ ' + to + ' · Thửa ' + th;
-      rows = [['Lối trích xuất','Số tờ / Số thửa' + (f.dc ? ' · bo đúng ranh thửa' : ' · lớp địa chính đang cập nhật')], ['Số tờ / Số thửa','Tờ ' + to + ' · Thửa ' + th]].concat(common);
-      rows.push(['Đơn giá Bảng giá đất 2026','Theo vị trí / tuyến đường của thửa (minh hoạ)']);
+      cach = 'Tờ ' + to + ' · Thửa ' + th; lbl = 'Tờ ' + to + ' · Thửa ' + th;
     } else {
       var st=(document.getElementById('kmDdStreet').value||'Phạm Văn Đồng').trim();
-      lbl = f.name;
-      rows = [['Lối trích xuất','Phường/Xã & Tuyến đường'], ['Phường / Xã', f.name + ' · ' + f.old], ['Tuyến đường', st], ['Quyết định QHPK áp dụng', f.qd + ' · ' + f.name], ['Bảng giá đất 2026 theo tuyến đường', 'Đơn giá theo vị trí 1–4 của tuyến ' + st + ' (minh hoạ)']];
+      cach = 'Phường/Xã & Tuyến đường · ' + st; lbl = f.name;
     }
+    rows = [['Tra theo', cach], ['(2) Tên đồ án / Số Quyết định quy hoạch áp dụng', f.qd + ' · ' + f.name], ['(3) Nhóm chức năng đất chung', 'Đất ở đô thị (minh hoạ)']];
     rows.push(['Dấu chìm','Gnhà.vn · ID người tải · ngày giờ']);
     document.getElementById('kmPhSub').textContent = f.name + ' · ' + f.old + ' · ' + f.prov;
     document.getElementById('kmParcelLbl').textContent = lbl;
@@ -2854,7 +2999,7 @@ if (location.hash === '#ux') wxMode('ux');
     var p=document.getElementById('kmPhieu'); p.classList.add('show'); p.scrollIntoView({behavior:'smooth', block:'nearest'});
   };
   document.querySelectorAll('#hub4 .hubcard').forEach(function(c){ c.addEventListener('click', function(){ setTimeout(kmRender, 0); }); });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape') ['kmMapModal','kmDlModal','kmTxModal'].forEach(kmClose); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') ['kmMapModal','kmDlModal','kmTxModal','kmGiaModal'].forEach(kmClose); });
   kmRender();
 })();
 </script>
