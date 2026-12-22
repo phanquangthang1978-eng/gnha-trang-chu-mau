@@ -2588,6 +2588,39 @@ details.rt-note span{display:block;margin-top:2px}
 .flow-mx td{font-size:13.5px}
 @media(max-width:640px){.flow-mx{min-width:640px}}
 @media(min-width:761px){.t1pkg{padding-left:8px;padding-right:8px}.t1pkg b{font-size:19px;white-space:nowrap;letter-spacing:-.3px}.t1pkg .t1pk{font-size:12.5px}}
+/* ===== Hero mới 23/12: nền flycam + tiêu đề Luật sư kiểm chứng + 6 Trụ kính mờ ===== */
+.hero{background:#0B1220 url('assets/hero-flycam-gnha.jpg') center 38%/cover no-repeat}
+.hero::before{opacity:1;background:
+  linear-gradient(180deg, rgba(8,14,28,.80) 0%, rgba(10,17,33,.78) 45%, rgba(8,13,26,.88) 100%),
+  radial-gradient(900px 460px at 50% -5%, rgba(253,109,65,.22), transparent 65%);background-size:auto;background-image:linear-gradient(180deg, rgba(8,14,28,.80) 0%, rgba(10,17,33,.78) 45%, rgba(8,13,26,.88) 100%), radial-gradient(900px 460px at 50% -5%, rgba(253,109,65,.22), transparent 65%)}
+.hero h1.h1-new{font-size:44px;line-height:1.2;margin:6px auto 12px;letter-spacing:-.6px;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.hero h1.h1-new .h1a{display:block;color:#fff}
+.hero h1.h1-new .h1b{display:block;background:linear-gradient(90deg,#FF8A5B,#FFB35C);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(253,109,65,.35))}
+.hero .lead{color:#E6ECF5;font-size:18px;max-width:820px;margin-left:auto;margin-right:auto}
+.hero .search{box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.35)}
+.hero .spcard,.hero .trust .t{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.20);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.hero .ecowheel{background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 30px 70px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18);gap:34px;padding:28px 30px;margin-top:18px}
+.hero .wheelbox::before{content:"";position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle, rgba(253,109,65,.30) 0%, rgba(253,109,65,.10) 38%, transparent 66%);pointer-events:none;z-index:0}
+.hero .wheelbox .wheel{position:relative;z-index:1;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.hero .wheelbox::after{content:"";position:absolute;left:50%;top:50%;width:40%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#1B2438 0%,#0E1526 100%);border:2px solid rgba(255,179,92,.55);box-shadow:0 0 0 8px rgba(255,255,255,.05),0 0 40px rgba(253,109,65,.55);z-index:1;pointer-events:none}
+.hero .wcenter{z-index:2}
+.hero .wqbtn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(8px);transition:transform .2s,border-color .2s,background .2s}
+.hero .wqbtn:hover{transform:translateY(-2px);border-color:#FFB35C}
+.hero .wqbtn .wqn{background:linear-gradient(135deg,#FD6D41,#FF9A5A);box-shadow:0 4px 12px rgba(253,109,65,.45)}
+.hero .wqbtn[data-w="1"],.hero .wqbtn[data-w="2"],.hero .wqbtn[data-w="3"]{border-color:rgba(255,154,90,.55)}
+.hero .wqbtn.on{background:#fff;color:#241F1F;border:2px solid #FD6D41}
+.hero .tabs6 .tab{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px)}
+@media(max-width:760px){
+ .hero h1.h1-new{font-size:27px;letter-spacing:-.3px}
+ .hero .lead{font-size:15.5px}
+ .hero .ecowheel{padding:14px 10px;gap:18px}
+}
+.hero-head{max-width:1180px}
+.hero h1.h1-new .h1a{white-space:nowrap}
+@media(max-width:760px){.hero h1.h1-new .h1a{white-space:normal}.hero h1.h1-new{font-size:26px}}
+.hero .tabs6 .tab[aria-selected="true"]{background:#fff;border-color:#FD6D41;box-shadow:0 14px 34px rgba(0,0,0,.40)}
+.hero .tabs6 .tab:not([aria-selected="true"]):hover{background:rgba(255,255,255,.16);border-color:#FFB35C}
+.hero .tabs6 #tab-t1:not([aria-selected="true"]),.hero .tabs6 #tab-t2:not([aria-selected="true"]),.hero .tabs6 #tab-t3:not([aria-selected="true"]){border-color:rgba(255,154,90,.55)}
 </style>
 </head>
 <body>
@@ -2648,9 +2681,8 @@ details.rt-note span{display:block;margin-top:2px}
 <!-- HERO GỘP: H1 + ô tra cứu + 3 bảo chứng + 6 Trụ Hệ sinh thái -->
 <section class="hero" id="hero"><div class="wrap">
 <div class="hero-head">
-<span class="eyebrow"><i></i> Số hóa BĐS &amp; Định danh thửa đất · khác biệt của Gnhà · có luật sư đồng hành</span>
-<h1>Số hóa BĐS &amp; Định danh thửa đất <em>— 1 gốc quy hoạch, tự động trả lời 6 lớp pháp lý &amp; giá trị</em></h1>
-<p class="lead">Tra cứu pháp lý nhà đất <b>trước khi đặt cọc</b>: bóc tách từng mảnh <b>đất ở</b> và phần <b>dính quy hoạch / lộ giới</b>, đo tự động <b>7 chỉ số lộ giới &amp; hẻm</b> — phục vụ đủ 5 trụ cột pháp lý.</p>
+<h1 class="h1-new"><span class="h1a">Kiểm tra pháp lý BĐS online — Trước khi mua bán</span> <span class="h1b">Có Luật sư kiểm chứng</span></h1>
+<p class="lead">Số hóa BĐS &amp; Định danh từng thửa đất: quy hoạch từng m², ngăn chặn, định giá, thuế &amp; xây dựng — phục vụ đủ 5 trụ cột pháp lý.</p>
 <div class="sd5" aria-label="5 trụ cột pháp lý từ dữ liệu Số hóa BĐS"><span><b>1</b> Cấp sổ</span><span><b>2</b> Chuyển mục đích</span><span><b>3</b> Cấp phép xây dựng</span><span><b>4</b> Định giá · Thuế · Vay thế chấp 24 giờ</span><span><b>5</b> Tin đăng bảo chứng pháp lý tự động</span></div>
 </div>
 <div class="search noted" id="searchBox">
@@ -4770,7 +4802,11 @@ if (location.hash === '#ux') wxMode('ux');
     <p><b>Nguyên tắc bắt buộc:</b> chỉ chỉnh <b>tầng hiển thị Frontend</b>, giữ nguyên 100% <b>API/Backend của anh Nam</b>. Các chỉ số phụ (tỷ lệ %, tách giá trị theo quy hoạch, hạn mức vay 70%, thuế TNCN 2% + lệ phí trước bạ 0,5%, tổng sàn) tính tại chỗ từ dữ liệu API cũ trả về.</p>
     <h3>1 · Mặt tiền Trang chủ</h3>
     <ul>
-      <li><b>Hero ghi rõ mũi nhọn khác biệt:</b> «<b>Số hóa BĐS &amp; Định danh thửa đất — 1 gốc quy hoạch, tự động trả lời 6 lớp pháp lý &amp; giá trị</b>». Dòng phụ: bóc tách từng mảnh đất ở và phần dính quy hoạch / lộ giới, đo tự động 7 chỉ số lộ giới &amp; hẻm.</li>
+      <li><b>Hero ghi rõ mũi nhọn khác biệt:</b> «<b>Số hóa BĐS &amp; Định danh thửa đất — 1 gốc quy hoạch, tự động trả lời 6 lớp pháp lý &amp; giá trị</b>» <i>(tiêu đề cũ, đã thay từ 23/12)</i>.</li>
+      <li><b>🆕 Tiêu đề chính Hero (anh Thắng chốt 23/12):</b> «<b>Kiểm tra pháp lý BĐS online — Trước khi mua bán — Có Luật sư kiểm chứng</b>». Trình bày 2 dòng cân đối: dòng 1 trắng «Kiểm tra pháp lý BĐS online — Trước khi mua bán», dòng 2 «Có Luật sư kiểm chứng» màu cam–vàng ấm nổi bật. Bỏ nhãn nhỏ phía trên tiêu đề cho gọn.
+        <br>· <b>Dòng phụ ngay dưới:</b> «Số hóa BĐS &amp; Định danh từng thửa đất: quy hoạch từng m², ngăn chặn, định giá, thuế &amp; xây dựng — phục vụ đủ 5 trụ cột pháp lý.»
+        <br>· <b>Nền Hero:</b> ảnh flycam đô thị <code>assets/hero-flycam-gnha.jpg</code> phủ lớp gradient xanh-đen sâu (~78–88%) thay nền lưới ô đen; chữ trắng và ô tra cứu trắng nổi rõ.
+        <br>· <b>Giữ nguyên 100% bố cục đầy đủ 6 Trụ ngay màn hình đầu</b> (ô tra cứu, 2 dịch vụ đặc biệt, 3 bảo chứng, vòng tròn 6 cánh / lưới 6 ô). Cụm 6 Trụ làm theo kiểu kính mờ: nền trong mờ, viền sáng, bóng đổ sâu; Trụ 1–3 nhấn viền cam; tâm vòng tròn có quầng sáng quanh Logo Gnhà.</li>
       <li><b>Dải 5 trụ cột</b> ngay dưới dòng phụ: 1 Cấp sổ · 2 Chuyển mục đích · 3 Cấp phép xây dựng · 4 Định giá · Thuế · Vay thế chấp 24 giờ · 5 Tin đăng bảo chứng pháp lý tự động. Trên điện thoại dải này vẫn hiện (nhãn nhỏ trên cùng có thể ẩn).</li>
       <li><b>Thứ tự mặt tiền (anh Thắng chốt 21/12):</b> 1 Tra cứu pháp lý BĐS (6 công cụ dùng chung 1 mẫu thẻ chuẩn) → 2 Gói Hội viên Gnhà <b>1.990.000 đ/năm</b> → 3 Dịch vụ Pháp lý BĐS (thừa kế, hoàn công, GPXD, tách thửa, chuyển mục đích) → 4 Tin chính chủ bảo chứng pháp lý tự động (đối chiếu tự động bằng dữ liệu số hóa, không cần người đi kiểm thủ công) → 5 Vay vốn &amp; Ngân hàng 24 giờ (hạn mức tự động từ định giá &amp; quy hoạch số hóa).</li>
       <li><b>Phía dưới:</b> Kho bản đồ – QĐ 63 tỉnh miễn phí (Trụ 6), rồi Mới cập nhật / Tin tức. Không để các mục miễn phí chiếm mặt tiền.</li>
