@@ -9,6 +9,9 @@
   var MAX_TEXT = 2000, MAX_NAME = 40;
   var SECTIONS = PAGE === 'hero' ? [
     ['chung','Chung toàn trang'],['pa1','Phương án 1 · Flycam + video'],['pa2','Phương án 2 · 2 cột bản đồ thật'],['pa3','Phương án 3 · Nền sáng']
+  ] : PAGE === 'cu-nang-cap' ? [
+    ['chung','Chung toàn trang'],['hero','Đầu trang & 6 Trụ'],['tru-1','Tra cứu 6 công cụ'],['tru-3','Dịch vụ Pháp lý & Mua bán an toàn'],
+    ['tru-2','Gói Hội viên Môi giới'],['tru-4','Tin đăng chính chủ'],['tru-6','Tra cứu miễn phí & Kho bản đồ'],['cuoi','Báo chí, Đội ngũ, Tin tức, Footer']
   ] : [
     ['chung','Chung toàn trang'],['hero','Đầu trang & 6 Trụ'],['tru-1','Trụ 1 · Tra cứu 6 công cụ'],['tru-2','Trụ 2 · Gói Hội viên'],
     ['tru-3','Trụ 3 · Dịch vụ Pháp lý'],['tru-4','Trụ 4 · Tin đăng chính chủ'],['tru-5','Trụ 5 · Vay vốn & Ngân hàng'],
@@ -97,10 +100,10 @@
     if (document.body.classList.contains('wx-ngan')) return 'chi-ngan';
     if (document.body.classList.contains('wx-ux')) return 'ux';
     var best = 'chung', bestTop = -Infinity;
-    ['hero','tru-1','tru-2','tru-3','tru-4','tru-5','tru-6','moi-cap-nhat','bao-chi'].forEach(function(id){
+    (PAGE === 'cu-nang-cap' ? ['hero','tru-1','tru-3','tru-2','tru-4','tru-6','bao-chi','doi-ngu','tin-tuc'] : ['hero','tru-1','tru-2','tru-3','tru-4','tru-5','tru-6','moi-cap-nhat','bao-chi']).forEach(function(id){
       var s = document.getElementById(id); if (!s) return;
       var r = s.getBoundingClientRect(); if (r.height === 0) return;
-      if (r.top <= window.innerHeight * 0.4 && r.top > bestTop) { bestTop = r.top; best = id === 'moi-cap-nhat' || id === 'bao-chi' ? 'cuoi' : id; }
+      if (r.top <= window.innerHeight * 0.4 && r.top > bestTop) { bestTop = r.top; best = (id === 'moi-cap-nhat' || id === 'bao-chi' || (PAGE === 'cu-nang-cap' && (id === 'doi-ngu' || id === 'tin-tuc'))) ? 'cuoi' : id; }
     });
     return best;
   }
@@ -196,7 +199,7 @@
     var i = 0;
     comments.slice().reverse().forEach(function(c){
       i++;
-      if (!c.pin || !isFinite(c.pin.x) || !isFinite(c.pin.y) || (c.pin.page || 'index') !== 'index') return;
+      if (!c.pin || !isFinite(c.pin.x) || !isFinite(c.pin.y) || (c.pin.page || 'index') !== PAGE) return;
       if (document.body.classList.contains('wx-ngan') || document.body.classList.contains('wx-ux')) return;
       var p = el('div', 'gy-pin', '💬 ' + i); p.title = c.name + ': ' + c.text; p.dataset.id = c.id;
       var W = document.documentElement.scrollWidth, H = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
