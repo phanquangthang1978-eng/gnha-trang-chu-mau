@@ -627,33 +627,6 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
 /* Gộp «Gnhà là gì?» vào khối Khác biệt cốt lõi */
 .dn-in-kb{padding:0;margin:0 0 26px}
 
-/* Dải Hành trình khách hàng 7 bước */
-.ht7{background:#fff;padding:18px 0 8px}
-.ht7-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.ht7-head h2{margin:0;font-size:22px;font-weight:800;color:var(--ink)}
-.ht7-head span{font-size:13.5px;color:var(--mut)}
-.ht7-row{display:flex;align-items:stretch;gap:0;list-style:none;margin:0;padding:0}
-.ht7-step{flex:1 1 0;min-width:0;display:flex}
-.ht7-a{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;text-decoration:none;color:inherit;background:#FFF9F6;border:1px solid #F6DDD3;border-radius:12px;padding:12px 6px 11px;position:relative;transition:.15s}
-.ht7-a:hover{border-color:var(--o);box-shadow:0 6px 16px rgba(253,109,65,.14);transform:translateY(-1px)}
-.ht7-no{position:absolute;top:6px;left:8px;font-size:11px;font-weight:800;color:#C2410C;letter-spacing:.5px}
-.ht7-ic{display:flex;width:38px;height:38px;align-items:center;justify-content:center;border-radius:50%;background:#fff;border:1px solid #FBD9CC;color:#FD6D41;margin-top:6px}
-.ht7-ic svg{width:22px;height:22px}
-.ht7-n{font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.25;text-wrap:balance}
-.ht7-s{font-size:12px;color:var(--mut);line-height:1.3}
-.ht7-step.main .ht7-a{background:linear-gradient(180deg,#FFF1EA,#fff);border:2px solid #FD6D41;box-shadow:0 6px 18px rgba(253,109,65,.16)}
-.ht7-step.main .ht7-ic{background:#FD6D41;border-color:#FD6D41;color:#fff}
-.ht7-arr{flex:none;display:flex;align-items:center;justify-content:center;width:26px;color:#FD6D41;font-size:20px;font-weight:800}
-@media (max-width:1100px){.ht7-n{font-size:13px}.ht7-arr{width:18px;font-size:17px}}
-@media (max-width:760px){
- .ht7{padding:14px 0 4px}.ht7-head h2{font-size:19px}
- .ht7-row{overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:2px 2px 10px;margin:0 -4px}
- .ht7-step{flex:0 0 118px;scroll-snap-align:start}
- .ht7-arr{width:18px;font-size:16px}
- .ht7-a{padding:10px 5px 9px}
- .ht7-n{font-size:13px}.ht7-s{font-size:11.5px}
-}
-
 /* Banner riêng mục Kho Bản đồ 63 tỉnh */
 .kb-bnr{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:linear-gradient(110deg,#241F1F 0%,#3a2a25 45%,#FD6D41 100%);color:#fff;border-radius:18px;padding:26px 30px;margin:0 0 18px;box-shadow:0 12px 30px rgba(36,31,31,.18)}
 .kb-bnr:before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08)}
@@ -691,16 +664,6 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
 .bnr-sec .bnr{margin-top:0}
 /* Lớp 3: 8 card Google Lens */
 .lens-sec{background:#fff;padding:14px 0 6px}
-.pillars.eight.lens{gap:14px}
-.pillars.eight.lens .pil{position:relative;border-radius:16px;border:1px solid #ECE7E4;background:linear-gradient(180deg,#fff,#FFFBF9);box-shadow:0 1px 2px rgba(36,31,31,.04),0 6px 18px rgba(36,31,31,.05);padding:18px 14px 16px;gap:7px;cursor:pointer}
-.pillars.eight.lens .pil:hover{border-color:#FD6D41;box-shadow:0 12px 28px rgba(253,109,65,.18);transform:translateY(-3px)}
-.pillars.eight.lens .pil:after{content:"↗";position:absolute;top:9px;right:11px;font-size:14px;font-weight:800;color:#FD6D41;opacity:.45;transition:.15s}
-.pillars.eight.lens .pil:hover:after{opacity:1;transform:translate(1px,-1px)}
-.pillars.eight.lens .pil img,.pillars.eight.lens .pil svg{height:46px;width:46px}
-.pillars.eight.lens .pil.main{border-color:#FD6D41}
-@media (max-width:640px){.pillars.eight.lens{gap:8px}.pillars.eight.lens .pil{padding:14px 8px 12px}.pillars.eight.lens .pil img,.pillars.eight.lens .pil svg{height:36px;width:36px}}
-/* Lớp 4: dải 7 bước sát ngay dưới 8 card */
-.ht7{padding:8px 0 6px}
 /* Lớp 6 */
 .kho-rieng .fun.bank{margin-top:0}
 
@@ -815,6 +778,32 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
  .k6-dl-btns{grid-template-columns:1fr}
  .zp{padding:24px 16px 18px}.zp h3{font-size:18px}
 }
+
+/* BCLM-255: 8 card = nút chọn, sổ khay dịch vụ con ngay bên dưới */
+.lc{font:inherit;text-align:left;cursor:pointer;width:100%}
+.lc:after{content:"⌄";font-size:18px}
+.lc.on{border-color:#FD6D41;background:linear-gradient(180deg,#FFF1EA,#fff);box-shadow:0 8px 22px rgba(253,109,65,.2)}
+.lc.on:after{opacity:1;color:#FD6D41}
+.lc.on .lc-ic{background:#FD6D41}
+.lc.on .lc-ic img:not([src*="hanh_chinh"]){filter:brightness(0) invert(1)}
+.lc.on .lc-ic svg path,.lc.on .lc-ic svg circle{stroke:#fff}
+.lc-tray{position:relative;margin-top:14px;background:#FFF7F5;border:1px solid #FBD9CC;border-radius:14px;padding:12px 14px 14px}
+.lc-pane[hidden]{display:none}
+.lc-pane.on{animation:lcIn .18s ease-out}
+@keyframes lcIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.lc-pane-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lc-pane-h b{font-size:15.5px;color:var(--ink)}
+.lc-more{font-size:13.5px;font-weight:800;color:#fff;background:#FD6D41;border-radius:999px;padding:6px 14px;white-space:nowrap}
+.lc-more:hover{background:#e85a2f}
+.lc-pills{display:flex;flex-wrap:wrap;gap:8px}
+.lc-pill{display:inline-flex;align-items:center;background:#fff;border:1px solid #E7E3E1;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;color:#27272a;line-height:1.3}
+.lc-pill:hover{border-color:#FD6D41;color:#C2410C;background:#FFF1EB}
+@media (max-width:640px){
+ .lc-tray{margin-top:10px;padding:10px 10px 12px;border-radius:12px}
+ .lc-pane-h b{font-size:14.5px}.lc-more{font-size:12.5px;padding:5px 11px}
+ .lc-pills{gap:6px}
+ .lc-pill{padding:7px 11px;font-size:12.5px}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -910,38 +899,27 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
 
 <section class="lens-sec" id="tam-card">
   <div class="wrap">
-    <div class="lc-head"><h2>Dịch vụ &amp; Tiện ích Gnhà</h2><span>Bấm vào ô để tới đúng phần chi tiết · xem đủ dịch vụ tại nút ☰ Danh mục</span></div>
-    <div class="lc-grid">
-      <a class="lc main" href="#tru-1"><span class="lc-ic"><img src="./assets/cu/icons/main_tab_2.svg" alt=""></span><span class="lc-tx"><b>Tra quy hoạch online</b><small>Quy hoạch · Định giá · Thuế · Ngăn chặn</small><em class="lc-tag hot">Gói Tháng · CHỦ LỰC</em></span></a>
-      <a class="lc" href="#tru-4"><span class="lc-ic"><img src="./assets/cu/icons/main_tab_1.svg" alt=""></span><span class="lc-tx"><b>Tin đăng chính chủ</b><small>Mua bán &amp; Cho thuê · nối bản đồ quy hoạch</small></span></a>
-      <a class="lc" href="#tru-6"><span class="lc-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12l13-5 14 5 13-5v29l-13 5-14-5-13 5z" fill="#FDF0ED" stroke="#FD6D41" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 7v29M31 12v29" stroke="#FD6D41" stroke-width="2"/><circle cx="24" cy="21" r="4" fill="#FC9900"/></svg></span><span class="lc-tx"><b>Kho Bản đồ 63 tỉnh</b><small>Bản đồ · Quyết định · Bảng giá đất</small></span></a>
-      <a class="lc" href="#hanh-chinh"><span class="lc-ic"><img src="./assets/cu/icons/hanh_chinh.svg" alt=""></span><span class="lc-tx"><b>Tra cứu Hành chính</b><small>Phường/xã trước &amp; sau sáp nhập</small><em class="lc-tag free">Miễn phí</em></span></a>
-      <a class="lc" href="#tru-3"><span class="lc-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12c0 10-6.5 18-16 22C14.5 40 8 32 8 22V10z" fill="#FDF0ED" stroke="#FD6D41" stroke-width="2.5" stroke-linejoin="round"/><path d="M16.5 24l5.5 5.5 10-11" fill="none" stroke="#FC9900" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lc-tx"><b>Mua bán An toàn</b><small>Kiểm tra BĐS trọn gói · Luật sư kiểm chứng</small><em class="lc-tag best">HOT · BEST</em></span></a>
-      <a class="lc" href="#tru-3"><span class="lc-ic"><img src="./assets/cu/icons/main_tab_3.svg" alt=""></span><span class="lc-tx"><b>Pháp lý &amp; Xây dựng</b><small>Thừa kế · Hợp thức hóa · GPXD · Hoàn công</small></span></a>
-      <a class="lc" href="#tru-5"><span class="lc-ic"><img src="./assets/cu/icons/main_tab_6.svg" alt=""></span><span class="lc-tx"><b>Tư vấn hồ sơ vay vốn ngân hàng</b><small>Chuẩn bị hồ sơ · kết nối ngân hàng</small><em class="lc-tag price">Hạn mức 70%</em></span></a>
-      <a class="lc" href="#tru-2"><span class="lc-ic"><img src="./assets/cu/icons/main_tab_8.svg" alt=""></span><span class="lc-tx"><b>Gói Hội viên cho Môi giới</b><small>Web riêng · công cụ tra cứu · kho tin</small><em class="lc-tag price">1.990.000 đ/năm</em></span></a>
+    <div class="lc-head"><h2>Dịch vụ &amp; Tiện ích Gnhà</h2><span>Bấm 1 ô để sổ danh sách dịch vụ con ngay bên dưới · xem đủ dịch vụ tại nút ☰ Danh mục</span></div>
+    <div class="lc-grid" role="tablist" aria-label="Dịch vụ &amp; Tiện ích Gnhà">
+      <button type="button" class="lc main on" role="tab" id="lcTab0" aria-selected="true" aria-controls="lcPane0" data-i="0" data-go="#tru-1"><span class="lc-ic"><img src="./assets/cu/icons/main_tab_2.svg" alt=""></span><span class="lc-tx"><b>Tra quy hoạch online</b><small>Quy hoạch · Định giá · Thuế · Ngăn chặn</small><em class="lc-tag hot">Gói Tháng · CHỦ LỰC</em></span></button>
+      <button type="button" class="lc" role="tab" id="lcTab1" aria-selected="false" aria-controls="lcPane1" data-i="1" data-go="#tru-4"><span class="lc-ic"><img src="./assets/cu/icons/main_tab_1.svg" alt=""></span><span class="lc-tx"><b>Tin đăng chính chủ</b><small>Mua bán &amp; Cho thuê · nối bản đồ quy hoạch</small></span></button>
+      <button type="button" class="lc" role="tab" id="lcTab2" aria-selected="false" aria-controls="lcPane2" data-i="2" data-go="#tru-6"><span class="lc-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12l13-5 14 5 13-5v29l-13 5-14-5-13 5z" fill="#FDF0ED" stroke="#FD6D41" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 7v29M31 12v29" stroke="#FD6D41" stroke-width="2"/><circle cx="24" cy="21" r="4" fill="#FC9900"/></svg></span><span class="lc-tx"><b>Kho Bản đồ 63 tỉnh</b><small>Bản đồ · Quyết định · Bảng giá đất</small></span></button>
+      <button type="button" class="lc" role="tab" id="lcTab3" aria-selected="false" aria-controls="lcPane3" data-i="3" data-go="#hanh-chinh"><span class="lc-ic"><img src="./assets/cu/icons/hanh_chinh.svg" alt=""></span><span class="lc-tx"><b>Tra cứu Hành chính</b><small>Phường/xã trước &amp; sau sáp nhập</small><em class="lc-tag free">Miễn phí</em></span></button>
+      <button type="button" class="lc" role="tab" id="lcTab4" aria-selected="false" aria-controls="lcPane4" data-i="4" data-go="#tru-3"><span class="lc-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12c0 10-6.5 18-16 22C14.5 40 8 32 8 22V10z" fill="#FDF0ED" stroke="#FD6D41" stroke-width="2.5" stroke-linejoin="round"/><path d="M16.5 24l5.5 5.5 10-11" fill="none" stroke="#FC9900" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lc-tx"><b>Mua bán An toàn</b><small>Kiểm tra BĐS trọn gói · Luật sư kiểm chứng</small><em class="lc-tag best">HOT · BEST</em></span></button>
+      <button type="button" class="lc" role="tab" id="lcTab5" aria-selected="false" aria-controls="lcPane5" data-i="5" data-go="#tru-3"><span class="lc-ic"><img src="./assets/cu/icons/main_tab_3.svg" alt=""></span><span class="lc-tx"><b>Pháp lý &amp; Xây dựng</b><small>Thừa kế · Hợp thức hóa · GPXD · Hoàn công</small></span></button>
+      <button type="button" class="lc" role="tab" id="lcTab6" aria-selected="false" aria-controls="lcPane6" data-i="6" data-go="#tru-5"><span class="lc-ic"><img src="./assets/cu/icons/main_tab_6.svg" alt=""></span><span class="lc-tx"><b>Tư vấn hồ sơ vay vốn ngân hàng</b><small>Chuẩn bị hồ sơ · kết nối ngân hàng</small><em class="lc-tag price">Hạn mức 70%</em></span></button>
+      <button type="button" class="lc" role="tab" id="lcTab7" aria-selected="false" aria-controls="lcPane7" data-i="7" data-go="#tru-2"><span class="lc-ic"><img src="./assets/cu/icons/main_tab_8.svg" alt=""></span><span class="lc-tx"><b>Gói Hội viên cho Môi giới</b><small>Web riêng · công cụ tra cứu · kho tin</small><em class="lc-tag price">1.990.000 đ/năm</em></span></button>
     </div>
-  </div>
-</section>
-
-<section class="ht7" id="hanh-trinh-7-buoc">
-  <div class="wrap">
-    <div class="ht7-head"><h2>Hành trình khách hàng trên Gnhà — 7 bước rõ ràng</h2><span>Khách đi từ đâu đến lúc chốt dịch vụ</span></div>
-    <ol class="ht7-row">
-      <li class="ht7-step"><a class="ht7-a" href="https://gnha.vn/dang-nhap"><span class="ht7-no">01</span><span class="ht7-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg></span><span class="ht7-n">Đăng nhập</span><span class="ht7-s">Vào tài khoản</span></a></li>
-      <li class="ht7-arr" aria-hidden="true">→</li>
-      <li class="ht7-step"><a class="ht7-a" href="https://gnha.vn/dang-ky"><span class="ht7-no">02</span><span class="ht7-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><span class="ht7-n">Đăng ký</span><span class="ht7-s">Tạo tài khoản mới</span></a></li>
-      <li class="ht7-arr" aria-hidden="true">→</li>
-      <li class="ht7-step main"><a class="ht7-a" href="#tru-1"><span class="ht7-no">03</span><span class="ht7-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/><path d="M8 11l2 2 4-4"/></svg></span><span class="ht7-n">Tra cứu quy hoạch</span><span class="ht7-s">Bước khởi đầu chính</span></a></li>
-      <li class="ht7-arr" aria-hidden="true">→</li>
-      <li class="ht7-step"><a class="ht7-a" href="#tru-1"><span class="ht7-no">04</span><span class="ht7-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M15 5h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h3"/><path d="M9 13l2 2 4-4"/></svg></span><span class="ht7-n">Kiểm tra chọn gói</span><span class="ht7-s">Chọn gói phù hợp</span></a></li>
-      <li class="ht7-arr" aria-hidden="true">→</li>
-      <li class="ht7-step"><a class="ht7-a" href="#tru-3"><span class="ht7-no">05</span><span class="ht7-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="ht7-n">Mua bán an toàn</span><span class="ht7-s">Luật sư đồng hành</span></a></li>
-      <li class="ht7-arr" aria-hidden="true">→</li>
-      <li class="ht7-step"><a class="ht7-a" href="#tru-2"><span class="ht7-no">06</span><span class="ht7-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 21l5-3 5 3-1.5-8.5"/></svg></span><span class="ht7-n">Gói hội viên</span><span class="ht7-s">Dành cho môi giới</span></a></li>
-      <li class="ht7-arr" aria-hidden="true">→</li>
-      <li class="ht7-step"><a class="ht7-a" href="https://gnha.vn/huong-dan"><span class="ht7-no">07</span><span class="ht7-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg></span><span class="ht7-n">Nạp tiền &amp; Hướng dẫn</span><span class="ht7-s">Nạp lượt tra cứu</span></a></li>
-    </ol>
+    <div class="lc-tray" id="lcTray">
+      <div class="lc-pane on" role="tabpanel" id="lcPane0" aria-labelledby="lcTab0" data-i="0"><div class="lc-pane-h"><b>Tra quy hoạch online</b><a class="lc-more" href="#tru-1">Xem mục này ↓</a></div><div class="lc-pills"><a class="lc-pill" href="#tru-1">Gói Tra cứu Tháng (CHỦ LỰC · 10 / 36 / 90 / 240 lượt)</a><a class="lc-pill" href="#tru-1">Gói lẻ 1 lượt (99.000 đ)</a><a class="lc-pill" href="#tru-1">Quy hoạch</a><a class="lc-pill" href="#tru-1">Định giá thị trường (Vay 70%)</a><a class="lc-pill" href="#tru-1">Giá khai thuế</a><a class="lc-pill" href="#tru-1">Giá đất Nhà nước</a><a class="lc-pill" href="#tru-1">Xây dựng</a><a class="lc-pill" href="#tru-1">Ngăn chặn</a></div></div>
+      <div class="lc-pane" role="tabpanel" id="lcPane1" aria-labelledby="lcTab1" data-i="1" hidden><div class="lc-pane-h"><b>Tin đăng chính chủ</b><a class="lc-more" href="#tru-4">Xem mục này ↓</a></div><div class="lc-pills"><a class="lc-pill" href="https://gnha.vn/tin-dang-bds?tradeTypes=sale">Mua bán chính chủ</a><a class="lc-pill" href="https://gnha.vn/tin-dang-bds?tradeTypes=rent">Cho thuê chính chủ</a><a class="lc-pill" href="#tru-4">Gói đăng tin</a><a class="lc-pill" href="#tru-4">Gói bảo chứng tin chính chủ</a></div></div>
+      <div class="lc-pane" role="tabpanel" id="lcPane2" aria-labelledby="lcTab2" data-i="2" hidden><div class="lc-pane-h"><b>Kho Bản đồ 63 tỉnh</b><a class="lc-more" href="#tru-6">Xem mục này ↓</a></div><div class="lc-pills"><a class="lc-pill" href="#tru-6">Kho Bản đồ · Quyết định · Bảng giá đất 63 tỉnh</a><a class="lc-pill" href="#tru-6">Gói Dữ liệu 63 tỉnh (Ngân hàng &amp; Thẩm định giá)</a><a class="lc-pill" href="#tru-6">Tải file qua Nhóm Zalo Gnhà</a></div></div>
+      <div class="lc-pane" role="tabpanel" id="lcPane3" aria-labelledby="lcTab3" data-i="3" hidden><div class="lc-pane-h"><b>Tra cứu Hành chính</b><a class="lc-more" href="#hanh-chinh">Xem mục này ↓</a></div><div class="lc-pills"><a class="lc-pill" href="#hanh-chinh">Tra cứu Hành chính sau sáp nhập (Miễn phí)</a><a class="lc-pill" href="https://gnha.vn/tra-cuu-dia-gioi-hanh-chinh">Đối chiếu phường/xã trước → sau sáp nhập</a><a class="lc-pill" href="#tru-1">Tra quy hoạch thửa đất này</a></div></div>
+      <div class="lc-pane" role="tabpanel" id="lcPane4" aria-labelledby="lcTab4" data-i="4" hidden><div class="lc-pane-h"><b>Mua bán An toàn</b><a class="lc-more" href="#tru-3">Xem mục này ↓</a></div><div class="lc-pills"><a class="lc-pill" href="#tru-3">Dịch vụ Mua bán An toàn (HOT)</a><a class="lc-pill" href="#tru-3">Kiểm tra BĐS Trọn gói có Luật sư (BEST)</a><a class="lc-pill" href="#tru-3">Gói Kiểm tra 1-1 · 1 thông tin (1.000.000 đ)</a><a class="lc-pill" href="#tru-3">Gói Kiểm tra 1-1 · Trọn 6 thông tin (3.000.000 đ)</a><a class="lc-pill" href="#tru-3">Khai thuế đăng bộ sang tên</a></div></div>
+      <div class="lc-pane" role="tabpanel" id="lcPane5" aria-labelledby="lcTab5" data-i="5" hidden><div class="lc-pane-h"><b>Pháp lý &amp; Xây dựng</b><a class="lc-more" href="#tru-3">Xem mục này ↓</a></div><div class="lc-pills"><a class="lc-pill" href="#tru-3">Nhận di sản Thừa kế</a><a class="lc-pill" href="#tru-3">Lập di chúc</a><a class="lc-pill" href="#tru-3">Hợp thức hoá Nhà đất</a><a class="lc-pill" href="#tru-3">Cấp đổi mới giấy chứng nhận</a><a class="lc-pill" href="#tru-3">Xin phép xây dựng</a><a class="lc-pill" href="#tru-3">Hoàn công sau xây dựng</a></div></div>
+      <div class="lc-pane" role="tabpanel" id="lcPane6" aria-labelledby="lcTab6" data-i="6" hidden><div class="lc-pane-h"><b>Tư vấn hồ sơ vay vốn ngân hàng</b><a class="lc-more" href="#tru-5">Xem mục này ↓</a></div><div class="lc-pills"><a class="lc-pill" href="#tru-5">Tư vấn hồ sơ vay vốn ngân hàng (Hạn mức 70%)</a><a class="lc-pill" href="#tru-3">Tố tụng Dân sự</a></div></div>
+      <div class="lc-pane" role="tabpanel" id="lcPane7" aria-labelledby="lcTab7" data-i="7" hidden><div class="lc-pane-h"><b>Gói Hội viên cho Môi giới</b><a class="lc-more" href="#tru-2">Xem mục này ↓</a></div><div class="lc-pills"><a class="lc-pill" href="#tru-2">Gói Hội viên cho Môi giới (1.990.000 đ/năm)</a><a class="lc-pill" href="#tru-2">Lượt tra cứu ưu đãi</a><a class="lc-pill" href="#tru-2">Đăng tin kết nối bản đồ</a><a class="lc-pill" href="#tru-2">Luật sư đồng hành giao dịch</a></div></div>
+    </div>
   </div>
 </section>
 
@@ -1536,6 +1514,29 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !pop.hidden) closeP(); });
   syncWhere();
   window.gnhaZlPop={open:openP, close:closeP};
+})();
+</script>
+<script>
+/* BCLM-255: 8 card Dịch vụ & Tiện ích — bấm card sổ khay dịch vụ con tương ứng */
+(function(){
+  var root=document.getElementById('tam-card'); if(!root) return;
+  var tabs=[].slice.call(root.querySelectorAll('.lc[role="tab"]')), panes=[].slice.call(root.querySelectorAll('.lc-pane'));
+  function sel(i, focus){
+    tabs.forEach(function(t){ var on=+t.getAttribute('data-i')===i; t.classList.toggle('on',on); t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1; if(on&&focus) t.focus(); });
+    panes.forEach(function(p){ var on=+p.getAttribute('data-i')===i; p.classList.toggle('on',on); p.hidden=!on; });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ sel(+t.getAttribute('data-i')); });
+    t.addEventListener('keydown', function(e){
+      var i=+t.getAttribute('data-i'), n=tabs.length, k=null;
+      if(e.key==='ArrowRight'||e.key==='ArrowDown') k=(i+1)%n;
+      else if(e.key==='ArrowLeft'||e.key==='ArrowUp') k=(i-1+n)%n;
+      else if(e.key==='Home') k=0; else if(e.key==='End') k=n-1;
+      if(k!==null){ e.preventDefault(); sel(k,true); }
+    });
+  });
+  sel(0);
+  window.gnhaSelCard=sel;
 })();
 </script>
 <script src="./assets/gop-y.js" defer></script>
