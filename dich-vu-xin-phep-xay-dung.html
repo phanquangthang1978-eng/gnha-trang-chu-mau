@@ -278,6 +278,96 @@ details.more .grp ul{margin:0}
   .vals .say .hl{font-size:18px}
 }
 
+
+
+/* ===== SVG icon cao cấp (24/12) ===== */
+.ck .ic{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#FFF7F2 0%,#FFEDE3 100%);border:1px solid rgba(234,88,12,.18);box-shadow:0 2px 8px rgba(234,88,12,.08),inset 0 1px 0 rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-size:0;margin-bottom:12px}
+.ck .ic svg{width:22px;height:22px;display:block}
+.ck:hover .ic{border-color:rgba(234,88,12,.32);box-shadow:0 4px 12px rgba(234,88,12,.12),inset 0 1px 0 rgba(255,255,255,.9)}
+.hact .btn svg.gi{width:16px;height:16px;flex:none;stroke:#fff}
+.v6 summary i svg{width:13px;height:13px;display:block;stroke:#16A34A;stroke-width:2.6}
+
+/* dấu ✓ / ✕ / ! chuyển sang nét SVG */
+.st-pane li:before,.pk li:before,.up li:before,.df-card.r li:before,.df-card.l li:before{content:"";width:16px;height:16px;top:3px;left:0;background-color:var(--g);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.pk li:before,.up li:before{width:15px;height:15px;top:3px}
+.df-card.r li:before{background-color:#16A34A;top:3px}
+.df-card.l li:before{background-color:#DC2626;-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%206%206%2018%22%2F%3E%3Cpath%20d%3D%22m6%206%2012%2012%22%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%206%206%2018%22%2F%3E%3Cpath%20d%3D%22m6%206%2012%2012%22%2F%3E%3C%2Fsvg%3E");width:14px;height:14px;top:4px;left:2px}
+.st-pane li.risk:before{background-color:#DC2626;-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%208v4.5%22%2F%3E%3Cpath%20d%3D%22M12%2016h.01%22%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%208v4.5%22%2F%3E%3Cpath%20d%3D%22M12%2016h.01%22%2F%3E%3C%2Fsvg%3E");left:0;width:17px;height:17px;top:2px}
+
+/* ghi chú bảng giá */
+.pn-note{margin:22px auto 0;max-width:980px;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#FFF9F5 0%,#FFF1E9 100%);border:1px solid rgba(234,88,12,.18);border-radius:14px;padding:12px 16px}
+.pn-ic{flex:none;width:36px;height:36px;border-radius:10px;background:#fff;border:1px solid rgba(234,88,12,.16);display:flex;align-items:center;justify-content:center}
+.pn-ic svg{width:20px;height:20px;display:block}
+.pn-note p{margin:0;flex:1;font-weight:700;font-size:15px;color:var(--ink)}
+.pn-btn{flex:none;font-weight:700;font-size:14px;color:#C2410C;background:#fff;border:1px solid rgba(234,88,12,.35);border-radius:999px;padding:8px 14px;white-space:nowrap}
+.pn-btn:hover{background:#FFF1EA}
+
+/* form gửi thông tin & ảnh sổ */
+.lf{padding:56px 0;background:linear-gradient(180deg,#FFF8F4 0%,#fff 100%)}
+.lf-box{display:grid;grid-template-columns:1fr 1.08fr;gap:0;border-radius:22px;overflow:hidden;border:1px solid rgba(234,88,12,.16);box-shadow:0 24px 60px rgba(36,31,31,.10);background:#fff}
+.lf-l{background:linear-gradient(160deg,#2B2422 0%,#3A2A24 60%,#4A2E22 100%);color:#fff;padding:38px 36px;display:flex;flex-direction:column}
+.lf-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.2px;color:#FFD9C9;border:1px solid rgba(255,180,150,.35);background:rgba(255,255,255,.06);border-radius:999px;padding:5px 11px;margin-bottom:16px}
+.lf-badge svg{stroke:#FFB89A;width:15px;height:15px}
+.lf-l h2{font-size:27px;line-height:1.28;font-weight:800;color:#fff;margin:0 0 10px}
+.lf-sub{margin:0 0 22px;color:#E7D8D1;font-size:15px}
+.lf-pts{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:14px}
+.lf-pts li{display:flex;gap:12px;align-items:flex-start}
+.lf-pi{flex:none;width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.08);border:1px solid rgba(255,190,160,.28);display:flex;align-items:center;justify-content:center}
+.lf-pi svg{width:20px;height:20px;stroke:#FFB089}
+.lf-pts b{display:block;font-size:15px;color:#fff}
+.lf-pts small{display:block;color:#D9C9C2;font-size:13.5px;margin-top:2px}
+.lf-contact{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lf-c{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;color:#fff}
+.lf-c:hover{background:rgba(255,255,255,.12)}
+.lf-ci{flex:none;width:36px;height:36px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center}
+.lf-ci svg{width:19px;height:19px}
+.lf-ci img{width:22px;height:22px}
+.lf-c small{display:block;font-size:12px;color:#D9C9C2}
+.lf-c b{display:block;font-size:15.5px;color:#fff}
+.lf-form{padding:34px 34px 30px;display:flex;flex-direction:column;gap:14px}
+.lf-row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lf-form label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.lf-form label em{color:#DC2626;font-style:normal}
+.lf-form input[type=text],.lf-form input[type=tel],.lf-form textarea{font:inherit;font-weight:500;font-size:15px;color:var(--txt);background:#FAFAFA;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;outline:none;width:100%;resize:vertical}
+.lf-form input:focus,.lf-form textarea:focus{border-color:var(--o);background:#fff;box-shadow:0 0 0 3px rgba(253,109,65,.14)}
+.lf-up{display:flex;align-items:center;gap:14px;border:1.5px dashed rgba(234,88,12,.45);border-radius:14px;background:#FFF9F6;padding:14px 16px;cursor:pointer;transition:background .15s,border-color .15s}
+.lf-up:hover,.lf-up.over,.lf-up:focus-visible{background:#FFF1EA;border-color:#E8531E;outline:none}
+.lf-upi{flex:none;width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#FFF7F2 0%,#FFEDE3 100%);border:1px solid rgba(234,88,12,.18);display:flex;align-items:center;justify-content:center}
+.lf-upi svg{width:24px;height:24px}
+.lf-upt b{display:block;font-size:14.5px;color:var(--ink)}
+.lf-upt small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.lf-upt u{color:#C2410C;font-weight:700}
+.lf-files{list-style:none;margin:-4px 0 0;padding:0;display:grid;gap:6px}
+.lf-files:empty{display:none}
+.lf-files li{display:flex;align-items:center;gap:10px;background:#F8F8F8;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:13.5px}
+.lf-files .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.lf-files .sz{color:var(--mut);font-size:12.5px}
+.lf-files .rm{border:0;background:transparent;color:#71717B;font-size:18px;line-height:1;cursor:pointer;padding:0 4px}
+.lf-err{margin:0;color:#B91C1C;font-size:13.5px;font-weight:600}
+.lf-submit{width:100%;padding:14px 18px;font-size:16px;border-radius:11px;box-shadow:0 10px 24px rgba(253,109,65,.28)}
+.lf-ok{display:flex;gap:10px;align-items:flex-start;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:12px 14px;font-size:14.5px;color:#14532D}
+.lf-ok[hidden],.lf-err[hidden]{display:none}
+.lf-ok svg{flex:none;stroke:#16A34A;stroke-width:2.4;margin-top:2px}
+.lf-ok small{display:block;color:#4B7A5C;font-size:12.5px;margin-top:3px}
+.lf-note{margin:0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;color:var(--mut)}
+.lf-note svg{width:14px;height:14px;stroke:#71717B}
+@media (max-width:900px){
+  .lf-box{grid-template-columns:1fr}
+  .lf-l{padding:28px 22px}
+  .lf-form{padding:24px 20px}
+  .lf-l h2{font-size:23px}
+}
+@media (max-width:640px){
+  .lf-row2,.lf-contact{grid-template-columns:1fr}
+  .pn-note{flex-wrap:wrap}
+  .pn-btn{width:100%;text-align:center}
+}
+
+.pn-kho{margin:12px auto 0;max-width:980px;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid rgba(234,88,12,.18);border-radius:14px;padding:12px 16px}
+.pn-kho b{display:block;font-size:15px;color:var(--ink)}
+.pn-kho p{margin:2px 0 0;font-size:13.5px;color:#52525b;flex:1}
+.pn-kho>div{flex:1}
+@media (max-width:640px){.pn-kho{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -294,7 +384,7 @@ details.more .grp ul{margin:0}
     </nav>
     <div class="hact">
       <a class="hz zl" href="https://zalo.me/0901627939">Zalo <b>090.162.7939</b></a>
-      <a class="btn btn-o" href="tel:1900588857">☎ 1900 58 88 57</a>
+      <a class="btn btn-o" href="tel:1900588857"><svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z" fill="rgba(234,88,12,0.10)"/></svg> 1900 58 88 57</a>
     </div>
   </div>
 </header>
@@ -342,12 +432,12 @@ details.more .grp ul{margin:0}
   <div class="wrap">
     <div class="sh"><h2>Khách hàng nhận được gì cụ thể</h2><p>Bàn giao rõ từng hạng mục, có chuyên viên &amp; Luật sư Gnhà phụ trách</p></div>
     <div class="g6">
-      <div class="ck"><div class="ic">🔍</div><b>Kiểm tra quy hoạch &amp; lộ giới</b><p>Chỉ giới xây dựng, lộ giới hẻm, mật độ, tầng cao được phép.</p></div>
-      <div class="ck"><div class="ic">📝</div><b>Đối chiếu GPXD lân cận</b><p>Tham khảo giấy phép xây dựng thực tế của nhà lân cận.</p></div>
-      <div class="ck"><div class="ic">🤝</div><b>Bản vẽ xin phép</b><p>Mặt bằng vị trí, mặt bằng, mặt đứng, mặt cắt, kết cấu.</p></div>
-      <div class="ck"><div class="ic">🧾</div><b>Hồ sơ đề nghị cấp phép</b><p>Đơn đề nghị và giấy tờ chứng minh quyền sử dụng đất.</p></div>
-      <div class="ck"><div class="ic">🏠</div><b>Nộp &amp; theo dõi hồ sơ</b><p>Tại cơ quan cấp phép xây dựng theo địa phương.</p></div>
-      <div class="ck"><div class="ic">📂</div><b>Nhận Giấy phép xây dựng</b><p>Tư vấn khởi công, hoàn công sau xây dựng.</p></div>
+      <div class="ck"><div class="ic"><svg class="gi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-ic="map"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z" fill="rgba(234,88,12,0.10)"/><path d="M9 4v13.5"/><path d="M15 6.5V20"/></svg></div><b>Kiểm tra quy hoạch &amp; lộ giới</b><p>Chỉ giới xây dựng, lộ giới hẻm, mật độ, tầng cao được phép.</p></div>
+      <div class="ck"><div class="ic"><svg class="gi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-ic="fileSearch"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="rgba(234,88,12,0.10)"/><path d="M14 2v6h6"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="m13.3 16.3 2.2 2.2"/></svg></div><b>Đối chiếu GPXD lân cận</b><p>Tham khảo giấy phép xây dựng thực tế của nhà lân cận.</p></div>
+      <div class="ck"><div class="ic"><svg class="gi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-ic="draft"><path d="M4 20 17 7"/><path d="m14.5 4.5 5 5"/><circle cx="18" cy="6" r="2" fill="rgba(234,88,12,0.10)"/><path d="M4 20 3 21"/><path d="M4 4v3M2.5 5.5h3" stroke-width="1.4"/></svg></div><b>Bản vẽ xin phép</b><p>Mặt bằng vị trí, mặt bằng, mặt đứng, mặt cắt, kết cấu.</p></div>
+      <div class="ck"><div class="ic"><svg class="gi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-ic="clipboard"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" fill="rgba(234,88,12,0.10)"/><path d="M8 11h8"/><path d="M8 15h5"/></svg></div><b>Hồ sơ đề nghị cấp phép</b><p>Đơn đề nghị và giấy tờ chứng minh quyền sử dụng đất.</p></div>
+      <div class="ck"><div class="ic"><svg class="gi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-ic="landmark"><path d="M3 21h18"/><path d="M4 10h16"/><path d="m12 3 8 5H4z" fill="rgba(234,88,12,0.10)"/><path d="M6.5 10.5v7M10 10.5v7M14 10.5v7M17.5 10.5v7"/><path d="M3.5 18h17"/></svg></div><b>Nộp &amp; theo dõi hồ sơ</b><p>Tại cơ quan cấp phép xây dựng theo địa phương.</p></div>
+      <div class="ck"><div class="ic"><svg class="gi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-ic="fileCheck"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="rgba(234,88,12,0.10)"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></div><b>Nhận Giấy phép xây dựng</b><p>Tư vấn khởi công, hoàn công sau xây dựng.</p></div>
     </div>
   </div>
 </section>
@@ -372,7 +462,7 @@ details.more .grp ul{margin:0}
             <li class="risk">Tránh nhà không đủ điều kiện: diện tích nhỏ, hẻm nhỏ.</li>
             <li>Nhận đánh giá số tầng, mật độ được phép xây.</li>
           </ul>
-          <div class="st-cta"><a href="https://zalo.me/0901627939">Liên hệ luật sư ngay →</a></div>
+          <div class="st-cta"><a href="#gui-ho-so">Liên hệ luật sư ngay →</a></div>
           <details class="more full"><summary>Xem đầy đủ hồ sơ cần chuẩn bị &amp; chi tiết pháp lý</summary>
           <ul>
             <li>Đối chiếu GPXD thực tế lân cận để dự kiến quy mô xây dựng.</li>
@@ -388,7 +478,7 @@ details.more .grp ul{margin:0}
             <li>Hai bộ bản vẽ thiết kế theo quy định.</li>
             <li>Thể hiện mặt bằng móng, mặt cắt, kết cấu chịu lực chính.</li>
           </ul>
-          <div class="st-cta"><a href="https://zalo.me/0901627939">Liên hệ luật sư ngay →</a></div>
+          <div class="st-cta"><a href="#gui-ho-so">Liên hệ luật sư ngay →</a></div>
           <details class="more full"><summary>Xem đầy đủ hồ sơ cần chuẩn bị &amp; chi tiết pháp lý</summary>
           <ul>
             <li>Không phải đơn vị nào cũng đủ năng lực lập bản vẽ xin phép đúng quy chuẩn; bản vẽ sai dễ bị yêu cầu sửa, kéo dài thời gian.</li>
@@ -403,7 +493,7 @@ details.more .grp ul{margin:0}
             <li>Bản sao giấy tờ chứng minh quyền sử dụng đất.</li>
             <li>Bản vẽ hiện trạng vị trí và bản vẽ thiết kế.</li>
           </ul>
-          <div class="st-cta"><a href="https://zalo.me/0901627939">Liên hệ luật sư ngay →</a></div>
+          <div class="st-cta"><a href="#gui-ho-so">Liên hệ luật sư ngay →</a></div>
           <details class="more full"><summary>Xem đầy đủ hồ sơ cần chuẩn bị &amp; chi tiết pháp lý</summary>
           <ul>
             <li>Xây dựng trên đất không đứng tên: cần giấy tờ chứng minh quyền sử dụng hợp pháp hoặc văn bản của chủ sử dụng đất theo quy định.</li>
@@ -418,7 +508,7 @@ details.more .grp ul{margin:0}
             <li>Nộp tại cơ quan có thẩm quyền cấp phép xây dựng.</li>
             <li>Nhận giấy tiếp nhận, hẹn trả kết quả.</li>
           </ul>
-          <div class="st-cta"><a href="https://zalo.me/0901627939">Liên hệ luật sư ngay →</a></div>
+          <div class="st-cta"><a href="#gui-ho-so">Liên hệ luật sư ngay →</a></div>
           <details class="more full"><summary>Xem đầy đủ hồ sơ cần chuẩn bị &amp; chi tiết pháp lý</summary>
           <ul>
             <li>Nếu hồ sơ đã bị trả, Gnhà rà nguyên nhân và bổ sung đúng yêu cầu trước khi nộp lại.</li>
@@ -433,7 +523,7 @@ details.more .grp ul{margin:0}
             <li>Tư vấn thông báo khởi công theo quy định.</li>
             <li>Hướng dẫn hoàn công sau khi xây xong.</li>
           </ul>
-          <div class="st-cta"><a href="https://zalo.me/0901627939">Liên hệ luật sư ngay →</a></div>
+          <div class="st-cta"><a href="#gui-ho-so">Liên hệ luật sư ngay →</a></div>
           <details class="more full"><summary>Xem đầy đủ hồ sơ cần chuẩn bị &amp; chi tiết pháp lý</summary>
           <ul>
             <li>Xây sai giấy phép có thể bị xử phạt và khó hoàn công; nên xây đúng nội dung được cấp phép.</li>
@@ -461,14 +551,14 @@ details.more .grp ul{margin:0}
         <ul><li>Khó tự xác định lộ giới, mật độ, tầng cao được phép.</li><li>Bản vẽ không đạt dễ bị yêu cầu sửa nhiều lần.</li><li>Hồ sơ thiếu giấy tờ, bị trả lại.</li><li>Mất thời gian đi lại, công trình chậm khởi công.</li></ul>
         <details><summary>Xem thêm</summary><ul><li>Hồ sơ bị trả nhiều lần do thiếu giấy tờ hoặc sai mẫu đơn.</li><li>Không có người giải thích rõ hệ quả pháp lý của từng lựa chọn.</li></ul></details>
         <div class="sp"></div>
-        <a class="btn" href="https://zalo.me/0901627939">Tôi muốn tư vấn</a>
+        <a class="btn" href="#gui-ho-so">Tôi muốn tư vấn</a>
       </div>
       <div class="df-card r">
         <h3>Xin phép xây dựng có Gnhà đồng hành</h3>
         <ul><li>Kiểm tra quy hoạch, lộ giới, đối chiếu GPXD lân cận.</li><li>Lập bản vẽ xin phép đúng yêu cầu.</li><li>Rà soát hồ sơ trước khi nộp.</li><li>Theo dõi đến khi nhận Giấy phép xây dựng.</li></ul>
         <details><summary>Xem thêm</summary><ul><li>5 đội ngũ chuyên môn: Luật sư, Phân tích rủi ro Pháp lý, Xây dựng, Thẩm định tài sản, Thuế.</li><li>Phát sinh vướng mắc: Gnhà đề xuất giải pháp tối ưu cho khách.</li></ul></details>
         <div class="sp"></div>
-        <a class="btn" href="https://zalo.me/0901627939">Liên hệ ngay</a>
+        <a class="btn" href="#gui-ho-so">Liên hệ ngay</a>
       </div>
     </div>
   </div>
@@ -480,12 +570,12 @@ details.more .grp ul{margin:0}
   <div class="ov"></div>
   <div class="wrap">
     <div class="v6">
-      <details><summary><i>✓</i><span>5 đội ngũ chuyên môn riêng</span><em>Xem chi tiết ▾</em></summary><p>Đội ngũ Luật sư – Phân tích rủi ro Pháp lý – Xây dựng – Thẩm định tài sản – Thuế chuyên môn lĩnh vực đất đai. Thông tin đưa ra có độ chính xác cao và chi tiết cho từng hạng mục.</p></details>
-      <details><summary><i>✓</i><span>Thông tin THẬT – ĐÚNG – ĐẦY ĐỦ</span><em>Xem chi tiết ▾</em></summary><p>Gnhà kiểm tra trong một gói 6 thông tin pháp lý cần biết khi mua bán nhà đất: quy hoạch, xây dựng, thuế, giá trị, giá Nhà nước và ngăn chặn; cung cấp thông tin “THẬT”, mang “ĐÚNG” giá trị và “ĐẦY ĐỦ”, giúp xử lý rủi ro giao dịch.</p></details>
-      <details><summary><i>✓</i><span>Tư vấn trực tiếp, giải thích dễ hiểu</span><em>Xem chi tiết ▾</em></summary><p>Luật sư, chuyên gia đơn giản hóa từ ngữ chuyên môn trong bảng kết quả; sau khi nhận kết quả, khách có buổi tư vấn với chuyên gia pháp lý, giải thích từng hạng mục đến khi hiểu rõ.</p></details>
-      <details><summary><i>✓</i><span>Chỉ cần gửi ảnh sổ</span><em>Xem chi tiết ▾</em></summary><p>Quy trình đơn giản, tối ưu: chỉ cần gửi hình ảnh sổ đến Gnhà, bằng chuyên môn nghiệp vụ, Gnhà kiểm tra nhanh để xác định và đưa ra kết quả.</p></details>
-      <details><summary><i>✓</i><span>Cam kết hoàn tiền</span><em>Xem chi tiết ▾</em></summary><p>Với đội ngũ chuyên môn dày dặn kinh nghiệm, Gnhà cam kết thông tin chính xác tại thời điểm kiểm tra. Kết quả sai hoặc không kiểm tra được thì Gnhà hoàn tiền.</p></details>
-      <details><summary><i>✓</i><span>Hỗ trợ giải pháp khi phát sinh</span><em>Xem chi tiết ▾</em></summary><p>Khi phát hiện bất động sản có vấn đề về ngăn chặn, quy hoạch, xây dựng… Gnhà hỗ trợ giải quyết các vấn đề pháp lý khó, đưa ra giải pháp tối ưu nhất.</p></details>
+      <details><summary><i><svg class="gi" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></i><span>5 đội ngũ chuyên môn riêng</span><em>Xem chi tiết ▾</em></summary><p>Đội ngũ Luật sư – Phân tích rủi ro Pháp lý – Xây dựng – Thẩm định tài sản – Thuế chuyên môn lĩnh vực đất đai. Thông tin đưa ra có độ chính xác cao và chi tiết cho từng hạng mục.</p></details>
+      <details><summary><i><svg class="gi" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></i><span>Thông tin THẬT – ĐÚNG – ĐẦY ĐỦ</span><em>Xem chi tiết ▾</em></summary><p>Gnhà kiểm tra trong một gói 6 thông tin pháp lý cần biết khi mua bán nhà đất: quy hoạch, xây dựng, thuế, giá trị, giá Nhà nước và ngăn chặn; cung cấp thông tin “THẬT”, mang “ĐÚNG” giá trị và “ĐẦY ĐỦ”, giúp xử lý rủi ro giao dịch.</p></details>
+      <details><summary><i><svg class="gi" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></i><span>Tư vấn trực tiếp, giải thích dễ hiểu</span><em>Xem chi tiết ▾</em></summary><p>Luật sư, chuyên gia đơn giản hóa từ ngữ chuyên môn trong bảng kết quả; sau khi nhận kết quả, khách có buổi tư vấn với chuyên gia pháp lý, giải thích từng hạng mục đến khi hiểu rõ.</p></details>
+      <details><summary><i><svg class="gi" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></i><span>Chỉ cần gửi ảnh sổ</span><em>Xem chi tiết ▾</em></summary><p>Quy trình đơn giản, tối ưu: chỉ cần gửi hình ảnh sổ đến Gnhà, bằng chuyên môn nghiệp vụ, Gnhà kiểm tra nhanh để xác định và đưa ra kết quả.</p></details>
+      <details><summary><i><svg class="gi" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></i><span>Cam kết hoàn tiền</span><em>Xem chi tiết ▾</em></summary><p>Với đội ngũ chuyên môn dày dặn kinh nghiệm, Gnhà cam kết thông tin chính xác tại thời điểm kiểm tra. Kết quả sai hoặc không kiểm tra được thì Gnhà hoàn tiền.</p></details>
+      <details><summary><i><svg class="gi" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></i><span>Hỗ trợ giải pháp khi phát sinh</span><em>Xem chi tiết ▾</em></summary><p>Khi phát hiện bất động sản có vấn đề về ngăn chặn, quy hoạch, xây dựng… Gnhà hỗ trợ giải quyết các vấn đề pháp lý khó, đưa ra giải pháp tối ưu nhất.</p></details>
     </div>
     <div class="say">
       <h2>Bảo vệ tiền tỷ của bạn — 6 giá trị cốt lõi của Gnhà</h2>
@@ -498,16 +588,15 @@ details.more .grp ul{margin:0}
 <!-- BẢNG GIÁ 3 GÓI -->
 <section id="bang-gia">
   <div class="wrap">
-    <div class="sh"><h2>3 gói trong nhóm Xây dựng &amp; pháp lý</h2><p>Chọn theo giai đoạn công trình</p></div>
+    <div class="sh"><h2>3 gói trong nhóm Xây dựng &amp; pháp lý sổ</h2><p>Chọn theo giai đoạn công trình</p></div>
     <div class="pk3">
       <div class="pk">
-        <span class="tag">BEST</span>
-        <h3>Kiểm tra BĐS Trọn gói (6 thông tin)</h3>
-        <p class="for">Biết trước quy hoạch, lộ giới, khả năng xây dựng của thửa.</p>
-        <div class="price">3.000.000 đ</div>
-        <p class="sub-p">1 thông tin chuyên gia: <b>1.000.000 đ</b><br>Tra cứu online lẻ: <b>99.000 đ/lượt</b> · 1 thông tin</p>
-        <ul><li>Quy hoạch QH 1/2000 &amp; lộ giới</li><li>GPXD thực tế lân cận + tổng sàn</li><li>Sai kết quả: hoàn tiền</li></ul>
-        <a class="btn btn-ol" href="./ket-qua-tra-cuu-mau.html">Xem kết quả mẫu</a>
+        <span class="tag">KHẢO SÁT TRƯỚC HỒ SƠ</span>
+        <h3>Gói Kiểm tra hiện trạng thực tế</h3>
+        <p class="for">Khảo sát, đo kiểm hiện trạng thực tế trước khi lập hồ sơ.</p>
+        <div class="price">2.000.000 đ</div>
+        <ul><li>Khảo sát, đo kiểm hiện trạng thực tế tại nhà đất</li><li>Đối chiếu hiện trạng với sổ, quy hoạch, lộ giới</li><li>Làm căn cứ lập hồ sơ xây dựng / pháp lý sổ</li></ul>
+        <a class="btn btn-ol" href="#gui-ho-so">Đăng ký kiểm tra hiện trạng</a>
       </div>
       <div class="pk hot">
         <span class="tag">TRỌN HỒ SƠ</span>
@@ -516,7 +605,7 @@ details.more .grp ul{margin:0}
         <div class="price later">Giá: cập nhật sau</div>
         <p class="note">Báo phí minh bạch theo hồ sơ trước khi ký</p>
         <ul><li>Kiểm tra quy hoạch, lộ giới</li><li>Lập bản vẽ &amp; hồ sơ xin phép</li><li>Theo dõi đến khi nhận GPXD</li></ul>
-        <a class="btn btn-o" href="https://zalo.me/0901627939">Nhận báo phí qua Zalo</a>
+        <a class="btn btn-o" href="#gui-ho-so">Nhận báo phí</a>
       </div>
       <div class="pk">
         <h3>Hoàn công sau xây dựng</h3>
@@ -526,6 +615,47 @@ details.more .grp ul{margin:0}
         <ul><li>Đo vẽ hiện trạng hoàn công</li><li>Đối chiếu GPXD</li><li>Cập nhật nhà lên sổ</li></ul>
         <a class="btn btn-ol" href="./dich-vu-hoan-cong-sau-xay-dung.html">Xem Hoàn công</a>
       </div>
+    </div>
+    <div class="pn-note"><span class="pn-ic"><svg class="gi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5 4.5 5.5v6c0 4.7 3.2 8.3 7.5 10 4.3-1.7 7.5-5.3 7.5-10v-6z" fill="rgba(234,88,12,0.10)"/><path d="m9 12 2 2 4-4"/></svg></span><p>Giá chính xác chốt sau khi Luật sư xem sổ — cam kết không phát sinh chi phí</p><a class="pn-btn" href="#gui-ho-so">Gửi ảnh sổ để Luật sư báo giá chính xác →</a></div>
+  </div>
+</section>
+
+<!-- GỬI THÔNG TIN & ẢNH SỔ -->
+<section class="lf" id="gui-ho-so">
+  <div class="wrap">
+    <div class="lf-box">
+      <div class="lf-l">
+        <span class="lf-badge"><svg class="gi" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="rgba(234,88,12,0.10)"/><path d="M12 7v5l3.2 2"/></svg>Luật sư gọi lại trong 15 phút</span>
+        <h2>Gửi thông tin &amp; ảnh sổ — Luật sư Gnhà gọi tư vấn miễn phí trong 15 phút</h2>
+        <p class="lf-sub">Gửi ảnh sổ và bản vẽ dự kiến (nếu có) — chuyên viên xây dựng Gnhà kiểm tra quy hoạch, lộ giới và gọi lại tư vấn.</p>
+        <ul class="lf-pts">
+          <li><span class="lf-pi"><svg class="gi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="rgba(234,88,12,0.10)"/><path d="M14 2v6h6"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="m13.3 16.3 2.2 2.2"/></svg></span><span><b>Kiểm tra sơ bộ hồ sơ miễn phí</b><small>Luật sư xem ảnh sổ, giấy tờ và báo nhanh tình trạng pháp lý.</small></span></li>
+          <li><span class="lf-pi"><svg class="gi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="19" r="2.5" fill="rgba(234,88,12,0.10)"/><circle cx="18" cy="5" r="2.5" fill="rgba(234,88,12,0.10)"/><path d="M8.5 19H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg></span><span><b>Báo rõ rủi ro &amp; lộ trình trước khi làm</b><small>Biết trước vướng mắc, các bước và chi phí dự kiến.</small></span></li>
+          <li><span class="lf-pi"><svg class="gi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10" rx="2" fill="rgba(234,88,12,0.10)"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg></span><span><b>Bảo mật tuyệt đối thông tin &amp; ảnh sổ</b><small>Chỉ dùng để tư vấn hồ sơ của anh/chị.</small></span></li>
+        </ul>
+        <div class="lf-contact">
+          <a class="lf-c" href="tel:1900588857"><span class="lf-ci"><svg class="gi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z" fill="rgba(234,88,12,0.10)"/></svg></span><span><small>Hotline</small><b>1900 58 88 57</b></span></a>
+          <a class="lf-c" href="https://zalo.me/0901627939"><span class="lf-ci"><img src="./assets/cu/icons/zalo.svg" alt="" width="22" height="22"></span><span><small>Zalo</small><b>090.162.7939</b></span></a>
+        </div>
+      </div>
+      <form class="lf-form" id="lfForm" novalidate>
+        <div class="lf-row2">
+          <label>Họ và tên<input type="text" name="hoten" autocomplete="name" placeholder="Nguyễn Văn A"></label>
+          <label>Số điện thoại / Zalo <em>*</em><input type="tel" name="sdt" autocomplete="tel" inputmode="tel" placeholder="09xx xxx xxx" required aria-required="true"></label>
+        </div>
+        <label>Khu vực nhà đất (Quận/Huyện, Tỉnh/TP)<input type="text" name="khuvuc" placeholder="Ví dụ: TP. Thủ Đức, TP.HCM"></label>
+        <label>Nhu cầu cần hỗ trợ<textarea name="nhucau" rows="3" placeholder="Mô tả ngắn tình trạng hồ sơ, điều anh/chị cần hỗ trợ"></textarea></label>
+        <div class="lf-up" id="lfDrop" tabindex="0" role="button" aria-controls="lfFiles">
+          <input type="file" id="lfFiles" name="hoso" multiple accept="image/*,.pdf,application/pdf" hidden>
+          <span class="lf-upi"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 16.5V18a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-1.5" /><path d="M5 12.5a4 4 0 0 1 .6-7.9 6 6 0 0 1 11.6 1.2A3.6 3.6 0 0 1 19 13" fill="rgba(234,88,12,0.10)"/><path d="M12 12v7"/><path d="m9 14.8 3-3 3 3"/></svg></span>
+          <span class="lf-upt"><b>Tải ảnh Sổ đỏ / Sổ hồng hoặc PDF hồ sơ</b><small>Kéo thả vào đây hoặc <u>chọn file</u> · chọn được nhiều ảnh/PDF</small></span>
+        </div>
+        <ul class="lf-files" id="lfFileList" aria-live="polite"></ul>
+        <p class="lf-err" id="lfErr" role="alert" hidden></p>
+        <button type="submit" class="btn btn-o lf-submit">Gửi hồ sơ &amp; nhận tư vấn miễn phí</button>
+        <div class="lf-ok" id="lfOk" role="status" hidden><svg class="gi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span><b>Đã ghi nhận thông tin của anh/chị.</b> Luật sư Gnhà sẽ gọi lại tư vấn trong 15 phút.<small>Bản mẫu giao diện — khi đưa lên gnha.vn sẽ nối biểu mẫu về hệ thống tiếp nhận hồ sơ.</small></span></div>
+        <p class="lf-note"><svg class="gi" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10" rx="2" fill="rgba(234,88,12,0.10)"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg>Thông tin và ảnh sổ được bảo mật, chỉ dùng để tư vấn.</p>
+      </form>
     </div>
   </div>
 </section>
@@ -539,13 +669,13 @@ details.more .grp ul{margin:0}
         <span class="who">SAU KHI XÂY XONG</span>
         <h3>Hoàn công để nhà được ghi nhận lên sổ</h3>
         <ul><li>Hoàn công sau xây dựng</li><li>Cấp đổi / cập nhật Giấy chứng nhận</li></ul>
-        <a class="btn btn-o" href="https://zalo.me/0901627939">Tư vấn hoàn công</a>
+        <a class="btn btn-o" href="#gui-ho-so">Tư vấn hoàn công</a>
       </div>
       <div class="up">
         <span class="who">KHI ĐẤT CHƯA CÓ SỔ</span>
         <h3>Có sổ trước khi xin phép xây dựng</h3>
-        <ul><li>Hợp thức hoá nhà đất</li><li>Nhận di sản Thừa kế</li></ul>
-        <a class="btn btn-k" href="https://zalo.me/0901627939">Tư vấn pháp lý đất</a>
+        <ul><li>Hợp thức hoá nhà đất</li><li>Cấp đổi mới giấy chứng nhận</li></ul>
+        <a class="btn btn-k" href="#gui-ho-so">Tư vấn pháp lý đất</a>
       </div>
     </div>
     <div class="svc12" aria-label="4 nhóm 12 dịch vụ Gnhà">
@@ -661,6 +791,35 @@ details.more .grp ul{margin:0}
       btns.forEach(function(x){ var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false');
         var p = document.getElementById(x.getAttribute('aria-controls')); p.classList.toggle('on', on); p.hidden = !on; });
     }); });
+  });
+})();
+</script>
+<script>
+(function(){
+  var f = document.getElementById("lfForm"); if (!f) return;
+  var drop = document.getElementById("lfDrop"), inp = document.getElementById("lfFiles"), list = document.getElementById("lfFileList");
+  var err = document.getElementById("lfErr"), ok = document.getElementById("lfOk");
+  var files = [];
+  function fmt(n){ return n > 1048576 ? (n/1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n/1024)) + " KB"; }
+  function render(){ list.innerHTML = ""; files.forEach(function(x, i){ var li = document.createElement("li");
+    var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = x.name;
+    var sz = document.createElement("span"); sz.className = "sz"; sz.textContent = fmt(x.size);
+    var rm = document.createElement("button"); rm.type = "button"; rm.className = "rm"; rm.setAttribute("aria-label", "Bỏ file " + x.name); rm.textContent = "×";
+    rm.addEventListener("click", function(){ files.splice(i, 1); render(); });
+    li.appendChild(nm); li.appendChild(sz); li.appendChild(rm); list.appendChild(li); }); }
+  function add(fl){ [].slice.call(fl).forEach(function(x){ if (!files.some(function(y){ return y.name === x.name && y.size === x.size; })) files.push(x); }); render(); }
+  drop.addEventListener("click", function(){ inp.click(); });
+  drop.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inp.click(); } });
+  inp.addEventListener("change", function(){ add(inp.files); inp.value = ""; });
+  ["dragenter","dragover"].forEach(function(t){ drop.addEventListener(t, function(e){ e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave","drop"].forEach(function(t){ drop.addEventListener(t, function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop", function(e){ if (e.dataTransfer && e.dataTransfer.files) add(e.dataTransfer.files); });
+  f.addEventListener("submit", function(e){
+    e.preventDefault();
+    var sdt = f.elements.sdt, v = (sdt.value || "").replace(/[^0-9]/g, "");
+    if (v.length < 9 || v.length > 11) { err.textContent = "Anh/chị vui lòng nhập Số điện thoại / Zalo hợp lệ để Luật sư gọi lại."; err.hidden = false; ok.hidden = true; sdt.focus(); return; }
+    err.hidden = true; ok.hidden = false;
+    var s = ok.querySelector("b"); s.textContent = "Đã ghi nhận thông tin của anh/chị" + (files.length ? " cùng " + files.length + " file hồ sơ" : "") + ".";
   });
 })();
 </script>
