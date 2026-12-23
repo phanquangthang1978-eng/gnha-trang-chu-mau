@@ -471,6 +471,23 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
   .up-note{grid-column:2}
   .prov-list{grid-template-columns:1fr}
 }
+
+/* Gói tháng chủ lực */
+.pk-month{position:relative;margin:16px 0 10px;border:2.5px solid var(--o);border-radius:16px;background:linear-gradient(135deg,#FFF1EA,#fff 70%);padding:20px 20px 18px;box-shadow:0 12px 30px rgba(253,109,65,.18)}
+.pk-tag{position:absolute;top:-13px;left:18px;background:var(--o);color:#fff;font-size:12px;font-weight:800;letter-spacing:.5px;border-radius:999px;padding:4px 12px}
+.pk-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:4px}
+.pk-top b{font-size:24px;font-weight:800;color:var(--ink)}
+.pk-luot{font-size:19px;font-weight:800;color:var(--o)}
+.pk-pts{margin:10px 0 14px;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.pk-pts li{position:relative;padding-left:22px;font-size:14.5px;color:#3f3f46;line-height:1.45}
+.pk-pts li:before{content:"✓";position:absolute;left:0;color:#15803D;font-weight:800}
+.pk-cta{font-size:16px;padding:12px 22px}
+.pk-le{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px dashed var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--mut);background:#fff}
+.pk-le b{color:var(--ink)}
+.pk-le .lk{font-size:13px}
+.pr1.pk-exp{margin:8px 0 12px}
+.bnr-sub{font-size:13px;opacity:.9}
+@media (max-width:640px){.pk-top b{font-size:20px}.pk-luot{font-size:16px}.pk-month{padding:18px 14px 14px}}
 </style>
 <script type="application/ld+json">
 {
@@ -516,7 +533,7 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
 
     <div class="bnr" id="heroBanner" aria-roledescription="carousel" aria-label="Banner Gnhà">
       <div class="bnr-track">
-        <a class="bnr-sl on s1" href="#tru-1"><span class="bnr-k">SẢN PHẨM TIÊN PHONG</span><b>Tra quy hoạch online &amp; định giá</b><span class="bnr-p">từ 99.000 đ/lượt · 1 thông tin</span><span class="bnr-cta">Tra ngay →</span></a>
+        <a class="bnr-sl on s1" href="#tru-1"><span class="bnr-k">SẢN PHẨM TIÊN PHONG</span><b>Gói Tra cứu Tháng · 10–240 lượt</b><span class="bnr-p">Tra quy hoạch online &amp; định giá · mỗi lượt mở 1 thông tin</span><span class="bnr-sub">Cần tra thử 1 lần? Gói lẻ 99.000 đ/lượt · 1 thông tin</span><span class="bnr-cta">Chọn Gói Tháng ngay →</span></a>
         <a class="bnr-sl s2" href="https://gnha.vn/dich-vu/hoi-vien"><span class="bnr-k">DÀNH CHO MÔI GIỚI</span><b>Gói Hội viên cho Môi giới</b><span class="bnr-p">1.990.000 đ/năm · Web riêng + công cụ tra cứu + kho tin chính chủ</span><span class="bnr-cta">Xem chi tiết →</span></a>
         <a class="bnr-sl s3" href="#tru-6"><span class="bnr-k">NGÂN HÀNG &amp; THẨM ĐỊNH GIÁ</span><b>Kho Bản đồ Quy hoạch &amp; Bảng giá đất 63 tỉnh</b><span class="bnr-p">Bản đồ quy hoạch · Quyết định · Bảng giá đất</span><span class="bnr-cta">Xem kho dữ liệu →</span></a>
       </div>
@@ -564,7 +581,6 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
       <div class="tc1-txt">
         <span class="eyebrow">SẢN PHẨM TIÊN PHONG</span>
         <h2>Tra quy hoạch online</h2>
-        <p class="tc1-sub">Đủ 6 công cụ cho từng thửa đất: Quy hoạch · Định giá · Giá khai thuế · Giá Nhà nước · Xây dựng · Ngăn chặn</p>
         <div class="six">
           <div><i>1</i><b>Quy hoạch</b><span>Tỷ lệ % đất ở / lộ giới</span></div>
           <div><i>2</i><b>Định giá thị trường</b><span>Đất + xây dựng · hạn mức vay 70%</span></div>
@@ -573,7 +589,17 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
           <div><i>5</i><b>Xây dựng</b><span>Đối chiếu GPXD lân cận</span></div>
           <div><i>6</i><b>Ngăn chặn</b><span>3/3 chỉ tiêu trước đặt cọc</span></div>
         </div>
-        <div class="pr1"><b>99.000 đ/lượt</b> · 1 thông tin <span>· Gói tháng 10 / 36 / 90 / 240 lượt · Chuyên gia 1.000.000 đ / 3.000.000 đ</span></div>
+        <div class="pk-month">
+          <span class="pk-tag">CHỦ LỰC · TIẾT KIỆM NHẤT</span>
+          <div class="pk-top"><b>Gói Tra cứu Tháng</b><span class="pk-luot">10 / 36 / 90 / 240 lượt</span></div>
+          <ul class="pk-pts">
+            <li>Mỗi lượt mở 1 thông tin trong 6 công cụ: Quy hoạch · Định giá · Giá khai thuế · Giá Nhà nước · Xây dựng · Ngăn chặn</li>
+            <li>Hợp cho người mua xem nhiều căn, Môi giới, Ngân hàng &amp; Thẩm định giá</li>
+          </ul>
+          <a class="btn btn-o pk-cta" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach">Chọn Gói Tháng ngay →</a>
+        </div>
+        <div class="pk-le"><span>Cần tra thử 1 lần? <b>Gói lẻ 99.000 đ/lượt</b> · 1 thông tin</span><a class="lk" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach">Tra 1 lượt →</a></div>
+        <div class="pr1 pk-exp"><span>Cần Luật sư kiểm tra 1-1: Gói Chuyên gia 1.000.000 đ (1 thông tin) / 3.000.000 đ (trọn 6 thông tin)</span></div>
         <div class="cta-row">
           <a class="btn btn-o" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach">Tra ngay</a>
           <a class="btn btn-ol" href="./ket-qua-tra-cuu-mau.html">Xem mẫu kết quả chi tiết →</a>
