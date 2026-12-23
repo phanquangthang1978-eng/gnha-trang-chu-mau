@@ -547,6 +547,24 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
 .tw i{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--o);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
 .tw span{font-size:14.5px;line-height:1.45;color:#3f3f46}
 @media (max-width:640px){.tw-grid{grid-template-columns:1fr}.tin-diff{font-size:14px}}
+
+/* Giá trị phễu + thanh chọn 2 cấp */
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.val{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid #FED3C6;border-radius:10px;padding:11px 13px}
+.val i{flex:none;font-style:normal;width:22px;height:22px;border-radius:50%;background:#ECFDF5;color:#15803D;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.val span{font-size:13.5px;line-height:1.45;color:#3f3f46}
+.val b{color:var(--ink)}
+.casc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:10px;align-items:end;margin-top:14px;padding:14px;background:#FFF9F6;border:1px solid #FED3C6;border-radius:12px}
+.casc label{display:flex;flex-direction:column;gap:5px;min-width:0}
+.casc label span{font-size:12px;font-weight:800;color:var(--mut);letter-spacing:.3px}
+.casc select{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font:600 14.5px inherit;background:#fff;color:var(--ink)}
+.casc select:disabled{background:#f4f4f5;color:#a1a1aa}
+.casc .c-go{padding:11px 18px;white-space:nowrap}
+.c-out{grid-column:1 / -1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.5;color:#3f3f46;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.c-out[hidden]{display:none}
+.c-out b{color:var(--ink)}
+.c-note{font-size:12px;color:var(--mut)}
+@media (max-width:760px){.vals{grid-template-columns:1fr}.casc{grid-template-columns:1fr}.casc .c-go{width:100%}}
 </style>
 <script type="application/ld+json">
 {
@@ -764,6 +782,12 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
   <div class="wrap">
     <div class="shead"><div><span class="eyebrow">TIN CHÍNH CHỦ · MUA BÁN &amp; CHO THUÊ</span><h2>Tin đăng chính chủ &amp; Cho thuê</h2></div><a class="more" href="https://gnha.vn/tin-dang-bds">Xem tất cả tin →</a></div>
     <p class="tin-diff"><b>Khác biệt của Gnhà:</b> Tin chính chủ gắn định danh thửa đất — không tin ảo, hạn chế trung gian — soi quy hoạch &amp; giá thị trường ngay trên từng tin, kết nối 2 chiều với bản đồ quy hoạch (Mua bán &amp; Cho thuê).</p>
+    <div class="casc" data-casc="tin">
+        <label><span>Cấp 1 · Tỉnh/Thành phố</span><select class="c-tinh" aria-label="Chọn Tỉnh/Thành phố"><option value="">— Chọn Tỉnh/Thành phố —</option></select></label>
+        <label><span>Cấp 2 · Phường/Xã sau sáp nhập</span><select class="c-px" aria-label="Chọn Phường/Xã sau sáp nhập" disabled><option value="">— Chọn Phường/Xã —</option></select></label>
+        <button type="button" class="btn btn-o c-go">Tra cứu ngay →</button>
+        <div class="c-out" hidden></div>
+      </div>
     <div class="tin-tabs" role="tablist"><button type="button" class="on" data-tin="ban" role="tab">Mua bán</button><button type="button" data-tin="thue" role="tab">Cho thuê</button></div>
     <div class="tin">
       <div class="tin-pane on" data-tinp="ban" style="display:contents">
@@ -802,6 +826,17 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
         <div><span class="eyebrow">PHỄU MIỄN PHÍ · ĐẠI CHÚNG</span><h2>Tra cứu hành chính sau sáp nhập <small>Miễn phí</small></h2><p>Tòa án · Viện kiểm sát · Phường/xã trước và sau sáp nhập.</p></div>
         <a class="btn btn-ol" href="https://gnha.vn/tra-cuu-dia-gioi-hanh-chinh">Tra cứu miễn phí</a>
       </div>
+      <div class="vals">
+        <div class="val"><i>✓</i><span><b>Đối chiếu trong vài giây, miễn phí 100%:</b> tên phường/xã/quận/huyện cũ → mới sau sáp nhập.</span></div>
+        <div class="val"><i>✓</i><span><b>Tránh sai địa chỉ</b> khi ghi hợp đồng mua bán, công chứng, khai thuế hay làm hồ sơ cấp đổi Sổ đỏ.</span></div>
+        <div class="val"><i>✓</i><span><b>1 chạm chuyển thẳng</b> sang Tra quy hoạch online của đúng thửa đất đó.</span></div>
+      </div>
+      <div class="casc" data-casc="hc">
+        <label><span>Cấp 1 · Tỉnh/Thành phố</span><select class="c-tinh" aria-label="Chọn Tỉnh/Thành phố"><option value="">— Chọn Tỉnh/Thành phố —</option></select></label>
+        <label><span>Cấp 2 · Phường/Xã sau sáp nhập</span><select class="c-px" aria-label="Chọn Phường/Xã sau sáp nhập" disabled><option value="">— Chọn Phường/Xã —</option></select></label>
+        <button type="button" class="btn btn-o c-go">Tra cứu ngay →</button>
+        <div class="c-out" hidden></div>
+      </div>
       <div class="flowline"><span class="fl-lbl">Khách đi tiếp:</span><a class="nd free" href="#hanh-chinh">Hành chính miễn phí / Tìm thửa</a><i>→</i><a class="nd main" href="#tru-1">Tra quy hoạch online</a><i>→</i><a class="nd" href="#tru-3">Dịch vụ Pháp lý &amp; Mua bán an toàn</a><span class="nd-or">/</span><a class="nd" href="https://gnha.vn/dich-vu/dich-vu-ngan-hang" id="tru-5">Tư vấn hồ sơ vay vốn ngân hàng 70%</a></div>
     </div>
   </div>
@@ -816,9 +851,19 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
           <div class="chips3"><span>🗺️ Bản đồ quy hoạch</span><span>📄 Quyết định quy hoạch</span><span>💰 Bảng giá đất</span></div></div>
         <a class="btn btn-o" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach">Xem kho dữ liệu</a>
       </div>
+      <div class="vals">
+        <div class="val"><i>✓</i><span><b>Gom đủ một nơi:</b> Bản đồ quy hoạch gốc, Quyết định phê duyệt và Bảng giá đất 2026 mới nhất của 63 tỉnh/thành (có bộ lọc tỉnh &amp; mục Mới cập nhật).</span></div>
+        <div class="val"><i>✓</i><span><b>Tiết kiệm hàng giờ</b> tìm kiếm văn bản rời rạc cho cán bộ tín dụng Ngân hàng &amp; Thẩm định viên.</span></div>
+        <div class="val"><i>✓</i><span><b>Nâng cấp trực tiếp</b> sang Gói Dữ liệu 63 tỉnh và Gói Tra cứu Tháng dùng cho cả đội ngũ.</span></div>
+      </div>
+      <div class="casc" data-casc="kho">
+        <label><span>Cấp 1 · Tỉnh/Thành phố</span><select class="c-tinh" aria-label="Chọn Tỉnh/Thành phố"><option value="">— Chọn Tỉnh/Thành phố —</option></select></label>
+        <label><span>Cấp 2 · Phường/Xã sau sáp nhập</span><select class="c-px" aria-label="Chọn Phường/Xã sau sáp nhập" disabled><option value="">— Chọn Phường/Xã —</option></select></label>
+        <button type="button" class="btn btn-o c-go">Tra cứu ngay →</button>
+        <div class="c-out" hidden></div>
+      </div>
       <div class="prov">
-        <div class="prov-bar"><span class="prov-lbl">Chọn tỉnh/thành:</span><button type="button" class="on">TP.HCM</button><button type="button">Hà Nội</button><button type="button">Bình Dương</button><button type="button">Đồng Nai</button><button type="button">Tất cả 63 tỉnh</button></div>
-        <div class="prov-h"><b>Bản đồ quy hoạch &amp; Bảng giá đất 2026 mới cập nhật</b><span class="prov-t" id="provT">TP.HCM</span></div>
+        <div class="prov-h"><b>Bản đồ quy hoạch &amp; Bảng giá đất 2026 mới cập nhật</b><span class="prov-t" id="provT">Chọn Tỉnh/Thành phố ở trên</span></div>
         <ul class="prov-list">
           <li><span class="pt qh">QH</span><span><b>Đồ án quy hoạch phân khu (QHPK) 1/2000</b></span><em>Bản đồ quy hoạch</em></li>
           <li><span class="pt bg">₫</span><span><b>Bảng giá đất 2026</b></span><em>Bảng giá đất</em></li>
@@ -977,6 +1022,40 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
     tabs.forEach(function(x){ x.classList.toggle('on', x===b); });
     document.querySelectorAll('.tin-pane').forEach(function(pn){ var on=pn.getAttribute('data-tinp')===b.getAttribute('data-tin'); pn.classList.toggle('on', on); if(on) pn.removeAttribute('hidden'); else pn.setAttribute('hidden',''); });
   }); });
+})();
+</script>
+<script>
+(function(){
+  /* Danh sách Phường/Xã MẪU sau sáp nhập (bản xem thử) */
+  var DATA={
+    'TP.HCM':['Phường Sài Gòn','Phường Bến Thành','Phường Xuân Hòa','Phường Nhiêu Lộc','Phường Tân Định','Phường Bàn Cờ'],
+    'Hà Nội':['Phường Hoàn Kiếm','Phường Ba Đình','Phường Đống Đa','Phường Hai Bà Trưng','Phường Cầu Giấy'],
+    'Đồng Nai':['Phường Trấn Biên','Phường Biên Hòa','Phường Tam Hiệp','Phường Long Khánh'],
+    'Bình Dương':['Phường Thủ Dầu Một','Phường Phú Lợi','Phường Thuận An','Phường Dĩ An'],
+    'Đà Nẵng':['Phường Hải Châu','Phường Thanh Khê','Phường Sơn Trà','Phường Hội An'],
+    'Cần Thơ':['Phường Ninh Kiều','Phường Cái Khế','Phường Tân An','Phường Bình Thủy']
+  };
+  function fill(sel, arr, ph){ sel.innerHTML=''; var o=document.createElement('option'); o.value=''; o.textContent=ph; sel.appendChild(o); arr.forEach(function(x){ var op=document.createElement('option'); op.value=x; op.textContent=x; sel.appendChild(op); }); }
+  document.querySelectorAll('.casc').forEach(function(c){
+    var kind=c.getAttribute('data-casc'), t=c.querySelector('.c-tinh'), px=c.querySelector('.c-px'), out=c.querySelector('.c-out');
+    fill(t, Object.keys(DATA), '— Chọn Tỉnh/Thành phố —');
+    t.addEventListener('change', function(){
+      out.hidden=true;
+      if(!t.value){ fill(px, [], '— Chọn Phường/Xã —'); px.disabled=true; return; }
+      fill(px, DATA[t.value], '— Chọn Phường/Xã —'); px.disabled=false;
+      if(kind==='kho'){ document.getElementById('provT').textContent=t.value; }
+    });
+    px.addEventListener('change', function(){ out.hidden=true; if(kind==='kho' && t.value){ document.getElementById('provT').textContent=t.value+(px.value?' · '+px.value:''); } });
+    c.querySelector('.c-go').addEventListener('click', function(){
+      if(!t.value){ out.hidden=false; out.innerHTML='Vui lòng chọn Tỉnh/Thành phố trước.'; return; }
+      var where='<b>'+(px.value?px.value+', ':'')+t.value+'</b>';
+      var note=' <span class="c-note">(Danh sách Phường/Xã mẫu trên bản xem thử)</span>';
+      if(kind==='hc') out.innerHTML='Thông tin sáp nhập: '+where+' — đối chiếu tên phường/xã/quận/huyện cũ → mới. <a class="btn btn-o" href="#tru-1">Tra quy hoạch online thửa đất này →</a>'+note;
+      else if(kind==='kho'){ document.getElementById('provT').textContent=t.value+(px.value?' · '+px.value:''); out.innerHTML='Đã lọc kho dữ liệu: '+where+' — Bản đồ quy hoạch QHPK 1/2000 · Quyết định quy hoạch · Bảng giá đất 2026 · Bản đồ địa chính sau sáp nhập. <a class="lk" href="#tru-1">Gói Tra cứu Tháng →</a>'+note; }
+      else out.innerHTML='Tin chính chủ tại '+where+' (Mua bán &amp; Cho thuê). <a class="lk" href="https://gnha.vn/tin-dang-bds">Xem tin →</a>'+note;
+      out.hidden=false;
+    });
+  });
 })();
 </script>
 <script src="./assets/gop-y.js" defer></script>
