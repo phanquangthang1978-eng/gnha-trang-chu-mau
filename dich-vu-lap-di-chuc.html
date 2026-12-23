@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Lập di chúc · Gnhà (bản mẫu landing dịch vụ)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/webp" href="./assets/cu/logo.webp">
+<style>
+:root{--o:#FD6D41;--o2:#FC9900;--ink:#241F1F;--txt:#171717;--mut:#71717B;--line:#E4E4E7;--pink:#FFF5F5;--g:#16A34A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+html,body{margin:0;padding:0;overflow-x:clip}
+body{font-family:Inter,-apple-system,"Segoe UI",sans-serif;color:var(--txt);background:#fff;font-size:15px;line-height:1.45}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+h1,h2,h3{margin:0;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;padding:11px 18px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.btn-o{background:var(--o);color:#fff}
+.btn-k{background:var(--ink);color:#fafafa}
+.btn-w{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-ol{background:#fff;color:var(--o);border-color:var(--o)}
+
+/* header đồng bộ trang chủ */
+.hdr{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100}
+.hdr .wrap{display:flex;align-items:center;gap:24px;height:66px}
+.logo img{height:38px;width:auto}
+.nav{display:flex;gap:22px;font-size:14.5px;font-weight:500;color:#27272a;flex:1}
+.nav a:hover{color:var(--o)}
+.hact{display:flex;gap:8px;align-items:center}
+.hact .hz{font-size:13.5px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 11px;white-space:nowrap}
+.hact .hz b{color:var(--o)}
+
+.bc{background:#FAFAFA;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.bc .wrap{display:flex;gap:8px;align-items:center;height:38px;flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+.bc a:hover{color:var(--o)}
+.bc .cur{color:var(--ink);font-weight:600}
+
+section{padding:44px 0}
+.alt{background:#FAFAFA}
+.sh{text-align:center;margin-bottom:22px}
+.sh h2{font-size:28px;font-weight:800;line-height:1.2}
+.sh p{margin:6px 0 0;color:var(--mut);font-size:14.5px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#FFF4EE 0%,#FFF9F6 55%,#FFFFFF 100%);padding:34px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .9fr;gap:32px;align-items:center}
+.badge{display:inline-block;background:#fff;border:1px solid #FED3C6;color:#C2410C;font-weight:800;font-size:12.5px;letter-spacing:.4px;border-radius:999px;padding:5px 12px;margin-bottom:12px}
+.hero h1{font-size:36px;line-height:1.2;font-weight:800;letter-spacing:-.3px}
+.hero h1 span{color:var(--o)}
+.hero .lead{margin:12px 0 18px;font-size:16px;color:#3f3f46;max-width:620px}
+.hero .lead b{color:var(--ink)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cta .sub-link{font-size:14px;font-weight:600;color:var(--o);margin-left:4px}
+.sum{background:#fff;border:1.5px solid #FED3C6;border-radius:16px;padding:20px;box-shadow:0 14px 34px rgba(253,109,65,.12)}
+.sum h3{font-size:16px;margin-bottom:12px}
+.sum .row{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #F4E6E0}
+.sum .row:first-of-type{border-top:0;padding-top:0}
+.sum .n{flex:none;width:62px;font-size:30px;font-weight:800;color:var(--o);line-height:1;text-align:center}
+.sum .t b{display:block;font-size:15px}
+.sum .t small{color:var(--mut);font-size:13px}
+.sum .btn{width:100%;margin-top:14px}
+
+/* bàn giao */
+.g6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ck{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.ck .ic{width:40px;height:40px;border-radius:10px;background:#FFF1EA;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:10px}
+.ck b{display:block;font-size:15.5px;color:var(--ink);margin-bottom:4px}
+.ck p{margin:0;color:#52525b;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{font-size:12px;font-weight:600;background:#F4F4F5;border-radius:999px;padding:3px 8px;color:#3f3f46}
+
+/* quy trình */
+.steps{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+.st-nav{display:flex;flex-direction:column;gap:8px}
+.st-nav button{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;font-weight:700;color:#3f3f46;cursor:pointer}
+.st-nav button i{flex:none;font-style:normal;width:30px;height:30px;border-radius:50%;background:#F4F4F5;display:flex;align-items:center;justify-content:center;font-size:14px}
+.st-nav button.on{border-color:var(--o);background:#FFF7F3;color:var(--ink)}
+.st-nav button.on i{background:var(--o);color:#fff}
+.st-pane{display:none;background:#fff;border:1.5px solid #FED3C6;border-radius:16px;padding:22px 24px}
+.st-pane.on{display:block}
+.st-pane h3{font-size:21px;margin-bottom:12px}
+.st-pane ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.st-pane li{position:relative;padding-left:26px;font-size:15px}
+.st-pane li:before{content:"✓";position:absolute;left:0;top:0;color:var(--g);font-weight:800}
+.st-pane li.risk:before{content:"!";color:#DC2626;left:4px}
+details.more{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+details.more summary{cursor:pointer;color:var(--o);font-weight:700;font-size:14px;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary:after{content:" ▾"}
+details.more[open] summary:after{content:" ▴"}
+details.more ul{margin-top:8px}
+details.more li{font-size:14px;color:#52525b}
+.st-pager{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.st-pager button{background:#fff;border:1.5px solid #FED3C6;color:#C2410C;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+.st-pager button:disabled{opacity:.55;cursor:default;color:var(--mut);border-color:var(--line)}
+
+/* bảng giá */
+.pk3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.pk{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:22px 20px;display:flex;flex-direction:column}
+.pk.hot{border-color:var(--o);box-shadow:0 14px 34px rgba(253,109,65,.16);background:#FFF9F6}
+.pk .tag{position:absolute;top:-12px;left:18px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 10px;letter-spacing:.3px}
+.pk.hot .tag{background:var(--o)}
+.pk h3{font-size:18px;line-height:1.3}
+.pk .for{color:var(--mut);font-size:13.5px;margin:6px 0 12px}
+.pk .price{font-size:28px;font-weight:800;color:var(--o);line-height:1.1}
+.pk .price.later{font-size:22px;color:var(--ink)}
+.pk .note{font-size:13px;color:var(--mut);margin-top:4px}
+.pk .sub-p{font-size:13.5px;color:#3f3f46;margin-top:6px}
+.pk ul{list-style:none;margin:12px 0 16px;padding:0;display:grid;gap:6px;flex:1}
+.pk li{position:relative;padding-left:22px;font-size:14px}
+.pk li:before{content:"✓";position:absolute;left:0;color:var(--g);font-weight:800}
+
+/* gợi ý kết hợp */
+.up2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.up{border-radius:16px;padding:20px;border:1.5px solid var(--line);background:#fff}
+.up.buy{border-color:#FED3C6;background:#FFF7F3}
+.up .who{font-size:12.5px;font-weight:800;color:#C2410C;letter-spacing:.4px}
+.up h3{font-size:19px;margin:4px 0 10px}
+.up ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.up li{position:relative;padding-left:22px;font-size:14.5px}
+.up li:before{content:"✓";position:absolute;left:0;color:var(--g);font-weight:800}
+.svc12{margin-top:18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sg{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sg b{display:block;font-size:14px;margin-bottom:6px;color:var(--ink)}
+.sg a{display:block;font-size:13.5px;color:#3f3f46;padding:3px 0}
+.sg a:hover{color:var(--o)}
+
+/* faq */
+.faq{max-width:860px;margin:0 auto;display:grid;gap:10px}
+.fq{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:#fff;border:0;padding:14px 16px;font-size:15.5px;font-weight:700;color:var(--ink);cursor:pointer}
+.fq button i{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;background:#FFF1EA;color:var(--o);display:flex;align-items:center;justify-content:center;font-size:18px;transition:transform .2s}
+.fq.open button i{transform:rotate(45deg)}
+.fq .ans{display:none;padding:0 16px 14px;color:#52525b;font-size:14.5px}
+.fq.open .ans{display:block}
+
+/* đội ngũ */
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tm{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.tm img{width:88px;height:88px;border-radius:50%;object-fit:cover;margin:0 auto 10px;background:#FFF1EA}
+.tm .plus{width:88px;height:88px;border-radius:50%;margin:0 auto 10px;background:#FFF1EA;color:var(--o);font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.tm b{display:block;font-size:15px}
+.tm small{color:var(--mut);font-size:13px}
+.cta-band{margin-top:26px;background:var(--ink);color:#fff;border-radius:16px;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cta-band h3{color:#fff;font-size:20px}
+.cta-band p{margin:4px 0 0;color:#d4d4d8;font-size:14px}
+
+/* footer chuẩn */
+footer.ft{background:#241F1F;color:#d4d4d8;padding:36px 0 18px;font-size:13.5px}
+footer.ft .cols{display:grid;grid-template-columns:1.5fr 1fr 1.3fr 1.2fr;gap:24px}
+footer.ft h4{color:#fff;margin:0 0 10px;font-size:14px;letter-spacing:.4px}
+footer.ft ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+footer.ft .hl{color:var(--o);font-weight:700}
+footer.ft .cp{border-top:1px solid #3a3230;margin-top:22px;padding-top:14px;text-align:center;color:#a1a1aa;font-size:12.5px}
+footer.ft img.lg{height:34px;margin-bottom:10px}
+.fab{position:fixed;right:18px;bottom:24px;z-index:9000;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.fab a{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.fab img{width:28px;height:28px}
+
+@media (max-width:1024px){
+  .nav{display:none}
+  .hero .wrap{grid-template-columns:1fr}
+  .g6{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:1fr}
+  .st-nav{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .st-nav button{flex:none}
+  .pk3,.up2{grid-template-columns:1fr}
+  .svc12{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .team{grid-template-columns:repeat(2,minmax(0,1fr))}
+  footer.ft .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  section{padding:32px 0}
+  .hero{padding:22px 0 28px}
+  .hero h1{font-size:26px}
+  .hero .lead{font-size:15px}
+  .sh h2{font-size:22px}
+  .hact .hz.zl{display:none}
+  .hact .btn{padding:9px 12px;font-size:14px}
+  .cta .btn{width:100%}
+  .cta .sub-link{margin-left:0}
+  .g6,.svc12{grid-template-columns:1fr}
+  .st-pane{padding:18px 16px}
+  .st-pane h3{font-size:18px}
+  footer.ft .cols{grid-template-columns:1fr}
+  .cta-band .cta{width:100%}
+}
+
+/* Ảnh thật từ landing cũ gnha.vn */
+.hero-media{margin:0;position:relative}
+.hero-media img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;border:1.5px solid #FED3C6;box-shadow:0 14px 34px rgba(253,109,65,.14);background:#FFF7F3}
+.hero-media figcaption{margin-top:8px;font-size:13px;color:var(--mut);text-align:center}
+.hero .sum{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:16px 18px}
+.hero .sum h3{grid-column:1/-1;margin-bottom:0}
+.hero .sum .row{border-top:0;padding:6px 0;align-items:flex-start}
+.hero .sum .n{width:auto;min-width:44px;font-size:26px;text-align:left;padding-top:2px}
+.hero .sum .btn{grid-column:1/-1;width:auto;justify-self:start;margin-top:4px;padding:9px 16px}
+.st-cta{margin:4px 0 6px}
+.st-cta a{display:inline-flex;align-items:center;gap:6px;background:#FFF1EA;color:#C2410C;border:1px solid #FED3C6;border-radius:8px;padding:7px 12px;font-weight:700;font-size:14px}
+details.more.full{background:#FFFBF9;border:1px dashed #FED3C6;border-radius:10px;padding:10px 12px;margin-top:10px}
+details.more .grp{margin-top:10px}
+details.more .grp b{display:block;font-size:14px;color:var(--ink);margin-bottom:4px}
+details.more .grp ul{margin:0}
+.diff{background:linear-gradient(160deg,#5B4BF5 0%,#6D5DF6 55%,#7B61FF 100%);color:#fff}
+.diff .sh h2,.diff .sh p{color:#fff}
+.diff .sh p{opacity:.92}
+.df-tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 auto 20px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);border-radius:10px;padding:4px;width:max-content;max-width:100%}
+.df-tabs button{border:0;background:transparent;color:#fff;font-weight:800;font-size:13px;letter-spacing:.3px;text-transform:uppercase;border-radius:7px;padding:8px 14px;cursor:pointer}
+.df-tabs button.on{background:#fff;color:#4F46E5}
+.df-pane{display:none}
+.df-pane.on{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:980px;margin:0 auto}
+.df-card{border-radius:16px;padding:24px 24px 20px;display:flex;flex-direction:column}
+.df-card.l{background:#fff;color:var(--txt)}
+.df-card.r{background:#FFD21F;color:#241F1F}
+.df-card h3{text-align:center;font-size:21px;text-transform:uppercase;margin-bottom:14px}
+.df-card.r h3{color:#241F1F}
+.df-card ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.df-card li{position:relative;padding-left:28px;font-size:15px}
+.df-card.l li:before{content:"✕";position:absolute;left:0;top:0;color:#DC2626;font-weight:800}
+.df-card.r li:before{content:"✓";position:absolute;left:0;top:0;color:#16A34A;font-weight:800}
+.df-card details{margin-top:10px}
+.df-card details summary{cursor:pointer;color:#E11D48;font-weight:700;font-size:14px;list-style:none}
+.df-card details summary::-webkit-details-marker{display:none}
+.df-card details ul{margin-top:8px}
+.df-card .sp{flex:1}
+.df-card .btn{width:100%;margin-top:16px}
+.df-card.l .btn{background:#fff;color:var(--o);border-color:var(--o)}
+.df-card.r .btn{background:var(--o);color:#fff}
+.vals{position:relative;overflow:hidden;color:#fff;padding:56px 0}
+.vals .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.vals .ov{position:absolute;inset:0;background:rgba(20,16,16,.74);z-index:1}
+.vals .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+.v6{display:grid;gap:10px}
+.v6 details{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 14px}
+.v6 summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;font-weight:700;font-size:15.5px;color:#fff}
+.v6 summary::-webkit-details-marker{display:none}
+.v6 summary i{flex:none;font-style:normal;width:22px;height:22px;border-radius:50%;background:#DCFCE7;color:#16A34A;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.v6 summary em{margin-left:auto;font-style:normal;font-weight:600;font-size:12.5px;color:#FED3C6;white-space:nowrap}
+.v6 details[open] summary em{opacity:.6}
+.v6 p{margin:8px 0 2px 32px;color:#e7e5e4;font-size:14px}
+.vals .say h2{color:#fff;font-size:30px;line-height:1.25;font-weight:800}
+.vals .say .hl{margin:14px 0 20px;color:var(--o);font-weight:800;font-size:22px;line-height:1.35}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.gal figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gal img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.gal figcaption{padding:8px 10px;font-size:13px;color:#52525b}
+.press{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px}
+.press a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.press img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.press span{display:block;padding:6px 8px;font-size:12.5px;color:#3f3f46;line-height:1.3}
+.press-h{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:26px;flex-wrap:wrap}
+.press-h b{font-size:15px;color:var(--ink)}
+.press-h img{height:34px;width:auto}
+.partners{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px;margin-top:18px}
+.partners img{height:46px;width:auto;max-width:150px;object-fit:contain}
+.sg a.cur{color:#C2410C;font-weight:800}
+.sg a.cur:after{content:" • đang xem";font-weight:600;font-size:12px}
+@media (max-width:1024px){
+  .hero .sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vals .wrap{grid-template-columns:1fr}
+  .press{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .hero .sum{grid-template-columns:1fr}
+  .df-pane.on{grid-template-columns:1fr}
+  .df-tabs{width:100%}
+  .df-tabs button{flex:1 1 auto;padding:8px 8px;font-size:12px}
+  .gal{grid-template-columns:1fr}
+  .press{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vals .say h2{font-size:24px}
+  .vals .say .hl{font-size:18px}
+}
+
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="./trang-chu-cu-nang-cap.html?v=76b2bcf"><img src="./assets/cu/logo.webp" alt="Gnhà"></a>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a href="./trang-chu-cu-nang-cap.html?v=76b2bcf">Trang chủ</a>
+      <a href="#quy-trinh">Quy trình 5 bước</a>
+      <a href="#bang-gia">Bảng giá</a>
+      <a href="./ket-qua-tra-cuu-mau.html">Kết quả tra cứu mẫu</a>
+      <a href="#hoi-dap">Hỏi đáp</a>
+    </nav>
+    <div class="hact">
+      <a class="hz zl" href="https://zalo.me/0901627939">Zalo <b>090.162.7939</b></a>
+      <a class="btn btn-o" href="tel:1900588857">☎ 1900 58 88 57</a>
+    </div>
+  </div>
+</header>
+
+<nav class="bc" aria-label="Breadcrumb">
+  <div class="wrap">
+    <a href="./trang-chu-cu-nang-cap.html">Trang chủ</a><span>›</span>
+    <a href="./trang-chu-cu-nang-cap.html#tru-3">Dịch vụ</a><span>›</span>
+    <span class="cur">Lập di chúc</span>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge">PHÁP LÝ BĐS · LUẬT SƯ ĐỒNG HÀNH</span>
+      <h1>Lập di chúc — <span>Đúng luật, đúng ý nguyện</span>, tránh tranh chấp về sau</h1>
+      <p class="lead">Luật sư Gnhà <b>soạn thảo di chúc hợp pháp</b>, hỗ trợ công chứng hoặc chứng thực tại văn phòng hoặc tại nhà, bảo đảm <b>đúng hàng thừa kế</b> và hạn chế rủi ro di chúc bị vô hiệu.</p>
+      <div class="cta">
+        <a class="btn btn-o" href="https://zalo.me/0901627939">Tư vấn miễn phí qua Zalo</a>
+        <a class="btn btn-k" href="tel:1900588857">Gọi Luật sư 1900 58 88 57</a>
+        <a class="sub-link" href="./ket-qua-tra-cuu-mau.html">Xem bảng kết quả kiểm tra 6 thông tin mẫu →</a>
+      </div>
+    </div>
+    <figure class="hero-media">
+      <img src="./assets/landing-cu/testament-banner.webp" alt="Gia đình an tâm khi di chúc được lập đúng luật">
+      <figcaption>Gia đình an tâm khi di chúc được lập đúng luật</figcaption>
+    </figure>
+    <aside class="sum" aria-label="Tóm tắt nhanh">
+      <h3>Lập di chúc cùng Gnhà</h3>
+      <div class="row"><span class="n">5</span><span class="t"><b>bước từ nguyện vọng đến di chúc</b><small>Tư vấn → Phân tích → Hồ sơ → Soạn thảo → Công chứng</small></span></div>
+      <div class="row"><span class="n">2/3</span><span class="t"><b>suất thừa kế tối thiểu</b><small>Cho người thừa kế không phụ thuộc nội dung di chúc (Điều 644)</small></span></div>
+      <div class="row"><span class="n">2</span><span class="t"><b>hình thức chứng nhận</b><small>Công chứng tại tổ chức hành nghề công chứng hoặc chứng thực tại UBND cấp xã</small></span></div>
+      <div class="row"><span class="n">1</span><span class="t"><b>đầu mối Luật sư phụ trách</b><small>Tư vấn tại văn phòng hoặc tại nhà</small></span></div>
+      <a class="btn btn-o" href="#bang-gia">Xem bảng giá ↓</a>
+    </aside>
+  </div>
+</section>
+
+<!-- KHÁCH NHẬN ĐƯỢC GÌ -->
+<section id="ban-giao">
+  <div class="wrap">
+    <div class="sh"><h2>Khách hàng nhận được gì cụ thể</h2><p>Bàn giao rõ từng hạng mục, có chuyên viên &amp; Luật sư Gnhà phụ trách</p></div>
+    <div class="g6">
+      <div class="ck"><div class="ic">🔍</div><b>Tư vấn làm rõ nguyện vọng</b><p>Xác định tài sản muốn để lại và người được hưởng.</p></div>
+      <div class="ck"><div class="ic">📝</div><b>Rà soát điều kiện hiệu lực</b><p>Năng lực, tự nguyện, nội dung không vi phạm pháp luật, đạo đức xã hội.</p></div>
+      <div class="ck"><div class="ic">🤝</div><b>Bảo đảm người thừa kế bắt buộc</b><p>Không bỏ sót người thừa kế không phụ thuộc nội dung di chúc.</p></div>
+      <div class="ck"><div class="ic">🧾</div><b>Soạn di chúc rõ ràng</b><p>Mô tả đúng tài sản, phần được hưởng, di sản dùng vào việc thờ cúng nếu có.</p></div>
+      <div class="ck"><div class="ic">🏠</div><b>Công chứng / chứng thực</b><p>Tại văn phòng hoặc tại nơi ở khi người lập di chúc không đi lại được.</p></div>
+      <div class="ck"><div class="ic">📂</div><b>Lưu giữ &amp; hướng dẫn sửa đổi</b><p>Hướng dẫn sửa đổi, bổ sung, thay thế hoặc hủy bỏ di chúc khi cần.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUY TRÌNH 5 BƯỚC -->
+<section class="alt" id="quy-trinh">
+  <div class="wrap">
+    <div class="sh"><h2>Quy trình 5 bước Lập di chúc</h2><p>Bấm từng bước để xem rủi ro tránh được và kết quả nhận được</p></div>
+    <div class="steps">
+      <div class="st-nav" role="tablist" aria-label="5 bước">
+        <button type="button" role="tab" id="tab-1" aria-controls="step-1" aria-selected="true" class="on" data-step="1"><i>1</i>Tư vấn nguyện vọng</button>
+        <button type="button" role="tab" id="tab-2" aria-controls="step-2" aria-selected="false" class="" data-step="2"><i>2</i>Phân tích người thừa kế</button>
+        <button type="button" role="tab" id="tab-3" aria-controls="step-3" aria-selected="false" class="" data-step="3"><i>3</i>Chuẩn bị giấy tờ</button>
+        <button type="button" role="tab" id="tab-4" aria-controls="step-4" aria-selected="false" class="" data-step="4"><i>4</i>Soạn nội dung di chúc</button>
+        <button type="button" role="tab" id="tab-5" aria-controls="step-5" aria-selected="false" class="" data-step="5"><i>5</i>Công chứng / chứng thực</button>
+      </div>
+      <div>
+        <div class="st-pane on" role="tabpanel" id="step-1" aria-labelledby="tab-1">
+          <h3>Bước 1: Luật sư tư vấn, làm rõ nguyện vọng</h3>
+          <ul>
+            <li class="risk">Tránh để lại di chúc theo ý muốn nhưng không phù hợp pháp luật.</li>
+            <li>Xác định tài sản, người được hưởng, mong muốn cuối cùng.</li>
+            <li>Nhận tư vấn ban đầu miễn phí qua hotline.</li>
+          </ul>
+          <div class="st-cta"><a href="https://zalo.me/0901627939">Liên hệ luật sư ngay →</a></div>
+          <details class="more full"><summary>Xem đầy đủ hồ sơ cần chuẩn bị &amp; chi tiết pháp lý</summary>
+          <ul>
+            <li>Phân biệt để lại di sản dùng vào việc thờ cúng với để lại tài sản đang thế chấp.</li>
+            <li>Trường hợp chỉ để lại một phần tài sản (ví dụ 50% căn nhà) cần mô tả rõ phần tài sản.</li>
+            <li>Người lớn tuổi, bệnh tật không tiện đi lại: Luật sư hỗ trợ làm việc tại nhà.</li>
+          </ul>
+
+          </details>
+        </div>
+        <div class="st-pane " role="tabpanel" id="step-2" aria-labelledby="tab-2" hidden>
+          <h3>Bước 2: Phân tích quyền, nghĩa vụ người thừa kế</h3>
+          <ul>
+            <li class="risk">Tránh bỏ sót người thừa kế không phụ thuộc nội dung di chúc.</li>
+            <li>Lập danh sách người được nhận di chúc, kể cả người ngoài gia đình.</li>
+            <li>Xác định nghĩa vụ gắn với di sản (khoản vay thế chấp nếu có).</li>
+          </ul>
+          <div class="st-cta"><a href="https://zalo.me/0901627939">Liên hệ luật sư ngay →</a></div>
+          <details class="more full"><summary>Xem đầy đủ hồ sơ cần chuẩn bị &amp; chi tiết pháp lý</summary>
+          <ul>
+            <li>Người thừa kế không phụ thuộc nội dung di chúc được hưởng 2/3 suất của một người thừa kế theo pháp luật nếu di sản chia theo pháp luật, trừ khi họ từ chối hoặc thuộc trường hợp không được quyền hưởng di sản (Điều 644).</li>
+            <li>Người thừa kế dưới 18 tuổi, chưa sinh ra, có yếu tố nước ngoài: cần ghi rõ người quản lý, điều kiện nhận.</li>
+            <li>Nhà đất là tài sản chung: cần xác định phần riêng trước khi định đoạt.</li>
+          </ul>
+
+          </details>
+        </div>
+        <div class="st-pane " role="tabpanel" id="step-3" aria-labelledby="tab-3" hidden>
+          <h3>Bước 3: Chuẩn bị giấy tờ tùy thân &amp; giấy tờ tài sản</h3>
+          <ul>
+            <li>Giấy tờ tùy thân của người lập di chúc.</li>
+            <li>Giấy chứng nhận quyền sở hữu tài sản.</li>
+            <li>Giấy tờ của người được chỉ định nhận di sản nếu cần.</li>
+          </ul>
+          <div class="st-cta"><a href="https://zalo.me/0901627939">Liên hệ luật sư ngay →</a></div>
+          <details class="more full"><summary>Xem đầy đủ hồ sơ cần chuẩn bị &amp; chi tiết pháp lý</summary>
+          <ul>
+            <li>Nhà đất chưa có sổ, mua bán giấy tay, kê khai năm 77/99: tư vấn rủi ro cho người được thừa hưởng.</li>
+            <li>Nhà chưa hoàn công, đang thế chấp ngân hàng, đang tranh chấp: cần phương án riêng.</li>
+            <li>Tài sản khác: sổ tiết kiệm, cổ phiếu, xe ô tô, phương tiện.</li>
+          </ul>
+
+          </details>
+        </div>
+        <div class="st-pane " role="tabpanel" id="step-4" aria-labelledby="tab-4" hidden>
+          <h3>Bước 4: Soạn nội dung di chúc theo ý chí người lập</h3>
+          <ul>
+            <li class="risk">Tránh nội dung mơ hồ dẫn đến nhiều cách hiểu, dễ tranh chấp.</li>
+            <li>Ghi rõ ngày, tháng, năm lập; họ tên, nơi cư trú; tài sản và người hưởng.</li>
+            <li>Người lập di chúc tự đọc lại hoặc được nghe đọc nội dung.</li>
+          </ul>
+          <div class="st-cta"><a href="https://zalo.me/0901627939">Liên hệ luật sư ngay →</a></div>
+          <details class="more full"><summary>Xem đầy đủ hồ sơ cần chuẩn bị &amp; chi tiết pháp lý</summary>
+          <ul>
+            <li>Di chúc bằng văn bản phải ghi rõ ngày tháng năm lập; họ tên và nơi cư trú của người lập; người hoặc cơ quan được hưởng; di sản và nơi có di sản; người lập ký hoặc điểm chỉ (BLDS 2015, Điều 631).</li>
+            <li>Người không đọc, không nghe, không ký, không điểm chỉ được: phải nhờ người làm chứng và được công chứng hoặc chứng thực (Điều 635).</li>
+            <li>Di chúc miệng chỉ được công nhận trong trường hợp tính mạng bị đe dọa và không thể lập di chúc bằng văn bản, với điều kiện luật định.</li>
+          </ul>
+
+          </details>
+        </div>
+        <div class="st-pane " role="tabpanel" id="step-5" aria-labelledby="tab-5" hidden>
+          <h3>Bước 5: Công chứng hoặc chứng thực di chúc</h3>
+          <ul>
+            <li>Công chứng tại tổ chức hành nghề công chứng hoặc chứng thực tại UBND cấp xã.</li>
+            <li>Người lập di chúc yêu cầu công chứng tại chỗ nếu không đến được trụ sở.</li>
+            <li>Nhận di chúc đã công chứng / chứng thực và hướng dẫn lưu giữ.</li>
+          </ul>
+          <div class="st-cta"><a href="https://zalo.me/0901627939">Liên hệ luật sư ngay →</a></div>
+          <details class="more full"><summary>Xem đầy đủ hồ sơ cần chuẩn bị &amp; chi tiết pháp lý</summary>
+          <ul>
+            <li>Người lập di chúc có quyền sửa đổi, bổ sung, thay thế, hủy bỏ di chúc bất cứ lúc nào.</li>
+            <li>Khi có nhiều bản di chúc đối với một tài sản thì chỉ bản di chúc sau cùng hợp pháp có hiệu lực.</li>
+            <li>Di chúc lập xong vẫn có thể bán tài sản; cần tư vấn hệ quả đối với phần di sản đã định đoạt.</li>
+          </ul>
+
+          </details>
+        </div>
+        <div class="st-pager">
+          <button type="button" id="stPrev" disabled>← Bước trước</button>
+          <button type="button" id="stNext">Bước tiếp →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SỰ KHÁC BIỆT KHI CÓ GNHÀ ĐỒNG HÀNH -->
+<section class="diff" id="khac-biet">
+  <div class="wrap">
+    <div class="sh"><h2>Sự khác biệt khi có Gnhà đồng hành</h2><p>Sự khác biệt khi làm Lập di chúc qua Gnhà so với tự mình thực hiện</p></div>
+    <div class="df-pane on" id="dfPane1">
+      <div class="df-card l">
+        <h3>Tự lập di chúc</h3>
+        <ul><li>Không nắm các vấn đề pháp lý quan trọng nên có thể không định đoạt được như ý muốn.</li><li>Dễ bỏ sót người thừa kế không phụ thuộc nội dung di chúc.</li><li>Khó khăn nếu người lập không đọc, không nghe, không ký được.</li><li>Người lớn tuổi, bệnh tật không tiện đi lại.</li></ul>
+        <details><summary>Xem thêm</summary><ul><li>Hồ sơ bị trả nhiều lần do thiếu giấy tờ hoặc sai mẫu đơn.</li><li>Không có người giải thích rõ hệ quả pháp lý của từng lựa chọn.</li></ul></details>
+        <div class="sp"></div>
+        <a class="btn" href="https://zalo.me/0901627939">Tôi muốn tư vấn</a>
+      </div>
+      <div class="df-card r">
+        <h3>Lập di chúc qua dịch vụ của Gnhà</h3>
+        <ul><li>Tư vấn chuyên sâu để di chúc phù hợp pháp luật và đúng di nguyện.</li><li>Di chúc đầy đủ hình thức, nội dung.</li><li>Bảo đảm di chúc lập xong mở được, thực hiện được.</li><li>Hỗ trợ công chứng / chứng thực, kể cả tại nhà.</li></ul>
+        <details><summary>Xem thêm</summary><ul><li>5 đội ngũ chuyên môn: Luật sư, Phân tích rủi ro Pháp lý, Xây dựng, Thẩm định tài sản, Thuế.</li><li>Phát sinh vướng mắc: Gnhà đề xuất giải pháp tối ưu cho khách.</li></ul></details>
+        <div class="sp"></div>
+        <a class="btn" href="https://zalo.me/0901627939">Liên hệ ngay</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BẢO VỆ TIỀN TỶ · 6 GIÁ TRỊ CỐT LÕI -->
+<section class="vals" id="gia-tri">
+  <img class="bg" src="./assets/landing-cu/hero-card-2.webp" alt="Đội ngũ tư vấn Gnhà làm việc với khách hàng">
+  <div class="ov"></div>
+  <div class="wrap">
+    <div class="v6">
+      <details><summary><i>✓</i><span>5 đội ngũ chuyên môn riêng</span><em>Xem chi tiết ▾</em></summary><p>Đội ngũ Luật sư – Phân tích rủi ro Pháp lý – Xây dựng – Thẩm định tài sản – Thuế chuyên môn lĩnh vực đất đai. Thông tin đưa ra có độ chính xác cao và chi tiết cho từng hạng mục.</p></details>
+      <details><summary><i>✓</i><span>Thông tin THẬT – ĐÚNG – ĐẦY ĐỦ</span><em>Xem chi tiết ▾</em></summary><p>Gnhà kiểm tra trong một gói 6 thông tin pháp lý cần biết khi mua bán nhà đất: quy hoạch, xây dựng, thuế, giá trị, giá Nhà nước và ngăn chặn; cung cấp thông tin “THẬT”, mang “ĐÚNG” giá trị và “ĐẦY ĐỦ”, giúp xử lý rủi ro giao dịch.</p></details>
+      <details><summary><i>✓</i><span>Tư vấn trực tiếp, giải thích dễ hiểu</span><em>Xem chi tiết ▾</em></summary><p>Luật sư, chuyên gia đơn giản hóa từ ngữ chuyên môn trong bảng kết quả; sau khi nhận kết quả, khách có buổi tư vấn với chuyên gia pháp lý, giải thích từng hạng mục đến khi hiểu rõ.</p></details>
+      <details><summary><i>✓</i><span>Chỉ cần gửi ảnh sổ</span><em>Xem chi tiết ▾</em></summary><p>Quy trình đơn giản, tối ưu: chỉ cần gửi hình ảnh sổ đến Gnhà, bằng chuyên môn nghiệp vụ, Gnhà kiểm tra nhanh để xác định và đưa ra kết quả.</p></details>
+      <details><summary><i>✓</i><span>Cam kết hoàn tiền</span><em>Xem chi tiết ▾</em></summary><p>Với đội ngũ chuyên môn dày dặn kinh nghiệm, Gnhà cam kết thông tin chính xác tại thời điểm kiểm tra. Kết quả sai hoặc không kiểm tra được thì Gnhà hoàn tiền.</p></details>
+      <details><summary><i>✓</i><span>Hỗ trợ giải pháp khi phát sinh</span><em>Xem chi tiết ▾</em></summary><p>Khi phát hiện bất động sản có vấn đề về ngăn chặn, quy hoạch, xây dựng… Gnhà hỗ trợ giải quyết các vấn đề pháp lý khó, đưa ra giải pháp tối ưu nhất.</p></details>
+    </div>
+    <div class="say">
+      <h2>Bảo vệ tiền tỷ của bạn — 6 giá trị cốt lõi của Gnhà</h2>
+      <p class="hl">KIỂM TRA TRƯỚC KHI XUỐNG TIỀN. Kết quả sai hoặc không kiểm tra được thì Gnhà hoàn tiền.</p>
+      <a class="btn btn-o" href="./ket-qua-tra-cuu-mau.html">Xem kết quả mẫu →</a>
+    </div>
+  </div>
+</section>
+
+<!-- BẢNG GIÁ 3 GÓI -->
+<section id="bang-gia">
+  <div class="wrap">
+    <div class="sh"><h2>3 gói trong nhóm Pháp lý BĐS</h2><p>Chọn theo nhu cầu của gia đình</p></div>
+    <div class="pk3">
+      <div class="pk hot">
+        <span class="tag">LUẬT SƯ SOẠN THẢO</span>
+        <h3>Lập di chúc</h3>
+        <p class="for">Cho người muốn di chúc hợp pháp, đúng ý nguyện và mở được khi cần.</p>
+        <div class="price later">Giá: cập nhật sau</div>
+        <p class="note">Báo phí minh bạch theo hồ sơ trước khi ký</p>
+        <ul><li>Tư vấn nguyện vọng &amp; người thừa kế</li><li>Soạn di chúc đúng hình thức, nội dung</li><li>Hỗ trợ công chứng / chứng thực</li></ul>
+        <a class="btn btn-o" href="https://zalo.me/0901627939">Nhận báo phí qua Zalo</a>
+      </div>
+      <div class="pk">
+        <h3>Nhận di sản Thừa kế</h3>
+        <p class="for">Cho gia đình đang làm thủ tục nhận di sản.</p>
+        <div class="price later">Giá: cập nhật sau</div>
+        <p class="note">Báo phí minh bạch theo hồ sơ trước khi ký</p>
+        <ul><li>Khai nhận / thỏa thuận phân chia di sản</li><li>Niêm yết &amp; công chứng</li><li>Cập nhật sang tên sổ</li></ul>
+        <a class="btn btn-ol" href="./dich-vu-nhan-di-san-thua-ke.html">Xem Nhận di sản Thừa kế</a>
+      </div>
+      <div class="pk">
+        <span class="tag">BEST</span>
+        <h3>Kiểm tra BĐS Trọn gói (6 thông tin)</h3>
+        <p class="for">Kiểm tra tài sản trước khi định đoạt trong di chúc.</p>
+        <div class="price">3.000.000 đ</div>
+        <p class="sub-p">1 thông tin chuyên gia: <b>1.000.000 đ</b><br>Tra cứu online lẻ: <b>99.000 đ/lượt</b> · 1 thông tin</p>
+        <ul><li>Quy hoạch, ngăn chặn, tranh chấp</li><li>Xây dựng, GPXD lân cận</li><li>Sai kết quả: hoàn tiền</li></ul>
+        <a class="btn btn-ol" href="./ket-qua-tra-cuu-mau.html">Xem kết quả mẫu</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GỢI Ý KẾT HỢP -->
+<section class="alt" id="ket-hop">
+  <div class="wrap">
+    <div class="sh"><h2>Gợi ý kết hợp theo đúng nhu cầu</h2></div>
+    <div class="up2">
+      <div class="up buy">
+        <span class="who">KHI TÀI SẢN CÒN VƯỚNG</span>
+        <h3>Làm rõ pháp lý tài sản trước khi lập di chúc</h3>
+        <ul><li>Hợp thức hoá nhà đất chưa có sổ</li><li>Hoàn công nhà ở</li><li>Cấp đổi / đính chính Giấy chứng nhận</li></ul>
+        <a class="btn btn-o" href="https://zalo.me/0901627939">Tư vấn gỡ vướng</a>
+      </div>
+      <div class="up">
+        <span class="who">KHI GIA ĐÌNH LÀM THỦ TỤC SAU NÀY</span>
+        <h3>Di chúc rõ ràng giúp nhận di sản thuận lợi</h3>
+        <ul><li>Nhận di sản Thừa kế theo di chúc</li><li>Cập nhật sang tên sổ cho người thừa kế</li><li>Tranh chấp phát sinh: Tố tụng dân sự</li></ul>
+        <a class="btn btn-k" href="https://zalo.me/0901627939">Tư vấn thừa kế</a>
+      </div>
+    </div>
+    <div class="svc12" aria-label="4 nhóm 12 dịch vụ Gnhà">
+      <div class="sg"><b>1 · Pháp lý BĐS</b><a href="./dich-vu-nhan-di-san-thua-ke.html">Nhận di sản Thừa kế</a><a class="cur" href="./dich-vu-lap-di-chuc.html" aria-current="page">Lập di chúc</a><a href="./dich-vu-hop-thuc-hoa-nha-dat.html">Hợp thức hoá nhà đất</a><a href="./dich-vu-cap-doi-giay-chung-nhan.html">Cấp đổi mới giấy chứng nhận</a></div>
+      <div class="sg"><b>2 · Mua bán an toàn</b><a href="./dich-vu-mua-ban-an-toan.html">Dịch vụ Mua bán An toàn (HOT)</a><a href="./dich-vu-kiem-tra-bds-tron-goi.html">Kiểm tra BĐS Trọn gói (BEST)</a><a href="./dich-vu-khai-thue-dang-bo-sang-ten.html">Khai thuế đăng bộ sang tên</a></div>
+      <div class="sg"><b>3 · Xây dựng</b><a href="./dich-vu-xin-phep-xay-dung.html">Xin phép xây dựng</a><a href="./dich-vu-hoan-cong-sau-xay-dung.html">Hoàn công sau xây dựng</a></div>
+      <div class="sg"><b>4 · Dịch vụ khác</b><a href="./dich-vu-tu-van-vay-von-ngan-hang.html">Tư vấn hồ sơ vay vốn ngân hàng</a><a href="./dich-vu-to-tung-dan-su.html">Tố tụng dân sự</a><a href="./dich-vu-hoi-vien-moi-gioi.html">Dành cho môi giới</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- HỎI ĐÁP -->
+<section id="hoi-dap">
+  <div class="wrap">
+    <div class="sh"><h2>Hỏi đáp thực tế</h2></div>
+    <div class="faq">
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-1">Có được sửa lại di chúc không?<i>+</i></button><div class="ans" id="fa-1">Được. Người lập di chúc có quyền sửa đổi, bổ sung, thay thế hoặc hủy bỏ di chúc đã lập vào bất cứ lúc nào.</div></div>
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-2">Có nhiều bản di chúc thì bản nào có hiệu lực?<i>+</i></button><div class="ans" id="fa-2">Khi người lập để lại nhiều bản di chúc đối với một tài sản thì chỉ bản di chúc sau cùng hợp pháp có hiệu lực pháp luật.</div></div>
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-3">Di chúc miệng có hợp pháp không?<i>+</i></button><div class="ans" id="fa-3">Chỉ trong trường hợp tính mạng một người bị cái chết đe dọa và không thể lập di chúc bằng văn bản; di chúc miệng được coi là hợp pháp nếu người đó còn sống sau 3 tháng mà không lập di chúc bằng văn bản thì di chúc miệng bị hủy bỏ, và cần có người làm chứng theo quy định.</div></div>
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-4">Người ngoài gia đình có được hưởng theo di chúc không?<i>+</i></button><div class="ans" id="fa-4">Được. Người lập di chúc có quyền để lại tài sản cho người không thuộc hàng thừa kế, nhưng vẫn phải bảo đảm phần của người thừa kế không phụ thuộc nội dung di chúc.</div></div>
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-5">Người lập di chúc không ký được thì làm sao?<i>+</i></button><div class="ans" id="fa-5">Người lập di chúc không tự mình ký, điểm chỉ được thì phải nhờ người làm chứng và người làm chứng ký xác nhận trước mặt công chứng viên hoặc người có thẩm quyền chứng thực.</div></div>
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-6">Lập di chúc xong có bán tài sản được không?<i>+</i></button><div class="ans" id="fa-6">Được, vì người lập di chúc vẫn là chủ tài sản khi còn sống; nên hỏi Luật sư để biết hệ quả với nội dung di chúc đã lập.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ĐỘI NGŨ · BÁO CHÍ -->
+<section class="alt" id="doi-ngu">
+  <div class="wrap">
+    <div class="sh"><h2>Đội ngũ Luật sư &amp; Chuyên viên Gnhà</h2><p>Tư vấn và giải quyết hồ sơ nhà đất cho khách hàng</p></div>
+    <div class="team">
+      <div class="tm"><img src="./assets/landing-cu/phan-quang-thang.webp" alt="ThS. LS Phan Quang Thắng"><b>ThS. LS Phan Quang Thắng</b><small>Chủ tịch HĐQT</small></div>
+      <div class="tm"><img src="./assets/landing-cu/hoang-anh.webp" alt="Hoàng Anh"><b>Hoàng Anh</b><small>Giám đốc CN Gnhà</small></div>
+      <div class="tm"><img src="./assets/landing-cu/nguyen-tran-thien-tan.webp" alt="Nguyễn Trần Thiên Tân"><b>Nguyễn Trần Thiên Tân</b><small>Trưởng phòng DV Ngân hàng - CN Gnhà</small></div>
+      <div class="tm"><div class="plus">+2</div><b>Chuyên gia &amp; tư vấn viên khác</b><small>Đội ngũ pháp lý nhà đất</small></div>
+    </div>
+    <div class="press-h"><b>Gnhà trên báo chí &amp; truyền thông</b><img src="./assets/landing-cu/htv7.webp" alt="HTV7"><img src="./assets/landing-cu/net-viet-tv.webp" alt="NetViet TV"><img src="./assets/landing-cu/certificate.webp" alt="Đã đăng ký Bộ Công Thương"></div>
+    <div class="press">
+      <a href="https://www.youtube.com/watch?v=ttV5NpaZFGw" target="_blank" rel="noopener"><img src="./assets/cu/yt-ttV5NpaZFGw.jpg" alt="ThS. LS Phan Quang Thắng giới thiệu Gnhà"><span>ThS. LS Phan Quang Thắng giới thiệu Gnhà</span></a>
+      <a href="https://www.youtube.com/watch?v=bpGlBA2boPE" target="_blank" rel="noopener"><img src="./assets/cu/yt-bpGlBA2boPE.jpg" alt="Gnhà &amp; China Property Management Think Tank"><span>Gnhà &amp; China Property Management Think Tank</span></a>
+      <a href="https://www.youtube.com/watch?v=RuyQ1ZLsY8g" target="_blank" rel="noopener"><img src="./assets/cu/yt-RuyQ1ZLsY8g.jpg" alt="HTV7 “ĐỜI SỐNG 360”"><span>HTV7 “ĐỜI SỐNG 360”</span></a>
+      <a href="https://www.youtube.com/watch?v=PR6ukf2gm2c" target="_blank" rel="noopener"><img src="./assets/cu/yt-PR6ukf2gm2c.jpg" alt="HTVC Thuần Việt “NHÂN VẬT TRUYỀN LỬA”"><span>HTVC Thuần Việt “NHÂN VẬT TRUYỀN LỬA”</span></a>
+      <a href="https://www.youtube.com/watch?v=5FbzDfug-Rs" target="_blank" rel="noopener"><img src="./assets/cu/yt-5FbzDfug-Rs.jpg" alt="Gnhà trên HTV9"><span>Gnhà trên HTV9</span></a>
+    </div>
+    <div class="partners" aria-label="Đối tác công chứng">
+      <img src="./assets/landing-cu/doi-tac-asn.webp" alt="Đối tác công chứng của Gnhà">
+      <img src="./assets/landing-cu/doi-tac-cong-chung-gia-dinh.webp" alt="Đối tác công chứng của Gnhà">
+      <img src="./assets/landing-cu/doi-tac-hoang-xuan-ngu.webp" alt="Đối tác công chứng của Gnhà">
+      <img src="./assets/landing-cu/doi-tac-my-duc.webp" alt="Đối tác công chứng của Gnhà">
+      <img src="./assets/landing-cu/doi-tac-nguyen-thanh-hung.webp" alt="Đối tác công chứng của Gnhà">
+      <img src="./assets/landing-cu/doi-tac-nguyen-viet-cuong.webp" alt="Đối tác công chứng của Gnhà">
+    </div>
+    <div class="cta-band">
+      <div><h3>Gửi ảnh sổ — Luật sư Gnhà tư vấn ban đầu miễn phí</h3><p>Văn phòng Luật sư Lại Thị Lệ Thanh đồng hành cùng Công ty Cổ phần Gnhà</p></div>
+      <div class="cta"><a class="btn btn-o" href="https://zalo.me/0901627939">Tư vấn miễn phí qua Zalo</a><a class="btn btn-w" href="tel:1900588857">Gọi 1900 58 88 57</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="cols">
+      <div><img class="lg" src="./assets/cu/logo.webp" alt="Gnhà"><p style="margin:0 0 6px"><b style="color:#fff">CÔNG TY CỔ PHẦN GNHÀ</b></p><ul><li>Mã số thuế: 0316896706</li><li>Đại diện pháp luật: ThS. LS Phan Quang Thắng</li><li>180 đường Điện Biên Phủ, phường Xuân Hòa, TP.HCM</li><li>Hotline: <span class="hl">1900 58 88 57</span></li><li>CSKH: <span class="hl">090.162.7939</span></li><li>Email: cskh@gnha.vn</li></ul></div>
+      <div><h4>LẬP DI CHÚC</h4><ul><li><a href="#quy-trinh">Quy trình 5 bước</a></li><li><a href="#khac-biet">Sự khác biệt khi có Gnhà</a></li><li><a href="#bang-gia">Bảng giá</a></li><li><a href="./ket-qua-tra-cuu-mau.html">Kết quả tra cứu mẫu</a></li></ul></div>
+      <div><h4>DỊCH VỤ</h4><ul><li><a href="./dich-vu-nhan-di-san-thua-ke.html">Pháp lý BĐS</a></li><li><a href="./dich-vu-mua-ban-an-toan.html">Mua bán An toàn</a></li><li><a href="./dich-vu-xin-phep-xay-dung.html">Xây dựng</a></li><li><a href="./dich-vu-tu-van-vay-von-ngan-hang.html">Tư vấn hồ sơ vay vốn ngân hàng (70%)</a></li><li><a href="./dich-vu-hoi-vien-moi-gioi.html">Gói Hội viên cho Môi giới</a></li><li><a href="./trang-chu-cu-nang-cap.html">← Về Trang chủ mẫu</a></li></ul></div>
+      <div><h4>VĂN PHÒNG LUẬT SƯ</h4><ul><li>VĂN PHÒNG LUẬT SƯ LẠI THỊ LỆ THANH</li><li>Ngày cấp giấy phép: 23/07/2019</li><li>180 đường Điện Biên Phủ, phường Xuân Hòa, TP.HCM</li></ul></div>
+    </div>
+    <div class="cp">Bản quyền © 2026 thuộc về Công ty Cổ phần Gnhà · Bản mẫu landing dịch vụ</div>
+  </div>
+</footer>
+
+
+<div class="fab" aria-label="Liên hệ nhanh">
+  <a href="https://zalo.me/0901627939" title="Zalo"><img src="./assets/cu/icons/zalo.svg" alt="Zalo"></a>
+  <a href="tel:1900588857" title="Hotline"><img src="./assets/cu/icons/phone.svg" alt="Hotline"></a>
+</div>
+
+<script>
+(function(){
+  var tabs = [].slice.call(document.querySelectorAll('.st-nav button'));
+  var prev = document.getElementById('stPrev'), next = document.getElementById('stNext');
+  var cur = 1;
+  function show(n){
+    cur = Math.min(5, Math.max(1, n));
+    tabs.forEach(function(b){
+      var on = +b.dataset.step === cur;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+      var p = document.getElementById(b.getAttribute('aria-controls'));
+      p.classList.toggle('on', on); p.hidden = !on;
+    });
+    prev.disabled = cur === 1; next.disabled = cur === 5;
+  }
+  tabs.forEach(function(b){ b.addEventListener('click', function(){ show(+b.dataset.step); }); });
+  prev.addEventListener('click', function(){ show(cur - 1); });
+  next.addEventListener('click', function(){ show(cur + 1); });
+
+  document.querySelectorAll('.fq button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var fq = b.parentNode, open = fq.classList.toggle('open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.df-tabs').forEach(function(tl){
+    var btns = [].slice.call(tl.querySelectorAll('button'));
+    btns.forEach(function(b){ b.addEventListener('click', function(){
+      btns.forEach(function(x){ var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false');
+        var p = document.getElementById(x.getAttribute('aria-controls')); p.classList.toggle('on', on); p.hidden = !on; });
+    }); });
+  });
+})();
+</script>
+</body>
+</html>
