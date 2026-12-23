@@ -690,6 +690,49 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
 @media (max-width:640px){.ti-pills{padding:4px 0 4px}}
 /* Gộp «Gnhà là gì?» vào khối Khác biệt cốt lõi */
 .dn-in-kb{padding:0;margin:0 0 26px}
+
+/* Dải Hành trình khách hàng 7 bước */
+.ht7{background:#fff;padding:18px 0 8px}
+.ht7-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ht7-head h2{margin:0;font-size:22px;font-weight:800;color:var(--ink)}
+.ht7-head span{font-size:13.5px;color:var(--mut)}
+.ht7-row{display:flex;align-items:stretch;gap:0;list-style:none;margin:0;padding:0}
+.ht7-step{flex:1 1 0;min-width:0;display:flex}
+.ht7-a{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;text-decoration:none;color:inherit;background:#FFF9F6;border:1px solid #F6DDD3;border-radius:12px;padding:12px 6px 11px;position:relative;transition:.15s}
+.ht7-a:hover{border-color:var(--o);box-shadow:0 6px 16px rgba(253,109,65,.14);transform:translateY(-1px)}
+.ht7-no{position:absolute;top:6px;left:8px;font-size:11px;font-weight:800;color:#C2410C;letter-spacing:.5px}
+.ht7-ic{display:flex;width:38px;height:38px;align-items:center;justify-content:center;border-radius:50%;background:#fff;border:1px solid #FBD9CC;color:#FD6D41;margin-top:6px}
+.ht7-ic svg{width:22px;height:22px}
+.ht7-n{font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.25;text-wrap:balance}
+.ht7-s{font-size:12px;color:var(--mut);line-height:1.3}
+.ht7-step.main .ht7-a{background:linear-gradient(180deg,#FFF1EA,#fff);border:2px solid #FD6D41;box-shadow:0 6px 18px rgba(253,109,65,.16)}
+.ht7-step.main .ht7-ic{background:#FD6D41;border-color:#FD6D41;color:#fff}
+.ht7-arr{flex:none;display:flex;align-items:center;justify-content:center;width:26px;color:#FD6D41;font-size:20px;font-weight:800}
+@media (max-width:1100px){.ht7-n{font-size:13px}.ht7-arr{width:18px;font-size:17px}}
+@media (max-width:760px){
+ .ht7{padding:14px 0 4px}.ht7-head h2{font-size:19px}
+ .ht7-row{overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:2px 2px 10px;margin:0 -4px}
+ .ht7-step{flex:0 0 118px;scroll-snap-align:start}
+ .ht7-arr{width:18px;font-size:16px}
+ .ht7-a{padding:10px 5px 9px}
+ .ht7-n{font-size:13px}.ht7-s{font-size:11.5px}
+}
+
+/* Banner riêng mục Kho Bản đồ 63 tỉnh */
+.kb-bnr{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:linear-gradient(110deg,#241F1F 0%,#3a2a25 45%,#FD6D41 100%);color:#fff;border-radius:18px;padding:26px 30px;margin:0 0 18px;box-shadow:0 12px 30px rgba(36,31,31,.18)}
+.kb-bnr:before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08)}
+.kb-bnr:after{content:"";position:absolute;right:120px;bottom:-110px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.06)}
+.kb-bnr-txt{position:relative;z-index:1}
+.kb-bnr-lbl{display:inline-block;background:#fff;color:#C2410C;font-size:12px;font-weight:800;letter-spacing:.6px;border-radius:999px;padding:5px 12px;margin-bottom:10px}
+.kb-bnr h2{margin:0 0 8px;font-size:28px;line-height:1.25;font-weight:800;color:#fff}
+.kb-bnr p{margin:0;font-size:15px;line-height:1.5;color:#FFE9DF}
+.kb-bnr-cta{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.kb-bnr-cta .btn{white-space:nowrap;text-align:center}
+.kb-bnr-cta .btn-w{background:#fff;color:#C2410C;border:2px solid #fff;font-weight:800}
+.kb-bnr-cta .btn-w:hover{background:#FFF1EA}
+.kb-bnr-cta .btn-gh{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.8);font-weight:700}
+.kb-bnr-cta .btn-gh:hover{background:rgba(255,255,255,.12)}
+@media (max-width:860px){.kb-bnr{grid-template-columns:1fr;padding:20px 18px;gap:16px}.kb-bnr h2{font-size:22px}.kb-bnr-cta{flex-direction:row;flex-wrap:wrap}}
 </style>
 <script type="application/ld+json">
 {
@@ -797,6 +840,27 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
   </div>
 </section>
 
+
+<section class="ht7" id="hanh-trinh-7-buoc">
+  <div class="wrap">
+    <div class="ht7-head"><h2>Hành trình khách hàng trên Gnhà — 7 bước rõ ràng</h2><span>Khách đi từ đâu đến lúc chốt dịch vụ</span></div>
+    <ol class="ht7-row">
+      <li class="ht7-step"><a class="ht7-a" href="https://gnha.vn/dang-nhap"><span class="ht7-no">01</span><span class="ht7-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg></span><span class="ht7-n">Đăng nhập</span><span class="ht7-s">Vào tài khoản</span></a></li>
+      <li class="ht7-arr" aria-hidden="true">→</li>
+      <li class="ht7-step"><a class="ht7-a" href="https://gnha.vn/dang-ky"><span class="ht7-no">02</span><span class="ht7-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><span class="ht7-n">Đăng ký</span><span class="ht7-s">Tạo tài khoản mới</span></a></li>
+      <li class="ht7-arr" aria-hidden="true">→</li>
+      <li class="ht7-step main"><a class="ht7-a" href="#tru-1"><span class="ht7-no">03</span><span class="ht7-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/><path d="M8 11l2 2 4-4"/></svg></span><span class="ht7-n">Tra cứu quy hoạch</span><span class="ht7-s">Bước khởi đầu chính</span></a></li>
+      <li class="ht7-arr" aria-hidden="true">→</li>
+      <li class="ht7-step"><a class="ht7-a" href="#tru-1"><span class="ht7-no">04</span><span class="ht7-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M15 5h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h3"/><path d="M9 13l2 2 4-4"/></svg></span><span class="ht7-n">Kiểm tra chọn gói</span><span class="ht7-s">Chọn gói phù hợp</span></a></li>
+      <li class="ht7-arr" aria-hidden="true">→</li>
+      <li class="ht7-step"><a class="ht7-a" href="#tru-3"><span class="ht7-no">05</span><span class="ht7-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="ht7-n">Mua bán an toàn</span><span class="ht7-s">Luật sư đồng hành</span></a></li>
+      <li class="ht7-arr" aria-hidden="true">→</li>
+      <li class="ht7-step"><a class="ht7-a" href="#tru-2"><span class="ht7-no">06</span><span class="ht7-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 21l5-3 5 3-1.5-8.5"/></svg></span><span class="ht7-n">Gói hội viên</span><span class="ht7-s">Dành cho môi giới</span></a></li>
+      <li class="ht7-arr" aria-hidden="true">→</li>
+      <li class="ht7-step"><a class="ht7-a" href="https://gnha.vn/huong-dan"><span class="ht7-no">07</span><span class="ht7-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg></span><span class="ht7-n">Nạp tiền &amp; Hướng dẫn</span><span class="ht7-s">Nạp lượt tra cứu</span></a></li>
+    </ol>
+  </div>
+</section>
 
 <section class="blk" id="tru-1">
   <div class="wrap">
@@ -1008,6 +1072,17 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
 
 <section class="blk" id="tru-6">
   <div class="wrap">
+    <div class="kb-bnr" id="kho-banner">
+      <div class="kb-bnr-txt">
+        <span class="kb-bnr-lbl">MỤC RIÊNG · DÀNH CHO NGÂN HÀNG &amp; CÔNG TY THẨM ĐỊNH GIÁ</span>
+        <h2>Kho Bản đồ Quy hoạch · Quyết định · Bảng giá đất 63 tỉnh</h2>
+        <p>Bản đồ quy hoạch gốc, Quyết định phê duyệt và Bảng giá đất 2026 mới nhất — tra theo Tỉnh → Phường/Xã sau sáp nhập.</p>
+      </div>
+      <div class="kb-bnr-cta">
+        <a class="btn kb-btn btn-w" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach">Mở kho dữ liệu 63 tỉnh →</a>
+        <a class="btn btn-gh" href="#lien-he">Đăng ký Gói dữ liệu 63 tỉnh</a>
+      </div>
+    </div>
     <div class="fun bank">
       <div class="fun-h">
         <span class="ics"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12l13-5 14 5 13-5v29l-13 5-14-5-13 5z" fill="#fff" stroke="#FD6D41" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 7v29M31 12v29" stroke="#FD6D41" stroke-width="2"/><circle cx="24" cy="21" r="4" fill="#FC9900"/></svg></span>
