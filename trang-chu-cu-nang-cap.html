@@ -767,6 +767,40 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
 .ht7{padding:8px 0 6px}
 /* Lớp 6 */
 .kho-rieng .fun.bank{margin-top:0}
+
+/* Lớp 6 nâng cấp: 3 tab loại tài liệu + 10 tỉnh nóng + 2 nút chuyển đổi */
+.k6-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.k6-tab{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid #FED3C6;background:#fff;border-radius:12px;padding:12px 10px;font:700 15px inherit;color:var(--ink);cursor:pointer;transition:.15s}
+.k6-tab:hover{border-color:var(--o)}
+.k6-tab.on{background:var(--o);border-color:var(--o);color:#fff;box-shadow:0 8px 20px rgba(253,109,65,.25)}
+.k6-ic{font-size:17px;line-height:1}
+.k6-hot{display:flex;align-items:center;gap:10px;margin:0 0 4px;min-width:0}
+.k6-hot-lbl{flex:none;font-size:13px;font-weight:800;color:var(--mut);white-space:nowrap}
+.k6-chips{display:flex;gap:8px;flex-wrap:wrap;min-width:0}
+.k6-chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:600 13.5px inherit;color:var(--ink);cursor:pointer;transition:.15s}
+.k6-chip:hover{border-color:var(--o);color:#C2410C}
+.k6-chip.on{background:#241F1F;border-color:#241F1F;color:#fff}
+.k6-prev{background:#fff;border:1px solid #FED3C6;border-radius:14px;padding:16px 18px 18px;margin-top:16px}
+.k6-prev .prov-h{margin-top:0;flex-wrap:wrap}
+.k6-desc{margin:-2px 0 10px;font-size:13.5px;color:var(--mut)}
+.k6-px{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.k6-cta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;padding-top:14px;border-top:1px dashed #FED3C6}
+.k6-cta-i{display:flex;flex-direction:column;gap:6px;min-width:0}
+.k6-cta-i .btn{text-align:center;white-space:normal;line-height:1.35}
+.k6-cta-i small{font-size:12.5px;color:var(--mut);line-height:1.4}
+.k6-cta-i small a{color:#C2410C;font-weight:700}
+.btn-dark{background:#241F1F;color:#fff;border:2px solid #241F1F;font-weight:800}
+.btn-dark:hover{background:#3a2a25}
+@media (max-width:760px){
+  .k6-tabs{gap:6px}
+  .k6-tab{flex-direction:column;gap:4px;font-size:13px;padding:10px 4px;text-align:center;line-height:1.25}
+  .k6-hot{flex-direction:column;align-items:stretch;gap:6px}
+  .k6-chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}
+  .k6-chips::-webkit-scrollbar{display:none}
+  .k6-chip{scroll-snap-align:start}
+  .k6-prev{padding:14px 12px}
+  .k6-cta{grid-template-columns:1fr}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -931,7 +965,7 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
       </div>
       <div class="kb-bnr-cta">
         <a class="btn kb-btn btn-w" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach">Mở kho dữ liệu 63 tỉnh →</a>
-        <a class="btn btn-gh" href="#lien-he">Đăng ký Gói dữ liệu 63 tỉnh</a>
+        <a class="btn btn-gh" href="https://gnha.vn/lien-he">Đăng ký Gói dữ liệu 63 tỉnh</a>
       </div>
     </div>
     <div class="fun bank">
@@ -940,20 +974,46 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
         <div class="val"><i>✓</i><span><b>Tiết kiệm hàng giờ</b> tìm kiếm văn bản rời rạc cho cán bộ tín dụng Ngân hàng &amp; Thẩm định viên.</span></div>
         <div class="val"><i>✓</i><span><b>Nâng cấp trực tiếp</b> sang Gói Dữ liệu 63 tỉnh và Gói Tra cứu Tháng dùng cho cả đội ngũ.</span></div>
       </div>
+      <div class="k6-tabs" role="tablist" aria-label="Loại tài liệu kho 63 tỉnh">
+        <button type="button" class="k6-tab on" role="tab" aria-selected="true" data-k6="qh"><span class="k6-ic">🗺️</span>Bản đồ quy hoạch</button>
+        <button type="button" class="k6-tab" role="tab" aria-selected="false" data-k6="qd"><span class="k6-ic">📄</span>Quyết định quy hoạch</button>
+        <button type="button" class="k6-tab" role="tab" aria-selected="false" data-k6="bg"><span class="k6-ic">₫</span>Bảng giá đất mới</button>
+      </div>
+      <div class="k6-hot" aria-label="Chọn nhanh 10 tỉnh/thành giao dịch nóng">
+        <span class="k6-hot-lbl">🔥 10 tỉnh/thành giao dịch nóng:</span>
+        <div class="k6-chips">
+          <button type="button" class="k6-chip" data-p="TP.HCM">TP.HCM</button>
+          <button type="button" class="k6-chip" data-p="Hà Nội">Hà Nội</button>
+          <button type="button" class="k6-chip" data-p="Bình Dương">Bình Dương</button>
+          <button type="button" class="k6-chip" data-p="Đồng Nai">Đồng Nai</button>
+          <button type="button" class="k6-chip" data-p="BR-VT">BR-VT</button>
+          <button type="button" class="k6-chip" data-p="Long An">Long An</button>
+          <button type="button" class="k6-chip" data-p="Đà Nẵng">Đà Nẵng</button>
+          <button type="button" class="k6-chip" data-p="Khánh Hòa">Khánh Hòa</button>
+          <button type="button" class="k6-chip" data-p="Hải Phòng">Hải Phòng</button>
+          <button type="button" class="k6-chip" data-p="Cần Thơ">Cần Thơ</button>
+        </div>
+      </div>
       <div class="casc" data-casc="kho">
         <label><span>Cấp 1 · Tỉnh/Thành phố</span><select class="c-tinh" aria-label="Chọn Tỉnh/Thành phố"><option value="">— Chọn Tỉnh/Thành phố —</option></select></label>
         <label><span>Cấp 2 · Phường/Xã sau sáp nhập</span><select class="c-px" aria-label="Chọn Phường/Xã sau sáp nhập" disabled><option value="">— Chọn Phường/Xã —</option></select></label>
         <button type="button" class="btn btn-o c-go">Tra cứu ngay →</button>
         <div class="c-out" hidden></div>
       </div>
-      <div class="prov">
-        <div class="prov-h"><b>Bản đồ quy hoạch &amp; Bảng giá đất 2026 mới cập nhật</b><span class="prov-t" id="provT">Chọn Tỉnh/Thành phố ở trên</span></div>
-        <ul class="prov-list">
-          <li><span class="pt qh">QH</span><span><b>Đồ án quy hoạch phân khu (QHPK) 1/2000</b></span><em>Bản đồ quy hoạch</em></li>
-          <li><span class="pt bg">₫</span><span><b>Bảng giá đất 2026</b></span><em>Bảng giá đất</em></li>
-          <li><span class="pt qd">QĐ</span><span><b>Quyết định quy hoạch</b></span><em>Quyết định</em></li>
-          <li><span class="pt dc">ĐC</span><span><b>Bản đồ địa chính sau sáp nhập</b></span><em>Địa chính</em></li>
-        </ul>
+      <div class="prov k6-prev" id="k6Prev">
+        <div class="prov-h"><b id="k6Title">Bản đồ quy hoạch · Toàn bộ 63 tỉnh/thành</b><span class="prov-t" id="provT">Chọn tỉnh ở dải trên hoặc ô Tỉnh/Thành phố</span></div>
+        <p class="k6-desc" id="k6Desc">Bản đồ quy hoạch gốc theo từng phường/xã sau sáp nhập.</p>
+        <ul class="prov-list" id="k6List"></ul>
+        <div class="k6-cta">
+          <div class="k6-cta-i">
+            <a class="btn btn-o" id="k6TraThua" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach">Tra đúng thửa đất của bạn →</a>
+            <small>Mở bảng tra quy hoạch từng thửa · dùng <a href="#tru-1">Gói Tra cứu Tháng 10 / 36 / 90 / 240 lượt</a></small>
+          </div>
+          <div class="k6-cta-i">
+            <a class="btn btn-dark" id="k6GoiDL" href="https://gnha.vn/lien-he">Đăng ký Gói dữ liệu 63 tỉnh (Ngân hàng &amp; Thẩm định giá) →</a>
+            <small>Trọn bộ Bản đồ quy hoạch · Quyết định · Bảng giá đất cho cả đội ngũ</small>
+          </div>
+        </div>
       </div>
       <div class="flowline"><span class="fl-lbl">Khách đi tiếp:</span><a class="nd free" href="#tru-6">Kho Bản đồ · Quyết định · Bảng giá đất 63 tỉnh</a><i>→</i><span class="nd main">Gói dữ liệu 63 tỉnh cho Ngân hàng &amp; Công ty Thẩm định giá</span><i>+</i><span class="nd">Gói Tra cứu tháng 10 / 36 / 90 / 240 lượt</span></div>
     </div>
@@ -1095,7 +1155,7 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
       <a class="tc-card" href="https://gnha.vn/tin-dang-bds/mua-ban/Q1-314860"><div class="im"><span class="nw">MỚI NHẤT</span><img src="./assets/cu/tin3.jpg" alt="Nhà hẻm 26 Nguyễn Bỉnh Khiêm Quận 1" loading="lazy"></div><div class="bd"><div class="pr"><b>11 tỷ</b><span>32 m²</span></div><h3>Siêu phẩm hẻm 26 Nguyễn Bỉnh Khiêm, Đa Kao – Quận 1</h3></div></a>
       </div>
       <div class="tin-pane" data-tinp="thue" hidden>
-        <div class="thue-box"><b>Tin cho thuê chính chủ</b><span>Chủ nhà đăng trực tiếp · gắn định danh thửa đất · xem quy hoạch ngay trên tin.</span><a class="btn btn-o" href="https://gnha.vn/tin-dang-bds">Xem tin cho thuê →</a><a class="btn btn-ol" href="https://gnha.vn/tai-khoan/bat-dong-san-ky-gui/ky-gui">Đăng tin cho thuê</a></div>
+        <div class="thue-box"><b>Tin cho thuê chính chủ</b><span>Chủ nhà đăng trực tiếp · gắn định danh thửa đất · xem quy hoạch ngay trên tin.</span><a class="btn btn-o" href="https://gnha.vn/tin-dang-bds?tradeTypes=rent">Xem tin cho thuê →</a><a class="btn btn-ol" href="https://gnha.vn/tai-khoan/bat-dong-san-ky-gui/ky-gui">Đăng tin cho thuê</a></div>
       </div>
       <div class="flow one twoway">
         <h3>Kết nối 2 chiều: Bản đồ quy hoạch ↔ Tin đăng</h3>
@@ -1160,15 +1220,15 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
     <div class="bc3">
       <div class="bc">
         <h3><i>1</i> Video phóng sự &amp; giới thiệu thực tế</h3>
-        <p class="bc-sub">HTV7 · HTV9 · HTVC · THVL · YouTube GNhà</p>
+        <p class="bc-sub">HTV7 · HTV9 · HTVC · THVL · YouTube Gnhà</p>
         <div class="bc-vs">
           <a class="bc-v" href="https://www.youtube.com/watch?v=ttV5NpaZFGw" target="_blank" rel="noopener"><img src="./assets/cu/yt-ttV5NpaZFGw.jpg" alt="HTV7 «Đời sống 360»" loading="lazy"><span><b>HTV7 «Đời sống 360»</b><em>▶ Xem trực tiếp</em></span></a>
           <a class="bc-v" href="https://www.youtube.com/watch?v=PR6ukf2gm2c" target="_blank" rel="noopener"><img src="./assets/cu/yt-PR6ukf2gm2c.jpg" alt="HTV9 · BĐS có mã định danh điện tử" loading="lazy"><span><b>HTV9 · BĐS có mã định danh điện tử</b><em>▶ Xem trực tiếp</em></span></a>
           <a class="bc-v" href="https://www.youtube.com/watch?v=RuyQ1ZLsY8g" target="_blank" rel="noopener"><img src="./assets/cu/yt-RuyQ1ZLsY8g.jpg" alt="HTVC Thuần Việt «Nhân vật truyền lửa»" loading="lazy"><span><b>HTVC Thuần Việt «Nhân vật truyền lửa»</b><em>▶ Xem trực tiếp</em></span></a>
           <a class="bc-v" href="https://www.youtube.com/watch?v=bpGlBA2boPE" target="_blank" rel="noopener"><img src="./assets/cu/yt-bpGlBA2boPE.jpg" alt="Truyền hình Vĩnh Long (THVL) · Cảnh báo lừa đảo" loading="lazy"><span><b>Truyền hình Vĩnh Long (THVL) · Cảnh báo lừa đảo</b><em>▶ Xem trực tiếp</em></span></a>
-          <a class="bc-v" href="https://www.youtube.com/watch?v=5FbzDfug-Rs" target="_blank" rel="noopener"><img src="./assets/cu/yt-5FbzDfug-Rs.jpg" alt="YouTube GNhà · Hợp tác số hóa cùng đối tác Trung Quốc" loading="lazy"><span><b>YouTube GNhà · Hợp tác số hóa cùng đối tác Trung Quốc</b><em>▶ Xem trực tiếp</em></span></a>
+          <a class="bc-v" href="https://www.youtube.com/watch?v=5FbzDfug-Rs" target="_blank" rel="noopener"><img src="./assets/cu/yt-5FbzDfug-Rs.jpg" alt="YouTube Gnhà · Hợp tác số hóa cùng đối tác Trung Quốc" loading="lazy"><span><b>YouTube Gnhà · Hợp tác số hóa cùng đối tác Trung Quốc</b><em>▶ Xem trực tiếp</em></span></a>
         </div>
-        <a class="lk" href="https://www.youtube.com/@gnha7399" target="_blank" rel="noopener">Kênh YouTube GNhà →</a>
+        <a class="lk" href="https://www.youtube.com/@gnha7399" target="_blank" rel="noopener">Kênh YouTube Gnhà →</a>
       </div>
       <div class="bc">
         <h3><i>2</i> Bài báo &amp; tin truyền thông đã công bố</h3>
@@ -1178,7 +1238,7 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
           <li><a href="https://www.youtube.com/watch?v=PR6ukf2gm2c" target="_blank" rel="noopener"><b>HTV9</b><span>BĐS có mã định danh điện tử</span></a></li>
           <li><a href="https://www.youtube.com/watch?v=RuyQ1ZLsY8g" target="_blank" rel="noopener"><b>HTVC Thuần Việt</b><span>«Nhân vật truyền lửa»</span></a></li>
           <li><a href="https://www.youtube.com/watch?v=bpGlBA2boPE" target="_blank" rel="noopener"><b>Truyền hình Vĩnh Long</b><span>Cảnh báo lừa đảo</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=5FbzDfug-Rs" target="_blank" rel="noopener"><b>YouTube GNhà</b><span>Hợp tác số hóa cùng đối tác Trung Quốc</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=5FbzDfug-Rs" target="_blank" rel="noopener"><b>YouTube Gnhà</b><span>Hợp tác số hóa cùng đối tác Trung Quốc</span></a></li>
         </ul>
         <p class="bc-note">Link bài báo điện tử sẽ gắn khi có đường link gốc đã kiểm tra.</p>
       </div>
@@ -1235,7 +1295,7 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
 <footer class="ft">
   <div class="wrap">
     <div class="cols">
-      <div><img class="lg" src="./assets/cu/logo.webp" alt="Gnhà"><p style="margin:0">Công ty Cổ phần GNhà — nền tảng tra cứu và kiểm tra pháp lý nhà đất có Luật sư đồng hành.</p><a class="sw" href="./index.html">↔ Xem bản mẫu đầy đủ (index.html)</a></div>
+      <div><img class="lg" src="./assets/cu/logo.webp" alt="Gnhà"><p style="margin:0">Công ty Cổ phần Gnhà — nền tảng tra cứu và kiểm tra pháp lý nhà đất có Luật sư đồng hành.</p><a class="sw" href="./index.html">↔ Xem bản mẫu đầy đủ (index.html)</a></div>
       <div><h4>TRA CỨU</h4><ul><li><a href="#tru-1">Tra quy hoạch online</a></li><li><a href="#tru-6">Kho bản đồ 63 tỉnh</a></li><li><a href="https://gnha.vn/tra-cuu-dia-gioi-hanh-chinh">Hành chính trước/sau sáp nhập</a></li><li><a href="#tru-4">Tin đăng chính chủ</a></li></ul></div>
       <div><h4>DỊCH VỤ</h4><ul><li><a href="https://gnha.vn/dich-vu/kiem-tra-phap-ly-bat-dong-san-tron-goi">Kiểm tra pháp lý BĐS trọn gói</a></li><li><a href="https://gnha.vn/dich-vu/mua-ban-an-toan">Mua bán an toàn</a></li><li><a href="https://gnha.vn/dich-vu/dich-vu-ngan-hang">Tư vấn hồ sơ vay vốn ngân hàng</a></li><li><a href="https://gnha.vn/dich-vu/hoi-vien">Gói Hội viên cho Môi giới</a></li></ul></div>
       <div><h4>LIÊN HỆ</h4><ul><li>CÔNG TY CỔ PHẦN GNHÀ</li><li>180 Điện Biên Phủ, P. Xuân Hòa, TP.HCM</li><li>Hotline: <span class="hl">1900 58 88 57</span></li><li>CSKH: <span class="hl">090.162.7939</span></li><li>gnha.vn</li></ul></div>
@@ -1348,7 +1408,11 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
     'Đồng Nai':['Phường Trấn Biên','Phường Biên Hòa','Phường Tam Hiệp','Phường Long Khánh'],
     'Bình Dương':['Phường Thủ Dầu Một','Phường Phú Lợi','Phường Thuận An','Phường Dĩ An'],
     'Đà Nẵng':['Phường Hải Châu','Phường Thanh Khê','Phường Sơn Trà','Phường Hội An'],
-    'Cần Thơ':['Phường Ninh Kiều','Phường Cái Khế','Phường Tân An','Phường Bình Thủy']
+    'Cần Thơ':['Phường Ninh Kiều','Phường Cái Khế','Phường Tân An','Phường Bình Thủy'],
+    'BR-VT':['Phường Vũng Tàu','Phường Bà Rịa','Phường Phú Mỹ','Phường Long Điền'],
+    'Long An':['Phường Tân An','Phường Khánh Hậu','Phường Long An'],
+    'Khánh Hòa':['Phường Nha Trang','Phường Bắc Nha Trang','Phường Cam Ranh'],
+    'Hải Phòng':['Phường Hồng Bàng','Phường Lê Chân','Phường Ngô Quyền','Phường Hải An']
   };
   function fill(sel, arr, ph){ sel.innerHTML=''; var o=document.createElement('option'); o.value=''; o.textContent=ph; sel.appendChild(o); arr.forEach(function(x){ var op=document.createElement('option'); op.value=x; op.textContent=x; sel.appendChild(op); }); }
   document.querySelectorAll('.casc').forEach(function(c){
@@ -1409,6 +1473,46 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
       }
     });
   });
+})();
+</script>
+<script>
+/* Lớp 6: 3 tab loại tài liệu + dải 10 tỉnh nóng + xem trước theo tỉnh */
+(function(){
+  var sec=document.getElementById('tru-6'); if(!sec) return;
+  var TYPES={
+    qh:{name:'Bản đồ quy hoạch', desc:'Bản đồ quy hoạch gốc theo từng phường/xã sau sáp nhập.', tag:'Bản đồ quy hoạch', cls:'qh', ic:'QH',
+        items:['Đồ án quy hoạch phân khu (QHPK) 1/2000','Bản đồ quy hoạch chung','Bản đồ quy hoạch chi tiết 1/500','Bản đồ lộ giới &amp; chỉ giới đường đỏ']},
+    qd:{name:'Quyết định quy hoạch', desc:'Quyết định phê duyệt đồ án quy hoạch và văn bản kèm theo.', tag:'Quyết định', cls:'qd', ic:'QĐ',
+        items:['Quyết định phê duyệt đồ án quy hoạch phân khu 1/2000','Quyết định phê duyệt quy hoạch chung','Quyết định điều chỉnh cục bộ quy hoạch','Quyết định phê duyệt quy hoạch chi tiết 1/500']},
+    bg:{name:'Bảng giá đất mới', desc:'Bảng giá đất 2026 mới nhất theo tuyến đường, vị trí.', tag:'Bảng giá đất', cls:'bg', ic:'₫',
+        items:['Bảng giá đất 2026','Quyết định ban hành Bảng giá đất 2026','Phụ lục giá đất theo tuyến đường, vị trí','Hệ số điều chỉnh giá đất']}
+  };
+  var state={type:'qh', prov:'', px:''};
+  var title=document.getElementById('k6Title'), desc=document.getElementById('k6Desc'), list=document.getElementById('k6List'), tag=document.getElementById('provT');
+  var casc=sec.querySelector('.casc[data-casc="kho"]'), tSel=casc.querySelector('.c-tinh'), pxSel=casc.querySelector('.c-px');
+  function render(){
+    var T=TYPES[state.type], where=state.prov?(state.prov+(state.px?' · '+state.px:'')):'';
+    title.textContent=T.name+' · '+(state.prov||'Toàn bộ 63 tỉnh/thành');
+    desc.textContent=T.desc;
+    tag.textContent=where||'Chọn tỉnh ở dải trên hoặc ô Tỉnh/Thành phố';
+    list.innerHTML=T.items.map(function(it){
+      return '<li><span class="pt '+T.cls+'">'+T.ic+'</span><span><b>'+it+(state.prov?' — '+state.prov:'')+'</b>'+(state.px?'<small class="k6-px">'+state.px+'</small>':'')+'</span><em>'+T.tag+'</em></li>';
+    }).join('');
+    sec.querySelectorAll('.k6-tab').forEach(function(b){ var on=b.getAttribute('data-k6')===state.type; b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false'); });
+    sec.querySelectorAll('.k6-chip').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-p')===state.prov); });
+  }
+  function setProv(p){
+    state.prov=p||''; state.px='';
+    tSel.value=state.prov;
+    tSel.dispatchEvent(new Event('change'));
+    render();
+  }
+  sec.querySelectorAll('.k6-tab').forEach(function(b){ b.addEventListener('click', function(){ state.type=b.getAttribute('data-k6'); render(); }); });
+  sec.querySelectorAll('.k6-chip').forEach(function(b){ b.addEventListener('click', function(){ setProv(b.getAttribute('data-p')===state.prov?'':b.getAttribute('data-p')); }); });
+  tSel.addEventListener('change', function(){ state.prov=tSel.value; state.px=''; render(); });
+  pxSel.addEventListener('change', function(){ state.px=pxSel.value; render(); });
+  render();
+  window.gnhaK6={state:state, render:render};
 })();
 </script>
 <script src="./assets/gop-y.js" defer></script>
