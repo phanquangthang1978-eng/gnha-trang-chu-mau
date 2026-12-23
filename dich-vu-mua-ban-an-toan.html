@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dịch vụ Mua bán An toàn · Gnhà (bản mẫu landing dịch vụ)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/webp" href="./assets/cu/logo.webp">
+<style>
+:root{--o:#FD6D41;--o2:#FC9900;--ink:#241F1F;--txt:#171717;--mut:#71717B;--line:#E4E4E7;--pink:#FFF5F5;--g:#16A34A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+html,body{margin:0;padding:0;overflow-x:clip}
+body{font-family:Inter,-apple-system,"Segoe UI",sans-serif;color:var(--txt);background:#fff;font-size:15px;line-height:1.45}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+h1,h2,h3{margin:0;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;padding:11px 18px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.btn-o{background:var(--o);color:#fff}
+.btn-k{background:var(--ink);color:#fafafa}
+.btn-w{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-ol{background:#fff;color:var(--o);border-color:var(--o)}
+
+/* header đồng bộ trang chủ */
+.hdr{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100}
+.hdr .wrap{display:flex;align-items:center;gap:24px;height:66px}
+.logo img{height:38px;width:auto}
+.nav{display:flex;gap:22px;font-size:14.5px;font-weight:500;color:#27272a;flex:1}
+.nav a:hover{color:var(--o)}
+.hact{display:flex;gap:8px;align-items:center}
+.hact .hz{font-size:13.5px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 11px;white-space:nowrap}
+.hact .hz b{color:var(--o)}
+
+.bc{background:#FAFAFA;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.bc .wrap{display:flex;gap:8px;align-items:center;height:38px;flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+.bc a:hover{color:var(--o)}
+.bc .cur{color:var(--ink);font-weight:600}
+
+section{padding:44px 0}
+.alt{background:#FAFAFA}
+.sh{text-align:center;margin-bottom:22px}
+.sh h2{font-size:28px;font-weight:800;line-height:1.2}
+.sh p{margin:6px 0 0;color:var(--mut);font-size:14.5px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#FFF4EE 0%,#FFF9F6 55%,#FFFFFF 100%);padding:34px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .9fr;gap:32px;align-items:center}
+.badge{display:inline-block;background:#fff;border:1px solid #FED3C6;color:#C2410C;font-weight:800;font-size:12.5px;letter-spacing:.4px;border-radius:999px;padding:5px 12px;margin-bottom:12px}
+.hero h1{font-size:36px;line-height:1.2;font-weight:800;letter-spacing:-.3px}
+.hero h1 span{color:var(--o)}
+.hero .lead{margin:12px 0 18px;font-size:16px;color:#3f3f46;max-width:620px}
+.hero .lead b{color:var(--ink)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cta .sub-link{font-size:14px;font-weight:600;color:var(--o);margin-left:4px}
+.sum{background:#fff;border:1.5px solid #FED3C6;border-radius:16px;padding:20px;box-shadow:0 14px 34px rgba(253,109,65,.12)}
+.sum h3{font-size:16px;margin-bottom:12px}
+.sum .row{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #F4E6E0}
+.sum .row:first-of-type{border-top:0;padding-top:0}
+.sum .n{flex:none;width:62px;font-size:30px;font-weight:800;color:var(--o);line-height:1;text-align:center}
+.sum .t b{display:block;font-size:15px}
+.sum .t small{color:var(--mut);font-size:13px}
+.sum .btn{width:100%;margin-top:14px}
+
+/* bàn giao */
+.g6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ck{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.ck .ic{width:40px;height:40px;border-radius:10px;background:#FFF1EA;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:10px}
+.ck b{display:block;font-size:15.5px;color:var(--ink);margin-bottom:4px}
+.ck p{margin:0;color:#52525b;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{font-size:12px;font-weight:600;background:#F4F4F5;border-radius:999px;padding:3px 8px;color:#3f3f46}
+
+/* quy trình */
+.steps{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+.st-nav{display:flex;flex-direction:column;gap:8px}
+.st-nav button{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;font-weight:700;color:#3f3f46;cursor:pointer}
+.st-nav button i{flex:none;font-style:normal;width:30px;height:30px;border-radius:50%;background:#F4F4F5;display:flex;align-items:center;justify-content:center;font-size:14px}
+.st-nav button.on{border-color:var(--o);background:#FFF7F3;color:var(--ink)}
+.st-nav button.on i{background:var(--o);color:#fff}
+.st-pane{display:none;background:#fff;border:1.5px solid #FED3C6;border-radius:16px;padding:22px 24px}
+.st-pane.on{display:block}
+.st-pane h3{font-size:21px;margin-bottom:12px}
+.st-pane ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.st-pane li{position:relative;padding-left:26px;font-size:15px}
+.st-pane li:before{content:"✓";position:absolute;left:0;top:0;color:var(--g);font-weight:800}
+.st-pane li.risk:before{content:"!";color:#DC2626;left:4px}
+details.more{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+details.more summary{cursor:pointer;color:var(--o);font-weight:700;font-size:14px;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary:after{content:" ▾"}
+details.more[open] summary:after{content:" ▴"}
+details.more ul{margin-top:8px}
+details.more li{font-size:14px;color:#52525b}
+.st-pager{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.st-pager button{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer}
+.st-pager button:disabled{opacity:.4;cursor:default}
+
+/* bảng giá */
+.pk3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.pk{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:22px 20px;display:flex;flex-direction:column}
+.pk.hot{border-color:var(--o);box-shadow:0 14px 34px rgba(253,109,65,.16);background:#FFF9F6}
+.pk .tag{position:absolute;top:-12px;left:18px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 10px;letter-spacing:.3px}
+.pk.hot .tag{background:var(--o)}
+.pk h3{font-size:18px;line-height:1.3}
+.pk .for{color:var(--mut);font-size:13.5px;margin:6px 0 12px}
+.pk .price{font-size:28px;font-weight:800;color:var(--o);line-height:1.1}
+.pk .price.later{font-size:22px;color:var(--ink)}
+.pk .note{font-size:13px;color:var(--mut);margin-top:4px}
+.pk .sub-p{font-size:13.5px;color:#3f3f46;margin-top:6px}
+.pk ul{list-style:none;margin:12px 0 16px;padding:0;display:grid;gap:6px;flex:1}
+.pk li{position:relative;padding-left:22px;font-size:14px}
+.pk li:before{content:"✓";position:absolute;left:0;color:var(--g);font-weight:800}
+
+/* gợi ý kết hợp */
+.up2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.up{border-radius:16px;padding:20px;border:1.5px solid var(--line);background:#fff}
+.up.buy{border-color:#FED3C6;background:#FFF7F3}
+.up .who{font-size:12.5px;font-weight:800;color:#C2410C;letter-spacing:.4px}
+.up h3{font-size:19px;margin:4px 0 10px}
+.up ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.up li{position:relative;padding-left:22px;font-size:14.5px}
+.up li:before{content:"✓";position:absolute;left:0;color:var(--g);font-weight:800}
+.svc12{margin-top:18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sg{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sg b{display:block;font-size:14px;margin-bottom:6px;color:var(--ink)}
+.sg a{display:block;font-size:13.5px;color:#3f3f46;padding:3px 0}
+.sg a:hover{color:var(--o)}
+
+/* faq */
+.faq{max-width:860px;margin:0 auto;display:grid;gap:10px}
+.fq{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:#fff;border:0;padding:14px 16px;font-size:15.5px;font-weight:700;color:var(--ink);cursor:pointer}
+.fq button i{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;background:#FFF1EA;color:var(--o);display:flex;align-items:center;justify-content:center;font-size:18px;transition:transform .2s}
+.fq.open button i{transform:rotate(45deg)}
+.fq .ans{display:none;padding:0 16px 14px;color:#52525b;font-size:14.5px}
+.fq.open .ans{display:block}
+
+/* đội ngũ */
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tm{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.tm img{width:88px;height:88px;border-radius:50%;object-fit:cover;margin:0 auto 10px;background:#FFF1EA}
+.tm .plus{width:88px;height:88px;border-radius:50%;margin:0 auto 10px;background:#FFF1EA;color:var(--o);font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.tm b{display:block;font-size:15px}
+.tm small{color:var(--mut);font-size:13px}
+.cta-band{margin-top:26px;background:var(--ink);color:#fff;border-radius:16px;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cta-band h3{color:#fff;font-size:20px}
+.cta-band p{margin:4px 0 0;color:#d4d4d8;font-size:14px}
+
+/* footer chuẩn */
+footer.ft{background:#241F1F;color:#d4d4d8;padding:36px 0 18px;font-size:13.5px}
+footer.ft .cols{display:grid;grid-template-columns:1.5fr 1fr 1.3fr 1.2fr;gap:24px}
+footer.ft h4{color:#fff;margin:0 0 10px;font-size:14px;letter-spacing:.4px}
+footer.ft ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+footer.ft .hl{color:var(--o);font-weight:700}
+footer.ft .cp{border-top:1px solid #3a3230;margin-top:22px;padding-top:14px;text-align:center;color:#a1a1aa;font-size:12.5px}
+footer.ft img.lg{height:34px;margin-bottom:10px}
+.fab{position:fixed;right:18px;bottom:24px;z-index:9000;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.fab a{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.fab img{width:28px;height:28px}
+
+@media (max-width:1024px){
+  .nav{display:none}
+  .hero .wrap{grid-template-columns:1fr}
+  .g6{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:1fr}
+  .st-nav{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .st-nav button{flex:none}
+  .pk3,.up2{grid-template-columns:1fr}
+  .svc12{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .team{grid-template-columns:repeat(2,minmax(0,1fr))}
+  footer.ft .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  section{padding:32px 0}
+  .hero{padding:22px 0 28px}
+  .hero h1{font-size:26px}
+  .hero .lead{font-size:15px}
+  .sh h2{font-size:22px}
+  .hact .hz.zl{display:none}
+  .hact .btn{padding:9px 12px;font-size:14px}
+  .cta .btn{width:100%}
+  .cta .sub-link{margin-left:0}
+  .g6,.svc12{grid-template-columns:1fr}
+  .st-pane{padding:18px 16px}
+  .st-pane h3{font-size:18px}
+  footer.ft .cols{grid-template-columns:1fr}
+  .cta-band .cta{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="./trang-chu-cu-nang-cap.html?v=76b2bcf"><img src="./assets/cu/logo.webp" alt="Gnhà"></a>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a href="./trang-chu-cu-nang-cap.html?v=76b2bcf">Trang chủ</a>
+      <a href="#quy-trinh">Quy trình 5 bước</a>
+      <a href="#bang-gia">Bảng giá</a>
+      <a href="./ket-qua-tra-cuu-mau.html">Kết quả tra cứu mẫu</a>
+      <a href="#hoi-dap">Hỏi đáp</a>
+    </nav>
+    <div class="hact">
+      <a class="hz zl" href="https://zalo.me/0901627939">Zalo <b>090.162.7939</b></a>
+      <a class="btn btn-o" href="tel:1900588857">☎ 1900 58 88 57</a>
+    </div>
+  </div>
+</header>
+
+<nav class="bc" aria-label="Breadcrumb">
+  <div class="wrap">
+    <a href="./trang-chu-cu-nang-cap.html?v=76b2bcf">Trang chủ</a><span>›</span>
+    <a href="./trang-chu-cu-nang-cap.html?v=76b2bcf#tru-3">Dịch vụ</a><span>›</span>
+    <span class="cur">Mua bán An toàn</span>
+  </div>
+</nav>
+
+<main>
+
+<!-- 2. HERO -->
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge">DỊCH VỤ HOT · LUẬT SƯ ĐỒNG HÀNH</span>
+      <h1>Dịch vụ Mua bán BĐS An toàn — <span>Bảo vệ trọn quy trình</span> từ kiểm tra sổ đến nhận sổ mới</h1>
+      <p class="lead">Luật sư &amp; chuyên viên Gnhà đồng hành cả <b>Người mua</b> lẫn <b>Người bán</b> qua Kiểm tra BĐS, Ký cọc, Công chứng, Khai thuế, Đăng bộ sang tên. <b>Kết quả sai hoặc không kiểm tra được thì Gnhà hoàn tiền.</b></p>
+      <div class="cta">
+        <a class="btn btn-o" href="https://zalo.me/0901627939">Tư vấn miễn phí qua Zalo</a>
+        <a class="btn btn-k" href="tel:1900588857">Gọi Luật sư 1900 58 88 57</a>
+        <a class="sub-link" href="./ket-qua-tra-cuu-mau.html">Xem bảng kết quả kiểm tra 6 thông tin mẫu →</a>
+      </div>
+    </div>
+    <aside class="sum" aria-label="Tóm tắt nhanh">
+      <h3>Gnhà bảo vệ bạn thế nào?</h3>
+      <div class="row"><span class="n">5</span><span class="t"><b>bước bảo vệ trọn giao dịch</b><small>Kiểm tra → Ký cọc → Công chứng → Khai thuế → Sang tên</small></span></div>
+      <div class="row"><span class="n">6</span><span class="t"><b>hạng mục kiểm tra pháp lý</b><small>Quy hoạch, định giá, thuế, giá Nhà nước, xây dựng, ngăn chặn</small></span></div>
+      <div class="row"><span class="n">2h</span><span class="t"><b>có kết quả kiểm tra BĐS</b><small>Ca khó tối đa 1 ngày</small></span></div>
+      <div class="row"><span class="n">100%</span><span class="t"><b>hoàn tiền nếu sai kết quả</b><small>Hoặc khi không kiểm tra được</small></span></div>
+      <a class="btn btn-o" href="#bang-gia">Xem 3 gói dịch vụ ↓</a>
+    </aside>
+  </div>
+</section>
+
+<!-- 3. KHÁCH NHẬN ĐƯỢC GÌ -->
+<section id="ban-giao">
+  <div class="wrap">
+    <div class="sh"><h2>Khách hàng nhận được gì cụ thể</h2><p>Bàn giao rõ từng hạng mục, có chuyên viên &amp; Luật sư Gnhà phụ trách</p></div>
+    <div class="g6">
+      <div class="ck"><div class="ic">🔍</div><b>Báo cáo kiểm tra 6 lớp pháp lý &amp; quy hoạch</b>
+        <div class="chips"><span>QH 1/2000</span><span>Định giá đất + nhà · vay 70%</span><span>Giá khai thuế 2% + 0,5%</span><span>Bảng giá Nhà nước</span><span>GPXD lân cận</span><span>Ngăn chặn / tranh chấp</span></div></div>
+      <div class="ck"><div class="ic">📝</div><b>Hợp đồng đặt cọc chặt chẽ</b><p>Soạn &amp; rà soát điều khoản thanh toán, bàn giao, phạt cọc.</p></div>
+      <div class="ck"><div class="ic">🤝</div><b>Đồng hành ký công chứng</b><p>Đại diện hoặc đi cùng ký Hợp đồng mua bán an toàn.</p></div>
+      <div class="ck"><div class="ic">🧾</div><b>Hồ sơ khai thuế đúng quy định</b><p>Thuế TNCN, lệ phí trước bạ; cảnh báo rủi ro khai hai giá.</p></div>
+      <div class="ck"><div class="ic">🏠</div><b>Đăng bộ sang tên đến khi có sổ mới</b><p>Nộp &amp; theo dõi hồ sơ tới khi nhận Giấy chứng nhận mới.</p></div>
+      <div class="ck"><div class="ic">📂</div><b>Bàn giao đủ biên bản &amp; phiếu đối chiếu</b><p>Có chuyên viên &amp; Luật sư Gnhà phụ trách từng hồ sơ.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. QUY TRÌNH 5 BƯỚC -->
+<section class="alt" id="quy-trinh">
+  <div class="wrap">
+    <div class="sh"><h2>Quy trình 5 bước Mua bán An toàn</h2><p>Bấm từng bước để xem rủi ro tránh được và kết quả nhận được</p></div>
+    <div class="steps">
+      <div class="st-nav" role="tablist" aria-label="5 bước">
+        <button type="button" role="tab" id="tab-1" aria-controls="step-1" aria-selected="true" class="on" data-step="1"><i>1</i>Kiểm tra BĐS</button>
+        <button type="button" role="tab" id="tab-2" aria-controls="step-2" aria-selected="false" data-step="2"><i>2</i>Ký cọc</button>
+        <button type="button" role="tab" id="tab-3" aria-controls="step-3" aria-selected="false" data-step="3"><i>3</i>Công chứng</button>
+        <button type="button" role="tab" id="tab-4" aria-controls="step-4" aria-selected="false" data-step="4"><i>4</i>Khai thuế</button>
+        <button type="button" role="tab" id="tab-5" aria-controls="step-5" aria-selected="false" data-step="5"><i>5</i>Đăng bộ sang tên</button>
+      </div>
+      <div>
+        <div class="st-pane on" role="tabpanel" id="step-1" aria-labelledby="tab-1">
+          <h3>Bước 1: Kiểm tra pháp lý &amp; quy hoạch BĐS toàn diện</h3>
+          <ul>
+            <li class="risk">Tránh đất dính quy hoạch toàn phần / một phần, lộ giới hẻm.</li>
+            <li class="risk">Tránh tài sản bị ngăn chặn, tranh chấp không được giao dịch.</li>
+            <li>Nhận báo cáo 6 hạng mục + chuyên viên giải thích đến khi hiểu rõ.</li>
+          </ul>
+          <details class="more"><summary>Xem chi tiết pháp lý</summary><ul>
+            <li>Dính quy hoạch toàn phần: có nguy cơ bị thu hồi; nếu được cấp phép xây dựng thì thường là giấy phép có thời hạn.</li>
+            <li>Dính quy hoạch một phần (ví dụ lộ giới hẻm 50%): chỉ được xây trên phần không dính quy hoạch.</li>
+            <li>Bị ngăn chặn: không công chứng, không sang tên được dù đã đặt cọc.</li>
+            <li>Gnhà kiểm tra được cả khi khách không phải chủ sở hữu.</li>
+          </ul></details>
+        </div>
+        <div class="st-pane" role="tabpanel" id="step-2" aria-labelledby="tab-2" hidden>
+          <h3>Bước 2: Soạn thảo &amp; ký Hợp đồng đặt cọc chặt chẽ</h3>
+          <ul>
+            <li class="risk">Tránh điều khoản mơ hồ, bẫy phạt cọc, sai tiến độ thanh toán.</li>
+            <li class="risk">Tránh thiếu chữ ký đồng sở hữu, tranh cãi “đã nhận / chưa nhận cọc”.</li>
+            <li>Nhận Hợp đồng cọc chuẩn: giá, các đợt thanh toán, ngày công chứng, bàn giao.</li>
+          </ul>
+          <details class="more"><summary>Xem chi tiết pháp lý</summary><ul>
+            <li>Hợp đồng cọc ghi nhớ giá mua bán và các thỏa thuận quan trọng cho bước sau.</li>
+            <li>Trang thiếu chữ ký dễ bị tháo rời, thay nội dung gây bất lợi cho một bên.</li>
+            <li>Mọi đồng sở hữu phải ký và ghi nhận đã nhận đủ tiền cọc.</li>
+          </ul></details>
+        </div>
+        <div class="st-pane" role="tabpanel" id="step-3" aria-labelledby="tab-3" hidden>
+          <h3>Bước 3: Công chứng Hợp đồng mua bán &amp; kiểm soát thanh toán</h3>
+          <ul>
+            <li class="risk">Tránh hợp đồng không công chứng: không đủ hồ sơ sang tên.</li>
+            <li class="risk">Tránh lệch tiền – giấy tờ khi bàn giao.</li>
+            <li>Nhận hồ sơ công chứng đủ cho cả hai bên + biên bản giao nhận.</li>
+          </ul>
+          <details class="more"><summary>Xem chi tiết hồ sơ cần chuẩn bị</summary><ul>
+            <li>Bên bán: Giấy chứng nhận, giấy tờ tùy thân, giấy tờ hôn nhân, ủy quyền (nếu có).</li>
+            <li>Bên mua: giấy tờ tùy thân, giấy đăng ký kết hôn hoặc xác nhận tình trạng hôn nhân.</li>
+            <li>Hai bên ký biên bản giao nhà, giao giấy tờ và biên bản nhận đủ tiền.</li>
+            <li>Hỗ trợ khi tài sản đang thế chấp hoặc bên mua cần thế chấp để vay.</li>
+          </ul></details>
+        </div>
+        <div class="st-pane" role="tabpanel" id="step-4" aria-labelledby="tab-4" hidden>
+          <h3>Bước 4: Khai thuế &amp; thực hiện nghĩa vụ tài chính</h3>
+          <ul>
+            <li class="risk">Tránh bị trả hồ sơ, hủy hợp đồng, rủi ro bị xem là trốn thuế.</li>
+            <li class="risk">Cảnh báo rủi ro khai hai giá.</li>
+            <li>Nhận hồ sơ khai 2% thuế TNCN (bên bán) + 0,5% lệ phí trước bạ (bên mua).</li>
+          </ul>
+          <details class="more"><summary>Xem chi tiết pháp lý</summary><ul>
+            <li>Khai thuế dựa trên giá mua bán ghi trong hợp đồng chuyển nhượng.</li>
+            <li>Chưa thực hiện nghĩa vụ tài chính thì chưa sang tên được.</li>
+            <li>Gnhà rà soát số liệu, giấy tờ để tránh sai sót bị trả hồ sơ.</li>
+          </ul></details>
+        </div>
+        <div class="st-pane" role="tabpanel" id="step-5" aria-labelledby="tab-5" hidden>
+          <h3>Bước 5: Đăng bộ sang tên &amp; bàn giao Giấy chứng nhận mới</h3>
+          <ul>
+            <li class="risk">Tránh hồ sơ bị treo vì sai sót, thiếu giấy tờ.</li>
+            <li>Xác lập quyền sở hữu hợp pháp cho chủ mới, được pháp luật bảo vệ.</li>
+            <li>Nhận Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở mới.</li>
+          </ul>
+          <details class="more"><summary>Xem chi tiết pháp lý</summary><ul>
+            <li>Đăng bộ là thủ tục đăng ký chuyển nhượng sang tên chủ sở hữu mới.</li>
+            <li>Nơi nộp hồ sơ thuế và đăng ký biến động tùy địa phương, từng thời điểm.</li>
+            <li>Gnhà theo dõi hồ sơ đến khi trả kết quả.</li>
+          </ul></details>
+        </div>
+        <div class="st-pager">
+          <button type="button" id="stPrev" disabled>← Bước trước</button>
+          <button type="button" id="stNext">Bước tiếp →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. BẢNG GIÁ 3 GÓI -->
+<section id="bang-gia">
+  <div class="wrap">
+    <div class="sh"><h2>3 gói trong nhóm Mua bán An toàn</h2><p>Chọn theo giai đoạn giao dịch của bạn</p></div>
+    <div class="pk3">
+      <div class="pk">
+        <span class="tag">BEST</span>
+        <h3>Kiểm tra BĐS Trọn gói (6 thông tin)</h3>
+        <p class="for">Cho khách chuẩn bị xuống tiền đặt cọc.</p>
+        <div class="price">3.000.000 đ</div>
+        <p class="sub-p">1 thông tin chuyên gia: <b>1.000.000 đ</b><br>Tra cứu online lẻ: <b>99.000 đ/lượt</b> · 1 thông tin</p>
+        <ul><li>Đủ 6 thông tin pháp lý &amp; quy hoạch</li><li>Luật sư / chuyên viên giải thích kết quả</li><li>Sai kết quả: hoàn tiền</li></ul>
+        <a class="btn btn-ol" href="./ket-qua-tra-cuu-mau.html">Xem kết quả mẫu</a>
+      </div>
+      <div class="pk hot">
+        <span class="tag">HOT · TRỌN QUY TRÌNH</span>
+        <h3>Dịch vụ Mua bán An toàn 5 bước</h3>
+        <p class="for">Cho cả Người mua và Người bán muốn Luật sư Gnhà đi cùng từ đầu đến khi ra sổ.</p>
+        <div class="price later">Giá: cập nhật sau</div>
+        <p class="note">Báo phí minh bạch trước khi ký theo giá trị &amp; độ phức tạp hồ sơ</p>
+        <ul><li>Trọn 5 bước: kiểm tra → nhận sổ mới</li><li>Soạn hợp đồng cọc, đồng hành công chứng</li><li>Khai thuế &amp; đăng bộ sang tên</li></ul>
+        <a class="btn btn-o" href="https://zalo.me/0901627939">Nhận báo phí qua Zalo</a>
+      </div>
+      <div class="pk">
+        <h3>Khai thuế &amp; Đăng bộ sang tên</h3>
+        <p class="for">Cho khách đã công chứng, cần làm nhanh thủ tục thuế và sang tên.</p>
+        <div class="price later">Giá: cập nhật sau</div>
+        <p class="note">Báo phí theo địa bàn &amp; loại hồ sơ</p>
+        <ul><li>Lập hồ sơ khai thuế TNCN, trước bạ</li><li>Nộp &amp; theo dõi hồ sơ sang tên</li><li>Bàn giao Giấy chứng nhận mới</li></ul>
+        <a class="btn btn-ol" href="https://zalo.me/0901627939">Tư vấn qua Zalo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. GỢI Ý KẾT HỢP -->
+<section class="alt" id="ket-hop">
+  <div class="wrap">
+    <div class="sh"><h2>Gợi ý kết hợp theo đúng nhu cầu</h2></div>
+    <div class="up2">
+      <div class="up buy">
+        <span class="who">DÀNH CHO NGƯỜI MUA</span>
+        <h3>Mua xong là yên tâm vay &amp; sang tên</h3>
+        <ul><li>Kiểm tra BĐS trọn gói 6 thông tin — 3.000.000 đ</li><li>Tư vấn hồ sơ vay vốn ngân hàng (hạn mức 70%)</li></ul>
+        <a class="btn btn-o" href="https://zalo.me/0901627939">Tư vấn cho Người mua</a>
+      </div>
+      <div class="up">
+        <span class="who">DÀNH CHO NGƯỜI BÁN</span>
+        <h3>Gỡ vướng pháp lý trước khi bán</h3>
+        <ul><li>Hợp thức hóa nhà đất · Cấp đổi sổ</li><li>Hoàn công · Nhận di sản thừa kế</li><li>Bán được giá cao, công chứng trơn tru</li></ul>
+        <a class="btn btn-k" href="https://zalo.me/0901627939">Tư vấn cho Người bán</a>
+      </div>
+    </div>
+    <div class="svc12" aria-label="4 nhóm 12 dịch vụ Gnhà">
+      <div class="sg"><b>1 · Pháp lý BĐS</b><a href="https://gnha.vn/dich-vu">Nhận di sản Thừa kế</a><a href="https://gnha.vn/dich-vu">Lập di chúc</a><a href="https://gnha.vn/dich-vu">Hợp thức hoá nhà đất</a><a href="https://gnha.vn/dich-vu">Cấp đổi mới giấy chứng nhận</a></div>
+      <div class="sg"><b>2 · Mua bán an toàn</b><a href="#hero">Dịch vụ Mua bán An toàn (HOT)</a><a href="#bang-gia">Kiểm tra BĐS Trọn gói (BEST)</a><a href="#bang-gia">Khai thuế đăng bộ sang tên</a></div>
+      <div class="sg"><b>3 · Xây dựng</b><a href="https://gnha.vn/dich-vu">Xin phép xây dựng</a><a href="https://gnha.vn/dich-vu">Hoàn công sau xây dựng</a></div>
+      <div class="sg"><b>4 · Dịch vụ khác</b><a href="https://gnha.vn/dich-vu/dich-vu-ngan-hang">Tư vấn hồ sơ vay vốn ngân hàng</a><a href="https://gnha.vn/dich-vu">Tố tụng dân sự</a><a href="https://gnha.vn/dich-vu/hoi-vien">Dành cho môi giới</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. HỎI ĐÁP -->
+<section id="hoi-dap">
+  <div class="wrap">
+    <div class="sh"><h2>Hỏi đáp thực tế</h2></div>
+    <div class="faq">
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-1">Phí dịch vụ tính thế nào, có phát sinh không?<i>+</i></button><div class="ans" id="fa-1">Kiểm tra trọn gói 3.000.000 đ; 1 thông tin chuyên gia 1.000.000 đ. Gói trọn quy trình báo phí trước khi ký, không phát sinh ngoài thỏa thuận.</div></div>
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-2">Đã lỡ đặt cọc rồi có thuê Gnhà được không?<i>+</i></button><div class="ans" id="fa-2">Được. Gnhà kiểm tra lại pháp lý, rà hợp đồng cọc và đi tiếp công chứng, khai thuế, sang tên.</div></div>
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-3">Thời gian kiểm tra và sang tên mất bao lâu?<i>+</i></button><div class="ans" id="fa-3">Kiểm tra BĐS khoảng 2 giờ, ca khó tối đa 1 ngày. Sang tên tùy cơ quan địa phương; Gnhà báo lịch ngay khi nhận hồ sơ.</div></div>
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-4">Nhà đang thế chấp hoặc đồng sở hữu, thừa kế có làm được không?<i>+</i></button><div class="ans" id="fa-4">Được. Gnhà kiểm tra trước, hỗ trợ giải chấp, đủ chữ ký đồng sở hữu hoặc làm thủ tục thừa kế trước khi bán.</div></div>
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-5">Kết quả kiểm tra sai thì Gnhà xử lý ra sao?<i>+</i></button><div class="ans" id="fa-5">Kết quả sai hoặc không kiểm tra được thì Gnhà hoàn tiền.</div></div>
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-6">Gnhà hỗ trợ những tỉnh/thành nào?<i>+</i></button><div class="ans" id="fa-6">Gnhà có dữ liệu bản đồ quy hoạch 63 tỉnh. Gửi ảnh sổ qua Zalo để Luật sư xác nhận phạm vi hỗ trợ cho thửa của bạn.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. ĐỘI NGŨ -->
+<section class="alt" id="doi-ngu">
+  <div class="wrap">
+    <div class="sh"><h2>Đội ngũ Luật sư &amp; Chuyên viên Gnhà</h2><p>Tư vấn và giải quyết hồ sơ nhà đất cho khách hàng</p></div>
+    <div class="team">
+      <div class="tm"><img src="./assets/cu/member_1.webp" alt="ThS. LS Phan Quang Thắng" loading="lazy"><b>ThS. LS Phan Quang Thắng</b><small>Chủ tịch HĐQT</small></div>
+      <div class="tm"><img src="./assets/cu/member_2.png" alt="Hoàng Anh" loading="lazy"><b>Hoàng Anh</b><small>Giám đốc CN Gnhà</small></div>
+      <div class="tm"><img src="./assets/cu/member_5.png" alt="Nguyễn Trần Thiên Tân" loading="lazy"><b>Nguyễn Trần Thiên Tân</b><small>Trưởng phòng DV Ngân hàng - CN Gnhà</small></div>
+      <div class="tm"><div class="plus">+2</div><b>Chuyên gia &amp; tư vấn viên khác</b><small>Đội ngũ pháp lý nhà đất</small></div>
+    </div>
+    <div class="cta-band">
+      <div><h3>Gửi ảnh sổ — Luật sư Gnhà tư vấn ban đầu miễn phí</h3><p>Văn phòng Luật sư Lại Thị Lệ Thanh đồng hành cùng Công ty Cổ phần Gnhà</p></div>
+      <div class="cta"><a class="btn btn-o" href="https://zalo.me/0901627939">Tư vấn miễn phí qua Zalo</a><a class="btn btn-w" href="tel:1900588857">Gọi 1900 58 88 57</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="cols">
+      <div><img class="lg" src="./assets/cu/logo.webp" alt="Gnhà"><p style="margin:0 0 6px"><b style="color:#fff">CÔNG TY CỔ PHẦN GNHÀ</b></p><ul><li>Mã số thuế: 0316896706</li><li>Đại diện pháp luật: ThS. LS Phan Quang Thắng</li><li>180 đường Điện Biên Phủ, phường Xuân Hòa, TP.HCM</li><li>Hotline: <span class="hl">1900 58 88 57</span></li><li>CSKH: <span class="hl">090.162.7939</span></li><li>Email: cskh@gnha.vn</li></ul></div>
+      <div><h4>MUA BÁN AN TOÀN</h4><ul><li><a href="#quy-trinh">Quy trình 5 bước</a></li><li><a href="#bang-gia">Kiểm tra BĐS Trọn gói</a></li><li><a href="#bang-gia">Khai thuế &amp; Đăng bộ sang tên</a></li><li><a href="./ket-qua-tra-cuu-mau.html">Kết quả tra cứu mẫu</a></li></ul></div>
+      <div><h4>DỊCH VỤ</h4><ul><li><a href="./trang-chu-cu-nang-cap.html?v=76b2bcf#tru-3">Pháp lý BĐS</a></li><li><a href="./trang-chu-cu-nang-cap.html?v=76b2bcf#tru-3">Xây dựng</a></li><li><a href="./trang-chu-cu-nang-cap.html?v=76b2bcf#tru-5">Tư vấn hồ sơ vay vốn ngân hàng (70%)</a></li><li><a href="./trang-chu-cu-nang-cap.html?v=76b2bcf#tru-2">Gói Hội viên cho Môi giới</a></li><li><a href="./trang-chu-cu-nang-cap.html?v=76b2bcf">← Về Trang chủ mẫu</a></li></ul></div>
+      <div><h4>VĂN PHÒNG LUẬT SƯ</h4><ul><li>VĂN PHÒNG LUẬT SƯ LẠI THỊ LỆ THANH</li><li>Ngày cấp giấy phép: 23/07/2019</li><li>180 đường Điện Biên Phủ, phường Xuân Hòa, TP.HCM</li></ul></div>
+    </div>
+    <div class="cp">Bản quyền © 2026 thuộc về Công ty Cổ phần Gnhà · Bản mẫu landing dịch vụ</div>
+  </div>
+</footer>
+
+<div class="fab" aria-label="Liên hệ nhanh">
+  <a href="https://zalo.me/0901627939" title="Zalo"><img src="./assets/cu/icons/zalo.svg" alt="Zalo"></a>
+  <a href="tel:1900588857" title="Hotline"><img src="./assets/cu/icons/phone.svg" alt="Hotline"></a>
+</div>
+
+<script>
+(function(){
+  var tabs = [].slice.call(document.querySelectorAll('.st-nav button'));
+  var prev = document.getElementById('stPrev'), next = document.getElementById('stNext');
+  var cur = 1;
+  function show(n){
+    cur = Math.min(5, Math.max(1, n));
+    tabs.forEach(function(b){
+      var on = +b.dataset.step === cur;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+      var p = document.getElementById(b.getAttribute('aria-controls'));
+      p.classList.toggle('on', on); p.hidden = !on;
+    });
+    prev.disabled = cur === 1; next.disabled = cur === 5;
+  }
+  tabs.forEach(function(b){ b.addEventListener('click', function(){ show(+b.dataset.step); }); });
+  prev.addEventListener('click', function(){ show(cur - 1); });
+  next.addEventListener('click', function(){ show(cur + 1); });
+
+  document.querySelectorAll('.fq button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var fq = b.parentNode, open = fq.classList.toggle('open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>
