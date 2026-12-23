@@ -356,7 +356,66 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
 .flowline i{font-style:normal;color:var(--o);font-weight:800;font-size:16px}
 .nd-or{color:var(--mut);font-weight:700}
 @media (max-width:640px){.fun-h{flex-wrap:wrap}.fun-h .btn{margin-left:0}.fun-h h2{font-size:19px}.flowline{gap:6px}.nd{font-size:12.5px;padding:4px 10px}}
+
+/* Banner carousel Hero */
+.bnr{position:relative;max-width:980px;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 12px 30px rgba(253,109,65,.18)}
+.bnr-track{position:relative;height:146px}
+.bnr-sl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 70px 18px;color:#fff;text-align:center;opacity:0;transition:opacity .5s ease;pointer-events:none}
+.bnr-sl.on{opacity:1;pointer-events:auto}
+.bnr-sl.s1{background:linear-gradient(110deg,#FD6D41,#FC9900)}
+.bnr-sl.s2{background:linear-gradient(110deg,#241F1F,#5a3a30 60%,#FD6D41)}
+.bnr-sl.s3{background:linear-gradient(110deg,#C2410C,#FD6D41 55%,#FDBA74)}
+.bnr-k{font-size:11.5px;font-weight:800;letter-spacing:.8px;opacity:.9}
+.bnr-sl b{font-size:25px;font-weight:800;line-height:1.2}
+.bnr-p{font-size:15px;font-weight:600;opacity:.95}
+.bnr-cta{margin-top:5px;background:#fff;color:var(--ink);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700}
+.cr-btn{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.18);z-index:3}
+.cr-btn.prev{left:12px}.cr-btn.next{right:12px}
+.cr-dots{position:absolute;left:0;right:0;bottom:7px;display:flex;justify-content:center;gap:6px;z-index:3}
+.cr-dots button{width:8px;height:8px;border-radius:50%;border:0;background:rgba(255,255,255,.55);cursor:pointer;padding:0}
+.cr-dots button.on{background:#fff;width:20px;border-radius:999px}
+/* Định nghĩa nổi bật */
+.defn{padding:22px 0 0}
+.dn{display:flex;align-items:center;gap:16px;border:2px solid var(--o);border-left-width:8px;background:linear-gradient(90deg,#FFF1EA,#fff);border-radius:14px;padding:16px 20px;box-shadow:0 8px 22px rgba(253,109,65,.12)}
+.dn-badge{flex:none;background:var(--o);color:#fff;font-weight:800;font-size:13px;letter-spacing:.6px;border-radius:8px;padding:7px 12px}
+.dn p{margin:0;font-size:19px;font-weight:600;color:var(--ink);line-height:1.4}
+.dn p b{color:var(--o);font-weight:800}
+/* Carousel ảnh 6 công cụ */
+.tc1-img.icr{aspect-ratio:auto;display:flex;flex-direction:column;background:#fff}
+.icr-view{position:relative;aspect-ratio:4/3;background:#f4f4f5}
+.icr-sl{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .45s ease;pointer-events:none;display:flex;flex-direction:column}
+.icr-sl.on{opacity:1;pointer-events:auto}
+.icr-sl a{flex:1;display:block;min-height:0}
+.icr-sl img{width:100%;height:100%;object-fit:cover;object-position:top center;flex:1;min-height:0}
+.icr-sl:nth-child(3) img{object-fit:contain;background:#fff}
+.icr-sl figcaption{position:absolute;left:10px;bottom:10px;background:rgba(36,31,31,.84);color:#fff;font-size:12.5px;font-weight:600;border-radius:6px;padding:4px 9px}
+.icr .cr-btn{top:45%}
+.icr .cr-dots button{background:rgba(36,31,31,.35)}
+.icr .cr-dots button.on{background:var(--o)}
+@media (max-width:640px){
+  .bnr-track{height:164px}
+  .bnr-sl{padding:6px 46px 24px}
+  .bnr-sl b{font-size:19px}
+  .bnr-p{font-size:13px}
+  .cr-btn{width:30px;height:30px;font-size:20px}
+  .cr-btn.prev{left:7px}.cr-btn.next{right:7px}
+  .dn{flex-direction:column;align-items:flex-start;gap:8px;padding:14px}
+  .dn p{font-size:16.5px}
+}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Gnhà",
+  "legalName": "Công ty Cổ phần Gnhà",
+  "url": "https://gnha.vn",
+  "logo": "https://gnha.vn/v2_0_11/assets/images/logo.webp",
+  "description": "Gnhà (gnha.vn — Công ty Cổ phần Gnhà) là nền tảng số hóa BĐS & định danh từng thửa đất tại Việt Nam, giúp kiểm tra pháp lý BĐS online trước khi mua bán có Luật sư kiểm chứng, kết nối trọn bộ 6 trụ: Tra cứu 6 công cụ pháp lý & định giá, Dịch vụ Pháp lý & Mua bán an toàn, Tin đăng chính chủ, Vay ngân hàng 70%, Gói Hội viên Môi giới và Kho bản đồ quy hoạch 63 tỉnh.",
+  "address": {"@type": "PostalAddress", "streetAddress": "180 Điện Biên Phủ, P. Xuân Hòa", "addressLocality": "TP. Hồ Chí Minh", "addressCountry": "VN"},
+  "contactPoint": {"@type": "ContactPoint", "telephone": "1900 58 88 57", "contactType": "customer service"}
+}
+</script>
 </head>
 <body data-gy-page="cu-nang-cap">
 
@@ -386,21 +445,15 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
     <h1>Kiểm tra pháp lý BĐS online — <span>Trước khi mua bán</span> — Có Luật sư kiểm chứng</h1>
     <p class="sub">Số hóa BĐS &amp; Định danh từng thửa đất</p>
 
-    <div class="sbox">
-      <div class="stabs" role="tablist" aria-label="Cách tra cứu">
-        <button type="button" class="on" data-st="diachi" role="tab" aria-selected="true">Địa chỉ</button>
-        <button type="button" data-st="sothua" role="tab" aria-selected="false">Số tờ – Số thửa</button>
-        <button type="button" data-st="toado" role="tab" aria-selected="false">Tọa độ / Link Maps</button>
-        <button type="button" data-st="so" role="tab" aria-selected="false">Tải ảnh Sổ đỏ</button>
+    <div class="bnr" id="heroBanner" aria-roledescription="carousel" aria-label="Banner Gnhà">
+      <div class="bnr-track">
+        <a class="bnr-sl on s1" href="#tru-1"><span class="bnr-k">SẢN PHẨM TIÊN PHONG</span><b>Tra cứu 6 công cụ pháp lý &amp; định giá</b><span class="bnr-p">từ 99.000 đ/lượt · 1 thông tin</span><span class="bnr-cta">Tra ngay →</span></a>
+        <a class="bnr-sl s2" href="https://gnha.vn/dich-vu/hoi-vien"><span class="bnr-k">DÀNH CHO MÔI GIỚI</span><b>Gói Hội viên Môi giới</b><span class="bnr-p">1.990.000 đ/năm · Web riêng + công cụ tra cứu + kho tin chính chủ</span><span class="bnr-cta">Xem chi tiết →</span></a>
+        <a class="bnr-sl s3" href="#tru-6"><span class="bnr-k">NGÂN HÀNG &amp; THẨM ĐỊNH GIÁ</span><b>Kho Bản đồ Quy hoạch &amp; Bảng giá đất 63 tỉnh</b><span class="bnr-p">Bản đồ quy hoạch · Quyết định · Bảng giá đất</span><span class="bnr-cta">Xem kho dữ liệu →</span></a>
       </div>
-      <form class="search" action="./ket-qua-tra-cuu-mau.html" method="get">
-        <div class="st-fields on" data-sf="diachi"><input type="text" placeholder="Nhập địa chỉ nhà đất, ví dụ 1046/17 Trường Sa" aria-label="Địa chỉ"></div>
-        <div class="st-fields" data-sf="sothua"><input class="sm" type="text" placeholder="Số tờ, ví dụ 11" aria-label="Số tờ"><input class="sm" type="text" placeholder="Số thửa, ví dụ 69" aria-label="Số thửa"><input class="sm" type="text" placeholder="Phường/xã" aria-label="Phường/xã"></div>
-        <div class="st-fields" data-sf="toado"><input type="text" placeholder="Dán tọa độ (10.7925, 106.6741) hoặc link Google Maps" aria-label="Tọa độ hoặc link Google Maps"></div>
-        <div class="st-fields" data-sf="so"><label class="upload"><span class="ic">📕</span><span><b>Chọn ảnh Sổ đỏ / Sổ hồng</b> · trang 2 và trang 3</span><input type="file" accept="image/*" aria-label="Tải ảnh sổ"></label></div>
-        <select aria-label="Tỉnh / thành"><option>TP. Hồ Chí Minh</option><option>Hà Nội</option><option>Đà Nẵng</option><option>Tỉnh / thành khác</option></select>
-        <button class="go" type="submit">Tra ngay</button>
-      </form>
+      <button type="button" class="cr-btn prev" aria-label="Slide trước">‹</button>
+      <button type="button" class="cr-btn next" aria-label="Slide sau">›</button>
+      <div class="cr-dots" role="tablist"></div>
     </div>
 
     <div class="pillars">
@@ -417,8 +470,8 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
 <section class="defn" id="dinh-nghia">
   <div class="wrap">
     <div class="dn">
-      <span class="eyebrow">GNHÀ LÀ GÌ?</span>
-      <p><b>Gnhà (gnha.vn — Công ty Cổ phần Gnhà)</b> là nền tảng số hóa BĐS &amp; định danh từng thửa đất tại Việt Nam, giúp kiểm tra pháp lý BĐS online trước khi mua bán có Luật sư kiểm chứng, kết nối trọn bộ 6 trụ: Tra cứu 6 công cụ pháp lý &amp; định giá, Dịch vụ Pháp lý &amp; Mua bán an toàn, Tin đăng chính chủ, Vay ngân hàng 70%, Gói Hội viên Môi giới và Kho bản đồ quy hoạch 63 tỉnh.</p>
+      <span class="dn-badge">GNHÀ LÀ GÌ?</span>
+      <p><b>Gnhà (gnha.vn)</b> — Nền tảng số hóa BĐS &amp; kiểm tra pháp lý từng thửa đất online có Luật sư kiểm chứng.</p>
     </div>
   </div>
 </section>
@@ -426,9 +479,15 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
 <section class="blk" id="tru-1">
   <div class="wrap">
     <div class="tc1">
-      <div class="tc1-img">
-        <img src="./assets/ban-do-quy-hoach-gnha-mau.jpg" alt="Bản đồ quy hoạch mẫu gnha.vn, thửa 69 tờ 11" loading="lazy">
-        <span class="cap">Bản đồ quy hoạch thật · Thửa 69, Tờ 11</span>
+      <div class="tc1-img icr" id="toolCarousel" aria-roledescription="carousel" aria-label="Hình minh họa tra cứu 6 công cụ">
+        <div class="icr-view">
+          <figure class="icr-sl on"><img src="./assets/ban-do-quy-hoach-gnha-mau.jpg" alt="Bản đồ quy hoạch thật theo từng thửa đất"><figcaption>Bản đồ quy hoạch thật theo từng thửa đất</figcaption></figure>
+          <figure class="icr-sl"><a href="./ket-qua-tra-cuu-mau.html"><img src="./assets/ket-qua-tra-cuu-preview.png" alt="Mẫu kết quả 6 công cụ" loading="lazy"></a><figcaption>Mẫu kết quả 6 công cụ nhận được ngay sau khi tra</figcaption></figure>
+          <figure class="icr-sl"><img src="./assets/so-mau-trang-2.jpg" alt="Giấy chứng nhận mẫu, đã che số vào sổ" loading="lazy"><figcaption>Đối chiếu trực tiếp theo Giấy chứng nhận</figcaption></figure>
+        </div>
+        <button type="button" class="cr-btn prev" aria-label="Ảnh trước">‹</button>
+        <button type="button" class="cr-btn next" aria-label="Ảnh sau">›</button>
+        <div class="cr-dots" role="tablist"></div>
       </div>
       <div class="tc1-txt">
         <span class="eyebrow">SẢN PHẨM TIÊN PHONG</span>
@@ -624,6 +683,28 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
   tabs('.ttabs button', 'data-t', '.tpane', 'data-tp');
   var up = document.querySelector('.upload input');
   if (up) up.addEventListener('change', function(){ var s = document.querySelector('.upload b'); if (up.files && up.files[0]) s.textContent = up.files[0].name; });
+})();
+</script>
+<script>
+(function(){
+  function carousel(root, slideSel, interval){
+    if(!root) return;
+    var slides=[].slice.call(root.querySelectorAll(slideSel)), dots=root.querySelector('.cr-dots'), i=0, timer=null;
+    slides.forEach(function(_,k){ var d=document.createElement('button'); d.type='button'; d.setAttribute('aria-label','Slide '+(k+1)); d.addEventListener('click', function(){ go(k); restart(); }); dots.appendChild(d); });
+    var db=[].slice.call(dots.children);
+    function go(k){ i=(k+slides.length)%slides.length; slides.forEach(function(s,j){ s.classList.toggle('on', j===i); }); db.forEach(function(d,j){ d.classList.toggle('on', j===i); }); }
+    function restart(){ if(timer) clearInterval(timer); if(interval) timer=setInterval(function(){ go(i+1); }, interval); }
+    root.querySelector('.prev').addEventListener('click', function(e){ e.preventDefault(); go(i-1); restart(); });
+    root.querySelector('.next').addEventListener('click', function(e){ e.preventDefault(); go(i+1); restart(); });
+    root.addEventListener('mouseenter', function(){ if(timer) clearInterval(timer); });
+    root.addEventListener('mouseleave', restart);
+    var x0=null;
+    root.addEventListener('touchstart', function(e){ x0=e.touches[0].clientX; }, {passive:true});
+    root.addEventListener('touchend', function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40){ go(i+(dx<0?1:-1)); restart(); } x0=null; });
+    go(0); restart();
+  }
+  carousel(document.getElementById('heroBanner'), '.bnr-sl', 5000);
+  carousel(document.getElementById('toolCarousel'), '.icr-sl', 6000);
 })();
 </script>
 <script src="./assets/gop-y.js" defer></script>
