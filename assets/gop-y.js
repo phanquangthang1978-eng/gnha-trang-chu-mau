@@ -201,7 +201,7 @@
       i++;
       if (!c.pin || !isFinite(c.pin.x) || !isFinite(c.pin.y) || (c.pin.page || 'index') !== PAGE) return;
       if (document.body.classList.contains('wx-ngan') || document.body.classList.contains('wx-ux')) return;
-      var p = el('div', 'gy-pin', '💬 ' + i); p.title = c.name + ': ' + c.text; p.dataset.id = c.id;
+      var p = el('div', 'gy-pin', ' + i); p.title = c.name + ': ' + c.text; p.dataset.id = c.id;
       var W = document.documentElement.scrollWidth, H = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
       p.style.left = (c.pin.x / 100 * W) + 'px'; p.style.top = (c.pin.y / 100 * H) + 'px';
       p.addEventListener('click', function(){ openDrawer(); flash(c.id); });
