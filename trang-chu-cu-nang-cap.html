@@ -430,7 +430,11 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
   .lbx{padding:56px 8px 16px}
   .lbx-nav{width:38px;height:38px;font-size:24px}
   .lbx-nav.prev{left:6px}.lbx-nav.next{right:6px}
-  #gyFab{left:12px!important;right:auto!important;bottom:14px!important}
+  /* Mobile: nút Góp ý thu gọn thành nút tròn 💬 ở góc dưới bên phải, không che nút «Chọn Gói Tháng ngay» */
+  #gyFab{left:auto!important;right:6px!important;bottom:6px!important;width:40px!important;height:40px!important;padding:0!important;justify-content:center!important;border-radius:50%!important;position:fixed}
+  #gyFab>span:first-child{font-size:0!important;line-height:1}
+  #gyFab>span:first-child::before{content:"💬";font-size:18px}
+  #gyFab .gy-n{position:absolute;top:-7px;right:-5px;min-width:20px;height:20px;font-size:11.5px}
 }
 
 /* Khác biệt & upsell */
@@ -602,6 +606,47 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
 .six div[data-lb]{cursor:zoom-in}
 .six div[data-lb]:hover{border-color:var(--o)}
 @media (max-width:640px){.gt-row{grid-template-columns:repeat(2,minmax(0,1fr))}.gt span{font-size:11px}}
+
+/* Khối 6 Trụ dịch vụ */
+.svc6{background:#fff}
+.svc6 .tru{border:1px solid var(--line);border-radius:18px;padding:20px 20px 22px;margin-top:18px;background:#fff}
+.svc6 .tru[id="tru-1"],.svc6 #tru-1{border:2px solid var(--o);background:linear-gradient(180deg,#FFF7F3,#fff 40%)}
+.tru-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.tru-h i{flex:none;width:38px;height:38px;border-radius:10px;background:var(--o);color:#fff;font-style:normal;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+.tru-h h3{margin:0;font-size:20px;color:var(--ink)}
+.tru-h span{font-size:13.5px;color:var(--mut)}
+.svs{display:grid;gap:10px}
+.svs.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.svs.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.svs.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.svs.c5{grid-template-columns:repeat(5,minmax(0,1fr))}.svs.c6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.sv{position:relative;display:flex;flex-direction:column;gap:4px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px;color:inherit;text-decoration:none;font:inherit;cursor:pointer;transition:.15s;min-height:118px}
+.sv:hover{border-color:var(--o);box-shadow:0 8px 20px rgba(253,109,65,.14);transform:translateY(-1px)}
+.sv-n{font-weight:800;font-size:15px;color:var(--ink);line-height:1.3}
+.sv-d{font-size:12.5px;color:var(--mut);line-height:1.4;flex:1}
+.sv-pr{font-weight:800;color:var(--o);font-size:15px}
+.sv-cta{font-size:12.5px;font-weight:700;color:var(--o)}
+.sv-badge{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:var(--r);border-radius:4px;padding:1px 5px;margin-right:5px;vertical-align:middle}
+.sv.best .sv-badge{background:var(--g)}
+.mo-lbl{font-weight:800;color:var(--ink);font-size:15px;margin:4px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pk-tag2{background:var(--o);color:#fff;font-size:11px;border-radius:999px;padding:3px 9px;letter-spacing:.3px}
+.svs.mo4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sv.mo{border:2px solid var(--o);background:linear-gradient(135deg,#FFF1EA,#fff 75%);box-shadow:0 8px 22px rgba(253,109,65,.14)}
+.sv.mo .sv-n{font-size:16px}.sv.mo .sv-pr{font-size:22px}
+.sv.mo .sv-cta{background:var(--o);color:#fff;border-radius:6px;padding:6px 8px;text-align:center;margin-top:4px}
+.sv.mo.pop{background:linear-gradient(135deg,#FFE3D6,#fff 80%)}
+.sv.mo.pop .sv-badge{background:var(--o2)}
+.svs.le1{margin-top:8px}
+.sv.le{flex-direction:row;align-items:center;gap:10px;min-height:0;padding:8px 12px;background:#FAFAFA;flex-wrap:wrap}
+.sv.le .sv-n{font-size:13.5px}.sv.le .sv-d{flex:1}.sv.le .sv-pr{font-size:14px}
+.svs.tools6{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+.t1grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:20px;align-items:start}
+.t1left .cta-row{margin-top:12px}
+.sv.exp{border-color:#FED3C6}
+.sv.hv{border:2px solid var(--o)}
+.casc-wrap{margin-top:14px;background:#FAFAFA;border:1px dashed #FED3C6;border-radius:12px;padding:12px}
+.casc-lbl{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--ink)}
+@media (max-width:1100px){.svs.c5,.svs.c6{grid-template-columns:repeat(3,minmax(0,1fr))}.svs.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.t1grid{grid-template-columns:1fr}}
+@media (max-width:640px){.svs.c2,.svs.c3,.svs.c4,.svs.c5,.svs.c6,.svs.tools6{grid-template-columns:repeat(2,minmax(0,1fr))}.svs.mo4{grid-template-columns:repeat(2,minmax(0,1fr))}.svc6 .tru{padding:14px 12px 16px}.tru-h h3{font-size:17px}.sv{min-height:0;padding:10px}.sv-n{font-size:13.5px}}
+.sv-pr.ph{font-size:11.5px;line-height:1.3;text-wrap:balance;font-weight:700;color:#9A3412;background:#FFF7ED;border:1px dashed #FDBA74;border-radius:6px;padding:2px 6px;align-self:flex-start}
+.sv.le .sv-pr.ph{display:none}
 </style>
 <script type="application/ld+json">
 {
@@ -624,11 +669,11 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
     <a class="logo" href="https://gnha.vn/"><img src="./assets/cu/logo.webp" alt="Gnhà"></a>
     <nav class="nav">
       <a href="#tru-1">Tra quy hoạch online</a>
-      <a href="#tru-3">Dịch vụ</a>
-      <a href="#tru-2">Hội viên cho Môi giới</a>
+      <a href="https://gnha.vn/dich-vu/kiem-tra-phap-ly-bat-dong-san-tron-goi">Dịch vụ</a>
+      <a href="https://gnha.vn/dich-vu/hoi-vien">Hội viên cho Môi giới</a>
       <a href="#tru-4">Tin đăng</a>
       <a href="#tru-6">Kho bản đồ</a>
-      <a href="#tin-tuc">Tin tức</a>
+      <a href="https://gnha.vn/tin-tuc">Tin tức</a>
     </nav>
     <div class="hact">
       <a class="switch" href="./index.html" title="Xem bản mẫu đầy đủ">↔ Bản mẫu đầy đủ</a>
@@ -662,9 +707,9 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
       <a class="pil" href="#tru-6"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12l13-5 14 5 13-5v29l-13 5-14-5-13 5z" fill="#FDF0ED" stroke="#FD6D41" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 7v29M31 12v29" stroke="#FD6D41" stroke-width="2"/><circle cx="24" cy="21" r="4" fill="#FC9900"/></svg><b>Kho Bản đồ &amp; Bảng giá đất 63 tỉnh</b><small>Cho Ngân hàng &amp; Thẩm định giá</small></a>
       <a class="pil" href="#hanh-chinh"><img src="./assets/cu/icons/hanh_chinh.svg" alt=""><b>Tra cứu Hành chính sau sáp nhập</b><small class="free">Miễn phí</small></a>
       <a class="pil" href="https://gnha.vn/dich-vu/mua-ban-an-toan"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12c0 10-6.5 18-16 22C14.5 40 8 32 8 22V10z" fill="#FDF0ED" stroke="#FD6D41" stroke-width="2.5" stroke-linejoin="round"/><path d="M16.5 24l5.5 5.5 10-11" fill="none" stroke="#FC9900" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Mua bán An toàn &amp; Kiểm tra Sổ đỏ</b><small>Trọn gói · Có Luật sư kiểm chứng</small></a>
-      <a class="pil" href="#tru-3"><img src="./assets/cu/icons/main_tab_3.svg" alt=""><b>Dịch vụ Pháp lý &amp; Xây dựng</b><small>Thừa kế · Hợp thức hóa · GPXD · Hoàn công</small></a>
+      <a class="pil" href="https://gnha.vn/dich-vu/kiem-tra-phap-ly-bat-dong-san-tron-goi"><img src="./assets/cu/icons/main_tab_3.svg" alt=""><b>Dịch vụ Pháp lý &amp; Xây dựng</b><small>Thừa kế · Hợp thức hóa · GPXD · Hoàn công</small></a>
       <a class="pil" href="#tru-5"><img src="./assets/cu/icons/main_tab_6.svg" alt=""><b>Tư vấn hồ sơ vay vốn ngân hàng</b><small>Ước tính hạn mức vay 70%</small></a>
-      <a class="pil" href="#tru-2"><img src="./assets/cu/icons/main_tab_8.svg" alt=""><b>Gói Hội viên cho Môi giới</b><small>1.990.000 đ/năm</small></a>
+      <a class="pil" href="https://gnha.vn/dich-vu/hoi-vien"><img src="./assets/cu/icons/main_tab_8.svg" alt=""><b>Gói Hội viên cho Môi giới</b><small>1.990.000 đ/năm</small></a>
     </div>
   </div>
 </section>
@@ -678,10 +723,20 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
   </div>
 </section>
 
-<section class="blk" id="tru-1">
+<section class="blk svc6" id="sau-tru">
   <div class="wrap">
-    <div class="tc1">
-      <div class="tc1-img gtiles" id="toolGrid">
+    <div class="shead" style="justify-content:center;text-align:center"><div><span class="eyebrow">TOÀN BỘ DỊCH VỤ &amp; BẢNG GIÁ GNHÀ</span><h2>Dịch vụ Gnhà theo 6 Trụ</h2></div></div>
+    <div class="tru" id="tru-1">
+      <div class="tru-h"><i>1</i><div><h3>Tra cứu 6 công cụ &amp; Bảng giá</h3><span>Sản phẩm tiên phong · Gói Tra cứu Tháng là gói chủ lực</span></div></div>
+      <div class="t1grid">
+        <div class="t1left">
+          <div class="mo-lbl"><span class="pk-tag2">CHỦ LỰC · TIẾT KIỆM NHẤT</span> Bảng giá Gói Tra cứu Tháng</div>
+          <div class="svs mo4"><a class="sv mo" href="https://gnha.vn/bang-gia"><span class="sv-n">Gói Tháng 10 lượt</span><span class="sv-d">1 tháng · mỗi lượt mở 1 thông tin</span><span class="sv-pr">10 lượt</span><span class="sv-pr ph">[Giá: anh Thắng điền sau]</span><span class="sv-cta">Xem giá · Chọn gói →</span></a><a class="sv mo pop" href="https://gnha.vn/bang-gia"><span class="sv-n"><em class="sv-badge">PHỔ BIẾN</em>Gói Tháng 36 lượt</span><span class="sv-d">3 tháng · mỗi lượt mở 1 thông tin</span><span class="sv-pr">36 lượt</span><span class="sv-pr ph">[Giá: anh Thắng điền sau]</span><span class="sv-cta">Xem giá · Chọn gói →</span></a><a class="sv mo" href="https://gnha.vn/bang-gia"><span class="sv-n">Gói Tháng 90 lượt</span><span class="sv-d">6 tháng · mỗi lượt mở 1 thông tin</span><span class="sv-pr">90 lượt</span><span class="sv-pr ph">[Giá: anh Thắng điền sau]</span><span class="sv-cta">Xem giá · Chọn gói →</span></a><a class="sv mo" href="https://gnha.vn/bang-gia"><span class="sv-n">Gói Tháng 240 lượt</span><span class="sv-d">12 tháng · cho đội ngũ, Ngân hàng &amp; Thẩm định giá</span><span class="sv-pr">240 lượt</span><span class="sv-pr ph">[Giá: anh Thắng điền sau]</span><span class="sv-cta">Xem giá · Chọn gói →</span></a></div>
+          <div class="svs le1"><a class="sv le" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach"><span class="sv-n">Gói Tra cứu lẻ 1 lượt</span><span class="sv-d">Cần tra thử 1 lần · 1 thông tin</span><span class="sv-pr">99.000 đ</span><span class="sv-cta">Tra 1 lượt →</span></a></div>
+          <div class="svs tools6"><button type="button" class="sv " data-lb="2"><span class="sv-n">Tra quy hoạch online</span><span class="sv-d">QH 1/2000 · tỷ lệ % đất ở / lộ giới</span><span class="sv-cta">Xem kết quả mẫu ⤢</span></button><button type="button" class="sv " data-lb="3"><span class="sv-n">Định giá thị trường</span><span class="sv-d">Đất + xây dựng · hạn mức vay 70%</span><span class="sv-cta">Xem kết quả mẫu ⤢</span></button><button type="button" class="sv " data-lb="4"><span class="sv-n">Giá khai thuế</span><span class="sv-d">2% TNCN + 0,5% trước bạ</span><span class="sv-cta">Xem kết quả mẫu ⤢</span></button><button type="button" class="sv " data-lb="4"><span class="sv-n">Giá đất Nhà nước</span><span class="sv-d">Theo Bảng giá đất 2026</span><span class="sv-cta">Xem kết quả mẫu ⤢</span></button><button type="button" class="sv " data-lb="5"><span class="sv-n">Thông tin Xây dựng</span><span class="sv-d">Đối chiếu GPXD lân cận</span><span class="sv-cta">Xem kết quả mẫu ⤢</span></button><button type="button" class="sv " data-lb="6"><span class="sv-n">Kiểm tra Ngăn chặn</span><span class="sv-d">3/3 chỉ tiêu trước khi đặt cọc</span><span class="sv-cta">Xem kết quả mẫu ⤢</span></button></div>
+          <div class="cta-row"><a class="btn btn-o" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach">Tra ngay</a><button type="button" class="btn btn-ol" id="xemMauKq">Xem kết quả mẫu</button></div>
+        </div>
+        <div class="tc1-img gtiles" id="toolGrid">
         <button type="button" class="gt big" data-lb="0" aria-label="Phóng to: Bản đồ quy hoạch thật"><img src="./assets/ban-do-quy-hoach-gnha-mau.jpg" alt="Bản đồ quy hoạch thật" loading="lazy"><span>Bản đồ quy hoạch thật</span></button>
         <div class="gt-row">
           <button type="button" class="gt " data-lb="1" aria-label="Phóng to: Sổ đỏ mẫu (đã che thông tin)"><img src="./assets/so-mau-trang-3.jpg" alt="Sổ đỏ mẫu (đã che thông tin)" loading="lazy"><span>Sổ đỏ mẫu (đã che thông tin)</span></button>
@@ -693,33 +748,35 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
         </div>
         <p class="gt-hint">Bấm vào từng ô để xem phóng to</p>
       </div>
-      <div class="tc1-txt">
-        <span class="eyebrow">SẢN PHẨM TIÊN PHONG</span>
-        <h2>Tra quy hoạch online</h2>
-        <div class="six">
-          <div role="button" tabindex="0" data-lb="2" title="Bấm để xem ảnh phóng to"><i>1</i><b>Quy hoạch</b><span>Tỷ lệ % đất ở / lộ giới</span></div>
-          <div role="button" tabindex="0" data-lb="3" title="Bấm để xem ảnh phóng to"><i>2</i><b>Định giá thị trường</b><span>Đất + xây dựng · hạn mức vay 70%</span></div>
-          <div role="button" tabindex="0" data-lb="4" title="Bấm để xem ảnh phóng to"><i>3</i><b>Giá khai thuế</b><span>2% TNCN + 0,5% trước bạ</span></div>
-          <div role="button" tabindex="0" data-lb="4" title="Bấm để xem ảnh phóng to"><i>4</i><b>Giá Nhà nước</b><span>Bảng giá đất mới</span></div>
-          <div role="button" tabindex="0" data-lb="5" title="Bấm để xem ảnh phóng to"><i>5</i><b>Xây dựng</b><span>Đối chiếu GPXD lân cận</span></div>
-          <div role="button" tabindex="0" data-lb="6" title="Bấm để xem ảnh phóng to"><i>6</i><b>Ngăn chặn</b><span>3/3 chỉ tiêu trước đặt cọc</span></div>
-        </div>
-        <div class="pk-month">
-          <span class="pk-tag">CHỦ LỰC · TIẾT KIỆM NHẤT</span>
-          <div class="pk-top"><b>Gói Tra cứu Tháng</b><span class="pk-luot">10 / 36 / 90 / 240 lượt</span></div>
-          <ul class="pk-pts">
-            <li>Mỗi lượt mở 1 thông tin trong 6 công cụ: Quy hoạch · Định giá · Giá khai thuế · Giá Nhà nước · Xây dựng · Ngăn chặn</li>
-            <li>Hợp cho người mua xem nhiều căn, Môi giới, Ngân hàng &amp; Thẩm định giá</li>
-          </ul>
-          <a class="btn btn-o pk-cta" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach">Chọn Gói Tháng ngay →</a>
-        </div>
-        <div class="pk-le"><span>Cần tra thử 1 lần? <b>Gói lẻ 99.000 đ/lượt</b> · 1 thông tin</span><a class="lk" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach">Tra 1 lượt →</a></div>
-        <div class="pr1 pk-exp"><span>Cần Luật sư kiểm tra 1-1: Gói Chuyên gia 1.000.000 đ (1 thông tin) / 3.000.000 đ (trọn 6 thông tin)</span></div>
-        <div class="cta-row">
-          <a class="btn btn-o" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach">Tra ngay</a>
-          <button type="button" class="btn btn-ol" id="xemMauKq">Xem kết quả mẫu</button>
-        </div>
       </div>
+    </div>
+    <div class="tru">
+      <div class="tru-h"><i>2</i><div><h3>Tin đăng Chính chủ &amp; Cho thuê</h3><span>Tin chính chủ gắn định danh thửa đất · nối 2 chiều bản đồ quy hoạch</span></div></div>
+      <div class="svs c4"><a class="sv " href="https://gnha.vn/tin-dang-bds" id="tru-4"><span class="sv-n">Đăng tin chính chủ (Mua bán)</span><span class="sv-d">Tin chính chủ gắn thửa đất · nối 2 chiều bản đồ quy hoạch</span><span class="sv-cta">Xem tin →</span></a><a class="sv " href="https://gnha.vn/tin-dang-bds"><span class="sv-n">Tin đăng Cho thuê</span><span class="sv-d">Chính chủ · nối 2 chiều bản đồ quy hoạch</span><span class="sv-cta">Xem tin →</span></a><a class="sv " href="https://gnha.vn/tai-khoan/bat-dong-san-ky-gui/ky-gui"><span class="sv-n">Gói Đăng tin</span><span class="sv-d">Đẩy tin · tin nổi bật chính chủ</span><span class="sv-pr ph">[Giá: anh Thắng điền sau]</span><span class="sv-cta">Đăng tin →</span></a><a class="sv " href="https://gnha.vn/tai-khoan/bat-dong-san-ky-gui/ky-gui"><span class="sv-n">Gói Bảo chứng đăng tin chính chủ</span><span class="sv-d">Tin được xác thực chính chủ, gắn định danh thửa đất</span><span class="sv-pr ph">[Giá: anh Thắng điền sau]</span><span class="sv-cta">Tìm hiểu →</span></a></div>
+    </div>
+    <div class="tru">
+      <div class="tru-h"><i>3</i><div><h3>Kho Dữ liệu 63 tỉnh &amp; Hành chính Miễn phí</h3><span>Phễu B2B cho Ngân hàng &amp; Thẩm định giá · phễu miễn phí cho đại chúng</span></div></div>
+      <div class="svs c3"><a class="sv " href="#kho-casc" id="tru-6"><span class="sv-n">Kho Bản đồ · Quyết định · Bảng giá đất 63 tỉnh</span><span class="sv-d">Bản đồ quy hoạch gốc, Quyết định, Bảng giá đất 2026</span><span class="sv-cta">Xem kho →</span></a><a class="sv " href="https://gnha.vn/lien-he"><span class="sv-n">Gói Dữ liệu 63 tỉnh</span><span class="sv-d">Dành cho Ngân hàng &amp; Công ty Thẩm định giá</span><span class="sv-pr ph">[Giá: anh Thắng điền sau]</span><span class="sv-cta">Liên hệ →</span></a><a class="sv " href="https://gnha.vn/tra-cuu-dia-gioi-hanh-chinh" id="hanh-chinh"><span class="sv-n">Tra cứu Hành chính sau sáp nhập</span><span class="sv-d">Phường/xã, Tòa án, Viện kiểm sát cũ → mới</span><span class="sv-pr">Miễn phí</span><span class="sv-cta">Tra miễn phí →</span></a></div>
+      <div class="casc-wrap" id="kho-casc"><p class="casc-lbl">Chọn nhanh theo 2 cấp: Tỉnh/Thành phố → Phường/Xã sau sáp nhập</p>
+      <div class="casc" data-casc="hc">
+        <label><span>Cấp 1 · Tỉnh/Thành phố</span><select class="c-tinh" aria-label="Chọn Tỉnh/Thành phố"><option value="">— Chọn Tỉnh/Thành phố —</option></select></label>
+        <label><span>Cấp 2 · Phường/Xã sau sáp nhập</span><select class="c-px" aria-label="Chọn Phường/Xã sau sáp nhập" disabled><option value="">— Chọn Phường/Xã —</option></select></label>
+        <button type="button" class="btn btn-o c-go">Tra cứu ngay →</button>
+        <div class="c-out" hidden></div>
+      </div>
+      </div>
+    </div>
+    <div class="tru">
+      <div class="tru-h"><i>4</i><div><h3>Mua bán An toàn &amp; Kiểm tra Có Luật sư</h3><span>Có Luật sư kiểm chứng trước khi mua bán</span></div></div>
+      <div class="svs c5"><a class="sv hot" href="https://gnha.vn/dich-vu/mua-ban-an-toan"><span class="sv-n"><em class="sv-badge">HOT</em>Dịch vụ Mua bán An toàn</span><span class="sv-d">Luật sư đồng hành từ kiểm tra hồ sơ đến công chứng, sang tên</span><span class="sv-pr ph">[Giá: anh Thắng điền sau]</span><span class="sv-cta">Xem chi tiết →</span></a><a class="sv best" href="https://gnha.vn/dich-vu/kiem-tra-phap-ly-bat-dong-san-tron-goi"><span class="sv-n"><em class="sv-badge">BEST</em>Kiểm tra BĐS Trọn gói có Luật sư</span><span class="sv-d">Sổ, quy hoạch, ngăn chặn, xây dựng — báo cáo &amp; ý kiến Luật sư</span><span class="sv-pr ph">[Giá: anh Thắng điền sau]</span><span class="sv-cta">Xem chi tiết →</span></a><a class="sv exp" href="https://gnha.vn/bang-gia"><span class="sv-n">Gói Kiểm tra 1-1 · Chuyên gia 1 thông tin</span><span class="sv-d">Chuyên viên giải thích 1-1, trả file kết quả</span><span class="sv-pr">1.000.000 đ</span><span class="sv-cta">Chọn gói →</span></a><a class="sv exp" href="https://gnha.vn/bang-gia"><span class="sv-n">Gói Kiểm tra 1-1 · Chuyên gia trọn 6 thông tin</span><span class="sv-d">Chuyên gia thực hiện đủ 6 thông tin</span><span class="sv-pr">3.000.000 đ</span><span class="sv-cta">Chọn gói →</span></a><a class="sv " href="https://gnha.vn/dich-vu/hop-thuc-hoa-nha-dat"><span class="sv-n">Xử lý vướng mắc pháp lý khi bán / mua nhà</span><span class="sv-d">Gỡ vướng trước khi bán, kiểm tra kỹ trước khi mua</span><span class="sv-cta">Xem chi tiết →</span></a></div>
+    </div>
+    <div class="tru">
+      <div class="tru-h"><i>5</i><div><h3>Dịch vụ Pháp lý &amp; Xây dựng</h3><span>12 dịch vụ · mỗi dịch vụ một trang riêng</span></div></div>
+      <div class="svs c6"><a class="sv " href="https://gnha.vn/dich-vu/khai-nhan-di-san-thua-ke"><span class="sv-n">Nhận di sản Thừa kế</span><span class="sv-d">Tư vấn, soạn hồ sơ khai nhận di sản</span><span class="sv-cta">Xem chi tiết →</span></a><a class="sv " href="https://gnha.vn/dich-vu/lap-di-chuc"><span class="sv-n">Lập di chúc</span><span class="sv-d">Tư vấn, soạn di chúc đúng quy định</span><span class="sv-cta">Xem chi tiết →</span></a><a class="sv " href="https://gnha.vn/dich-vu/hop-thuc-hoa-nha-dat"><span class="sv-n">Hợp thức hoá nhà đất</span><span class="sv-d">Hoàn thiện pháp lý nhà đất chưa có sổ</span><span class="sv-cta">Xem chi tiết →</span></a><a class="sv " href="https://gnha.vn/dich-vu/cap-doi-moi-giay-chung-nhan"><span class="sv-n">Cấp đổi mới Giấy chứng nhận</span><span class="sv-d">Cấp đổi, cấp lại Sổ đỏ / Sổ hồng</span><span class="sv-cta">Xem chi tiết →</span></a><a class="sv " href="https://gnha.vn/dich-vu/khai-thue-dang-bo-sang-ten"><span class="sv-n">Khai thuế đăng bộ sang tên</span><span class="sv-d">Kê khai thuế, đăng bộ sang tên</span><span class="sv-cta">Xem chi tiết →</span></a><a class="sv " href="https://gnha.vn/dich-vu/xin-giay-phep-xay-dung"><span class="sv-n">Xin phép xây dựng</span><span class="sv-d">Chuẩn bị hồ sơ xin giấy phép xây dựng</span><span class="sv-cta">Xem chi tiết →</span></a><a class="sv " href="https://gnha.vn/dich-vu/hoan-cong-sau-xay-dung"><span class="sv-n">Hoàn công sau xây dựng</span><span class="sv-d">Hoàn công công trình sau xây dựng</span><span class="sv-cta">Xem chi tiết →</span></a><a class="sv " href="https://gnha.vn/dich-vu/dan-su"><span class="sv-n">Tố tụng dân sự</span><span class="sv-d">Luật sư tư vấn, tham gia tranh chấp dân sự</span><span class="sv-cta">Xem chi tiết →</span></a><a class="sv " href="https://gnha.vn/dich-vu/mua-ban-an-toan"><span class="sv-n">Kiểm tra pháp lý trước đặt cọc</span><span class="sv-d">Rà soát pháp lý trước khi đặt cọc</span><span class="sv-cta">Xem chi tiết →</span></a><a class="sv " href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach"><span class="sv-n">Kiểm tra quy hoạch – lộ giới chi tiết</span><span class="sv-d">Đối chiếu quy hoạch, lộ giới của thửa đất</span><span class="sv-cta">Xem chi tiết →</span></a><a class="sv " href="https://gnha.vn/dich-vu/hop-thuc-hoa-nha-dat"><span class="sv-n">Gỡ vướng pháp lý hồ sơ nhà đất</span><span class="sv-d">Xử lý hồ sơ nhà đất đang vướng</span><span class="sv-cta">Xem chi tiết →</span></a><a class="sv " href="https://gnha.vn/dich-vu/dan-su"><span class="sv-n">Tư vấn &amp; đại diện ủy quyền dân sự</span><span class="sv-d">Luật sư tư vấn, đại diện theo ủy quyền</span><span class="sv-cta">Xem chi tiết →</span></a></div>
+    </div>
+    <div class="tru">
+      <div class="tru-h"><i>6</i><div><h3>Tài chính &amp; Hội viên cho Môi giới</h3><span>Tư vấn hồ sơ vay vốn ngân hàng · Gói Hội viên cho Môi giới</span></div></div>
+      <div class="svs c2"><a class="sv " href="https://gnha.vn/dich-vu/dich-vu-ngan-hang" id="tru-5"><span class="sv-n">Tư vấn hồ sơ vay vốn ngân hàng</span><span class="sv-d">Tư vấn hồ sơ &amp; kết nối ngân hàng · ước tính hạn mức vay 70%</span><span class="sv-cta">Tư vấn hồ sơ →</span></a><a class="sv hv" href="https://gnha.vn/dich-vu/hoi-vien"><span class="sv-n">Gói Hội viên cho Môi giới</span><span class="sv-d">Tra cứu ưu đãi · đăng tin chính chủ · web riêng cho Môi giới</span><span class="sv-pr">1.990.000 đ/năm</span><span class="sv-cta">Xem Gói Hội viên →</span></a></div>
     </div>
   </div>
 </section>
@@ -732,65 +789,6 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
       <a class="au" href="https://gnha.vn/dich-vu/hop-thuc-hoa-nha-dat"><small>NGƯỜI BÁN NHÀ ĐẤT / NGƯỜI ĐĂNG TIN</small><b>Kiểm tra hoặc đăng tin xong → Dịch vụ xử lý vướng mắc pháp lý</b><span class="au-sub">Gỡ vướng quy hoạch · Hoàn công · Hợp thức hóa · Cấp đổi sổ · Thừa kế</span><span class="lk">Xem chi tiết →</span></a>
       <a class="au" href="https://gnha.vn/dich-vu/hoi-vien"><small>MÔI GIỚI BĐS</small><b>Nâng cấp ngay → Gói Hội viên cho Môi giới (1.990.000 đ/năm)</b><span class="lk">Xem chi tiết →</span></a>
       <a class="au" href="#tru-6"><small>NGÂN HÀNG &amp; THẨM ĐỊNH GIÁ</small><b>Kho Bản đồ · Quyết định · Bảng giá đất 63 tỉnh + Gói Tra cứu Tháng</b><span class="lk">Xem chi tiết →</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="blk" id="tru-3">
-  <div class="wrap">
-    <div class="shead"><div><span class="eyebrow">DỊCH VỤ PHÁP LÝ CÓ LUẬT SƯ ĐỒNG HÀNH</span><h2>Dịch vụ Pháp lý &amp; Xây dựng</h2></div><a class="more" href="https://gnha.vn/dich-vu/kiem-tra-phap-ly-bat-dong-san-tron-goi">Xem tất cả dịch vụ →</a></div>
-    <div class="xps">
-      <details class="xp"><summary><span class="xp-t">Mua bán An toàn <em class="lb hot">HOT</em></span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Luật sư đồng hành từ lúc kiểm tra hồ sơ đến khi ký công chứng và sang tên, theo dõi từng bước giao dịch.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Quy trình mua bán có kiểm soát, hồ sơ được rà soát pháp lý trước khi đặt cọc.</p></div><div><small>LỢI ÍCH</small><p>Giảm rủi ro mất cọc, tranh chấp cho cả người mua và người bán.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/mua-ban-an-toan">Xem dịch vụ Mua bán An toàn →</a></div>
-      </details>
-      <details class="xp"><summary><span class="xp-t">Kiểm tra BĐS trọn gói có Luật sư <em class="lb best">BEST</em></span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Luật sư kiểm tra pháp lý trọn gói một bất động sản trước khi mua: sổ, quy hoạch, ngăn chặn, xây dựng.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Báo cáo kiểm tra pháp lý và ý kiến Luật sư về các điểm cần lưu ý.</p></div><div><small>LỢI ÍCH</small><p>Biết rõ rủi ro trước khi xuống tiền.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/kiem-tra-phap-ly-bat-dong-san-tron-goi">Xem Kiểm tra BĐS trọn gói →</a></div>
-      </details>
-      <details class="xp"><summary><span class="xp-t">Thừa kế &amp; Lập di chúc</span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Tư vấn và soạn hồ sơ nhận di sản thừa kế, lập di chúc theo đúng quy định.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Hồ sơ thừa kế / di chúc hoàn chỉnh để làm thủ tục sang tên.</p></div><div><small>LỢI ÍCH</small><p>Tránh sai sót, kéo dài thủ tục giữa các đồng thừa kế.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/kiem-tra-phap-ly-bat-dong-san-tron-goi">Xem chi tiết →</a></div>
-      </details>
-      <details class="xp"><summary><span class="xp-t">Hợp thức hóa · Cấp đổi sổ · Sang tên khai thuế</span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Hỗ trợ hợp thức hóa nhà đất, cấp đổi Giấy chứng nhận, kê khai thuế và đăng bộ sang tên.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Hồ sơ được chuẩn bị đầy đủ, nộp đúng cơ quan, theo dõi đến khi có kết quả.</p></div><div><small>LỢI ÍCH</small><p>Tiết kiệm thời gian đi lại, hạn chế hồ sơ bị trả.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/hop-thuc-hoa-nha-dat">Xem Hợp thức hóa nhà đất →</a></div>
-      </details>
-      <details class="xp"><summary><span class="xp-t">Xin phép xây dựng &amp; Hoàn công</span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Chuẩn bị hồ sơ xin giấy phép xây dựng và hoàn công sau xây dựng, đối chiếu quy hoạch, lộ giới.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Giấy phép xây dựng / hồ sơ hoàn công được thực hiện đúng quy định.</p></div><div><small>LỢI ÍCH</small><p>Nhà xây đúng phép, dễ sang tên, thế chấp về sau.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/kiem-tra-phap-ly-bat-dong-san-tron-goi">Xem chi tiết →</a></div>
-      </details>
-      <details class="xp"><summary><span class="xp-t">Tư vấn hồ sơ vay vốn ngân hàng (70%)</span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Tư vấn hồ sơ vay và kết nối ngân hàng; ước tính hạn mức vay tham khảo 70% tổng định giá.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Hồ sơ vay được chuẩn bị, kết nối ngân hàng phù hợp.</p></div><div><small>LỢI ÍCH</small><p>Biết trước khả năng vay, chuẩn bị hồ sơ nhanh hơn.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/dich-vu-ngan-hang">Xem Tư vấn hồ sơ vay →</a></div>
-      </details>
-      <details class="xp"><summary><span class="xp-t">Tố tụng dân sự</span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Luật sư tư vấn và tham gia giải quyết tranh chấp dân sự về nhà đất theo ủy quyền.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Đánh giá vụ việc, phương án giải quyết và đại diện theo ủy quyền.</p></div><div><small>LỢI ÍCH</small><p>Được Luật sư đồng hành khi phát sinh tranh chấp.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/kiem-tra-phap-ly-bat-dong-san-tron-goi">Xem chi tiết →</a></div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section class="blk alt" id="tru-2">
-  <div class="wrap">
-    <div class="hv">
-      <div class="hv-txt">
-        <span class="eyebrow">DÀNH RIÊNG CHO MÔI GIỚI</span>
-        <h2>Gói Hội viên cho Môi giới<br><span>1.990.000 đ/năm</span></h2>
-        <p>Đồng hành pháp lý &amp; công nghệ cho Môi giới BĐS: tra cứu ưu đãi, đăng tin chính chủ và nhận khách cần pháp lý.</p>
-        <a class="btn btn-o" href="https://gnha.vn/dich-vu/hoi-vien">Xem Gói Hội viên cho Môi giới →</a>
-      </div>
-      <div class="xps hv-xps">
-      <details class="xp"><summary><span class="xp-t">Lượt tra cứu ưu đãi</span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Hội viên dùng 6 công cụ tra cứu quy hoạch, định giá, thuế, giá Nhà nước, xây dựng, ngăn chặn với ưu đãi dành cho Hội viên.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Tra nhanh từng thửa cho khách xem nhà, mỗi lượt mở 1 thông tin.</p></div><div><small>LỢI ÍCH</small><p>Tư vấn khách tự tin hơn nhờ dữ liệu quy hoạch và giá.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/hoi-vien">Xem quyền lợi →</a></div>
-      </details>
-      <details class="xp"><summary><span class="xp-t">Đăng tin chính chủ kết nối bản đồ quy hoạch</span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Đăng tin chính chủ 1 tin – 1 thửa, kết nối 2 chiều với bản đồ quy hoạch.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Tin đăng gắn thửa đất, người xem thấy luôn thông tin quy hoạch.</p></div><div><small>LỢI ÍCH</small><p>Tin minh bạch hơn, dễ được người mua tin tưởng.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/hoi-vien">Xem quyền lợi →</a></div>
-      </details>
-      <details class="xp"><summary><span class="xp-t">Nguồn khách pháp lý &amp; chia sẻ hoa hồng</span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Kết nối Môi giới với khách có nhu cầu dịch vụ pháp lý của Gnhà.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Cơ hội nhận thêm khách và chia sẻ hoa hồng từ dịch vụ pháp lý.</p></div><div><small>LỢI ÍCH</small><p>Tăng thu nhập ngoài phí môi giới.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/hoi-vien">Xem quyền lợi →</a></div>
-      </details>
-      <details class="xp"><summary><span class="xp-t">Luật sư &amp; chuyên gia đồng hành giao dịch</span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Luật sư và chuyên gia Gnhà hỗ trợ Môi giới khi giao dịch có vấn đề pháp lý.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Được tư vấn pháp lý cho giao dịch của khách.</p></div><div><small>LỢI ÍCH</small><p>Chốt giao dịch an toàn hơn, giữ uy tín với khách.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/hoi-vien">Xem quyền lợi →</a></div>
-      </details>
-      <details class="xp"><summary><span class="xp-t">Thẻ &amp; chứng nhận Hội viên Gnhà</span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Cấp thẻ Hội viên và web thương hiệu riêng cho Môi giới.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Thẻ / chứng nhận Hội viên Gnhà và trang web riêng.</p></div><div><small>LỢI ÍCH</small><p>Khẳng định uy tín, thương hiệu cá nhân của Môi giới.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/hoi-vien">Xem quyền lợi →</a></div>
-      </details>
-      </div>
     </div>
   </div>
 </section>
@@ -811,105 +809,6 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
         <div class="up"><span class="up-n">4</span><div class="up-a">Tra cứu Hành chính sau sáp nhập <small>Miễn phí</small></div><span class="up-arr">→</span><div class="up-b">Tra quy hoạch online <small>6 công cụ</small></div><span class="up-note">Phễu đại chúng</span></div>
         <div class="up"><span class="up-n">5</span><div class="up-a">Kho Bản đồ · Quyết định · Bảng giá đất 63 tỉnh</div><span class="up-arr">→</span><div class="up-b">Gói dữ liệu 63 tỉnh cho Ngân hàng &amp; Thẩm định giá <small>+ Gói Tra cứu tháng</small></div><span class="up-note">Dữ liệu B2B</span></div>
         <div class="up"><span class="up-n">6</span><div class="up-a">Tư vấn hồ sơ vay vốn ngân hàng <small>70%</small></div><span class="up-arr">→</span><div class="up-b">Gói Kiểm tra BĐS trọn gói &amp; Mua bán an toàn</div><span class="up-note">Người mua cần vay an toàn</span></div>
-    </div>
-  </div>
-</section>
-
-
-<section class="blk" id="tru-4">
-  <div class="wrap">
-    <div class="shead"><div><span class="eyebrow">TIN CHÍNH CHỦ · MUA BÁN &amp; CHO THUÊ</span><h2>Tin đăng chính chủ &amp; Cho thuê</h2></div><a class="more" href="https://gnha.vn/tin-dang-bds">Xem tất cả tin →</a></div>
-    <p class="tin-diff"><b>Khác biệt của Gnhà:</b> Tin chính chủ gắn định danh thửa đất — không tin ảo, hạn chế trung gian — soi quy hoạch &amp; giá thị trường ngay trên từng tin, kết nối 2 chiều với bản đồ quy hoạch (Mua bán &amp; Cho thuê).</p>
-    <div class="casc" data-casc="tin">
-        <label><span>Cấp 1 · Tỉnh/Thành phố</span><select class="c-tinh" aria-label="Chọn Tỉnh/Thành phố"><option value="">— Chọn Tỉnh/Thành phố —</option></select></label>
-        <label><span>Cấp 2 · Phường/Xã sau sáp nhập</span><select class="c-px" aria-label="Chọn Phường/Xã sau sáp nhập" disabled><option value="">— Chọn Phường/Xã —</option></select></label>
-        <button type="button" class="btn btn-o c-go">Tra cứu ngay →</button>
-        <div class="c-out" hidden></div>
-      </div>
-    <div class="tin-tabs" role="tablist"><button type="button" class="on" data-tin="ban" role="tab">Mua bán</button><button type="button" data-tin="thue" role="tab">Cho thuê</button></div>
-    <div class="tin">
-      <div class="tin-pane on" data-tinp="ban" style="display:contents">
-      <a class="tc-card" href="https://gnha.vn/tin-dang-bds/mua-ban/Q3-314983"><div class="im"><span class="nw">MỚI NHẤT</span><img src="./assets/cu/tin1.jpg" alt="Bán nhà cư xá Đô Thành Quận 3" loading="lazy"></div><div class="bd"><div class="pr"><b>11,8 tỷ</b><span>32 m²</span></div><h3>Bán nhà cư xá Đô Thành Quận 3 – 3 tầng + sân thượng</h3></div></a>
-      <a class="tc-card" href="https://gnha.vn/tin-dang-bds/mua-ban/TP-314866"><div class="im"><span class="nw">MỚI NHẤT</span><img src="./assets/cu/tin2.jpg" alt="Nhà nở hậu Phú Thọ Hòa" loading="lazy"></div><div class="bd"><div class="pr"><b>6,75 tỷ</b><span>65 m²</span></div><h3>Nhà nở hậu Phú Thọ Hòa – hẻm 6m – pháp lý chuẩn</h3></div></a>
-      <a class="tc-card" href="https://gnha.vn/tin-dang-bds/mua-ban/Q1-314860"><div class="im"><span class="nw">MỚI NHẤT</span><img src="./assets/cu/tin3.jpg" alt="Nhà hẻm 26 Nguyễn Bỉnh Khiêm Quận 1" loading="lazy"></div><div class="bd"><div class="pr"><b>11 tỷ</b><span>32 m²</span></div><h3>Siêu phẩm hẻm 26 Nguyễn Bỉnh Khiêm, Đa Kao – Quận 1</h3></div></a>
-      </div>
-      <div class="tin-pane" data-tinp="thue" hidden>
-        <div class="thue-box"><b>Tin cho thuê chính chủ</b><span>Chủ nhà đăng trực tiếp · gắn định danh thửa đất · xem quy hoạch ngay trên tin.</span><a class="btn btn-o" href="https://gnha.vn/tin-dang-bds">Xem tin cho thuê →</a><a class="btn btn-ol" href="https://gnha.vn/tai-khoan/bat-dong-san-ky-gui/ky-gui">Đăng tin cho thuê</a></div>
-      </div>
-      <div class="flow one twoway">
-        <h3>Kết nối 2 chiều: Bản đồ quy hoạch ↔ Tin đăng</h3>
-        <div class="tw-grid">
-          <div class="tw"><i>1</i><span><b>Đang tra quy hoạch</b> → thấy ngay ghim giá tin đăng bán / cho thuê xung quanh.</span></div>
-          <div class="tw"><i>2</i><span><b>Đang xem tin đăng</b> → bấm 2 lần vào bất kỳ thửa nào chưa có tin, mở thẳng bảng tra quy hoạch thửa đó.</span></div>
-        </div>
-        <a class="lk" href="https://gnha.vn/tin-dang-bds">Xem tất cả tin →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-
-<section class="blk" id="luong-tin-dang" style="padding-top:0">
-  <div class="wrap">
-    <div class="flowline solo"><span class="fl-lbl">Khách đi tiếp:</span><a class="nd free" href="#tru-4">Tin đăng chính chủ</a><i>↔</i><a class="nd free" href="#tru-1">Bản đồ quy hoạch</a><i>→</i><a class="nd main" href="https://gnha.vn/dich-vu/hoi-vien">Gói Hội viên cho Môi giới 1.990.000 đ/năm</a></div>
-  </div>
-</section>
-
-<section class="blk alt" id="hanh-chinh">
-  <div class="wrap">
-    <div class="fun">
-      <div class="fun-h">
-        <span class="ics"><img src="./assets/cu/icons/court.svg" alt="Tòa án"><img src="./assets/cu/icons/vien_kiem_sat.svg" alt="Viện kiểm sát"><img src="./assets/cu/icons/hanh_chinh.svg" alt="Phường/xã"></span>
-        <div><span class="eyebrow">PHỄU MIỄN PHÍ · ĐẠI CHÚNG</span><h2>Tra cứu hành chính sau sáp nhập <small>Miễn phí</small></h2><p>Tòa án · Viện kiểm sát · Phường/xã trước và sau sáp nhập.</p></div>
-        <a class="btn btn-ol" href="https://gnha.vn/tra-cuu-dia-gioi-hanh-chinh">Tra cứu miễn phí</a>
-      </div>
-      <div class="vals">
-        <div class="val"><i>✓</i><span><b>Đối chiếu trong vài giây, miễn phí 100%:</b> tên phường/xã/quận/huyện cũ → mới sau sáp nhập.</span></div>
-        <div class="val"><i>✓</i><span><b>Tránh sai địa chỉ</b> khi ghi hợp đồng mua bán, công chứng, khai thuế hay làm hồ sơ cấp đổi Sổ đỏ.</span></div>
-        <div class="val"><i>✓</i><span><b>1 chạm chuyển thẳng</b> sang Tra quy hoạch online của đúng thửa đất đó.</span></div>
-      </div>
-      <div class="casc" data-casc="hc">
-        <label><span>Cấp 1 · Tỉnh/Thành phố</span><select class="c-tinh" aria-label="Chọn Tỉnh/Thành phố"><option value="">— Chọn Tỉnh/Thành phố —</option></select></label>
-        <label><span>Cấp 2 · Phường/Xã sau sáp nhập</span><select class="c-px" aria-label="Chọn Phường/Xã sau sáp nhập" disabled><option value="">— Chọn Phường/Xã —</option></select></label>
-        <button type="button" class="btn btn-o c-go">Tra cứu ngay →</button>
-        <div class="c-out" hidden></div>
-      </div>
-      <div class="flowline"><span class="fl-lbl">Khách đi tiếp:</span><a class="nd free" href="#hanh-chinh">Hành chính miễn phí / Tìm thửa</a><i>→</i><a class="nd main" href="#tru-1">Tra quy hoạch online</a><i>→</i><a class="nd" href="#tru-3">Dịch vụ Pháp lý &amp; Mua bán an toàn</a><span class="nd-or">/</span><a class="nd" href="https://gnha.vn/dich-vu/dich-vu-ngan-hang" id="tru-5">Tư vấn hồ sơ vay vốn ngân hàng 70%</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="blk" id="tru-6">
-  <div class="wrap">
-    <div class="fun bank">
-      <div class="fun-h">
-        <span class="ics"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12l13-5 14 5 13-5v29l-13 5-14-5-13 5z" fill="#fff" stroke="#FD6D41" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 7v29M31 12v29" stroke="#FD6D41" stroke-width="2"/><circle cx="24" cy="21" r="4" fill="#FC9900"/></svg></span>
-        <div><span class="eyebrow">CỬA PHỄU RIÊNG · NGÂN HÀNG &amp; CÔNG TY THẨM ĐỊNH GIÁ</span><h2>Kho Bản đồ Quy hoạch · Quyết định · Bảng giá đất 63 tỉnh</h2>
-          <div class="chips3"><span>🗺️ Bản đồ quy hoạch</span><span>📄 Quyết định quy hoạch</span><span>💰 Bảng giá đất</span></div></div>
-        <a class="btn btn-o" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach">Xem kho dữ liệu</a>
-      </div>
-      <div class="vals">
-        <div class="val"><i>✓</i><span><b>Gom đủ một nơi:</b> Bản đồ quy hoạch gốc, Quyết định phê duyệt và Bảng giá đất 2026 mới nhất của 63 tỉnh/thành (có bộ lọc tỉnh &amp; mục Mới cập nhật).</span></div>
-        <div class="val"><i>✓</i><span><b>Tiết kiệm hàng giờ</b> tìm kiếm văn bản rời rạc cho cán bộ tín dụng Ngân hàng &amp; Thẩm định viên.</span></div>
-        <div class="val"><i>✓</i><span><b>Nâng cấp trực tiếp</b> sang Gói Dữ liệu 63 tỉnh và Gói Tra cứu Tháng dùng cho cả đội ngũ.</span></div>
-      </div>
-      <div class="casc" data-casc="kho">
-        <label><span>Cấp 1 · Tỉnh/Thành phố</span><select class="c-tinh" aria-label="Chọn Tỉnh/Thành phố"><option value="">— Chọn Tỉnh/Thành phố —</option></select></label>
-        <label><span>Cấp 2 · Phường/Xã sau sáp nhập</span><select class="c-px" aria-label="Chọn Phường/Xã sau sáp nhập" disabled><option value="">— Chọn Phường/Xã —</option></select></label>
-        <button type="button" class="btn btn-o c-go">Tra cứu ngay →</button>
-        <div class="c-out" hidden></div>
-      </div>
-      <div class="prov">
-        <div class="prov-h"><b>Bản đồ quy hoạch &amp; Bảng giá đất 2026 mới cập nhật</b><span class="prov-t" id="provT">Chọn Tỉnh/Thành phố ở trên</span></div>
-        <ul class="prov-list">
-          <li><span class="pt qh">QH</span><span><b>Đồ án quy hoạch phân khu (QHPK) 1/2000</b></span><em>Bản đồ quy hoạch</em></li>
-          <li><span class="pt bg">₫</span><span><b>Bảng giá đất 2026</b></span><em>Bảng giá đất</em></li>
-          <li><span class="pt qd">QĐ</span><span><b>Quyết định quy hoạch</b></span><em>Quyết định</em></li>
-          <li><span class="pt dc">ĐC</span><span><b>Bản đồ địa chính sau sáp nhập</b></span><em>Địa chính</em></li>
-        </ul>
-      </div>
-      <div class="flowline"><span class="fl-lbl">Khách đi tiếp:</span><a class="nd free" href="#tru-6">Kho Bản đồ · Quyết định · Bảng giá đất 63 tỉnh</a><i>→</i><span class="nd main">Gói dữ liệu 63 tỉnh cho Ngân hàng &amp; Công ty Thẩm định giá</span><i>+</i><span class="nd">Gói Tra cứu tháng 10 / 36 / 90 / 240 lượt</span></div>
     </div>
   </div>
 </section>
@@ -950,43 +849,6 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
         <a class="btn btn-o" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach" target="_blank" rel="noopener">Mở sản phẩm tra cứu quy hoạch thật →</a>
         <a class="lk" href="./ket-qua-tra-cuu-mau.html">Xem mẫu kết quả tra cứu →</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="blk" id="doi-ngu">
-  <div class="wrap">
-    <div class="shead" style="justify-content:center;text-align:center"><div><h2>Đội ngũ chuyên gia &amp; Luật sư đồng hành</h2></div></div>
-    <div class="team">
-      <div class="tm"><img src="./assets/cu/member_1.webp" alt="Phan Quang Thắng" loading="lazy"><b>ThS. LS Phan Quang Thắng</b><small>20 năm kinh nghiệm</small></div>
-      <div class="tm"><img src="./assets/cu/member_2.png" alt="Hoàng Anh" loading="lazy"><b>Giám đốc Gnhà Hoàng Anh</b><small>12 năm kinh nghiệm</small></div>
-      <div class="tm"><img src="./assets/cu/member_3.png" alt="Hưng Trần" loading="lazy"><b>CTO Hưng Trần</b><small>19 năm kinh nghiệm</small></div>
-      <div class="tm"><img src="./assets/cu/member_4.png" alt="Lại Thị Lệ Thanh" loading="lazy"><b>Luật sư Lại Thị Lệ Thanh</b><small>18 năm kinh nghiệm</small></div>
-      <div class="tm"><img src="./assets/cu/member_5.png" alt="Thiên Tân" loading="lazy"><b>TP. dịch vụ Ngân hàng Thiên Tân</b><small>8 năm kinh nghiệm</small></div>
-    </div>
-  </div>
-</section>
-
-<section class="blk alt" id="tin-tuc">
-  <div class="wrap nl">
-    <div>
-      <div class="shead"><div><h2>Tin tức BĐS mới nhất</h2></div><a class="more" href="https://gnha.vn/tin-tuc">Xem thêm →</a></div>
-      <div class="news">
-        <a class="nw-c" href="https://gnha.vn/tin-tuc/thuc-trang-tach-thua-dat-va-nhung-dieu-can-luu-y"><div class="im"><img src="./assets/cu/news1_s.jpg" alt="" loading="lazy"></div><h3>Thực trạng tách thửa đất và những điều cần lưu ý</h3></a>
-        <a class="nw-c" href="https://gnha.vn/tin-tuc/quy-dinh-moi-ve-moi-gioi-bds-ma-ban-can-biet"><div class="im"><img src="./assets/cu/news2_s.jpg" alt="" loading="lazy"></div><h3>Quy định mới về môi giới bất động sản mà bạn cần biết</h3></a>
-        <a class="nw-c" href="https://gnha.vn/tin-tuc/mat-tien-oan-vi-tin-quang-cao-ban-nha-tren-mang"><div class="im"><img src="./assets/cu/news3_s.jpg" alt="" loading="lazy"></div><h3>Mất tiền oan vì tin quảng cáo bán nhà trên mạng</h3></a>
-      </div>
-    </div>
-    <div class="ct" id="lien-he">
-      <h2>Liên hệ</h2>
-      <p>Để lại thông tin, chuyên viên Gnhà gọi lại.</p>
-      <div class="tel">☎ 1900 58 88 57</div>
-      <form class="fg" onsubmit="return false">
-        <input placeholder="Họ tên *" aria-label="Họ tên">
-        <input placeholder="Số điện thoại *" aria-label="Số điện thoại">
-        <textarea placeholder="Nội dung cần tư vấn" aria-label="Lời nhắn"></textarea>
-        <button class="btn btn-k" type="submit">Gửi</button>
-      </form>
     </div>
   </div>
 </section>
