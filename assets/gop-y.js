@@ -255,7 +255,7 @@
     fab.addEventListener('click', openDrawer);
     var back = el('div'); back.id = 'gyBack'; back.addEventListener('click', closeDrawer);
     drawer = el('aside'); drawer.id = 'gyDrawer'; drawer.setAttribute('aria-hidden', 'true'); drawer.setAttribute('aria-label', 'Góp ý / Bình luận');
-    var head = el('div', 'gy-head'); var ht = el('div'); ht.appendChild(el('b', '', '💬 Góp ý / Bình luận bản mẫu')); ht.appendChild(el('small', '', 'Không cần đăng nhập · lưu chung, ai mở link cũng thấy')); head.appendChild(ht);
+    var head = el('div', 'gy-head'); var ht = el('div'); ht.appendChild(el('b', '', '💬 Góp ý / Bình luận')); ht.appendChild(el('small', '', 'Không cần đăng nhập · lưu chung, ai mở link cũng thấy')); head.appendChild(ht);
     var x = el('button', 'gy-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Đóng'); x.addEventListener('click', closeDrawer); head.appendChild(x);
     drawer.appendChild(head);
     var list = el('div', 'gy-list'); lists.push(list); drawer.appendChild(list);
