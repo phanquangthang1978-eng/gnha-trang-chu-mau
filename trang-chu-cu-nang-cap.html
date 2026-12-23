@@ -5,809 +5,144 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Gnhà — Kiểm tra pháp lý BĐS online, tra cứu quy hoạch có Luật sư kiểm chứng</title>
+<meta name="description" content="Gnhà (gnha.vn) — Kiểm tra pháp lý BĐS online trước khi mua bán, có Luật sư kiểm chứng. Số hoá BĐS &amp; Định danh từng thửa đất.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/gop-y.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
-:root{--o:#FD6D41;--o2:#FC9900;--ink:#241F1F;--txt:#171717;--mut:#71717B;--line:#E4E4E7;--pink:#FFF5F5;--pink2:#FDF0ED;--g:#16A34A;--r:#DC2626}
+:root{--o:#FD6D41;--o2:#FC9900;--ink:#241F1F;--txt:#171717;--mut:#71717B;--line:#E4E4E7;--soft:#F7F8FA}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
 html,body{margin:0;padding:0;overflow-x:clip}
-body{font-family:Inter,-apple-system,"Segoe UI",sans-serif;color:var(--txt);background:#fff;font-size:15px;line-height:1.45}
+body{font-family:Inter,-apple-system,"Segoe UI",sans-serif;color:var(--txt);background:#fff;font-size:15px;line-height:1.5}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
-button{font-family:inherit}
+button,input{font-family:inherit}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
 h1,h2,h3{margin:0;color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:6px;padding:10px 16px;font-weight:600;font-size:14.5px;border:1px solid transparent;cursor:pointer;white-space:nowrap}
-.btn-o{background:var(--o);color:#fff}
-.btn-k{background:var(--ink);color:#fafafa}
-.btn-w{background:#fff;color:var(--ink);border-color:var(--line)}
-.btn-ol{background:#fff;color:var(--o);border-color:var(--o)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;padding:12px 20px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-o{background:linear-gradient(135deg,#FD6D41,#F97316);color:#fff;box-shadow:0 8px 20px rgba(253,109,65,.28)}
+.btn:hover{transform:translateY(-2px)}
 
-/* header 1 hàng */
-.hdr{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100;box-shadow:0 1px 0 rgba(0,0,0,.02)}
-.hdr .wrap{display:flex;align-items:center;gap:26px;height:66px}
+.hdr{background:rgba(255,255,255,.96);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid #EFEFF1;position:sticky;top:0;z-index:100}
+.hdr .wrap{display:flex;align-items:center;gap:28px;height:68px}
 .logo img{height:38px;width:auto}
-.nav{display:flex;gap:22px;font-size:14.5px;font-weight:500;color:#27272a;flex:1}
+.nav{display:flex;gap:26px;font-size:14.5px;font-weight:600;color:#27272a;flex:1}
+.nav a{padding:6px 0}
 .nav a:hover{color:var(--o)}
-.hact{display:flex;gap:8px;align-items:center}
-.burger{display:none;background:#fff;border:1px solid var(--line);border-radius:6px;width:38px;height:38px;font-size:18px}
-.switch{font-size:12px;color:var(--mut);border:1px dashed #d4d4d8;border-radius:6px;padding:5px 8px;white-space:nowrap}
+.hact{display:flex;gap:10px;align-items:center}
+.hact .hz{font-size:13.5px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;white-space:nowrap}
+.hact .hz b{color:var(--o)}
+.hact .btn{padding:9px 14px;font-size:14px}
+.hact .btn svg{stroke:#fff!important}
+.burger{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;width:40px;height:40px;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+.mnav{display:none;border-top:1px solid #EFEFF1;background:#fff}
+.mnav.open{display:block}
+.mnav a{display:block;padding:13px 20px;font-weight:600;border-bottom:1px solid #F4F4F5}
 
-/* Hero */
-.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#FFF4EE 0%,#FFF9F6 55%,#FFFFFF 100%);padding:30px 0 30px}
-.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(253,109,65,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(253,109,65,.07) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%)}
-.hero:after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-160px;top:-220px;background:radial-gradient(circle,rgba(252,153,0,.18),transparent 65%)}
-.hero .wrap{position:relative;z-index:1}
-.hero h1{font-size:38px;line-height:1.2;font-weight:800;text-align:center;letter-spacing:-.3px}
+.zone{padding:88px 0}
+.z1{background:#fff}
+.z2{background:var(--soft)}
+.z3{background:#fff}
+.z4{background:var(--soft)}
+.z5{background:#fff;padding:72px 0 80px}
+.sh{text-align:center;max-width:760px;margin:0 auto 44px}
+.sh h2{font-size:32px;line-height:1.25;font-weight:800;letter-spacing:-.3px}
+.sh p{margin:10px 0 0;color:#52525b;font-size:16px}
+
+.hero{padding:56px 0 80px}
+.hero h1{font-size:40px;line-height:1.2;font-weight:800;text-align:center;letter-spacing:-.5px;max-width:1000px;margin:0 auto}
 .hero h1 span{color:var(--o)}
-.hero .sub{text-align:center;color:#52525b;font-size:17px;margin:8px 0 18px;font-weight:600}
+.hero .sub{text-align:center;color:#52525b;font-size:17px;margin:12px 0 28px;font-weight:600}
+.search{display:flex;max-width:720px;margin:0 auto 48px;background:#fff;border:1.5px solid #E6E6EA;border-radius:14px;box-shadow:0 12px 32px rgba(36,31,31,.08);padding:6px 6px 6px 16px;align-items:center;gap:10px;transition:border-color .2s,box-shadow .2s}
+.search:focus-within{border-color:var(--o);box-shadow:0 14px 36px rgba(253,109,65,.18)}
+.search svg{flex:none;stroke:#A1A1AA!important}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:12px 4px;font:500 15.5px Inter,sans-serif;background:transparent}
+.search .btn{border-radius:10px;padding:12px 22px}
+.ggrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.ggrid{grid-auto-rows:1fr}
+.gc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:6px;min-height:184px;padding:34px 14px 20px;background:#fff;border:1px solid #ECECEF;border-radius:18px;box-shadow:0 2px 8px rgba(36,31,31,.04);overflow:hidden;transition:transform .26s cubic-bezier(.22,1,.36,1),box-shadow .26s ease,border-color .26s ease}
+.gc::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#FD6D41,#FC9900);opacity:0;transition:opacity .26s}
+.gc-ic,.tc-ic{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFF1EA,#FFF7E8);border:1px solid rgba(252,153,0,.25);margin-bottom:8px;transition:transform .26s cubic-bezier(.22,1,.36,1),box-shadow .26s ease}
+.gc-t{font-size:16px;font-weight:800;color:var(--ink);line-height:1.3}
+.gc-d{font-size:13.5px;color:#71717B;line-height:1.35}
+.gc-badge{position:absolute;top:10px;left:10px;white-space:nowrap;font-size:10.5px;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:3px 9px;color:#fff}
+.gc-badge.hot{background:linear-gradient(90deg,#E11D48,#F97316)}
+.gc-badge.best{background:linear-gradient(90deg,#B45309,#F59E0B)}
+.gc-badge.price{background:#FFF1EA;color:#C2410C;border:1px solid rgba(253,109,65,.4)}
 
-/* ô tra cứu đa chế độ */
-.sbox{max-width:880px;margin:0 auto}
-.stabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
-.stabs button{border:1px solid #FED3C6;background:rgba(255,255,255,.8);color:#3f3f46;border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;cursor:pointer}
-.stabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.search{display:flex;background:#fff;border:1.5px solid #FED3C6;border-radius:10px;box-shadow:0 10px 28px rgba(253,109,65,.12);overflow:hidden;min-height:54px}
-.search input[type=text]{flex:1;min-width:0;border:0;outline:0;padding:14px 18px;font:500 15.5px Inter,sans-serif}
-.search select{border:0;border-left:1px solid var(--line);outline:0;padding:0 12px;font:500 14.5px Inter,sans-serif;background:#fff;color:#3f3f46;max-width:190px}
-.search button.go{border:0;background:var(--o);color:#fff;font:700 15.5px Inter,sans-serif;padding:0 26px;cursor:pointer}
-.st-fields{display:none;flex:1;min-width:0;align-items:center}
-.st-fields.on{display:flex}
-.st-fields input.sm{flex:1;min-width:0;border:0;outline:0;padding:14px 16px;font:500 15.5px Inter,sans-serif}
-.st-fields input.sm+.sm{border-left:1px solid var(--line)}
-.upload{flex:1;display:flex;align-items:center;gap:10px;padding:8px 16px;cursor:pointer;color:#52525b;font-weight:500}
-.upload input{display:none}
-.upload .ic{width:36px;height:36px;border-radius:8px;background:var(--pink2);display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
-.upload b{color:var(--ink)}
-.hint{display:none}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch;grid-auto-rows:1fr}
+.bc{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:36px 28px 30px;background:#fff;border:1px solid #E9E9ED;border-radius:22px;box-shadow:0 4px 14px rgba(36,31,31,.05);transition:transform .26s cubic-bezier(.22,1,.36,1),box-shadow .26s ease,border-color .26s ease}
+.bc.main{border-color:rgba(253,109,65,.45);box-shadow:0 10px 28px rgba(253,109,65,.12)}
+.bc-ic{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFF1EA,#FFF7E8);border:1px solid rgba(252,153,0,.25);margin-bottom:18px;transition:transform .26s cubic-bezier(.22,1,.36,1)}
+.bc-tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:11.5px;font-weight:800;letter-spacing:.06em;border-radius:999px;padding:5px 14px;color:#fff;background:linear-gradient(90deg,#FD6D41,#F97316);white-space:nowrap}
+.bc h3{font-size:21px;line-height:1.3;font-weight:800;margin-bottom:10px}
+.bc p{margin:0 0 16px;color:#52525b;font-size:15px;line-height:1.55}
+.bc-luot{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 14px}
+.bc-luot span{font-size:13.5px;font-weight:700;color:#C2410C;background:#FFF1EA;border:1px solid rgba(253,109,65,.3);border-radius:999px;padding:5px 12px}
+.bc-list{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:8px;text-align:left;width:100%}
+.bc-list li{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;color:#3f3f46;line-height:1.45}
+.bc-list svg{flex:none;margin-top:3px}
+.bc-act{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.bc-act .btn{width:100%;max-width:280px}
+.bc-sub{font-size:14px;font-weight:700;color:#E8531E}
 
-/* 6 trụ */
-.pillars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:22px}
-.pil{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 10px 11px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;transition:.15s;box-shadow:0 2px 8px rgba(0,0,0,.03)}
-.pil:hover{border-color:var(--o);box-shadow:0 8px 20px rgba(253,109,65,.14);transform:translateY(-2px)}
-.pil img,.pil svg{height:40px;width:40px;object-fit:contain}
-.pil b{font-size:14.5px;color:var(--ink);line-height:1.25}
-.pil small{font-size:12px;color:var(--o);font-weight:600;line-height:1.3}
-.pil.main{border-color:#FED3C6;background:linear-gradient(180deg,#FFF7F3,#fff)}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;grid-auto-rows:1fr}
+.tc{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:26px 24px 24px;background:#fff;border:1px solid #ECECEF;border-radius:18px;box-shadow:0 2px 8px rgba(36,31,31,.04);transition:transform .26s cubic-bezier(.22,1,.36,1),box-shadow .26s ease,border-color .26s ease}
+.tc-n{position:absolute;top:20px;right:22px;font-size:28px;font-weight:800;color:#F3E4DC;line-height:1}
+.tc-t{font-size:18px;font-weight:800;color:var(--ink);margin-bottom:6px}
+.tc-d{margin:0;font-size:14.5px;color:#52525b;line-height:1.55}
+.z3-act{display:flex;justify-content:center;margin-top:40px}
 
-/* khối chung */
-section.blk{padding:44px 0}
-section.alt{background:#FAFAFA}
-.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
-.shead h2{font-size:28px;font-weight:800;line-height:1.2}
-.shead p{margin:6px 0 0;color:var(--mut);font-size:14.5px}
-.shead .more{color:var(--o);font-weight:600;font-size:14px;white-space:nowrap}
-.eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.6px;color:var(--o);background:var(--pink2);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;grid-auto-rows:1fr}
+.tm{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:26px 14px 22px;background:#fff;border:1px solid #E9E9ED;border-radius:18px;transition:transform .26s cubic-bezier(.22,1,.36,1),box-shadow .26s ease,border-color .26s ease}
+.tm img{width:120px;height:120px;object-fit:cover;border-radius:50%;margin-bottom:10px;background:#F4F4F5}
+.tm .plus{width:120px;height:120px;border-radius:50%;margin-bottom:10px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:#E8531E;background:linear-gradient(135deg,#FFF1EA,#FFF7E8)}
+.tm b{font-size:15.5px;color:var(--ink)}
+.tm small{font-size:13px;color:#71717B}
+.shp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;margin-top:48px;padding:32px 34px;border-radius:22px;background:linear-gradient(135deg,#241F1F 0%,#3A2A24 100%);color:#fff;box-shadow:0 18px 40px rgba(36,31,31,.18)}
+.shp-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.1em;color:#FDBA74}
+.shp-eyebrow svg{stroke:#FDBA74!important}
+.shp-txt h3{font-size:26px;line-height:1.25;margin:10px 0 10px;color:#fff}
+.shp-txt p{margin:0 0 14px;color:#E7E5E4;font-size:15.5px;line-height:1.6}
+.shp-pts{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:9px}
+.shp-pts li{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:#F5F5F4}
+.shp-pts svg{flex:none;margin-top:3px;stroke:#FDBA74!important}
+.shp-link{color:#FDBA74;font-weight:700;font-size:14.5px}
+.shp-frame{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#000;box-shadow:0 10px 26px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12)}
+.shp-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.shp-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;display:block}
+.shp-play img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.shp-play:hover img{transform:scale(1.03)}
+.shp-play::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.35))}
+.shp-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#FD6D41,#F97316);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(253,109,65,.28),0 10px 24px rgba(0,0,0,.35);z-index:1;transition:transform .2s}
+.shp-btn svg{margin-left:4px}
+.shp-play:hover .shp-btn{transform:translate(-50%,-50%) scale(1.07)}
+.shp-cap{margin:10px 0 0;text-align:center;font-size:13.5px;color:#D6D3D1}
+.press-h{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;margin:56px 0 22px}
+.press-h b{font-size:18px;color:var(--ink)}
+.press-h img{height:30px;width:auto}
+.press{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.press a{display:flex;flex-direction:column;background:#fff;border:1px solid #E9E9ED;border-radius:14px;overflow:hidden;transition:transform .26s cubic-bezier(.22,1,.36,1),box-shadow .26s ease,border-color .26s ease}
+.press a img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.press a span{padding:10px 12px;font-size:13px;font-weight:600;color:#3f3f46;line-height:1.4}
 
-/* Khối 1: 6 công cụ */
-.tc{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.25fr);gap:20px;align-items:stretch}
-.vis{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(0,0,0,.05)}
-.vtabs{display:flex;gap:6px;padding:10px;border-bottom:1px solid var(--line);background:#FAFAFA}
-.vtabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 6px;font-size:13.5px;font-weight:600;cursor:pointer;color:#3f3f46}
-.vtabs button.on{background:var(--o);border-color:var(--o);color:#fff}
-.vpane{display:none;flex:1;position:relative;background:#f4f4f5}
-.vpane.on{display:block}
-.vpane img.map{width:100%;height:100%;object-fit:cover;min-height:420px}
-.so{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;background:#fff;height:100%}
-.so img{width:100%;height:100%;max-height:520px;object-fit:contain;border:1px solid var(--line);border-radius:6px;background:#fff}
-.vcap{padding:9px 12px;font-size:12.5px;color:#3f3f46;border-top:1px solid var(--line);background:#fff;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.vcap b{color:var(--ink)}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+.cat{display:flex;flex-direction:column}
+.cat-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;padding:14px 18px;background:#fff;border:1px solid #ECECEF;border-radius:16px;font-size:16.5px;font-weight:800;color:var(--ink);cursor:pointer;transition:transform .26s cubic-bezier(.22,1,.36,1),box-shadow .26s ease,border-color .26s ease,color .2s}
+.cv{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .22s;color:#E8531E;flex:none}
+.cat-btn[aria-expanded="true"]{border-color:#FD6D41;color:#E8531E}
+.cat-btn[aria-expanded="true"] .cv{transform:rotate(-135deg) translateY(-2px)}
+.cat-list{list-style:none;margin:10px 0 0;padding:8px;background:var(--soft);border-radius:14px;display:grid;gap:2px;animation:catIn .25s ease both}
+.cat-list[hidden]{display:none}
+@keyframes catIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.cat-list a{display:block;padding:10px 12px;border-radius:10px;font-size:14.5px;font-weight:600;color:#3f3f46;transition:background .2s,color .2s}
+.cat-list a:hover{background:#fff;color:#E8531E}
 
-.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.05);display:flex;flex-direction:column}
-.ttabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border-bottom:1px solid var(--line);background:#FAFAFA}
-.ttabs button{border:0;border-bottom:3px solid transparent;background:transparent;padding:10px 4px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:#52525b}
-.ttabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#ECECEE;color:#52525b;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.ttabs button span{font-size:12.5px;font-weight:600;line-height:1.2;text-align:center}
-.ttabs button.on{border-bottom-color:var(--o);color:var(--o);background:#fff}
-.ttabs button.on i{background:var(--o);color:#fff}
-.phead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;background:var(--ink);color:#fff}
-.phead b{font-size:14px}
-.phead small{color:#d4d4d8;font-size:12px}
-.tpane{display:none;padding:14px 16px;flex-direction:column;gap:10px;animation:fade .25s ease}
-.tpane.on{display:flex}
-@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.kl{font-weight:800;font-size:16px;color:var(--ink)}
-.kl small{display:block;font-weight:500;color:var(--mut);font-size:12.5px;margin-top:2px}
-.bar{display:flex;height:28px;border-radius:6px;overflow:hidden;font-size:12.5px;font-weight:700;color:#fff}
-.bar .g{background:var(--g);width:89.5%;display:flex;align-items:center;padding-left:10px}
-.bar .r{background:var(--r);width:10.5%;display:flex;align-items:center;justify-content:center;font-size:11px}
-.tbl{width:100%;border-collapse:collapse;font-size:13px}
-.tbl caption{text-align:left;font-weight:700;font-size:13.5px;color:var(--ink);padding:0 0 6px}
-.tbl th{background:#F4F4F5;color:#3f3f46;font-weight:600;text-align:left;padding:6px 8px;border:1px solid var(--line)}
-.tbl td{padding:6px 8px;border:1px solid var(--line);vertical-align:top}
-.tbl tr.ok td{background:#ECFDF5}
-.tbl tr.bad td{background:#FEF2F2}
-.tbl td b{color:var(--ink)}
-.tbl small{display:block;color:var(--mut);font-size:11.5px}
-.pins{display:flex;gap:6px;flex-wrap:wrap;font-size:12.5px}
-.pins span{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:#fff}
-.pins i{font-style:normal;width:18px;height:18px;border-radius:50%;background:var(--o);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.kv div{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff}
-.kv small{display:block;color:var(--mut);font-size:11.5px}
-.kv b{font-size:13.5px;color:var(--ink)}
-.sub-t{font-weight:700;font-size:13.5px;color:var(--ink);margin:0}
-.big{font-size:28px;font-weight:800;color:var(--o);line-height:1.1}
-.calc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.calc .c{border:1px solid var(--line);border-radius:10px;padding:9px 11px}
-.calc .c small{display:block;color:var(--mut);font-size:12px;font-weight:600}
-.calc .c b{font-size:16px;color:var(--ink)}
-.calc .c span{display:block;font-size:12.5px;color:#3f3f46;margin-top:2px}
-.calc .c.ok{background:#ECFDF5;border-color:#BBF7D0}
-.calc .c.bad{background:#FEF2F2;border-color:#FECACA}
-.loan{background:linear-gradient(90deg,#241F1F,#3a2c28);color:#fff;border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.loan small{color:#f3c9ba;font-weight:600}
-.loan b{font-size:20px;color:#FFB089}
-.note{font-size:12.5px;color:var(--mut)}
-.warn{background:#FFF7ED;border:1px solid #FED7AA;border-left:4px solid #F97316;border-radius:8px;padding:8px 11px;font-size:13px;color:#7C2D12}
-.chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.chk li{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:13.5px}
-.chk li b.ok{color:#15803D}
-.tagline{font-size:12px;color:var(--mut);border-top:1px dashed var(--line);padding-top:8px}
-
-/* bảng giá */
-.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;margin-top:18px;align-items:stretch}
-.pc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.pc small{display:block;color:var(--mut);font-size:12.5px;font-weight:600}
-.pc b{display:block;font-size:19px;color:var(--o);margin:2px 0}
-.pc span{font-size:12.5px;color:#3f3f46}
-.prices .go{align-self:center}
-
-/* dịch vụ xoay quanh – thẻ gọn */
-.around{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.ac{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;transition:.15s}
-.ac:hover{border-color:var(--o);box-shadow:0 6px 18px rgba(253,109,65,.10)}
-.ac .ic{width:44px;height:44px;border-radius:10px;background:var(--pink2);display:flex;align-items:center;justify-content:center;flex:none}
-.ac .ic img,.ac .ic svg{width:30px;height:30px;object-fit:contain}
-.ac h3{font-size:15.5px;font-weight:800}
-.ac p{margin:3px 0 6px;font-size:13px;color:#52525b;line-height:1.4}
-.ac .lk{color:var(--o);font-weight:700;font-size:13.5px}
-.lb{font-size:10px;font-weight:800;color:#fff;border-radius:3px;padding:1px 5px;margin-left:4px;vertical-align:middle}
-.lb.hot{background:var(--r)}.lb.best{background:var(--g)}
-.svcmini{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin:4px 0 6px;font-size:12.5px;color:#3f3f46}
-.ac.wide{grid-column:span 3}
-.ac.wide .svcmini{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.svcmini .grp b{display:block;font-size:13px;color:var(--ink);margin-bottom:2px}
-.svcmini .grp span{display:block;line-height:1.5}
-
-/* tin đăng gọn */
-.tin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.05fr);gap:14px}
-.tc-card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.tc-card .im{position:relative;aspect-ratio:4/3;background:#f4f4f5}
-.tc-card .im img{width:100%;height:100%;object-fit:cover}
-.tc-card .im .nw{position:absolute;left:10px;top:10px;background:var(--o2);color:#fff;font-size:11px;font-weight:800;border-radius:4px;padding:2px 7px}
-.tc-card .bd{padding:10px 12px}
-.tc-card .pr{display:flex;justify-content:space-between;align-items:baseline}
-.tc-card .pr b{color:var(--o);font-size:17px}
-.tc-card .pr span{color:var(--mut);font-size:13px}
-.tc-card h3{font-size:13.5px;font-weight:700;margin-top:4px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.flow{background:#fff;border:1px solid #FED3C6;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
-.flow h3{font-size:14.5px;font-weight:800}
-.flow .stp{display:flex;gap:8px;font-size:12.5px;color:#3f3f46;line-height:1.4}
-.flow .stp i{font-style:normal;flex:none;width:20px;height:20px;border-radius:50%;background:var(--o);color:#fff;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center}
-.flow .mini{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:16/7}
-.flow .mini img{width:100%;height:100%;object-fit:cover}
-.flow .mini .pin{position:absolute;background:#fff;border:1.5px solid var(--o);color:var(--o);font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 6px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
-
-/* báo chí */
-.press{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.pv{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.pv .im{position:relative;aspect-ratio:16/9}
-.pv .im img{width:100%;height:100%;object-fit:cover}
-.pv .im:after{content:"▶";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#FF0000;color:#fff;border-radius:8px;width:40px;height:28px;display:flex;align-items:center;justify-content:center;font-size:13px}
-.pv h3{font-size:14px;font-weight:700;padding:10px 12px 12px;line-height:1.35}
-.logos{display:flex;justify-content:center;align-items:center;gap:26px;margin-bottom:18px;flex-wrap:wrap}
-.logos img{height:30px;width:auto;opacity:.9}
-.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.tm{text-align:center}
-.tm img{width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto 8px;background:#f4f4f5}
-.tm b{display:block;font-size:14.5px}
-.tm small{display:block;color:var(--mut);font-size:12.5px}
-.nl{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px}
-.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.nw-c{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
-.nw-c .im{aspect-ratio:4/3;background:#f4f4f5}
-.nw-c .im img{width:100%;height:100%;object-fit:cover}
-.nw-c h3{font-size:13.5px;font-weight:700;padding:10px;line-height:1.35}
-.ct{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}
-.ct h2{font-size:24px;font-weight:800;margin-bottom:4px}
-.ct p{margin:0 0 12px;color:var(--mut);font-size:14px}
-.ct .tel{font-size:22px;font-weight:800;color:var(--o)}
-.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.ct input,.ct textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:400 14px Inter,sans-serif;background:#fff}
-.ct textarea{grid-column:1/-1;min-height:70px;resize:vertical}
-.ct .btn{grid-column:1/-1}
-footer.ft{background:#241F1F;color:#d4d4d8;padding:36px 0 18px;font-size:13.5px}
-footer.ft .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.4fr;gap:24px}
+footer.ft{background:#241F1F;color:#d4d4d8;padding:44px 0 18px;font-size:13.5px}
+footer.ft .cols{display:grid;grid-template-columns:1.45fr 1.05fr 1.1fr 1fr;gap:32px}
 footer.ft h4{color:#fff;margin:0 0 10px;font-size:14px;letter-spacing:.4px}
-footer.ft ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-footer.ft .hl{color:var(--o);font-weight:700}
-footer.ft .cp{border-top:1px solid #3a3230;margin-top:22px;padding-top:14px;text-align:center;color:#a1a1aa;font-size:12.5px}
-footer.ft img.lg{height:34px;margin-bottom:10px}
-footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;border-radius:6px;padding:5px 9px;color:#e4e4e7;font-size:12.5px}
-.fab{position:fixed;right:18px;bottom:84px;z-index:9000;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
-.fab a{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
-.fab img{width:28px;height:28px}
-
-@media (max-width:1024px){
-  .nav{display:none}
-  .tc{grid-template-columns:1fr}
-  .vpane img.map{min-height:0;aspect-ratio:4/3}
-  .around{grid-template-columns:1fr 1fr}
-  .ac.wide{grid-column:span 2}
-  .ac.wide .svcmini{grid-template-columns:1fr 1fr}
-  .prices{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .prices .go{grid-column:1/-1;justify-self:center}
-  .tin{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .flow{grid-column:1/-1}
-  .press{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .nl{grid-template-columns:1fr}
-  footer.ft .cols{grid-template-columns:1fr 1fr}
-}
-@media (max-width:640px){
-  .wrap{padding:0 14px}
-  .hdr .wrap{height:56px;gap:10px}
-  .logo img{height:32px}
-  .hact .btn-k,.hact .switch{display:none}
-  .hact .btn{padding:8px 12px;font-size:13.5px}
-  .burger{display:inline-flex;align-items:center;justify-content:center}
-  .hero{padding:20px 0 20px}
-  .hero h1{font-size:25px}
-  .hero .sub{font-size:14.5px;margin:6px 0 12px}
-  .stabs{gap:5px}
-  .stabs button{padding:6px 10px;font-size:12.5px}
-  .search{flex-wrap:wrap}
-  .search input[type=text],.st-fields{flex:1 1 100%}
-  .st-fields.on{flex-wrap:wrap}
-  .st-fields input.sm{flex:1 1 45%}
-  .search select{flex:1;border-left:0;border-top:1px solid var(--line);padding:12px;max-width:none}
-  .search button.go{border-top:1px solid var(--o);padding:12px 18px}
-  .pillars{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
-  .pil{padding:10px 6px 9px;gap:4px}
-  .pil img,.pil svg{height:32px;width:32px}
-  .pil b{font-size:13px}
-  .pil small{font-size:11.5px}
-  section.blk{padding:30px 0}
-  .shead{flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:14px}
-  .shead h2{font-size:22px}
-  .ttabs button span{font-size:11px}
-  .ttabs button{padding:8px 2px 6px}
-  .kv{grid-template-columns:1fr 1fr}
-  .calc{grid-template-columns:1fr}
-  .tbl{font-size:12px}
-  .tbl th,.tbl td{padding:5px 5px}
-  .prices{grid-template-columns:1fr}
-  .around{grid-template-columns:1fr}
-  .ac.wide{grid-column:span 1}
-  .ac.wide .svcmini{grid-template-columns:1fr 1fr}
-  .tin{grid-template-columns:1fr}
-  .press{grid-template-columns:1fr 1fr;gap:10px}
-  .team{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  .tm img{width:74px;height:74px}
-  .news{grid-template-columns:1fr}
-  .nw-c{display:grid;grid-template-columns:120px 1fr;align-items:center}
-  .fg{grid-template-columns:1fr}
-  footer.ft .cols{grid-template-columns:1fr}
-  .fab{right:12px;bottom:128px}
-  .fab a{width:42px;height:42px}
-}
-/* Lớp 1 gọn */
-.defn{padding:22px 0 0}
-.dn{border:1px solid #FED3C6;background:#FFF9F6;border-radius:14px;padding:14px 18px}
-.dn p{margin:0;font-size:14.5px;color:#3f3f46;line-height:1.55}
-.dn p b{color:var(--ink)}
-.tc1{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:26px;align-items:center}
-.tc1-img{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.07);aspect-ratio:4/3}
-.tc1-img img{width:100%;height:100%;object-fit:cover}
-.tc1-img .cap{position:absolute;left:10px;bottom:10px;background:rgba(36,31,31,.82);color:#fff;font-size:12px;font-weight:600;border-radius:6px;padding:4px 9px}
-.tc1-txt h2{font-size:28px;font-weight:800;margin-bottom:14px}
-.six{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.six div{display:grid;grid-template-columns:26px 1fr;column-gap:9px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
-.six i{grid-row:span 2;font-style:normal;width:26px;height:26px;border-radius:7px;background:var(--pink2);color:var(--o);font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
-.six b{font-size:14px;color:var(--ink)}
-.six span{font-size:12px;color:var(--mut)}
-.pr1{margin:14px 0 12px;font-size:14.5px;color:#3f3f46}
-.pr1 b{color:var(--o);font-size:17px}
-.pr1 span{color:var(--mut);font-size:13px}
-.cta-row{display:flex;gap:10px;flex-wrap:wrap}
-.aud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.au{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:5px}
-.au:hover{border-color:var(--o)}
-.au small{color:var(--o);font-weight:800;font-size:11.5px;letter-spacing:.4px}
-.au b{font-size:14.5px;color:var(--ink);line-height:1.35}
-.au-sub{font-size:12.5px;color:var(--mut);line-height:1.4}
-.lk{color:var(--o);font-weight:700;font-size:13.5px}
-.around.two{grid-template-columns:1.6fr 1fr}
-.around.two .svcmini{grid-template-columns:1fr 1fr;gap:6px 12px}
-.flow.one{justify-content:center}
-.free2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.fr2{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.fr2:hover{border-color:var(--o)}
-.fr2 .ics{display:flex;gap:4px;align-items:center;flex:none}
-.fr2 .ics img,.fr2 .ics svg{width:34px;height:34px;object-fit:contain}
-.fr2 b{display:block;font-size:15px;color:var(--ink)}
-.fr2 small{display:block;color:var(--mut);font-size:12.5px}
-.fr2 .lk{margin-left:auto;white-space:nowrap}
-@media (max-width:1024px){.tc1{grid-template-columns:1fr}.aud{grid-template-columns:1fr 1fr}.around.two{grid-template-columns:1fr}.free2{grid-template-columns:1fr}}
-@media (max-width:640px){.six{grid-template-columns:1fr 1fr;gap:7px}.aud{grid-template-columns:1fr}.tc1-txt h2{font-size:22px}.fr2{flex-wrap:wrap}.around.two .svcmini{grid-template-columns:1fr}}
-.svcmini .grp span.lb{display:inline-block;width:auto}
-.fr2 .ics img{background:var(--o);border-radius:8px;padding:6px;width:36px;height:36px}
-
-.fun{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-.fun.bank{border-color:#FED3C6;background:linear-gradient(180deg,#FFF9F6,#fff)}
-.fun-h{display:flex;align-items:center;gap:16px}
-.fun-h .ics{display:flex;gap:5px;align-items:center;flex:none}
-.fun-h .ics img{width:40px;height:40px;background:var(--o);border-radius:9px;padding:7px}
-.fun-h .ics svg{width:46px;height:46px}
-.fun-h h2{font-size:22px;font-weight:800}
-.fun-h h2 small{font-size:13px;color:#15803D;background:#ECFDF5;border-radius:999px;padding:2px 8px;vertical-align:middle;margin-left:4px}
-.fun-h p{margin:4px 0 0;color:var(--mut);font-size:14px}
-.fun-h .btn{margin-left:auto;flex:none}
-.chips3{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.chips3 span{background:var(--pink2);color:#9a3412;border-radius:6px;padding:4px 9px;font-size:12.5px;font-weight:600}
-.flowline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed #FED3C6}
-.flowline.solo{margin-top:0;padding:12px 16px;border:1px dashed #FED3C6;border-radius:12px;background:#FFF9F6}
-.fl-lbl{font-size:12.5px;font-weight:800;color:var(--mut);letter-spacing:.3px}
-.nd{display:inline-flex;align-items:center;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--ink)}
-.nd.free{background:#ECFDF5;border-color:#BBF7D0;color:#166534}
-.nd.main{background:var(--o);border-color:var(--o);color:#fff}
-.flowline i{font-style:normal;color:var(--o);font-weight:800;font-size:16px}
-.nd-or{color:var(--mut);font-weight:700}
-@media (max-width:640px){.fun-h{flex-wrap:wrap}.fun-h .btn{margin-left:0}.fun-h h2{font-size:19px}.flowline{gap:6px}.nd{font-size:12.5px;padding:4px 10px}}
-
-/* Banner carousel Hero */
-.bnr{position:relative;max-width:980px;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 12px 30px rgba(253,109,65,.18)}
-.bnr-track{position:relative;height:146px}
-.bnr-sl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 70px 18px;color:#fff;text-align:center;opacity:0;transition:opacity .5s ease;pointer-events:none}
-.bnr-sl.on{opacity:1;pointer-events:auto}
-.bnr-sl.s1{background:linear-gradient(110deg,#FD6D41,#FC9900)}
-.bnr-sl.s2{background:linear-gradient(110deg,#241F1F,#5a3a30 60%,#FD6D41)}
-.bnr-sl.s3{background:linear-gradient(110deg,#C2410C,#FD6D41 55%,#FDBA74)}
-.bnr-k{font-size:11.5px;font-weight:800;letter-spacing:.8px;opacity:.9}
-.bnr-sl b{font-size:25px;font-weight:800;line-height:1.2}
-.bnr-p{font-size:15px;font-weight:600;opacity:.95}
-.bnr-cta{margin-top:5px;background:#fff;color:var(--ink);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700}
-.cr-btn{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.18);z-index:3}
-.cr-btn.prev{left:12px}.cr-btn.next{right:12px}
-.cr-dots{position:absolute;left:0;right:0;bottom:7px;display:flex;justify-content:center;gap:6px;z-index:3}
-.cr-dots button{width:8px;height:8px;border-radius:50%;border:0;background:rgba(255,255,255,.55);cursor:pointer;padding:0}
-.cr-dots button.on{background:#fff;width:20px;border-radius:999px}
-/* Định nghĩa nổi bật */
-.defn{padding:22px 0 0}
-.dn{display:flex;align-items:center;gap:16px;border:2px solid var(--o);border-left-width:8px;background:linear-gradient(90deg,#FFF1EA,#fff);border-radius:14px;padding:16px 20px;box-shadow:0 8px 22px rgba(253,109,65,.12)}
-.dn-badge{flex:none;background:var(--o);color:#fff;font-weight:800;font-size:13px;letter-spacing:.6px;border-radius:8px;padding:7px 12px}
-.dn p{margin:0;font-size:19px;font-weight:600;color:var(--ink);line-height:1.4}
-.dn p b{color:var(--o);font-weight:800}
-/* Carousel ảnh 6 công cụ */
-.tc1-img.icr{aspect-ratio:auto;display:flex;flex-direction:column;background:#fff}
-.icr-view{position:relative;aspect-ratio:4/3;background:#f4f4f5}
-.icr-sl{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .45s ease;pointer-events:none;display:flex;flex-direction:column}
-.icr-sl.on{opacity:1;pointer-events:auto}
-.icr-sl a{flex:1;display:block;min-height:0}
-.icr-sl img{width:100%;height:100%;object-fit:cover;object-position:top center;flex:1;min-height:0}
-.icr-sl:nth-child(3) img{object-fit:contain;background:#fff}
-.icr-sl figcaption{position:absolute;left:10px;bottom:10px;background:rgba(36,31,31,.84);color:#fff;font-size:12.5px;font-weight:600;border-radius:6px;padding:4px 9px}
-.icr .cr-btn{top:45%}
-.icr .cr-dots button{background:rgba(36,31,31,.35)}
-.icr .cr-dots button.on{background:var(--o)}
-@media (max-width:640px){
-  .bnr-track{height:164px}
-  .bnr-sl{padding:6px 46px 24px}
-  .bnr-sl b{font-size:19px}
-  .bnr-p{font-size:13px}
-  .cr-btn{width:30px;height:30px;font-size:20px}
-  .cr-btn.prev{left:7px}.cr-btn.next{right:7px}
-  .dn{flex-direction:column;align-items:flex-start;gap:8px;padding:14px}
-  .dn p{font-size:16.5px}
-}
-
-/* 8 cục giá trị */
-.pillars.eight{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.pillars.eight .pil{padding:14px 12px 12px}
-.pillars.eight .pil b{font-size:15px;text-wrap:balance}.pillars.eight .pil small{text-wrap:balance}
-.pillars.eight .pil small{font-size:12.5px}
-.pillars.eight .pil small.free{color:#15803D}
-.pillars.eight .pil img[src*="hanh_chinh"]{background:var(--o);border-radius:9px;padding:7px}
-.tc1-sub{margin:-8px 0 14px;color:var(--mut);font-size:14.5px}
-.icr-sl img{cursor:zoom-in}
-.icr-sl:nth-child(2) img{object-fit:contain;background:#fff}
-.icr-zoom{position:absolute;top:10px;right:10px;z-index:4;border:0;border-radius:999px;background:rgba(36,31,31,.8);color:#fff;font:700 12.5px/1 inherit;padding:7px 11px;cursor:pointer}
-.lbx{position:fixed;inset:0;z-index:10300;background:rgba(15,12,12,.92);display:flex;align-items:center;justify-content:center;padding:24px}
-.lbx[hidden]{display:none}
-.lbx figure{margin:0;max-width:min(1100px,92vw);max-height:92vh;display:flex;flex-direction:column;align-items:center;gap:10px}
-.lbx img{max-width:100%;max-height:84vh;object-fit:contain;border-radius:10px;background:#fff}
-.lbx figcaption{color:#fff;font-size:15px;font-weight:600;text-align:center}
-.lbx-x{position:absolute;top:14px;right:18px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#241F1F;font-size:30px;line-height:1;cursor:pointer;z-index:2}
-.lbx-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#241F1F;font-size:30px;cursor:pointer;z-index:2}
-.lbx-nav.prev{left:16px}.lbx-nav.next{right:16px}
-@media (max-width:640px){
-  .pillars.eight{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .pillars.eight .pil b{font-size:13.5px;text-wrap:balance}
-  .pillars.eight .pil small{font-size:11.5px}
-  .lbx{padding:56px 8px 16px}
-  .lbx-nav{width:38px;height:38px;font-size:24px}
-  .lbx-nav.prev{left:6px}.lbx-nav.next{right:6px}
-  #gyFab{left:12px!important;right:auto!important;bottom:14px!important}
-}
-
-/* Khác biệt & upsell */
-.kb3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.kb{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #FED3C6;border-radius:12px;padding:14px 16px}
-.kb i{flex:none;font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--o);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
-.kb b{display:block;font-size:15.5px;color:var(--ink);line-height:1.3}
-.kb span{display:block;margin-top:3px;font-size:13px;color:var(--mut);line-height:1.45}
-.up-h{margin:22px 0 12px;font-size:19px;font-weight:800}
-.ups{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.up{display:grid;grid-template-columns:26px minmax(0,1fr) 26px minmax(0,1.15fr);align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;position:relative}
-.up-n{width:24px;height:24px;border-radius:7px;background:var(--pink2);color:var(--o);font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
-.up-a,.up-b{font-weight:700;font-size:14px;line-height:1.3;border-radius:9px;padding:8px 10px}
-.up-a{background:#F4F4F5;color:var(--ink);border:1px solid var(--line)}
-.up-b{background:#FFF1EA;color:#C2410C;border:1px solid #FED3C6}
-.up-a small,.up-b small{display:block;font-weight:600;font-size:12px;opacity:.85;margin-top:1px}
-.up-arr{font-size:22px;font-weight:800;color:var(--o);text-align:center}
-.up-note{grid-column:2 / -1;font-size:12px;color:var(--mut);margin-top:-2px}
-/* Kho 63 tỉnh: chọn tỉnh */
-.prov{margin-top:16px;border-top:1px dashed #FED3C6;padding-top:14px}
-.prov-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.prov-lbl{font-size:13px;font-weight:800;color:var(--mut)}
-.prov-bar button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font:600 13.5px inherit;color:var(--ink);cursor:pointer}
-.prov-bar button.on{background:var(--o);border-color:var(--o);color:#fff}
-.prov-h{display:flex;align-items:center;gap:10px;margin:14px 0 8px}
-.prov-h b{font-size:16px}
-.prov-t{background:#ECFDF5;color:#166534;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700}
-.prov-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.prov-list li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
-.prov-list li b{font-size:14px;color:var(--ink)}
-.prov-list li em{margin-left:auto;font-style:normal;font-size:12px;color:var(--mut);white-space:nowrap}
-.pt{flex:none;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff;background:var(--o)}
-.pt.bg{background:#FC9900}.pt.qd{background:#241F1F}.pt.dc{background:#15803D}
-@media (max-width:900px){.kb3{grid-template-columns:1fr}.ups{grid-template-columns:1fr}}
-@media (max-width:640px){
-  .up{grid-template-columns:24px minmax(0,1fr);gap:6px 8px}
-  .up-arr{grid-column:2;transform:rotate(90deg);font-size:18px;text-align:left;padding-left:8px}
-  .up-b{grid-column:2}
-  .up-note{grid-column:2}
-  .prov-list{grid-template-columns:1fr}
-}
-
-/* Gói tháng chủ lực */
-.pk-month{position:relative;margin:16px 0 10px;border:2.5px solid var(--o);border-radius:16px;background:linear-gradient(135deg,#FFF1EA,#fff 70%);padding:20px 20px 18px;box-shadow:0 12px 30px rgba(253,109,65,.18)}
-.pk-tag{position:absolute;top:-13px;left:18px;background:var(--o);color:#fff;font-size:12px;font-weight:800;letter-spacing:.5px;border-radius:999px;padding:4px 12px}
-.pk-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:4px}
-.pk-top b{font-size:24px;font-weight:800;color:var(--ink)}
-.pk-luot{font-size:19px;font-weight:800;color:var(--o)}
-.pk-pts{margin:10px 0 14px;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
-.pk-pts li{position:relative;padding-left:22px;font-size:14.5px;color:#3f3f46;line-height:1.45}
-.pk-pts li:before{content:"✓";position:absolute;left:0;color:#15803D;font-weight:800}
-.pk-cta{font-size:16px;padding:12px 22px}
-.pk-le{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px dashed var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--mut);background:#fff}
-.pk-le b{color:var(--ink)}
-.pk-le .lk{font-size:13px}
-.pr1.pk-exp{margin:8px 0 12px}
-.bnr-sub{font-size:13px;opacity:.9}
-@media (max-width:640px){.pk-top b{font-size:20px}.pk-luot{font-size:16px}.pk-month{padding:18px 14px 14px}}
-
-/* Tách Dịch vụ Pháp lý & Hội viên */
-.svc4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.sv{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;transition:.15s}
-.sv:hover{border-color:var(--o);box-shadow:0 8px 20px rgba(253,109,65,.12)}
-.sv b{font-size:16px;color:var(--ink)}
-.sv span{font-size:13.5px;color:var(--mut);line-height:1.5}
-.sv em{font-style:normal}
-.hv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;align-items:center;background:linear-gradient(120deg,#241F1F,#4a332b 60%,#FD6D41);border-radius:16px;padding:26px 28px;color:#fff}
-.hv .eyebrow{background:rgba(255,255,255,.14);color:#FFD9CC}
-.hv h2{font-size:28px;font-weight:800;line-height:1.2;color:#fff}
-.hv h2 span{color:#FFB08F;white-space:nowrap;display:inline}
-.hv p{margin:8px 0 16px;font-size:14.5px;color:#f3e6e1;line-height:1.5}
-.hv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.hv-grid div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:26px 1fr;column-gap:9px;align-items:center}
-.hv-grid i{grid-row:span 2;font-style:normal;width:26px;height:26px;border-radius:7px;background:var(--o);color:#fff;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
-.hv-grid b{font-size:14.5px}
-.hv-grid span{font-size:12.5px;color:#f3e6e1}
-@media (max-width:1024px){.svc4{grid-template-columns:1fr 1fr}.hv{grid-template-columns:1fr}}
-@media (max-width:640px){.svc4{grid-template-columns:1fr}.hv{padding:20px 16px}.hv h2{font-size:22px}.hv-grid{grid-template-columns:1fr}}
-
-/* Accordion xổ chi tiết */
-.xps{display:flex;flex-direction:column;gap:8px}
-.xp{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.15s}
-.xp[open]{border-color:#FED3C6;box-shadow:0 8px 22px rgba(253,109,65,.12)}
-.xp summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font-size:16px;font-weight:700;color:var(--ink)}
-.xp summary::-webkit-details-marker{display:none}
-.xp summary:hover{background:#FFF9F6}
-.xp-ic{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pink2);position:relative}
-.xp-ic:before,.xp-ic:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2.5px;background:var(--o);transform:translate(-50%,-50%);border-radius:2px}
-.xp-ic:after{transform:translate(-50%,-50%) rotate(90deg);transition:.2s}
-.xp[open] .xp-ic:after{transform:translate(-50%,-50%) rotate(0)}
-.xp-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:4px 18px 16px;border-top:1px dashed #FED3C6}
-.xp-b>div{padding-top:10px}
-.xp-b small{font-size:11.5px;font-weight:800;letter-spacing:.4px;color:var(--o)}
-.xp-b p{margin:3px 0 0;font-size:14px;color:#3f3f46;line-height:1.5}
-.xp-b .btn{grid-column:1 / -1;justify-self:start;font-size:14px}
-.hv-xps .xp{background:rgba(255,255,255,.96)}
-@media (max-width:640px){.xp-b{grid-template-columns:1fr}.xp summary{font-size:15px;padding:12px 14px}}
-
-/* Tin đăng chính chủ & Cho thuê */
-.tin-diff{margin:-6px 0 14px;padding:12px 16px;border:2px solid var(--o);border-left-width:8px;border-radius:12px;background:linear-gradient(90deg,#FFF1EA,#fff);font-size:15.5px;line-height:1.5;color:var(--ink)}
-.tin-diff b{color:var(--o)}
-.tin-tabs{display:inline-flex;gap:6px;background:#F4F4F5;border-radius:999px;padding:4px;margin-bottom:14px}
-.tin-tabs button{border:0;background:transparent;border-radius:999px;padding:8px 22px;font:700 14.5px inherit;color:#3f3f46;cursor:pointer}
-.tin-tabs button.on{background:var(--o);color:#fff}
-.tin-pane[hidden]{display:none!important}
-.tin:has(.tin-pane[data-tinp="thue"].on){grid-template-columns:minmax(0,3fr) minmax(0,1.05fr)}
-@media (max-width:1024px){.tin:has(.tin-pane[data-tinp="thue"].on){grid-template-columns:1fr}}
-.thue-box{grid-column:1 / -1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px dashed #FED3C6;border-radius:12px;padding:18px}
-.thue-box b{font-size:17px}
-.thue-box span{color:var(--mut);font-size:14px;flex:1;min-width:200px}
-.flow.one.twoway{grid-column:1 / -1;align-items:stretch;text-align:left}
-.tw-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
-.tw{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #FED3C6;border-radius:10px;padding:12px 14px}
-.tw i{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--o);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
-.tw span{font-size:14.5px;line-height:1.45;color:#3f3f46}
-@media (max-width:640px){.tw-grid{grid-template-columns:1fr}.tin-diff{font-size:14px}}
-
-/* Giá trị phễu + thanh chọn 2 cấp */
-.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-.val{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid #FED3C6;border-radius:10px;padding:11px 13px}
-.val i{flex:none;font-style:normal;width:22px;height:22px;border-radius:50%;background:#ECFDF5;color:#15803D;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
-.val span{font-size:13.5px;line-height:1.45;color:#3f3f46}
-.val b{color:var(--ink)}
-.casc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:10px;align-items:end;margin-top:14px;padding:14px;background:#FFF9F6;border:1px solid #FED3C6;border-radius:12px}
-.casc label{display:flex;flex-direction:column;gap:5px;min-width:0}
-.casc label span{font-size:12px;font-weight:800;color:var(--mut);letter-spacing:.3px}
-.casc select{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font:600 14.5px inherit;background:#fff;color:var(--ink)}
-.casc select:disabled{background:#f4f4f5;color:#a1a1aa}
-.casc .c-go{padding:11px 18px;white-space:nowrap}
-.c-out{grid-column:1 / -1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.5;color:#3f3f46;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.c-out[hidden]{display:none}
-.c-out b{color:var(--ink)}
-.c-note{font-size:12px;color:var(--mut)}
-@media (max-width:760px){.vals{grid-template-columns:1fr}.casc{grid-template-columns:1fr}.casc .c-go{width:100%}}
-
-/* Bảo chứng thực tế */
-.bc3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;margin-top:16px}
-.bc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
-.bc h3{font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px;line-height:1.3}
-.bc h3 i{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--o);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
-.bc-sub{margin:0;font-size:13px;color:var(--mut)}
-.bc-vs{display:flex;flex-direction:column;gap:8px}
-.bc-v{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;padding-right:8px}
-.bc-v:hover{border-color:var(--o)}
-.bc-v img{width:120px;height:68px;object-fit:cover}
-.bc-v b{display:block;font-size:13.5px;color:var(--ink);line-height:1.3}
-.bc-v em{font-style:normal;font-size:12.5px;color:var(--o);font-weight:700}
-.bc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
-.bc-list a{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
-.bc-list a:hover{border-color:var(--o)}
-.bc-list b{font-size:14px;color:var(--ink)}
-.bc-list span{font-size:12.5px;color:var(--mut)}
-.bc-note{margin:0;font-size:12px;color:var(--mut);font-style:italic}
-.bc-prod img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
-.bc-prod .btn{text-align:center}
-@media (max-width:1024px){.bc3{grid-template-columns:1fr}}
-
-/* Lưới ô kết quả mẫu */
-.tc1-img.gtiles{aspect-ratio:auto;border:0;box-shadow:none;overflow:visible;display:flex;flex-direction:column;gap:8px;background:transparent}
-.gt{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 4px 14px rgba(0,0,0,.06);transition:.15s}
-.gt:hover{border-color:var(--o);box-shadow:0 8px 22px rgba(253,109,65,.18)}
-.gt img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
-.gt.big{aspect-ratio:16/10}
-.gt-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.gt-row .gt{aspect-ratio:4/3}
-.gt span{position:absolute;left:6px;bottom:6px;right:6px;background:rgba(36,31,31,.82);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:3px 7px;text-align:left;line-height:1.25}
-.gt.big span{font-size:13px;left:10px;bottom:10px;right:auto}
-.gt-hint{margin:0;font-size:12.5px;color:var(--mut);text-align:center}
-.six div[data-lb]{cursor:zoom-in}
-.six div[data-lb]:hover{border-color:var(--o)}
-@media (max-width:640px){.gt-row{grid-template-columns:repeat(2,minmax(0,1fr))}.gt span{font-size:11px}}
-/* Nút ba gạch + Danh mục Tiện ích & Dịch vụ */
-.burger,.burger#dmBtn{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;width:auto;height:38px;padding:0 11px;background:#fff;border:1px solid var(--o);border-radius:8px;color:var(--ink);font-weight:700;cursor:pointer}
-.burger .bg-ic{font-size:19px;line-height:1;color:var(--o)}
-.burger .bg-t{font-size:13.5px}
-.burger:hover{background:#FFF3ED}
-.dm-back{position:fixed;inset:0;background:rgba(36,31,31,.45);z-index:10400}
-.dm{position:fixed;top:0;left:0;bottom:0;width:min(980px,94vw);background:#fff;z-index:10410;box-shadow:12px 0 40px rgba(0,0,0,.25);display:flex;flex-direction:column}
-.dm[hidden],.dm-back[hidden]{display:none!important}
-.dm-top{display:flex;align-items:center;justify-content:space-between;background:#241F1F;color:#fff;padding:14px 18px}
-.dm-top b{font-size:17px}
-.dm-x{background:transparent;border:0;color:#fff;font-size:30px;line-height:1;cursor:pointer;padding:0 6px}
-.dm-grid{flex:1;overflow:auto;padding:16px 18px 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-content:start}
-.dm-g{border:1px solid #F1DDD5;border-radius:12px;padding:10px 12px;background:#FFF9F6}
-.dm-h{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14.5px;color:var(--ink);margin-bottom:6px;line-height:1.3}
-.dm-h i{flex:none;font-style:normal;width:22px;height:22px;border-radius:6px;background:var(--o);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
-.dm-h:hover{color:var(--o)}
-.dm-g ul{list-style:none;margin:0;padding:0}
-.dm-g li a{display:block;padding:6px 8px;border-radius:7px;font-size:13.5px;color:#3f3f46;line-height:1.35}
-.dm-g li a:hover{background:#FFE9DF;color:#C2410C}
-@media (max-width:900px){.dm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.burger .bg-t{display:none}.burger#dmBtn{width:38px;padding:0}.dm{width:92vw}.dm-grid{grid-template-columns:1fr;gap:10px}}
-
-/* Gộp «Gnhà là gì?» vào khối Khác biệt cốt lõi */
-.dn-in-kb{padding:0;margin:0 0 26px}
-
-/* Banner riêng mục Kho Bản đồ 63 tỉnh */
-.kb-bnr{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:linear-gradient(110deg,#241F1F 0%,#3a2a25 45%,#FD6D41 100%);color:#fff;border-radius:18px;padding:26px 30px;margin:0 0 18px;box-shadow:0 12px 30px rgba(36,31,31,.18)}
-.kb-bnr:before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08)}
-.kb-bnr:after{content:"";position:absolute;right:120px;bottom:-110px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.06)}
-.kb-bnr-txt{position:relative;z-index:1}
-.kb-bnr-lbl{display:inline-block;background:#fff;color:#C2410C;font-size:12px;font-weight:800;letter-spacing:.6px;border-radius:999px;padding:5px 12px;margin-bottom:10px}
-.kb-bnr h2{margin:0 0 8px;font-size:28px;line-height:1.25;font-weight:800;color:#fff}
-.kb-bnr p{margin:0;font-size:15px;line-height:1.5;color:#FFE9DF}
-.kb-bnr-cta{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px;align-items:stretch}
-.kb-bnr-cta .btn{white-space:nowrap;text-align:center}
-.kb-bnr-cta .btn-w{background:#fff;color:#C2410C;border:2px solid #fff;font-weight:800}
-.kb-bnr-cta .btn-w:hover{background:#FFF1EA}
-.kb-bnr-cta .btn-gh{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.8);font-weight:700}
-.kb-bnr-cta .btn-gh:hover{background:rgba(255,255,255,.12)}
-@media (max-width:860px){.kb-bnr{grid-template-columns:1fr;padding:20px 18px;gap:16px}.kb-bnr h2{font-size:22px}.kb-bnr-cta{flex-direction:row;flex-wrap:wrap}}
-
-/* ===== Thứ tự 8 lớp trang chủ (anh Thắng chốt) ===== */
-/* Lớp 1: đầu trang gộp định nghĩa + 3 giá trị + bảo chứng */
-.hero{padding:26px 0 22px}
-.hero .sub{margin-bottom:14px}
-.dn-hero{padding:0;margin:0 0 12px}
-.kb3-hero{margin:0 0 12px}
-.hero-proof{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;text-decoration:none;background:#241F1F;color:#fff;border-radius:14px;padding:11px 16px;transition:.15s}
-.hero-proof:hover{box-shadow:0 8px 22px rgba(36,31,31,.22)}
-.hp-ic{flex:none;display:flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;background:#FD6D41;color:#fff}
-.hp-ic svg{width:18px;height:18px}
-.hp-t{flex:1 1 320px;font-size:14.5px;line-height:1.4;color:#F4F4F5}
-.hp-t b{color:#FFB08F}
-.hp-logos{display:flex;gap:6px}
-.hp-logos em{font-style:normal;font-weight:800;font-size:11.5px;letter-spacing:.4px;background:#fff;color:#241F1F;border-radius:6px;padding:3px 7px}
-.hp-go{flex:none;font-weight:800;font-size:13.5px;color:#fff;background:#FD6D41;border-radius:8px;padding:7px 12px}
-@media (max-width:640px){.hero-proof{flex-wrap:wrap;gap:8px;padding:10px 12px}.hp-t{font-size:13.5px;flex-basis:calc(100% - 44px)}.hp-go{width:100%;text-align:center}}
-/* Lớp 2: banner 3 slide riêng */
-.bnr-sec{background:#fff;padding:6px 0 4px}
-.bnr-sec .bnr{margin-top:0}
-/* Lớp 3: 8 card Google Lens */
-.lens-sec{background:#fff;padding:14px 0 6px}
-/* Lớp 6 */
-.kho-rieng .fun.bank{margin-top:0}
-
-/* Lớp 6 nâng cấp: 3 tab loại tài liệu + 10 tỉnh nóng + 2 nút chuyển đổi */
-.k6-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
-.k6-tab{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid #FED3C6;background:#fff;border-radius:12px;padding:12px 10px;font:700 15px inherit;color:var(--ink);cursor:pointer;transition:.15s}
-.k6-tab:hover{border-color:var(--o)}
-.k6-tab.on{background:var(--o);border-color:var(--o);color:#fff;box-shadow:0 8px 20px rgba(253,109,65,.25)}
-.k6-ic{font-size:17px;line-height:1}
-.k6-hot{display:flex;align-items:center;gap:10px;margin:0 0 4px;min-width:0}
-.k6-hot-lbl{flex:none;font-size:13px;font-weight:800;color:var(--mut);white-space:nowrap}
-.k6-chips{display:flex;gap:8px;flex-wrap:wrap;min-width:0}
-.k6-chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:600 13.5px inherit;color:var(--ink);cursor:pointer;transition:.15s}
-.k6-chip:hover{border-color:var(--o);color:#C2410C}
-.k6-chip.on{background:#241F1F;border-color:#241F1F;color:#fff}
-.k6-prev{background:#fff;border:1px solid #FED3C6;border-radius:14px;padding:16px 18px 18px;margin-top:16px}
-.k6-prev .prov-h{margin-top:0;flex-wrap:wrap}
-.k6-desc{margin:-2px 0 10px;font-size:13.5px;color:var(--mut)}
-.k6-px{display:block;font-size:12px;color:var(--mut);margin-top:2px}
-.k6-cta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;padding-top:14px;border-top:1px dashed #FED3C6}
-.k6-cta-i{display:flex;flex-direction:column;gap:6px;min-width:0}
-.k6-cta-i .btn{text-align:center;white-space:normal;line-height:1.35}
-.k6-cta-i small{font-size:12.5px;color:var(--mut);line-height:1.4}
-.k6-cta-i small a{color:#C2410C;font-weight:700}
-.btn-dark{background:#241F1F;color:#fff;border:2px solid #241F1F;font-weight:800}
-.btn-dark:hover{background:#3a2a25}
-@media (max-width:760px){
-  .k6-tabs{gap:6px}
-  .k6-tab{flex-direction:column;gap:4px;font-size:13px;padding:10px 4px;text-align:center;line-height:1.25}
-  .k6-hot{flex-direction:column;align-items:stretch;gap:6px}
-  .k6-chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}
-  .k6-chips::-webkit-scrollbar{display:none}
-  .k6-chip{scroll-snap-align:start}
-  .k6-prev{padding:14px 12px}
-  .k6-cta{grid-template-columns:1fr}
-}
-
-/* BCLM-255: 8 card đầu trang — khối duy nhất thay cho 8 card + Tiện ích & Dịch vụ */
-.lc-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}
-.lc-head h2{font-size:22px;font-weight:800}
-.lc-head span{font-size:13.5px;color:var(--mut)}
-.lc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.lc{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;background:#fff;border:1px solid #ECE7E4;border-radius:14px;padding:14px 30px 14px 14px;box-shadow:0 1px 2px rgba(36,31,31,.04),0 4px 14px rgba(36,31,31,.04);transition:.15s;min-width:0}
-.lc:hover{border-color:#FD6D41;box-shadow:0 10px 24px rgba(253,109,65,.16);transform:translateY(-2px)}
-.lc:after{content:"›";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:700;color:#FD6D41;opacity:.5;transition:.15s}
-.lc:hover:after{opacity:1;right:9px}
-.lc:focus-visible{outline:3px solid rgba(253,109,65,.45);outline-offset:2px}
-.lc-ic{width:48px;height:48px;border-radius:12px;background:#FFF1EB;display:flex;align-items:center;justify-content:center}
-.lc-ic img,.lc-ic svg{width:30px;height:30px;object-fit:contain}
-.lc-ic img[src*="hanh_chinh"]{width:42px;height:42px;background:var(--o);border-radius:9px;padding:7px}
-.lc-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
-.lc-tx b{font-size:15px;font-weight:800;color:var(--ink);line-height:1.25;text-wrap:balance}
-.lc-tx small{font-size:12.5px;color:#52525b;line-height:1.35;text-wrap:balance}
-.lc-tag{align-self:flex-start;margin-top:3px;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.2px;border-radius:999px;padding:2px 8px;line-height:1.5;white-space:nowrap}
-.lc-tag.hot{background:var(--o);color:#fff}
-.lc-tag.free{background:#DCFCE7;color:#15803D}
-.lc-tag.best{background:#241F1F;color:#fff}
-.lc-tag.price{background:#FFF7ED;color:#C2410C;border:1px solid #FED7AA}
-.lc.main:not(.on){border-color:#FED3C6}
-@media (max-width:1024px){.lc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){
- .lens-sec{padding:12px 0 4px}
- .lc-head{margin-bottom:10px}.lc-head h2{font-size:19px}.lc-head span{font-size:12px}
- .lc-grid{gap:8px}
- .lc{grid-template-columns:1fr;justify-items:center;text-align:center;gap:7px;padding:12px 8px 11px;border-radius:12px}
- .lc:after{display:none}
- .lc-ic{width:42px;height:42px}.lc-ic img,.lc-ic svg{width:26px;height:26px}
- .lc-tx{align-items:center}
- .lc-tx b{font-size:13.5px}.lc-tx small{font-size:11.5px}
- .lc-tag{align-self:center;font-size:10.5px;padding:1px 7px}
-}
-/* BCLM-255: Lớp 6 — quy trình 4 bước + nút Tải file → Popup Nhóm Zalo Gnhà */
-.k6-flow{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:k6}
-.k6-flow li{position:relative;background:#fff;border:1px solid #FED3C6;border-radius:12px;padding:12px 12px 12px 46px;min-width:0}
-.k6-flow li:not(:last-child):after{content:"›";position:absolute;right:-10px;top:50%;transform:translateY(-50%);z-index:2;width:18px;height:18px;border-radius:50%;background:#FD6D41;color:#fff;font-weight:800;font-size:14px;line-height:17px;text-align:center}
-.k6-flow .k6-sn{position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:50%;background:#FFF1EB;color:#C2410C;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
-.k6-flow li.zl{border-color:#FD6D41;background:linear-gradient(180deg,#FFF7F3,#fff)}
-.k6-flow li.zl .k6-sn{background:#FD6D41;color:#fff}
-.k6-flow b{display:block;font-size:14px;color:var(--ink);line-height:1.3;margin-bottom:3px}
-.k6-flow span{display:block;font-size:12.5px;color:#52525b;line-height:1.4}
-.k6-dl{margin-top:16px;padding-top:14px;border-top:1px dashed #FED3C6}
-.k6-dl-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.k6-dl-h b{font-size:15px;color:var(--ink)}
-.k6-dl-h span{font-size:12.5px;color:var(--mut)}
-.k6-dl-btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.k6-dl-btn{display:flex;align-items:center;justify-content:center;gap:7px;border:1.5px solid #FD6D41;background:#fff;color:#C2410C;border-radius:10px;padding:11px 10px;font:800 14px inherit;cursor:pointer;line-height:1.3;text-align:center}
-.k6-dl-btn:hover{background:#FFF1EB}
-.k6-dl-btn.zl{background:#0068FF;border-color:#0068FF;color:#fff}
-.k6-dl-btn.zl:hover{background:#0057d6}
-.k6-dl-btn img{width:20px;height:20px}
-.k6-cta{margin-top:14px}
-.zp-back{position:fixed;inset:0;background:rgba(36,31,31,.55);z-index:10500;display:flex;align-items:center;justify-content:center;padding:16px}
-.zp-back[hidden]{display:none}
-.zp{position:relative;background:#fff;border-radius:18px;max-width:440px;width:100%;padding:26px 24px 22px;box-shadow:0 24px 60px rgba(0,0,0,.28);text-align:center;max-height:calc(100vh - 32px);overflow:auto}
-.zp-x{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:#f4f4f5;font-size:22px;line-height:1;cursor:pointer;color:#3f3f46}
-.zp-ic{width:58px;height:58px;margin:0 auto 10px;border-radius:16px;background:#E8F1FF;display:flex;align-items:center;justify-content:center}
-.zp-ic img{width:38px;height:38px}
-.zp h3{font-size:20px;font-weight:800;line-height:1.3;margin:0 0 8px}
-.zp-file{margin:0 0 12px;font-size:14px;color:#3f3f46;background:#FFF7F3;border:1px solid #FED3C6;border-radius:10px;padding:8px 10px}
-.zp-file b{color:#C2410C}
-.zp ol{text-align:left;margin:0 0 16px;padding-left:22px;font-size:14px;color:#3f3f46;line-height:1.55}
-.zp .btn{width:100%;padding:12px 16px;font-size:15px;font-weight:800}
-.zp .btn-zl{background:#0068FF;color:#fff;border-color:#0068FF}
-.zp small{display:block;margin-top:10px;font-size:12px;color:var(--mut)}
-@media (max-width:900px){
- .k6-flow{grid-template-columns:1fr 1fr}
- .k6-flow li:not(:last-child):after{display:none}
- .k6-dl-btns{grid-template-columns:1fr 1fr}
-}
-@media (max-width:480px){
- .k6-flow{grid-template-columns:1fr;gap:8px}
- .k6-dl-btns{grid-template-columns:1fr}
- .zp{padding:24px 16px 18px}.zp h3{font-size:18px}
-}
-
-/* BCLM-255: 8 card = nút chọn, sổ khay dịch vụ con ngay bên dưới */
-.lc{font:inherit;text-align:left;cursor:pointer;width:100%}
-.lc:after{content:"⌄";font-size:18px}
-.lc.on{border-color:#FD6D41;background:linear-gradient(180deg,#FFF1EA,#fff);box-shadow:0 8px 22px rgba(253,109,65,.2)}
-.lc.on:after{opacity:1;color:#FD6D41}
-.lc.on .lc-ic{background:#FD6D41}
-.lc.on .lc-ic img:not([src*="hanh_chinh"]){filter:brightness(0) invert(1)}
-.lc.on .lc-ic svg path,.lc.on .lc-ic svg circle{stroke:#fff}
-.lc-tray{position:relative;margin-top:14px;background:#FFF7F5;border:1px solid #FBD9CC;border-radius:14px;padding:12px 14px 14px}
-.lc-pane[hidden]{display:none}
-.lc-pane.on{animation:lcIn .18s ease-out}
-@keyframes lcIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-.lc-pane-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.lc-pane-h b{font-size:15.5px;color:var(--ink)}
-.lc-more{font-size:13.5px;font-weight:800;color:#fff;background:#FD6D41;border-radius:999px;padding:6px 14px;white-space:nowrap}
-.lc-more:hover{background:#e85a2f}
-.lc-pills{display:flex;flex-wrap:wrap;gap:8px}
-.lc-pill{display:inline-flex;align-items:center;background:#fff;border:1px solid #E7E3E1;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;color:#27272a;line-height:1.3}
-.lc-pill:hover{border-color:#FD6D41;color:#C2410C;background:#FFF1EB}
-@media (max-width:640px){
- .lc-tray{margin-top:10px;padding:10px 10px 12px;border-radius:12px}
- .lc-pane-h b{font-size:14.5px}.lc-more{font-size:12.5px;padding:5px 11px}
- .lc-pills{gap:6px}
- .lc-pill{padding:7px 11px;font-size:12.5px}
-}
-
-/* ===== v3 24/12: chan trang day du chuan gnha.vn ===== */
-footer.ft{padding:44px 0 18px}
-footer.ft .cols{grid-template-columns:1.45fr 1.05fr 1.1fr 1fr;gap:32px}
+footer.ft ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
 footer.ft .ft-name{margin:0 0 8px;font-weight:800;color:#fff;letter-spacing:.3px}
 footer.ft .ft-vp{margin-top:16px}
 footer.ft .ft-name a{color:#fff}
@@ -815,477 +150,242 @@ footer.ft a{color:#d4d4d8;transition:color .2s ease}
 footer.ft a:hover{color:#FDBA74}
 footer.ft .hl{color:var(--o)}
 footer.ft li.ft-sep{margin-top:8px;padding-top:8px;border-top:1px solid #3a3230}
-footer.ft ul{gap:7px}
-@media (max-width:1024px){footer.ft .cols{grid-template-columns:1fr 1fr;gap:26px}}
-@media (max-width:640px){footer.ft .cols{grid-template-columns:1fr;gap:24px}}
+footer.ft img.lg{height:34px;margin-bottom:10px}
+footer.ft .cp{border-top:1px solid #3a3230;margin-top:22px;padding-top:14px;text-align:center;color:#a1a1aa;font-size:12.5px}
+.fab{position:fixed;right:16px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:90}
+.fab a{width:48px;height:48px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.fab img{width:30px;height:30px}
 
-/* ===== v3 24/12: hieu ung re chuot noi len & sang vien ===== */
-.lc,.tc-card,.xp,.tm,.bc-v,.gt,.nd,.k6-chip,.bnr,.lc-pill{transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s ease,border-color .24s ease,background-color .24s ease}
+.zp-back{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:200;padding:16px}
+.zp-back[hidden]{display:none}
+.zp{position:relative;background:#fff;border-radius:18px;max-width:440px;width:100%;padding:30px 26px 26px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.zp-x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:26px;cursor:pointer;color:#71717B}
+.zp-ic img{width:52px;height:52px;margin:0 auto 10px}
+.zp h3{font-size:19px;margin-bottom:10px}
+.zp-file{margin:0 0 12px;color:#3f3f46;font-size:14.5px}
+.zp ol{text-align:left;margin:0 0 18px;padding-left:22px;color:#3f3f46;font-size:14.5px;display:grid;gap:6px}
+.btn-zl{background:#0068FF;color:#fff}
+
 @media (hover:hover){
-.lc:hover{transform:translateY(-4px);border-color:rgba(234,88,12,.45);box-shadow:0 14px 30px rgba(234,88,12,.12)}
-.tc-card:hover{transform:translateY(-4px);border-color:rgba(234,88,12,.45);box-shadow:0 14px 30px rgba(234,88,12,.12)}
-.xp:hover{transform:translateY(-3px);border-color:rgba(234,88,12,.45);box-shadow:0 10px 24px rgba(234,88,12,.10)}
-.tm:hover{transform:translateY(-4px)}
-.tm:hover img{box-shadow:0 10px 24px rgba(234,88,12,.18)}
-.bc-v:hover{transform:translateY(-4px);border-color:rgba(234,88,12,.45);box-shadow:0 14px 30px rgba(234,88,12,.12)}
-.gt:hover{transform:translateY(-4px);border-color:rgba(234,88,12,.45);box-shadow:0 14px 30px rgba(234,88,12,.14)}
-.lc-pill:hover{transform:translateY(-2px);border-color:rgba(234,88,12,.45);box-shadow:0 8px 18px rgba(234,88,12,.12)}
-.k6-chip:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(234,88,12,.14)}
+.gc:hover,.tc:hover,.tm:hover,.press a:hover,.cat-btn:hover{transform:translateY(-5px);border-color:#FD6D41;box-shadow:0 16px 34px rgba(253,109,65,.18)}
+.gc:hover::before{opacity:1}
+.gc:hover .gc-ic,.tc:hover .tc-ic{transform:scale(1.08)}
+.bc:hover{transform:translateY(-6px);border-color:#FD6D41;box-shadow:0 22px 44px rgba(253,109,65,.18)}
+.bc:hover .bc-ic{transform:scale(1.06)}
 }
 @media (prefers-reduced-motion:reduce){
-.lc,.tc-card,.xp,.tm,.bc-v,.gt,.nd,.k6-chip,.bnr,.lc-pill{transition:none!important}
-.lc:hover,.tc-card:hover,.xp:hover,.tm:hover,.bc-v:hover,.gt:hover,.lc-pill:hover,.k6-chip:hover{transform:none!important}
+*,*::before,*::after{transition:none!important;animation:none!important}
+html{scroll-behavior:auto}
+.gc:hover,.tc:hover,.tm:hover,.press a:hover,.cat-btn:hover,.bc:hover,.btn:hover{transform:none!important}
+}
+
+@media (max-width:1024px){
+ .nav{display:none}
+ .burger{display:flex}
+ .ggrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .bgrid{grid-template-columns:1fr;max-width:560px;margin:0 auto;gap:32px}
+ .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .press{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shp{grid-template-columns:1fr}
+ footer.ft .cols{grid-template-columns:1fr 1fr;gap:26px}
+}
+@media (max-width:640px){
+ .hdr .wrap{gap:12px;height:60px}
+ .hact .hz.zl{display:none}
+ .hact .btn span{display:none}
+ .hero{padding:36px 0 56px}
+ .hero h1{font-size:27px}
+ .hero .sub{font-size:15px;margin-bottom:22px}
+ .search{margin-bottom:32px;padding-left:12px}
+ .search .btn{padding:11px 14px}
+ .zone{padding:60px 0}
+ .z5{padding:52px 0 60px}
+ .sh{margin-bottom:30px}
+ .sh h2{font-size:24px}
+ .ggrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .gc{min-height:168px;padding:36px 10px 16px}
+ .gc-t{font-size:14.5px}
+ .gc-d{font-size:12.5px}
+ .gc-badge{top:7px;font-size:10px;padding:2px 8px}
+ .tgrid{grid-template-columns:1fr}
+ .team{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .press{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .cats{grid-template-columns:1fr;gap:10px}
+ .shp{padding:24px 18px;margin-top:32px}
+ .shp-txt h3{font-size:22px}
+ .shp-btn{width:58px;height:58px}
+ .bc{padding:32px 20px 24px}
+ footer.ft .cols{grid-template-columns:1fr;gap:24px}
 }
 </style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Gnhà",
-  "legalName": "Công ty Cổ phần Gnhà",
-  "url": "https://gnha.vn",
-  "logo": "https://gnha.vn/v2_0_11/assets/images/logo.webp",
-  "description": "Gnhà (gnha.vn — Công ty Cổ phần Gnhà) là nền tảng số hóa BĐS & định danh từng thửa đất tại Việt Nam, giúp kiểm tra pháp lý BĐS online trước khi mua bán có Luật sư kiểm chứng, kết nối trọn bộ 6 trụ: Tra quy hoạch online, Dịch vụ Pháp lý & Mua bán an toàn, Tin đăng chính chủ, Tư vấn hồ sơ vay vốn ngân hàng 70%, Gói Hội viên cho Môi giới và Kho bản đồ quy hoạch 63 tỉnh.",
-  "address": {"@type": "PostalAddress", "streetAddress": "180 Điện Biên Phủ, P. Xuân Hòa", "addressLocality": "TP. Hồ Chí Minh", "addressCountry": "VN"},
-  "contactPoint": {"@type": "ContactPoint", "telephone": "1900 58 88 57", "contactType": "customer service"}
-}
-</script>
-<link rel="icon" type="image/webp" href="./assets/cu/logo.webp">
 </head>
-<body data-gy-page="cu-nang-cap">
+<body>
 
 <header class="hdr">
   <div class="wrap">
-    <a class="logo" href="https://gnha.vn/"><img src="./assets/cu/logo.webp" alt="Gnhà"></a>
-    <nav class="nav">
-      <a href="#tru-1">Tra quy hoạch online</a>
-      <a href="#tru-3">Dịch vụ</a>
-      <a href="#tru-2">Hội viên cho Môi giới</a>
-      <a href="#tru-4">Tin đăng</a>
-      <a href="#tru-6">Kho bản đồ</a>
-      <a href="#tin-tuc">Tin tức</a>
+    <a class="logo" href="./trang-chu-cu-nang-cap.html"><img src="./assets/cu/logo.webp" alt="Gnhà"></a>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach" target="_blank" rel="noopener">Tra cứu quy hoạch</a>
+      <a href="#danh-muc">Dịch vụ</a>
+      <a href="#kho-ban-do">Kho bản đồ</a>
+      <a href="https://gnha.vn/tin-dang-bds" target="_blank" rel="noopener">Tin đăng BĐS</a>
+      <a href="#giai-phap">Bảng giá</a>
     </nav>
     <div class="hact">
-      <a class="btn btn-k" href="https://gnha.vn/tai-khoan/bat-dong-san-ky-gui/ky-gui">Đăng tin</a>
-      <a class="btn btn-o" href="https://gnha.vn/dang-nhap">Đăng nhập</a>
-      <button class="burger" id="dmBtn" type="button" aria-label="Danh mục Tiện ích &amp; Dịch vụ" aria-expanded="false" aria-controls="dmMenu" title="Danh mục Tiện ích &amp; Dịch vụ"><span class="bg-ic"><svg class="gi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-3px"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span><span class="bg-t">Danh mục</span></button>
+      <a class="hz zl" href="https://zalo.me/0901627939" target="_blank" rel="noopener">Zalo <b>090.162.7939</b></a>
+      <a class="btn btn-o" href="tel:1900588857"><svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>1900 58 88 57</span></a>
+      <button class="burger" id="mBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mNav"><svg class="gi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
   </div>
+  <nav class="mnav" id="mNav" aria-label="Điều hướng trên điện thoại">
+    <a href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach" target="_blank" rel="noopener">Tra cứu quy hoạch</a>
+    <a href="#danh-muc">Dịch vụ</a>
+    <a href="#kho-ban-do">Kho bản đồ</a>
+    <a href="https://gnha.vn/tin-dang-bds" target="_blank" rel="noopener">Tin đăng BĐS</a>
+    <a href="#giai-phap">Bảng giá</a>
+    <a href="https://zalo.me/0901627939" target="_blank" rel="noopener">Zalo 090.162.7939</a>
+  </nav>
 </header>
-<div class="dm-back" id="dmBack" hidden></div>
-<aside class="dm" id="dmMenu" hidden aria-label="Danh mục Tiện ích &amp; Dịch vụ">
-  <div class="dm-top"><b><svg class="gi" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-3px"><path d="M4 6h16M4 12h16M4 18h16"/></svg> Danh mục Tiện ích &amp; Dịch vụ</b><button type="button" class="dm-x" id="dmClose" aria-label="Đóng danh mục">×</button></div>
-  <div class="dm-grid">
-    <div class="dm-g"><a class="dm-h" href="#tru-1" data-t="0" data-s="0"><i>1</i>Tra quy hoạch online</a><ul><li><a href="#tru-1" data-t="0" data-s="0">Gói Tra cứu Tháng (CHỦ LỰC · 10 / 36 / 90 / 240 lượt)</a></li><li><a href="#tru-1" data-t="0" data-s="1">Gói lẻ 1 lượt (99.000 đ)</a></li><li><a href="#tru-1" data-t="0" data-s="2">Quy hoạch</a></li><li><a href="#tru-1" data-t="0" data-s="3">Định giá thị trường (Vay 70%)</a></li><li><a href="#tru-1" data-t="0" data-s="4">Giá khai thuế</a></li><li><a href="#tru-1" data-t="0" data-s="5">Giá đất Nhà nước</a></li><li><a href="#tru-1" data-t="0" data-s="6">Xây dựng</a></li><li><a href="#tru-1" data-t="0" data-s="7">Ngăn chặn</a></li></ul></div>
-    <div class="dm-g"><a class="dm-h" href="#tru-4" data-t="1" data-s="0"><i>2</i>Đăng tin BĐS Chính chủ</a><ul><li><a href="#tru-4" data-t="1" data-s="0">Mua bán chính chủ</a></li><li><a href="#tru-4" data-t="1" data-s="1">Cho thuê chính chủ</a></li><li><a href="#tru-4" data-t="1" data-s="2">Gói đăng tin</a></li><li><a href="#tru-4" data-t="1" data-s="3">Gói bảo chứng tin chính chủ</a></li></ul></div>
-    <div class="dm-g"><a class="dm-h" href="#tru-6" data-t="2" data-s="0"><i>3</i>Kho Bản đồ 63 tỉnh &amp; Hành chính</a><ul><li><a href="#tru-6" data-t="2" data-s="0">Kho Bản đồ · Quyết định · Bảng giá đất 63 tỉnh</a></li><li><a href="#tru-6" data-t="2" data-s="1">Gói Dữ liệu 63 tỉnh (Ngân hàng &amp; Thẩm định giá)</a></li><li><a href="#hanh-chinh" data-t="2" data-s="2">Tra cứu Hành chính sau sáp nhập (Miễn phí)</a></li></ul></div>
-    <div class="dm-g"><a class="dm-h" href="#tru-3" data-t="3" data-s="0"><i>4</i>Dịch vụ Pháp lý BĐS</a><ul><li><a href="./dich-vu-nhan-di-san-thua-ke.html?v=fb671b8" data-t="3" data-s="0">Nhận di sản Thừa kế</a></li><li><a href="./dich-vu-lap-di-chuc.html?v=fb671b8" data-t="3" data-s="1">Lập di chúc</a></li><li><a href="./dich-vu-hop-thuc-hoa-nha-dat.html?v=fb671b8" data-t="3" data-s="2">Hợp thức hoá Nhà đất</a></li><li><a href="./dich-vu-cap-doi-giay-chung-nhan.html?v=fb671b8" data-t="3" data-s="3">Cấp đổi mới giấy chứng nhận</a></li></ul></div>
-    <div class="dm-g"><a class="dm-h" href="#tru-3" data-t="4" data-s="0"><i>5</i>Mua bán An toàn</a><ul><li><a href="./dich-vu-mua-ban-an-toan.html?v=fb671b8" data-t="4" data-s="0">Dịch vụ Mua bán An toàn (HOT)</a></li><li><a href="./dich-vu-kiem-tra-bds-tron-goi.html?v=fb671b8" data-t="4" data-s="1">Kiểm tra BĐS Trọn gói có Luật sư (BEST)</a></li><li><a href="./dich-vu-kiem-tra-bds-tron-goi.html?v=fb671b8" data-t="4" data-s="2">Gói Kiểm tra 1-1 · 1 thông tin (1.000.000 đ)</a></li><li><a href="./dich-vu-kiem-tra-bds-tron-goi.html?v=fb671b8" data-t="4" data-s="3">Gói Kiểm tra 1-1 · Trọn 6 thông tin (3.000.000 đ)</a></li><li><a href="./dich-vu-khai-thue-dang-bo-sang-ten.html?v=fb671b8" data-t="4" data-s="4">Khai thuế đăng bộ sang tên</a></li></ul></div>
-    <div class="dm-g"><a class="dm-h" href="#tru-3" data-t="5" data-s="0"><i>6</i>Dịch vụ Xây dựng</a><ul><li><a href="./dich-vu-xin-phep-xay-dung.html?v=fb671b8" data-t="5" data-s="0">Xin phép xây dựng</a></li><li><a href="./dich-vu-hoan-cong-sau-xay-dung.html?v=fb671b8" data-t="5" data-s="1">Hoàn công sau xây dựng</a></li></ul></div>
-    <div class="dm-g"><a class="dm-h" href="#tru-5" data-t="6" data-s="0"><i>7</i>Tư vấn hồ sơ vay ngân hàng</a><ul><li><a href="./dich-vu-tu-van-vay-von-ngan-hang.html?v=fb671b8" data-t="6" data-s="0">Tư vấn hồ sơ vay vốn ngân hàng (Hạn mức 70%)</a></li><li><a href="./dich-vu-to-tung-dan-su.html?v=fb671b8" data-t="6" data-s="1">Tố tụng Dân sự</a></li></ul></div>
-    <div class="dm-g"><a class="dm-h" href="#tru-2" data-t="7" data-s="0"><i>8</i>Gói Hội viên cho Môi giới</a><ul><li><a href="./dich-vu-hoi-vien-moi-gioi.html?v=fb671b8" data-t="7" data-s="0">Gói Hội viên cho Môi giới (1.990.000 đ/năm)</a></li><li><a href="#tru-2" data-t="7" data-s="1">Lượt tra cứu ưu đãi</a></li><li><a href="#tru-2" data-t="7" data-s="2">Đăng tin kết nối bản đồ</a></li><li><a href="#tru-2" data-t="7" data-s="3">Luật sư đồng hành giao dịch</a></li></ul></div>
-  </div>
-</aside>
 
 <main>
-<section class="hero" id="hero">
-  <div class="wrap">
-    <h1>Kiểm tra pháp lý BĐS online — <span>Trước khi mua bán</span> — Có Luật sư kiểm chứng</h1>
-    <p class="sub">Số hóa BĐS &amp; Định danh từng thửa đất</p>
 
-    <div class="defn dn-hero" id="dinh-nghia">
-      <div class="dn">
-        <span class="dn-badge">GNHÀ LÀ GÌ?</span>
-        <p><b>Gnhà (gnha.vn)</b> — Nền tảng số hóa BĐS &amp; kiểm tra pháp lý từng thửa đất online có Luật sư kiểm chứng.</p>
-      </div>
-    </div>
-    <div class="kb3 kb3-hero">
-      <div class="kb"><i>1</i><div><b>Số hóa &amp; định danh từng thửa đất</b><span>Đủ 6 công cụ pháp lý &amp; định giá chuẩn Chứng thư, không chỉ xem ảnh bản đồ thô.</span></div></div>
-      <div class="kb"><i>2</i><div><b>Có Luật sư kiểm chứng &amp; làm hồ sơ thật</b><span>Mua bán an toàn, kiểm tra Sổ đỏ trọn gói, xử lý pháp lý — điều các trang bản đồ thuần túy không có.</span></div></div>
-      <div class="kb"><i>3</i><div><b>Hệ sinh thái lồng chéo trọn vòng đời BĐS</b><span>Từ tra miễn phí → tra chuyên sâu → pháp lý → tư vấn hồ sơ vay → Hội viên Môi giới &amp; dữ liệu B2B 63 tỉnh.</span></div></div>
-    </div>
-    <a class="hero-proof" href="#bao-chi">
-      <span class="hp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-      <span class="hp-t"><b>Bảo chứng thực tế:</b> Gnhà đã số hóa cho các phường &amp; công bố trên HTV7, HTV9, HTVC, THVL</span>
-      <span class="hp-logos" aria-hidden="true"><em>HTV7</em><em>HTV9</em><em>HTVC</em><em>THVL</em></span>
-      <span class="hp-go">Xem bằng chứng chi tiết ↓</span>
-    </a>
-  </div>
-</section>
-
-<section class="bnr-sec" id="banner-3-slide">
+<section class="hero z1" id="hero">
   <div class="wrap">
-    <div class="bnr" id="heroBanner" aria-roledescription="carousel" aria-label="Banner Gnhà">
-      <div class="bnr-track">
-        <a class="bnr-sl on s1" href="#tru-1"><span class="bnr-k">SẢN PHẨM TIÊN PHONG</span><b>Gói Tra cứu Tháng · 10–240 lượt</b><span class="bnr-p">Tra quy hoạch online &amp; định giá · mỗi lượt mở 1 thông tin</span><span class="bnr-sub">Cần tra thử 1 lần? Gói lẻ 99.000 đ/lượt · 1 thông tin</span><span class="bnr-cta">Chọn Gói Tháng ngay →</span></a>
-        <a class="bnr-sl s2" href="https://gnha.vn/dich-vu/hoi-vien"><span class="bnr-k">DÀNH CHO MÔI GIỚI</span><b>Gói Hội viên cho Môi giới</b><span class="bnr-p">1.990.000 đ/năm · Web riêng + công cụ tra cứu + kho tin chính chủ</span><span class="bnr-cta">Xem chi tiết →</span></a>
-        <a class="bnr-sl s3" href="#tru-6"><span class="bnr-k">NGÂN HÀNG &amp; THẨM ĐỊNH GIÁ</span><b>Kho Bản đồ Quy hoạch &amp; Bảng giá đất 63 tỉnh</b><span class="bnr-p">Bản đồ quy hoạch · Quyết định · Bảng giá đất</span><span class="bnr-cta">Xem kho dữ liệu →</span></a>
-      </div>
-      <button type="button" class="cr-btn prev" aria-label="Slide trước">‹</button>
-      <button type="button" class="cr-btn next" aria-label="Slide sau">›</button>
-      <div class="cr-dots" role="tablist"></div>
+    <h1>Kiểm tra pháp lý BĐS online <span>— Trước khi mua bán —</span> Có Luật sư kiểm chứng</h1>
+    <p class="sub">Số hoá BĐS &amp; Định danh từng thửa đất</p>
+    <form class="search" action="https://gnha.vn/tra-cuu/thong-tin-quy-hoach" method="get" target="_blank" role="search">
+      <svg class="gi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="text" name="q" placeholder="Địa chỉ hoặc số tờ, số thửa" aria-label="Nhập địa chỉ hoặc số tờ, số thửa">
+      <button class="btn btn-o" type="submit">Tra cứu</button>
+    </form>
+    <div class="ggrid" id="luoi-cong-cu">
+      <a class="gc" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach" target="_blank" rel="noopener"><span class="gc-badge hot">HOT</span><span class="gc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z" fill="rgba(234,88,12,0.10)"/><path d="M9 4v13.5"/><path d="M15 6.5V20"/></svg></span><b class="gc-t">Tra quy hoạch online</b><span class="gc-d">Bản đồ từng thửa</span></a>
+      <a class="gc" href="./dich-vu-kiem-tra-bds-tron-goi.html?v=fb671b8"><span class="gc-badge best">BEST · 3 triệu</span><span class="gc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8 7.5 9.5 4.4-1.5 7.5-4.9 7.5-9.5V6z" fill="rgba(234,88,12,0.10)"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><b class="gc-t">Kiểm tra BĐS Trọn gói</b><span class="gc-d">Luật sư kiểm chứng</span></a>
+      <a class="gc" href="./dich-vu-mua-ban-an-toan.html?v=fb671b8"><span class="gc-badge hot">HOT</span><span class="gc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1 1 0 1 1-3-3l2.8-2.8a5.8 5.8 0 0 1 7.1-.9l.5.3a2 2 0 0 0 1.4.2L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span><b class="gc-t">Mua bán An toàn</b><span class="gc-d">Trọn giao dịch an toàn</span></a>
+      <a class="gc" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach" target="_blank" rel="noopener"><span class="gc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><b class="gc-t">Định giá BĐS thị trường</b><span class="gc-d">Chuẩn Chứng thư · vay 70%</span></a>
+      <a class="gc" href="#kho-ban-do"><span class="gc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5z" fill="rgba(234,88,12,0.10)"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg></span><b class="gc-t">Kho Bản đồ 63 Tỉnh</b><span class="gc-d">Bản đồ · Quyết định · Bảng giá</span></a>
+      <a class="gc" href="./dich-vu-hoi-vien-moi-gioi.html?v=fb671b8"><span class="gc-badge price">1.990k/năm</span><span class="gc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5" fill="rgba(234,88,12,0.10)"/><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6"/><path d="M18 14.4a6.5 6.5 0 0 1 3.5 5.6"/></svg></span><b class="gc-t">Gói Hội viên Môi giới</b><span class="gc-d">Công cụ cho môi giới</span></a>
+      <a class="gc" href="./dich-vu-hop-thuc-hoa-nha-dat.html?v=fb671b8"><span class="gc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" fill="rgba(234,88,12,0.10)"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg></span><b class="gc-t">Pháp lý nhà đất</b><span class="gc-d">Thừa kế · Hợp thức hoá · Cấp sổ</span></a>
+      <a class="gc" href="./dich-vu-xin-phep-xay-dung.html?v=fb671b8"><span class="gc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13" fill="rgba(234,88,12,0.10)"/><path d="M9 21v-5h6v5"/><path d="M9 11h.01M15 11h.01"/></svg></span><b class="gc-t">Xin phép &amp; Hoàn công</b><span class="gc-d">Thủ tục xây dựng trọn gói</span></a>
+      <a class="gc" href="./dich-vu-khai-thue-dang-bo-sang-ten.html?v=fb671b8"><span class="gc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z" fill="rgba(234,88,12,0.10)"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><b class="gc-t">Khai thuế &amp; Sang tên</b><span class="gc-d">Đăng bộ nhanh chóng</span></a>
+      <a class="gc" href="./dich-vu-tu-van-vay-von-ngan-hang.html?v=fb671b8"><span class="gc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18"/><path d="M4 9.5h16"/><path d="m12 3 8.5 5h-17z" fill="rgba(234,88,12,0.10)"/><path d="M7 10v7M12 10v7M17 10v7"/><path d="M4 18h16"/></svg></span><b class="gc-t">Tư vấn hồ sơ vay vốn</b><span class="gc-d">Kết nối ngân hàng · 70%</span></a>
+      <a class="gc" href="https://gnha.vn/tin-dang-bds" target="_blank" rel="noopener"><span class="gc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10" fill="rgba(234,88,12,0.10)"/><path d="M10 20v-6h4v6"/></svg></span><b class="gc-t">Tin đăng Mua – Thuê BĐS</b><span class="gc-d">Tin đăng có kiểm chứng</span></a>
+      <a class="gc" href="./dich-vu-to-tung-dan-su.html?v=fb671b8"><span class="gc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m13.5 5.5 5 5"/><path d="m11 8 5-5 5 5-5 5z" fill="rgba(234,88,12,0.10)"/><path d="m14 11-9.5 9.5a1.4 1.4 0 0 1-2-2L12 9"/><path d="M3 21h8"/></svg></span><b class="gc-t">Tố tụng dân sự</b><span class="gc-d">Luật sư đại diện tranh tụng</span></a>
     </div>
   </div>
 </section>
 
-<section class="lens-sec" id="tam-card">
+<section class="zone z2" id="giai-phap">
   <div class="wrap">
-    <div class="lc-head"><h2>Dịch vụ &amp; Tiện ích Gnhà</h2><span>Bấm 1 ô để sổ danh sách dịch vụ con ngay bên dưới · xem đủ dịch vụ tại nút Danh mục</span></div>
-    <div class="lc-grid" role="tablist" aria-label="Dịch vụ &amp; Tiện ích Gnhà">
-      <button type="button" class="lc main on" role="tab" id="lcTab0" aria-selected="true" aria-controls="lcPane0" data-i="0" data-go="#tru-1"><span class="lc-ic"><img src="./assets/cu/icons/main_tab_2.svg" alt=""></span><span class="lc-tx"><b>Tra quy hoạch online</b><small>Quy hoạch · Định giá · Thuế · Ngăn chặn</small><em class="lc-tag hot">Gói Tháng · CHỦ LỰC</em></span></button>
-      <button type="button" class="lc" role="tab" id="lcTab1" aria-selected="false" aria-controls="lcPane1" data-i="1" data-go="#tru-4"><span class="lc-ic"><img src="./assets/cu/icons/main_tab_1.svg" alt=""></span><span class="lc-tx"><b>Tin đăng chính chủ</b><small>Mua bán &amp; Cho thuê · nối bản đồ quy hoạch</small></span></button>
-      <button type="button" class="lc" role="tab" id="lcTab2" aria-selected="false" aria-controls="lcPane2" data-i="2" data-go="#tru-6"><span class="lc-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12l13-5 14 5 13-5v29l-13 5-14-5-13 5z" fill="#FDF0ED" stroke="#FD6D41" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 7v29M31 12v29" stroke="#FD6D41" stroke-width="2"/><circle cx="24" cy="21" r="4" fill="#FC9900"/></svg></span><span class="lc-tx"><b>Kho Bản đồ 63 tỉnh</b><small>Bản đồ · Quyết định · Bảng giá đất</small></span></button>
-      <button type="button" class="lc" role="tab" id="lcTab3" aria-selected="false" aria-controls="lcPane3" data-i="3" data-go="#hanh-chinh"><span class="lc-ic"><img src="./assets/cu/icons/hanh_chinh.svg" alt=""></span><span class="lc-tx"><b>Tra cứu Hành chính</b><small>Phường/xã trước &amp; sau sáp nhập</small><em class="lc-tag free">Miễn phí</em></span></button>
-      <button type="button" class="lc" role="tab" id="lcTab4" aria-selected="false" aria-controls="lcPane4" data-i="4" data-go="#tru-3"><span class="lc-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12c0 10-6.5 18-16 22C14.5 40 8 32 8 22V10z" fill="#FDF0ED" stroke="#FD6D41" stroke-width="2.5" stroke-linejoin="round"/><path d="M16.5 24l5.5 5.5 10-11" fill="none" stroke="#FC9900" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lc-tx"><b>Mua bán An toàn</b><small>Kiểm tra BĐS trọn gói · Luật sư kiểm chứng</small><em class="lc-tag best">HOT · BEST</em></span></button>
-      <button type="button" class="lc" role="tab" id="lcTab5" aria-selected="false" aria-controls="lcPane5" data-i="5" data-go="#tru-3"><span class="lc-ic"><img src="./assets/cu/icons/main_tab_3.svg" alt=""></span><span class="lc-tx"><b>Pháp lý &amp; Xây dựng</b><small>Thừa kế · Hợp thức hóa · GPXD · Hoàn công</small></span></button>
-      <button type="button" class="lc" role="tab" id="lcTab6" aria-selected="false" aria-controls="lcPane6" data-i="6" data-go="#tru-5"><span class="lc-ic"><img src="./assets/cu/icons/main_tab_6.svg" alt=""></span><span class="lc-tx"><b>Tư vấn hồ sơ vay vốn ngân hàng</b><small>Chuẩn bị hồ sơ · kết nối ngân hàng</small><em class="lc-tag price">Hạn mức 70%</em></span></button>
-      <button type="button" class="lc" role="tab" id="lcTab7" aria-selected="false" aria-controls="lcPane7" data-i="7" data-go="#tru-2"><span class="lc-ic"><img src="./assets/cu/icons/main_tab_8.svg" alt=""></span><span class="lc-tx"><b>Gói Hội viên cho Môi giới</b><small>Web riêng · công cụ tra cứu · kho tin</small><em class="lc-tag price">1.990.000 đ/năm</em></span></button>
-    </div>
-    <div class="lc-tray" id="lcTray">
-      <div class="lc-pane on" role="tabpanel" id="lcPane0" aria-labelledby="lcTab0" data-i="0"><div class="lc-pane-h"><b>Tra quy hoạch online</b><a class="lc-more" href="#tru-1">Xem mục này ↓</a></div><div class="lc-pills"><a class="lc-pill" href="#tru-1">Gói Tra cứu Tháng (CHỦ LỰC · 10 / 36 / 90 / 240 lượt)</a><a class="lc-pill" href="#tru-1">Gói lẻ 1 lượt (99.000 đ)</a><a class="lc-pill" href="#tru-1">Quy hoạch</a><a class="lc-pill" href="#tru-1">Định giá thị trường (Vay 70%)</a><a class="lc-pill" href="#tru-1">Giá khai thuế</a><a class="lc-pill" href="#tru-1">Giá đất Nhà nước</a><a class="lc-pill" href="#tru-1">Xây dựng</a><a class="lc-pill" href="#tru-1">Ngăn chặn</a></div></div>
-      <div class="lc-pane" role="tabpanel" id="lcPane1" aria-labelledby="lcTab1" data-i="1" hidden><div class="lc-pane-h"><b>Tin đăng chính chủ</b><a class="lc-more" href="#tru-4">Xem mục này ↓</a></div><div class="lc-pills"><a class="lc-pill" href="https://gnha.vn/tin-dang-bds?tradeTypes=sale">Mua bán chính chủ</a><a class="lc-pill" href="https://gnha.vn/tin-dang-bds?tradeTypes=rent">Cho thuê chính chủ</a><a class="lc-pill" href="#tru-4">Gói đăng tin</a><a class="lc-pill" href="#tru-4">Gói bảo chứng tin chính chủ</a></div></div>
-      <div class="lc-pane" role="tabpanel" id="lcPane2" aria-labelledby="lcTab2" data-i="2" hidden><div class="lc-pane-h"><b>Kho Bản đồ 63 tỉnh</b><a class="lc-more" href="#tru-6">Xem mục này ↓</a></div><div class="lc-pills"><a class="lc-pill" href="#tru-6">Kho Bản đồ · Quyết định · Bảng giá đất 63 tỉnh</a><a class="lc-pill" href="#tru-6">Gói Dữ liệu 63 tỉnh (Ngân hàng &amp; Thẩm định giá)</a><a class="lc-pill" href="#tru-6">Tải file qua Nhóm Zalo Gnhà</a></div></div>
-      <div class="lc-pane" role="tabpanel" id="lcPane3" aria-labelledby="lcTab3" data-i="3" hidden><div class="lc-pane-h"><b>Tra cứu Hành chính</b><a class="lc-more" href="#hanh-chinh">Xem mục này ↓</a></div><div class="lc-pills"><a class="lc-pill" href="#hanh-chinh">Tra cứu Hành chính sau sáp nhập (Miễn phí)</a><a class="lc-pill" href="https://gnha.vn/tra-cuu-dia-gioi-hanh-chinh">Đối chiếu phường/xã trước → sau sáp nhập</a><a class="lc-pill" href="#tru-1">Tra quy hoạch thửa đất này</a></div></div>
-      <div class="lc-pane" role="tabpanel" id="lcPane4" aria-labelledby="lcTab4" data-i="4" hidden><div class="lc-pane-h"><b>Mua bán An toàn</b><a class="lc-more" href="#tru-3">Xem mục này ↓</a></div><div class="lc-pills"><a class="lc-pill" href="./dich-vu-mua-ban-an-toan.html?v=fb671b8">Dịch vụ Mua bán An toàn (HOT)</a><a class="lc-pill" href="./dich-vu-kiem-tra-bds-tron-goi.html?v=fb671b8">Kiểm tra BĐS Trọn gói có Luật sư (BEST)</a><a class="lc-pill" href="./dich-vu-kiem-tra-bds-tron-goi.html?v=fb671b8">Gói Kiểm tra 1-1 · 1 thông tin (1.000.000 đ)</a><a class="lc-pill" href="./dich-vu-kiem-tra-bds-tron-goi.html?v=fb671b8">Gói Kiểm tra 1-1 · Trọn 6 thông tin (3.000.000 đ)</a><a class="lc-pill" href="./dich-vu-khai-thue-dang-bo-sang-ten.html?v=fb671b8">Khai thuế đăng bộ sang tên</a></div></div>
-      <div class="lc-pane" role="tabpanel" id="lcPane5" aria-labelledby="lcTab5" data-i="5" hidden><div class="lc-pane-h"><b>Pháp lý &amp; Xây dựng</b><a class="lc-more" href="#tru-3">Xem mục này ↓</a></div><div class="lc-pills"><a class="lc-pill" href="./dich-vu-nhan-di-san-thua-ke.html?v=fb671b8">Nhận di sản Thừa kế</a><a class="lc-pill" href="./dich-vu-lap-di-chuc.html?v=fb671b8">Lập di chúc</a><a class="lc-pill" href="./dich-vu-hop-thuc-hoa-nha-dat.html?v=fb671b8">Hợp thức hoá Nhà đất</a><a class="lc-pill" href="./dich-vu-cap-doi-giay-chung-nhan.html?v=fb671b8">Cấp đổi mới giấy chứng nhận</a><a class="lc-pill" href="./dich-vu-xin-phep-xay-dung.html?v=fb671b8">Xin phép xây dựng</a><a class="lc-pill" href="./dich-vu-hoan-cong-sau-xay-dung.html?v=fb671b8">Hoàn công sau xây dựng</a></div></div>
-      <div class="lc-pane" role="tabpanel" id="lcPane6" aria-labelledby="lcTab6" data-i="6" hidden><div class="lc-pane-h"><b>Tư vấn hồ sơ vay vốn ngân hàng</b><a class="lc-more" href="#tru-5">Xem mục này ↓</a></div><div class="lc-pills"><a class="lc-pill" href="./dich-vu-tu-van-vay-von-ngan-hang.html?v=fb671b8">Tư vấn hồ sơ vay vốn ngân hàng (Hạn mức 70%)</a><a class="lc-pill" href="./dich-vu-to-tung-dan-su.html?v=fb671b8">Tố tụng Dân sự</a></div></div>
-      <div class="lc-pane" role="tabpanel" id="lcPane7" aria-labelledby="lcTab7" data-i="7" hidden><div class="lc-pane-h"><b>Gói Hội viên cho Môi giới</b><a class="lc-more" href="#tru-2">Xem mục này ↓</a></div><div class="lc-pills"><a class="lc-pill" href="./dich-vu-hoi-vien-moi-gioi.html?v=fb671b8">Gói Hội viên cho Môi giới (1.990.000 đ/năm)</a><a class="lc-pill" href="#tru-2">Lượt tra cứu ưu đãi</a><a class="lc-pill" href="#tru-2">Đăng tin kết nối bản đồ</a><a class="lc-pill" href="#tru-2">Luật sư đồng hành giao dịch</a></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="blk kho-rieng" id="tru-6">
-  <div class="wrap">
-    <div class="kb-bnr" id="kho-banner">
-      <div class="kb-bnr-txt">
-        <span class="kb-bnr-lbl">MỤC RIÊNG · DÀNH CHO NGÂN HÀNG &amp; CÔNG TY THẨM ĐỊNH GIÁ</span>
-        <h2>Kho Bản đồ Quy hoạch · Quyết định · Bảng giá đất 63 tỉnh</h2>
-        <p>Bản đồ quy hoạch gốc, Quyết định phê duyệt và Bảng giá đất 2026 mới nhất — tra theo Tỉnh → Phường/Xã sau sáp nhập.</p>
-      </div>
-      <div class="kb-bnr-cta">
-        <a class="btn kb-btn btn-w" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach">Mở kho dữ liệu 63 tỉnh →</a>
-        <a class="btn btn-gh" href="https://gnha.vn/lien-he">Đăng ký Gói dữ liệu 63 tỉnh</a>
-      </div>
-    </div>
-    <div class="fun bank">
-      <div class="vals">
-        <div class="val"><i>✓</i><span><b>Gom đủ một nơi:</b> Bản đồ quy hoạch gốc, Quyết định phê duyệt và Bảng giá đất 2026 mới nhất của 63 tỉnh/thành (có bộ lọc tỉnh &amp; mục Mới cập nhật).</span></div>
-        <div class="val"><i>✓</i><span><b>Tiết kiệm hàng giờ</b> tìm kiếm văn bản rời rạc cho cán bộ tín dụng Ngân hàng &amp; Thẩm định viên.</span></div>
-        <div class="val"><i>✓</i><span><b>Nâng cấp trực tiếp</b> sang Gói Dữ liệu 63 tỉnh và Gói Tra cứu Tháng dùng cho cả đội ngũ.</span></div>
-      </div>
-      <ol class="k6-flow" id="k6Flow" aria-label="Quy trình tra và tải Kho Bản đồ 63 tỉnh">
-        <li><span class="k6-sn">1</span><b>Chọn Tỉnh/Thành phố → Phường/Xã</b><span>Chọn theo tên mới sau sáp nhập hoặc bấm nhanh 1 trong 10 tỉnh giao dịch nóng.</span></li>
-        <li><span class="k6-sn">2</span><b>Mở thẳng trên Map gnha.vn</b><span>Xem online <b style="display:inline">cùng 1 cấp</b>: Bản đồ quy hoạch + Quyết định phê duyệt + Bảng giá đất Nhà nước của đúng phường đó.</span></li>
-        <li><span class="k6-sn">3</span><b>Bấm Tải file</b><span>Bản đồ PDF / AutoCAD · Quyết định PDF · Bảng giá đất — web không phát link tải trực tiếp.</span></li>
-        <li class="zl"><span class="k6-sn">4</span><b>Tham gia Nhóm Zalo Gnhà để nhận file</b><span>Popup mời vào Nhóm Zalo Gnhà hiện ra, file được gửi trong nhóm.</span></li>
-      </ol>
-      <div class="k6-tabs" role="tablist" aria-label="Loại tài liệu kho 63 tỉnh">
-        <button type="button" class="k6-tab on" role="tab" aria-selected="true" data-k6="qh"><span class="k6-ic"><svg class="gi" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-3px"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4z"/><path d="M9 4v14M15 6v14"/></svg></span>Bản đồ quy hoạch</button>
-        <button type="button" class="k6-tab" role="tab" aria-selected="false" data-k6="qd"><span class="k6-ic"><svg class="gi" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-3px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h6"/></svg></span>Quyết định quy hoạch</button>
-        <button type="button" class="k6-tab" role="tab" aria-selected="false" data-k6="bg"><span class="k6-ic">₫</span>Bảng giá đất mới</button>
-      </div>
-      <div class="k6-hot" aria-label="Chọn nhanh 10 tỉnh/thành giao dịch nóng">
-        <span class="k6-hot-lbl"><svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-3px"><path d="M12 22c4 0 7-2.8 7-6.6 0-3.2-2-5.4-3.6-7.1-.4 1.6-1.2 2.6-2.3 3.2C13.4 8.6 12.6 5.6 10 3c.2 3.2-1 5-2.6 6.8C6 11.4 5 13.2 5 15.4 5 19.2 8 22 12 22z"/></svg> 10 tỉnh/thành giao dịch nóng:</span>
-        <div class="k6-chips">
-          <button type="button" class="k6-chip" data-p="TP.HCM">TP.HCM</button>
-          <button type="button" class="k6-chip" data-p="Hà Nội">Hà Nội</button>
-          <button type="button" class="k6-chip" data-p="Bình Dương">Bình Dương</button>
-          <button type="button" class="k6-chip" data-p="Đồng Nai">Đồng Nai</button>
-          <button type="button" class="k6-chip" data-p="BR-VT">BR-VT</button>
-          <button type="button" class="k6-chip" data-p="Long An">Long An</button>
-          <button type="button" class="k6-chip" data-p="Đà Nẵng">Đà Nẵng</button>
-          <button type="button" class="k6-chip" data-p="Khánh Hòa">Khánh Hòa</button>
-          <button type="button" class="k6-chip" data-p="Hải Phòng">Hải Phòng</button>
-          <button type="button" class="k6-chip" data-p="Cần Thơ">Cần Thơ</button>
-        </div>
-      </div>
-      <div class="casc" data-casc="kho">
-        <label><span>Cấp 1 · Tỉnh/Thành phố</span><select class="c-tinh" aria-label="Chọn Tỉnh/Thành phố"><option value="">— Chọn Tỉnh/Thành phố —</option></select></label>
-        <label><span>Cấp 2 · Phường/Xã sau sáp nhập</span><select class="c-px" aria-label="Chọn Phường/Xã sau sáp nhập" disabled><option value="">— Chọn Phường/Xã —</option></select></label>
-        <button type="button" class="btn btn-o c-go">Tra cứu ngay →</button>
-        <div class="c-out" hidden></div>
-      </div>
-      <div class="prov k6-prev" id="k6Prev">
-        <div class="prov-h"><b id="k6Title">Bản đồ quy hoạch · Toàn bộ 63 tỉnh/thành</b><span class="prov-t" id="provT">Chọn tỉnh ở dải trên hoặc ô Tỉnh/Thành phố</span></div>
-        <p class="k6-desc" id="k6Desc">Bản đồ quy hoạch gốc theo từng phường/xã sau sáp nhập.</p>
-        <ul class="prov-list" id="k6List"></ul>
-        <div class="k6-dl" id="k6Dl">
-          <div class="k6-dl-h"><b>Tải file của phường/xã đang chọn</b><span id="k6DlWhere">Chọn Tỉnh/Thành phố → Phường/Xã ở trên</span></div>
-          <div class="k6-dl-btns">
-            <button type="button" class="k6-dl-btn" data-file="Bản đồ quy hoạch (PDF)"><svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-3px"><path d="M12 4v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M5 20h14"/></svg> Tải Bản đồ quy hoạch PDF</button>
-            <button type="button" class="k6-dl-btn" data-file="Bản đồ quy hoạch (AutoCAD .dwg/.dxf)"><svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-3px"><path d="M12 4v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M5 20h14"/></svg> Tải Bản đồ AutoCAD</button>
-            <button type="button" class="k6-dl-btn" data-file="Quyết định phê duyệt quy hoạch (PDF)"><svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-3px"><path d="M12 4v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M5 20h14"/></svg> Tải Quyết định PDF</button>
-            <button type="button" class="k6-dl-btn zl" data-file="Bảng giá đất Nhà nước"><img src="./assets/cu/icons/zalo.svg" alt=""><svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-3px"><path d="M12 4v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M5 20h14"/></svg> Tải Bảng giá đất</button>
-          </div>
-        </div>
-        <div class="k6-cta">
-          <div class="k6-cta-i">
-            <a class="btn btn-o" id="k6TraThua" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach">Tra đúng thửa đất của bạn →</a>
-            <small>Mở bảng tra quy hoạch từng thửa · dùng <a href="#tru-1">Gói Tra cứu Tháng 10 / 36 / 90 / 240 lượt</a></small>
-          </div>
-          <div class="k6-cta-i">
-            <a class="btn btn-dark" id="k6GoiDL" href="https://gnha.vn/lien-he">Đăng ký Gói dữ liệu 63 tỉnh (Ngân hàng &amp; Thẩm định giá) →</a>
-            <small>Trọn bộ Bản đồ quy hoạch · Quyết định · Bảng giá đất cho cả đội ngũ</small>
-          </div>
-        </div>
-      </div>
-      <div class="flowline"><span class="fl-lbl">Khách đi tiếp:</span><a class="nd free" href="#tru-6">Kho Bản đồ · Quyết định · Bảng giá đất 63 tỉnh</a><i>→</i><span class="nd main">Gói dữ liệu 63 tỉnh cho Ngân hàng &amp; Công ty Thẩm định giá</span><i>+</i><span class="nd">Gói Tra cứu tháng 10 / 36 / 90 / 240 lượt</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="blk" id="tru-1">
-  <div class="wrap">
-    <div class="tc1">
-      <div class="tc1-img gtiles" id="toolGrid">
-        <button type="button" class="gt big" data-lb="0" aria-label="Phóng to: Bản đồ quy hoạch thật"><img src="./assets/ban-do-quy-hoach-gnha-mau.jpg" alt="Bản đồ quy hoạch thật" loading="lazy"><span>Bản đồ quy hoạch thật</span></button>
-        <div class="gt-row">
-          <button type="button" class="gt " data-lb="1" aria-label="Phóng to: Sổ đỏ (đã che thông tin)"><img src="./assets/so-mau-trang-3.jpg" alt="Sổ đỏ (đã che thông tin)" loading="lazy"><span>Sổ đỏ (đã che thông tin)</span></button>
-          <button type="button" class="gt " data-lb="2" aria-label="Phóng to: 1 · Quy hoạch"><img src="./assets/mau-quy-hoach.png" alt="1 · Quy hoạch" loading="lazy"><span>1 · Quy hoạch</span></button>
-          <button type="button" class="gt " data-lb="3" aria-label="Phóng to: 2 · Định giá thị trường"><img src="./assets/mau-dinh-gia.png" alt="2 · Định giá thị trường" loading="lazy"><span>2 · Định giá thị trường</span></button>
-          <button type="button" class="gt " data-lb="4" aria-label="Phóng to: 3–4 · Giá khai thuế &amp; Giá Nhà nước"><img src="./assets/mau-khai-thue-gia-nha-nuoc.png" alt="3–4 · Giá khai thuế &amp; Giá Nhà nước" loading="lazy"><span>3–4 · Giá khai thuế &amp; Giá Nhà nước</span></button>
-          <button type="button" class="gt " data-lb="5" aria-label="Phóng to: 5 · Xây dựng"><img src="./assets/mau-xay-dung.png" alt="5 · Xây dựng" loading="lazy"><span>5 · Xây dựng</span></button>
-          <button type="button" class="gt " data-lb="6" aria-label="Phóng to: 6 · Ngăn chặn"><img src="./assets/mau-ngan-chan.png" alt="6 · Ngăn chặn" loading="lazy"><span>6 · Ngăn chặn</span></button>
-        </div>
-        <p class="gt-hint">Bấm vào từng ô để xem phóng to</p>
-      </div>
-      <div class="tc1-txt">
-        <span class="eyebrow">SẢN PHẨM TIÊN PHONG</span>
-        <h2>Tra quy hoạch online</h2>
-        <div class="six">
-          <div role="button" tabindex="0" data-lb="2" title="Bấm để xem ảnh phóng to"><i>1</i><b>Quy hoạch</b><span>Tỷ lệ % đất ở / lộ giới</span></div>
-          <div role="button" tabindex="0" data-lb="3" title="Bấm để xem ảnh phóng to"><i>2</i><b>Định giá thị trường</b><span>Đất + xây dựng · hạn mức vay 70%</span></div>
-          <div role="button" tabindex="0" data-lb="4" title="Bấm để xem ảnh phóng to"><i>3</i><b>Giá khai thuế</b><span>2% TNCN + 0,5% trước bạ</span></div>
-          <div role="button" tabindex="0" data-lb="4" title="Bấm để xem ảnh phóng to"><i>4</i><b>Giá Nhà nước</b><span>Bảng giá đất mới</span></div>
-          <div role="button" tabindex="0" data-lb="5" title="Bấm để xem ảnh phóng to"><i>5</i><b>Xây dựng</b><span>Đối chiếu GPXD lân cận</span></div>
-          <div role="button" tabindex="0" data-lb="6" title="Bấm để xem ảnh phóng to"><i>6</i><b>Ngăn chặn</b><span>3/3 chỉ tiêu trước đặt cọc</span></div>
-        </div>
-        <div class="pk-month">
-          <span class="pk-tag">CHỦ LỰC · TIẾT KIỆM NHẤT</span>
-          <div class="pk-top"><b>Gói Tra cứu Tháng</b><span class="pk-luot">10 / 36 / 90 / 240 lượt</span></div>
-          <ul class="pk-pts">
-            <li>Mỗi lượt mở 1 thông tin trong 6 công cụ: Quy hoạch · Định giá · Giá khai thuế · Giá Nhà nước · Xây dựng · Ngăn chặn</li>
-            <li>Hợp cho người mua xem nhiều căn, Môi giới, Ngân hàng &amp; Thẩm định giá</li>
-          </ul>
-          <a class="btn btn-o pk-cta" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach">Chọn Gói Tháng ngay →</a>
-        </div>
-        <div class="pk-le"><span>Cần tra thử 1 lần? <b>Gói lẻ 99.000 đ/lượt</b> · 1 thông tin</span><a class="lk" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach">Tra 1 lượt →</a></div>
-        <div class="pr1 pk-exp"><span>Cần Luật sư kiểm tra 1-1: Gói Chuyên gia 1.000.000 đ (1 thông tin) / 3.000.000 đ (trọn 6 thông tin)</span></div>
-        <div class="cta-row">
-          <a class="btn btn-o" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach">Tra ngay</a>
-          <button type="button" class="btn btn-ol" id="xemMauKq">Xem kết quả tra cứu</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="blk alt" id="tru-2">
-  <div class="wrap">
-    <div class="hv">
-      <div class="hv-txt">
-        <span class="eyebrow">DÀNH RIÊNG CHO MÔI GIỚI</span>
-        <h2>Gói Hội viên cho Môi giới<br><span>1.990.000 đ/năm</span></h2>
-        <p>Đồng hành pháp lý &amp; công nghệ cho Môi giới BĐS: tra cứu ưu đãi, đăng tin chính chủ và nhận khách cần pháp lý.</p>
-        <a class="btn btn-o" href="https://gnha.vn/dich-vu/hoi-vien">Xem Gói Hội viên cho Môi giới →</a>
-      </div>
-      <div class="xps hv-xps">
-      <details class="xp"><summary><span class="xp-t">Lượt tra cứu ưu đãi</span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Hội viên dùng 6 công cụ tra cứu quy hoạch, định giá, thuế, giá Nhà nước, xây dựng, ngăn chặn với ưu đãi dành cho Hội viên.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Tra nhanh từng thửa cho khách xem nhà, mỗi lượt mở 1 thông tin.</p></div><div><small>LỢI ÍCH</small><p>Tư vấn khách tự tin hơn nhờ dữ liệu quy hoạch và giá.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/hoi-vien">Xem quyền lợi →</a></div>
-      </details>
-      <details class="xp"><summary><span class="xp-t">Đăng tin chính chủ kết nối bản đồ quy hoạch</span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Đăng tin chính chủ 1 tin – 1 thửa, kết nối 2 chiều với bản đồ quy hoạch.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Tin đăng gắn thửa đất, người xem thấy luôn thông tin quy hoạch.</p></div><div><small>LỢI ÍCH</small><p>Tin minh bạch hơn, dễ được người mua tin tưởng.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/hoi-vien">Xem quyền lợi →</a></div>
-      </details>
-      <details class="xp"><summary><span class="xp-t">Nguồn khách pháp lý &amp; chia sẻ hoa hồng</span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Kết nối Môi giới với khách có nhu cầu dịch vụ pháp lý của Gnhà.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Cơ hội nhận thêm khách và chia sẻ hoa hồng từ dịch vụ pháp lý.</p></div><div><small>LỢI ÍCH</small><p>Tăng thu nhập ngoài phí môi giới.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/hoi-vien">Xem quyền lợi →</a></div>
-      </details>
-      <details class="xp"><summary><span class="xp-t">Luật sư &amp; chuyên gia đồng hành giao dịch</span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Luật sư và chuyên gia Gnhà hỗ trợ Môi giới khi giao dịch có vấn đề pháp lý.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Được tư vấn pháp lý cho giao dịch của khách.</p></div><div><small>LỢI ÍCH</small><p>Chốt giao dịch an toàn hơn, giữ uy tín với khách.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/hoi-vien">Xem quyền lợi →</a></div>
-      </details>
-      <details class="xp"><summary><span class="xp-t">Thẻ &amp; chứng nhận Hội viên Gnhà</span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Cấp thẻ Hội viên và web thương hiệu riêng cho Môi giới.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Thẻ / chứng nhận Hội viên Gnhà và trang web riêng.</p></div><div><small>LỢI ÍCH</small><p>Khẳng định uy tín, thương hiệu cá nhân của Môi giới.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/hoi-vien">Xem quyền lợi →</a></div>
-      </details>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="blk alt" id="khach-hang">
-  <div class="wrap">
-    <div class="shead"><div><span class="eyebrow">GỢI Ý THÊM SAU KHI TRA CỨU · MUA GÓI · ĐĂNG TIN</span><h2>Chọn đúng nhu cầu của bạn</h2></div></div>
-    <div class="aud">
-      <a class="au" href="https://gnha.vn/dich-vu/kiem-tra-phap-ly-bat-dong-san-tron-goi"><small>NGƯỜI MUA NHÀ ĐẤT</small><b>Tra xong → Kiểm tra BĐS trọn gói có Luật sư · Tư vấn hồ sơ vay vốn ngân hàng (70%) · Mua bán an toàn</b><span class="lk">Xem chi tiết →</span></a>
-      <a class="au" href="https://gnha.vn/dich-vu/hop-thuc-hoa-nha-dat"><small>NGƯỜI BÁN NHÀ ĐẤT / NGƯỜI ĐĂNG TIN</small><b>Kiểm tra hoặc đăng tin xong → Dịch vụ xử lý vướng mắc pháp lý</b><span class="au-sub">Gỡ vướng quy hoạch · Hoàn công · Hợp thức hóa · Cấp đổi sổ · Thừa kế</span><span class="lk">Xem chi tiết →</span></a>
-      <a class="au" href="https://gnha.vn/dich-vu/hoi-vien"><small>MÔI GIỚI BĐS</small><b>Nâng cấp ngay → Gói Hội viên cho Môi giới (1.990.000 đ/năm)</b><span class="lk">Xem chi tiết →</span></a>
-      <a class="au" href="#tru-6"><small>NGÂN HÀNG &amp; THẨM ĐỊNH GIÁ</small><b>Kho Bản đồ · Quyết định · Bảng giá đất 63 tỉnh + Gói Tra cứu Tháng</b><span class="lk">Xem chi tiết →</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="blk" id="tru-3">
-  <div class="wrap">
-    <div class="shead"><div><span class="eyebrow">DỊCH VỤ PHÁP LÝ CÓ LUẬT SƯ ĐỒNG HÀNH</span><h2>Dịch vụ Pháp lý &amp; Xây dựng</h2></div><a class="more" href="https://gnha.vn/dich-vu/kiem-tra-phap-ly-bat-dong-san-tron-goi">Xem tất cả dịch vụ →</a></div>
-    <div class="xps">
-      <details class="xp"><summary><span class="xp-t">Mua bán An toàn <em class="lb hot">HOT</em></span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Luật sư đồng hành từ lúc kiểm tra hồ sơ đến khi ký công chứng và sang tên, theo dõi từng bước giao dịch.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Quy trình mua bán có kiểm soát, hồ sơ được rà soát pháp lý trước khi đặt cọc.</p></div><div><small>LỢI ÍCH</small><p>Giảm rủi ro mất cọc, tranh chấp cho cả người mua và người bán.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/mua-ban-an-toan">Xem dịch vụ Mua bán An toàn →</a></div>
-      </details>
-      <details class="xp"><summary><span class="xp-t">Kiểm tra BĐS trọn gói có Luật sư <em class="lb best">BEST</em></span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Luật sư kiểm tra pháp lý trọn gói một bất động sản trước khi mua: sổ, quy hoạch, ngăn chặn, xây dựng.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Báo cáo kiểm tra pháp lý và ý kiến Luật sư về các điểm cần lưu ý.</p></div><div><small>LỢI ÍCH</small><p>Biết rõ rủi ro trước khi xuống tiền.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/kiem-tra-phap-ly-bat-dong-san-tron-goi">Xem Kiểm tra BĐS trọn gói →</a></div>
-      </details>
-      <details class="xp"><summary><span class="xp-t">Thừa kế &amp; Lập di chúc</span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Tư vấn và soạn hồ sơ nhận di sản thừa kế, lập di chúc theo đúng quy định.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Hồ sơ thừa kế / di chúc hoàn chỉnh để làm thủ tục sang tên.</p></div><div><small>LỢI ÍCH</small><p>Tránh sai sót, kéo dài thủ tục giữa các đồng thừa kế.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/kiem-tra-phap-ly-bat-dong-san-tron-goi">Xem chi tiết →</a></div>
-      </details>
-      <details class="xp"><summary><span class="xp-t">Hợp thức hóa · Cấp đổi sổ · Sang tên khai thuế</span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Hỗ trợ hợp thức hóa nhà đất, cấp đổi Giấy chứng nhận, kê khai thuế và đăng bộ sang tên.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Hồ sơ được chuẩn bị đầy đủ, nộp đúng cơ quan, theo dõi đến khi có kết quả.</p></div><div><small>LỢI ÍCH</small><p>Tiết kiệm thời gian đi lại, hạn chế hồ sơ bị trả.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/hop-thuc-hoa-nha-dat">Xem Hợp thức hóa nhà đất →</a></div>
-      </details>
-      <details class="xp"><summary><span class="xp-t">Xin phép xây dựng &amp; Hoàn công</span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Chuẩn bị hồ sơ xin giấy phép xây dựng và hoàn công sau xây dựng, đối chiếu quy hoạch, lộ giới.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Giấy phép xây dựng / hồ sơ hoàn công được thực hiện đúng quy định.</p></div><div><small>LỢI ÍCH</small><p>Nhà xây đúng phép, dễ sang tên, thế chấp về sau.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/kiem-tra-phap-ly-bat-dong-san-tron-goi">Xem chi tiết →</a></div>
-      </details>
-      <details class="xp" id="tru-5"><summary><span class="xp-t">Tư vấn hồ sơ vay vốn ngân hàng (70%)</span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Tư vấn hồ sơ vay và kết nối ngân hàng; ước tính hạn mức vay tham khảo 70% tổng định giá.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Hồ sơ vay được chuẩn bị, kết nối ngân hàng phù hợp.</p></div><div><small>LỢI ÍCH</small><p>Biết trước khả năng vay, chuẩn bị hồ sơ nhanh hơn.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/dich-vu-ngan-hang">Xem Tư vấn hồ sơ vay →</a></div>
-      </details>
-      <details class="xp"><summary><span class="xp-t">Tố tụng dân sự</span><span class="xp-ic" aria-hidden="true"></span></summary>
-        <div class="xp-b"><div><small>GNHÀ LÀM GÌ CHO BẠN</small><p>Luật sư tư vấn và tham gia giải quyết tranh chấp dân sự về nhà đất theo ủy quyền.</p></div><div><small>BẠN NHẬN ĐƯỢC</small><p>Đánh giá vụ việc, phương án giải quyết và đại diện theo ủy quyền.</p></div><div><small>LỢI ÍCH</small><p>Được Luật sư đồng hành khi phát sinh tranh chấp.</p></div><a class="btn btn-o" href="https://gnha.vn/dich-vu/kiem-tra-phap-ly-bat-dong-san-tron-goi">Xem chi tiết →</a></div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section class="blk" id="tru-4">
-  <div class="wrap">
-    <div class="shead"><div><span class="eyebrow">TIN CHÍNH CHỦ · MUA BÁN &amp; CHO THUÊ</span><h2>Tin đăng chính chủ &amp; Cho thuê</h2></div><a class="more" href="https://gnha.vn/tin-dang-bds?tradeTypes=sale">Xem tất cả tin →</a></div>
-    <p class="tin-diff"><b>Khác biệt của Gnhà:</b> Tin chính chủ gắn định danh thửa đất — không tin ảo, hạn chế trung gian — soi quy hoạch &amp; giá thị trường ngay trên từng tin, kết nối 2 chiều với bản đồ quy hoạch (Mua bán &amp; Cho thuê).</p>
-    <div class="casc" data-casc="tin">
-        <label><span>Cấp 1 · Tỉnh/Thành phố</span><select class="c-tinh" aria-label="Chọn Tỉnh/Thành phố"><option value="">— Chọn Tỉnh/Thành phố —</option></select></label>
-        <label><span>Cấp 2 · Phường/Xã sau sáp nhập</span><select class="c-px" aria-label="Chọn Phường/Xã sau sáp nhập" disabled><option value="">— Chọn Phường/Xã —</option></select></label>
-        <button type="button" class="btn btn-o c-go">Tra cứu ngay →</button>
-        <div class="c-out" hidden></div>
-      </div>
-    <div class="tin-tabs" role="tablist"><button type="button" class="on" data-tin="ban" role="tab">Mua bán</button><button type="button" data-tin="thue" role="tab">Cho thuê</button></div>
-    <div class="tin">
-      <div class="tin-pane on" data-tinp="ban" style="display:contents">
-      <a class="tc-card" href="https://gnha.vn/tin-dang-bds/mua-ban/Q3-314983"><div class="im"><span class="nw">MỚI NHẤT</span><img src="./assets/cu/tin1.jpg" alt="Bán nhà cư xá Đô Thành Quận 3" loading="lazy"></div><div class="bd"><div class="pr"><b>11,8 tỷ</b><span>32 m²</span></div><h3>Bán nhà cư xá Đô Thành Quận 3 – 3 tầng + sân thượng</h3></div></a>
-      <a class="tc-card" href="https://gnha.vn/tin-dang-bds/mua-ban/TP-314866"><div class="im"><span class="nw">MỚI NHẤT</span><img src="./assets/cu/tin2.jpg" alt="Nhà nở hậu Phú Thọ Hòa" loading="lazy"></div><div class="bd"><div class="pr"><b>6,75 tỷ</b><span>65 m²</span></div><h3>Nhà nở hậu Phú Thọ Hòa – hẻm 6m – pháp lý chuẩn</h3></div></a>
-      <a class="tc-card" href="https://gnha.vn/tin-dang-bds/mua-ban/Q1-314860"><div class="im"><span class="nw">MỚI NHẤT</span><img src="./assets/cu/tin3.jpg" alt="Nhà hẻm 26 Nguyễn Bỉnh Khiêm Quận 1" loading="lazy"></div><div class="bd"><div class="pr"><b>11 tỷ</b><span>32 m²</span></div><h3>Siêu phẩm hẻm 26 Nguyễn Bỉnh Khiêm, Đa Kao – Quận 1</h3></div></a>
-      </div>
-      <div class="tin-pane" data-tinp="thue" hidden>
-        <div class="thue-box"><b>Tin cho thuê chính chủ</b><span>Chủ nhà đăng trực tiếp · gắn định danh thửa đất · xem quy hoạch ngay trên tin.</span><a class="btn btn-o" href="https://gnha.vn/tin-dang-bds?tradeTypes=rent">Xem tin cho thuê →</a><a class="btn btn-ol" href="https://gnha.vn/tai-khoan/bat-dong-san-ky-gui/ky-gui">Đăng tin cho thuê</a></div>
-      </div>
-      <div class="flow one twoway">
-        <h3>Kết nối 2 chiều: Bản đồ quy hoạch ↔ Tin đăng</h3>
-        <div class="tw-grid">
-          <div class="tw"><i>1</i><span><b>Đang tra quy hoạch</b> → thấy ngay ghim giá tin đăng bán / cho thuê xung quanh.</span></div>
-          <div class="tw"><i>2</i><span><b>Đang xem tin đăng</b> → bấm 2 lần vào bất kỳ thửa nào chưa có tin, mở thẳng bảng tra quy hoạch thửa đó.</span></div>
-        </div>
-        <a class="lk" href="https://gnha.vn/tin-dang-bds?tradeTypes=sale">Xem tất cả tin →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="blk" id="luong-tin-dang" style="padding-top:0">
-  <div class="wrap">
-    <div class="flowline solo"><span class="fl-lbl">Khách đi tiếp:</span><a class="nd free" href="#tru-4">Tin đăng chính chủ</a><i>↔</i><a class="nd free" href="#tru-1">Bản đồ quy hoạch</a><i>→</i><a class="nd main" href="https://gnha.vn/dich-vu/hoi-vien">Gói Hội viên cho Môi giới 1.990.000 đ/năm</a></div>
-  </div>
-</section>
-
-<section class="blk alt" id="hanh-chinh">
-  <div class="wrap">
-    <div class="fun">
-      <div class="fun-h">
-        <span class="ics"><img src="./assets/cu/icons/court.svg" alt="Tòa án"><img src="./assets/cu/icons/vien_kiem_sat.svg" alt="Viện kiểm sát"><img src="./assets/cu/icons/hanh_chinh.svg" alt="Phường/xã"></span>
-        <div><span class="eyebrow">PHỄU MIỄN PHÍ · ĐẠI CHÚNG</span><h2>Tra cứu hành chính sau sáp nhập <small>Miễn phí</small></h2><p>Tòa án · Viện kiểm sát · Phường/xã trước và sau sáp nhập.</p></div>
-        <a class="btn btn-ol" href="https://gnha.vn/tra-cuu-dia-gioi-hanh-chinh">Tra cứu miễn phí</a>
-      </div>
-      <div class="vals">
-        <div class="val"><i>✓</i><span><b>Đối chiếu trong vài giây, miễn phí 100%:</b> tên phường/xã/quận/huyện cũ → mới sau sáp nhập.</span></div>
-        <div class="val"><i>✓</i><span><b>Tránh sai địa chỉ</b> khi ghi hợp đồng mua bán, công chứng, khai thuế hay làm hồ sơ cấp đổi Sổ đỏ.</span></div>
-        <div class="val"><i>✓</i><span><b>1 chạm chuyển thẳng</b> sang Tra quy hoạch online của đúng thửa đất đó.</span></div>
-      </div>
-      <div class="casc" data-casc="hc">
-        <label><span>Cấp 1 · Tỉnh/Thành phố</span><select class="c-tinh" aria-label="Chọn Tỉnh/Thành phố"><option value="">— Chọn Tỉnh/Thành phố —</option></select></label>
-        <label><span>Cấp 2 · Phường/Xã sau sáp nhập</span><select class="c-px" aria-label="Chọn Phường/Xã sau sáp nhập" disabled><option value="">— Chọn Phường/Xã —</option></select></label>
-        <button type="button" class="btn btn-o c-go">Tra cứu ngay →</button>
-        <div class="c-out" hidden></div>
-      </div>
-      <div class="flowline"><span class="fl-lbl">Khách đi tiếp:</span><a class="nd free" href="#hanh-chinh">Hành chính miễn phí / Tìm thửa</a><i>→</i><a class="nd main" href="#tru-1">Tra quy hoạch online</a><i>→</i><a class="nd" href="#tru-3">Dịch vụ Pháp lý &amp; Mua bán an toàn</a><span class="nd-or">/</span><a class="nd" href="https://gnha.vn/dich-vu/dich-vu-ngan-hang">Tư vấn hồ sơ vay vốn ngân hàng 70%</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="blk alt" id="bao-chi">
-  <div class="wrap">
-    <div class="shead" style="justify-content:center;text-align:center"><div><span class="eyebrow">SỰ THẬT ĐÃ CÔNG BỐ · KHÔNG PHẢI LỜI HỨA</span><h2>Bảo chứng thực tế — Gnhà đã số hóa cho các phường &amp; công bố trên truyền thông</h2></div></div>
-    <div class="logos"><img src="./assets/cu/group_clients_1.webp" alt="Kênh truyền thông đưa tin về Gnhà" loading="lazy"></div>
-    <div class="bc3">
-      <div class="bc">
-        <h3><i>1</i> Video phóng sự &amp; giới thiệu thực tế</h3>
-        <p class="bc-sub">HTV7 · HTV9 · HTVC · THVL · YouTube Gnhà</p>
-        <div class="bc-vs">
-          <a class="bc-v" href="https://www.youtube.com/watch?v=ttV5NpaZFGw" target="_blank" rel="noopener"><img src="./assets/cu/yt-ttV5NpaZFGw.jpg" alt="HTV7 «Đời sống 360»" loading="lazy"><span><b>HTV7 «Đời sống 360»</b><em>▶ Xem trực tiếp</em></span></a>
-          <a class="bc-v" href="https://www.youtube.com/watch?v=PR6ukf2gm2c" target="_blank" rel="noopener"><img src="./assets/cu/yt-PR6ukf2gm2c.jpg" alt="HTV9 · BĐS có mã định danh điện tử" loading="lazy"><span><b>HTV9 · BĐS có mã định danh điện tử</b><em>▶ Xem trực tiếp</em></span></a>
-          <a class="bc-v" href="https://www.youtube.com/watch?v=RuyQ1ZLsY8g" target="_blank" rel="noopener"><img src="./assets/cu/yt-RuyQ1ZLsY8g.jpg" alt="HTVC Thuần Việt «Nhân vật truyền lửa»" loading="lazy"><span><b>HTVC Thuần Việt «Nhân vật truyền lửa»</b><em>▶ Xem trực tiếp</em></span></a>
-          <a class="bc-v" href="https://www.youtube.com/watch?v=bpGlBA2boPE" target="_blank" rel="noopener"><img src="./assets/cu/yt-bpGlBA2boPE.jpg" alt="Truyền hình Vĩnh Long (THVL) · Cảnh báo lừa đảo" loading="lazy"><span><b>Truyền hình Vĩnh Long (THVL) · Cảnh báo lừa đảo</b><em>▶ Xem trực tiếp</em></span></a>
-          <a class="bc-v" href="https://www.youtube.com/watch?v=5FbzDfug-Rs" target="_blank" rel="noopener"><img src="./assets/cu/yt-5FbzDfug-Rs.jpg" alt="YouTube Gnhà · Hợp tác số hóa cùng đối tác Trung Quốc" loading="lazy"><span><b>YouTube Gnhà · Hợp tác số hóa cùng đối tác Trung Quốc</b><em>▶ Xem trực tiếp</em></span></a>
-        </div>
-        <a class="lk" href="https://www.youtube.com/@gnha7399" target="_blank" rel="noopener">Kênh YouTube Gnhà →</a>
-      </div>
-      <div class="bc">
-        <h3><i>2</i> Bài báo &amp; tin truyền thông đã công bố</h3>
-        <p class="bc-sub">Các đài truyền hình đã đưa tin về Gnhà</p>
+    <div class="sh"><h2>Chọn giải pháp phù hợp với nhu cầu của bạn</h2></div>
+    <div class="bgrid">
+      <article class="bc main">
+        <span class="bc-tag">GÓI CHỦ LỰC</span>
+        <span class="bc-ic"><svg class="gi" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z" fill="rgba(234,88,12,0.10)"/><path d="M9 4v13.5"/><path d="M15 6.5V20"/></svg></span>
+        <h3>Tra quy hoạch &amp; Gói tra cứu tháng</h3>
+        <p>Tra cứu quy hoạch và 6 thông tin trên từng thửa đất ngay trên bản đồ Gnhà.</p>
+        <div class="bc-luot"><span>10 lượt</span><span>36 lượt</span><span>90 lượt</span><span>240 lượt</span></div>
         <ul class="bc-list">
-          <li><a href="https://www.youtube.com/watch?v=ttV5NpaZFGw" target="_blank" rel="noopener"><b>HTV7</b><span>«Đời sống 360»</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=PR6ukf2gm2c" target="_blank" rel="noopener"><b>HTV9</b><span>BĐS có mã định danh điện tử</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=RuyQ1ZLsY8g" target="_blank" rel="noopener"><b>HTVC Thuần Việt</b><span>«Nhân vật truyền lửa»</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=bpGlBA2boPE" target="_blank" rel="noopener"><b>Truyền hình Vĩnh Long</b><span>Cảnh báo lừa đảo</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=5FbzDfug-Rs" target="_blank" rel="noopener"><b>YouTube Gnhà</b><span>Hợp tác số hóa cùng đối tác Trung Quốc</span></a></li>
+          <li><svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span><b>Gói Tra cứu Tháng:</b> 10 / 36 / 90 / 240 lượt, mỗi lượt mở 1 thông tin</span></li>
+          <li><svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span><b>Tra lẻ:</b> 99.000 đ/lượt · 1 thông tin</span></li>
+          <li><svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span><b>Gói Chuyên gia:</b> 1.000.000 đ (1 thông tin) · 3.000.000 đ (trọn 6 thông tin)</span></li>
         </ul>
-        <p class="bc-note">Link bài báo điện tử sẽ gắn khi có đường link gốc đã kiểm tra.</p>
-      </div>
-      <div class="bc bc-prod">
-        <h3><i>3</i> Sản phẩm thật đang vận hành</h3>
-        <p class="bc-sub">Khách tự bấm kiểm chứng sản phẩm số hóa / tra cứu quy hoạch của các phường đã triển khai</p>
-        <img src="./assets/ban-do-quy-hoach-gnha-mau.jpg" alt="Bản đồ quy hoạch thật trên gnha.vn" loading="lazy">
-        <a class="btn btn-o" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach" target="_blank" rel="noopener">Mở sản phẩm tra cứu quy hoạch thật →</a>
-        <a class="lk" href="./ket-qua-tra-cuu-mau.html">Xem báo cáo tra cứu →</a>
-      </div>
+        <div class="bc-act"><a class="btn btn-o" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach" target="_blank" rel="noopener">Mở bản đồ tra cứu →</a></div>
+      </article>
+      <article class="bc">
+        <span class="bc-ic"><svg class="gi" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1 1 0 1 1-3-3l2.8-2.8a5.8 5.8 0 0 1 7.1-.9l.5.3a2 2 0 0 0 1.4.2L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span>
+        <h3>Mua bán An toàn &amp; Pháp lý trọn gói</h3>
+        <p>Luật sư Gnhà đồng hành trọn hồ sơ nhà đất, từ kiểm tra trước khi đặt cọc đến hoàn tất sang tên.</p>
+        <ul class="bc-list">
+          <li><svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Luật sư kiểm tra trước khi đặt cọc</span></li>
+          <li><svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Hợp thức hoá nhà đất, thừa kế, cấp đổi sổ</span></li>
+          <li><svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Xin phép xây dựng, hoàn công</span></li>
+          <li><svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Tư vấn hồ sơ vay vốn ngân hàng 70%</span></li>
+        </ul>
+        <div class="bc-act"><a class="btn btn-o" href="./dich-vu-mua-ban-an-toan.html?v=fb671b8">Xem dịch vụ pháp lý →</a></div>
+      </article>
+      <article class="bc" id="kho-ban-do">
+        <span class="bc-ic"><svg class="gi" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5z" fill="rgba(234,88,12,0.10)"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg></span>
+        <h3>Kho Bản đồ 63 Tỉnh &amp; Hội viên Môi giới</h3>
+        <p>Bản đồ quy hoạch, Quyết định và Bảng giá đất cùng cấp theo từng Phường/Xã.</p>
+        <ul class="bc-list">
+          <li><svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Bản đồ quy hoạch · Quyết định · Bảng giá đất</span></li>
+          <li><svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Dữ liệu theo Phường/Xã cho Ngân hàng &amp; Thẩm định giá</span></li>
+          <li><svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Gói Hội viên cho Môi giới <b>1.990.000 đ/năm</b></span></li>
+        </ul>
+        <div class="bc-act">
+          <a class="bc-sub" href="./dich-vu-hoi-vien-moi-gioi.html?v=fb671b8">Xem Gói Hội viên Môi giới →</a>
+          <button type="button" class="btn btn-o" id="khoBtn">Khám phá Kho bản đồ →</button>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="blk" id="doi-ngu">
+<section class="zone z3" id="sau-cong-cu">
   <div class="wrap">
-    <div class="shead" style="justify-content:center;text-align:center"><div><h2>Đội ngũ chuyên gia &amp; Luật sư đồng hành</h2></div></div>
+    <div class="sh"><h2>6 thông tin kiểm tra trên từng thửa đất</h2></div>
+    <div class="tgrid">
+      <div class="tc"><span class="tc-n">1</span><span class="tc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z" fill="rgba(234,88,12,0.10)"/><path d="M9 4v13.5"/><path d="M15 6.5V20"/></svg></span><b class="tc-t">Quy hoạch</b><p class="tc-d">Tỷ lệ % đất xây dựng / lộ giới theo quy hoạch 1/2000 của từng thửa.</p></div>
+      <div class="tc"><span class="tc-n">2</span><span class="tc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><b class="tc-t">Định giá thị trường</b><p class="tc-d">Giá trị đất + Giá trị xây dựng, chuẩn Chứng thư thẩm định giá; hạn mức vay 70%.</p></div>
+      <div class="tc"><span class="tc-n">3</span><span class="tc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z" fill="rgba(234,88,12,0.10)"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><b class="tc-t">Giá khai thuế</b><p class="tc-d">Tính sẵn 2% thuế TNCN + 0,5% lệ phí trước bạ, cảnh báo rủi ro khai hai giá.</p></div>
+      <div class="tc"><span class="tc-n">4</span><span class="tc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18"/><path d="M4 9.5h16"/><path d="m12 3 8.5 5h-17z" fill="rgba(234,88,12,0.10)"/><path d="M7 10v7M12 10v7M17 10v7"/><path d="M4 18h16"/></svg></span><b class="tc-t">Giá Nhà nước</b><p class="tc-d">Giá đất theo Bảng giá đất mới do Nhà nước ban hành.</p></div>
+      <div class="tc"><span class="tc-n">5</span><span class="tc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13" fill="rgba(234,88,12,0.10)"/><path d="M9 21v-5h6v5"/><path d="M9 11h.01M15 11h.01"/></svg></span><b class="tc-t">Xây dựng</b><p class="tc-d">Đối chiếu giấy phép xây dựng thực tế của các công trình lân cận và tổng diện tích sàn.</p></div>
+      <div class="tc"><span class="tc-n">6</span><span class="tc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2" fill="rgba(234,88,12,0.10)"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b class="tc-t">Ngăn chặn &amp; tranh chấp</b><p class="tc-d">Kiểm tra ngăn chặn, thế chấp, kê biên và tranh chấp trước khi đặt cọc.</p></div>
+    </div>
+    <div class="z3-act"><a class="btn btn-o" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach" target="_blank" rel="noopener">Mở bản đồ tra cứu →</a></div>
+  </div>
+</section>
+
+<section class="zone z4" id="doi-ngu">
+  <div class="wrap">
+    <div class="sh"><h2>Đội ngũ Luật sư &amp; Chuyên viên Gnhà</h2><p>Tư vấn và giải quyết hồ sơ nhà đất cho khách hàng</p></div>
     <div class="team">
-      <div class="tm"><img src="./assets/cu/member_1.webp" alt="Phan Quang Thắng" loading="lazy"><b>ThS. LS Phan Quang Thắng</b><small>20 năm kinh nghiệm</small></div>
-      <div class="tm"><img src="./assets/cu/member_2.png" alt="Hoàng Anh" loading="lazy"><b>Giám đốc Gnhà Hoàng Anh</b><small>12 năm kinh nghiệm</small></div>
-      <div class="tm"><img src="./assets/cu/member_3.png" alt="Hưng Trần" loading="lazy"><b>CTO Hưng Trần</b><small>19 năm kinh nghiệm</small></div>
-      <div class="tm"><img src="./assets/cu/member_4.png" alt="Lại Thị Lệ Thanh" loading="lazy"><b>Luật sư Lại Thị Lệ Thanh</b><small>18 năm kinh nghiệm</small></div>
-      <div class="tm"><img src="./assets/cu/member_5.png" alt="Thiên Tân" loading="lazy"><b>TP. dịch vụ Ngân hàng Thiên Tân</b><small>8 năm kinh nghiệm</small></div>
+      <div class="tm"><img src="./assets/landing-cu/phan-quang-thang.webp" alt="ThS. LS Phan Quang Thắng" loading="lazy"><b>ThS. LS Phan Quang Thắng</b><small>Chủ tịch HĐQT</small></div>
+      <div class="tm"><img src="./assets/landing-cu/hoang-anh.webp" alt="Hoàng Anh" loading="lazy"><b>Hoàng Anh</b><small>Giám đốc CN Gnhà</small></div>
+      <div class="tm"><img src="./assets/landing-cu/nguyen-tran-thien-tan.webp" alt="Nguyễn Trần Thiên Tân" loading="lazy"><b>Nguyễn Trần Thiên Tân</b><small>Trưởng phòng DV Ngân hàng - CN Gnhà</small></div>
+      <div class="tm"><div class="plus">+2</div><b>Chuyên gia &amp; tư vấn viên khác</b><small>Đội ngũ pháp lý nhà đất</small></div>
+    </div>
+
+    <div class="shp" id="so-hoa-phuong">
+      <div class="shp-txt">
+        <span class="shp-eyebrow"><svg class="gi" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z" fill="rgba(234,88,12,0.10)"/><path d="M9 4v13.5"/><path d="M15 6.5V20"/></svg>SỐ HOÁ BĐS · ĐỊNH DANH TỪNG THỬA ĐẤT</span>
+        <h3>Đơn vị đồng hành Số hoá BĐS cho Phường</h3>
+        <p>Gnhà là đơn vị tiên phong đồng hành cùng chính quyền địa phương số hoá dữ liệu bất động sản và quy hoạch, định danh từng thửa đất cho cấp Phường/Xã.</p>
+        <ul class="shp-pts">
+          <li><svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Gnhà cùng UBND Phường Xuân Hòa (TP.HCM) triển khai số hoá dữ liệu quy hoạch — Phường thí điểm</span></li>
+          <li><svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Người dân tra cứu thông tin quy hoạch từng thửa trực tuyến trên gnha.vn</span></li>
+        </ul>
+        <a class="shp-link" href="https://www.youtube.com/@gnha7399" target="_blank" rel="noopener">Xem thêm video trên kênh YouTube Gnhà →</a>
+      </div>
+      <div class="shp-vid">
+        <div class="shp-frame" data-yt="wuG6_e_1lbM">
+          <button type="button" class="shp-play" aria-label="Phát video: Gnhà hợp tác UBND Phường Xuân Hòa triển khai số hoá dữ liệu quy hoạch"><img src="./assets/cu/yt-wuG6_e_1lbM.jpg" alt="Gnhà hợp tác UBND Phường Xuân Hòa triển khai số hoá dữ liệu quy hoạch" loading="lazy"><span class="shp-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></span></button>
+        </div>
+        <p class="shp-cap">Gnhà hợp tác UBND Phường Xuân Hòa triển khai số hoá dữ liệu quy hoạch</p>
+      </div>
+    </div>
+
+    <div class="press-h"><b>Gnhà trên báo chí &amp; truyền thông</b><img src="./assets/landing-cu/htv7.webp" alt="HTV7" loading="lazy"><img src="./assets/landing-cu/net-viet-tv.webp" alt="NetViet TV" loading="lazy"><img src="./assets/landing-cu/certificate.webp" alt="Đã đăng ký Bộ Công Thương" loading="lazy"></div>
+    <div class="press">
+      <a href="https://www.youtube.com/watch?v=ttV5NpaZFGw" target="_blank" rel="noopener"><img src="./assets/cu/yt-ttV5NpaZFGw.jpg" alt="ThS. LS Phan Quang Thắng giới thiệu Gnhà" loading="lazy"><span>ThS. LS Phan Quang Thắng giới thiệu Gnhà</span></a>
+      <a href="https://www.youtube.com/watch?v=bpGlBA2boPE" target="_blank" rel="noopener"><img src="./assets/cu/yt-bpGlBA2boPE.jpg" alt="Gnhà &amp; China Property Management Think Tank" loading="lazy"><span>Gnhà &amp; China Property Management Think Tank</span></a>
+      <a href="https://www.youtube.com/watch?v=RuyQ1ZLsY8g" target="_blank" rel="noopener"><img src="./assets/cu/yt-RuyQ1ZLsY8g.jpg" alt="HTV7 “ĐỜI SỐNG 360”" loading="lazy"><span>HTV7 “ĐỜI SỐNG 360”</span></a>
+      <a href="https://www.youtube.com/watch?v=PR6ukf2gm2c" target="_blank" rel="noopener"><img src="./assets/cu/yt-PR6ukf2gm2c.jpg" alt="HTVC Thuần Việt “NHÂN VẬT TRUYỀN LỬA”" loading="lazy"><span>HTVC Thuần Việt “NHÂN VẬT TRUYỀN LỬA”</span></a>
+      <a href="https://www.youtube.com/watch?v=5FbzDfug-Rs" target="_blank" rel="noopener"><img src="./assets/cu/yt-5FbzDfug-Rs.jpg" alt="Gnhà trên HTV9" loading="lazy"><span>Gnhà trên HTV9</span></a>
     </div>
   </div>
 </section>
 
-<section class="blk alt" id="tin-tuc">
-  <div class="wrap nl">
-    <div>
-      <div class="shead"><div><h2>Tin tức BĐS mới nhất</h2></div><a class="more" href="https://gnha.vn/tin-tuc">Xem thêm →</a></div>
-      <div class="news">
-        <a class="nw-c" href="https://gnha.vn/tin-tuc/thuc-trang-tach-thua-dat-va-nhung-dieu-can-luu-y"><div class="im"><img src="./assets/cu/news1_s.jpg" alt="" loading="lazy"></div><h3>Thực trạng tách thửa đất và những điều cần lưu ý</h3></a>
-        <a class="nw-c" href="https://gnha.vn/tin-tuc/quy-dinh-moi-ve-moi-gioi-bds-ma-ban-can-biet"><div class="im"><img src="./assets/cu/news2_s.jpg" alt="" loading="lazy"></div><h3>Quy định mới về môi giới bất động sản mà bạn cần biết</h3></a>
-        <a class="nw-c" href="https://gnha.vn/tin-tuc/mat-tien-oan-vi-tin-quang-cao-ban-nha-tren-mang"><div class="im"><img src="./assets/cu/news3_s.jpg" alt="" loading="lazy"></div><h3>Mất tiền oan vì tin quảng cáo bán nhà trên mạng</h3></a>
-      </div>
-    </div>
-    <div class="ct" id="lien-he">
-      <h2>Liên hệ</h2>
-      <p>Để lại thông tin, chuyên viên Gnhà gọi lại.</p>
-      <div class="tel"><svg class="gi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-3px"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> 1900 58 88 57</div>
-      <form class="fg" onsubmit="return false">
-        <input placeholder="Họ tên *" aria-label="Họ tên">
-        <input placeholder="Số điện thoại *" aria-label="Số điện thoại">
-        <textarea placeholder="Nội dung cần tư vấn" aria-label="Lời nhắn"></textarea>
-        <button class="btn btn-k" type="submit">Gửi</button>
-      </form>
+<section class="z5" id="danh-muc">
+  <div class="wrap">
+    <div class="sh"><h2>Dịch vụ pháp lý &amp; nhà đất của Gnhà</h2></div>
+    <div class="cats">
+      <div class="cat"><button type="button" class="cat-btn" aria-expanded="false" aria-controls="cat0"><span>Pháp lý BĐS</span><i class="cv" aria-hidden="true"></i></button><ul class="cat-list" id="cat0" hidden><li><a href="./dich-vu-nhan-di-san-thua-ke.html?v=fb671b8">Nhận di sản Thừa kế</a></li><li><a href="./dich-vu-lap-di-chuc.html?v=fb671b8">Lập di chúc</a></li><li><a href="./dich-vu-hop-thuc-hoa-nha-dat.html?v=fb671b8">Hợp thức hoá nhà đất</a></li><li><a href="./dich-vu-cap-doi-giay-chung-nhan.html?v=fb671b8">Cấp đổi mới giấy chứng nhận</a></li></ul></div>
+      <div class="cat"><button type="button" class="cat-btn" aria-expanded="false" aria-controls="cat1"><span>Mua bán An toàn</span><i class="cv" aria-hidden="true"></i></button><ul class="cat-list" id="cat1" hidden><li><a href="./dich-vu-mua-ban-an-toan.html?v=fb671b8">Dịch vụ Mua bán An toàn</a></li><li><a href="./dich-vu-kiem-tra-bds-tron-goi.html?v=fb671b8">Dịch vụ Kiểm tra BĐS Trọn gói</a></li><li><a href="./dich-vu-khai-thue-dang-bo-sang-ten.html?v=fb671b8">Khai thuế đăng bộ sang tên</a></li></ul></div>
+      <div class="cat"><button type="button" class="cat-btn" aria-expanded="false" aria-controls="cat2"><span>Xây dựng</span><i class="cv" aria-hidden="true"></i></button><ul class="cat-list" id="cat2" hidden><li><a href="./dich-vu-xin-phep-xay-dung.html?v=fb671b8">Xin phép xây dựng</a></li><li><a href="./dich-vu-hoan-cong-sau-xay-dung.html?v=fb671b8">Hoàn công sau xây dựng</a></li></ul></div>
+      <div class="cat"><button type="button" class="cat-btn" aria-expanded="false" aria-controls="cat3"><span>Dịch vụ khác &amp; Môi giới</span><i class="cv" aria-hidden="true"></i></button><ul class="cat-list" id="cat3" hidden><li><a href="./dich-vu-tu-van-vay-von-ngan-hang.html?v=fb671b8">Tư vấn hồ sơ vay vốn ngân hàng</a></li><li><a href="./dich-vu-to-tung-dan-su.html?v=fb671b8">Tố tụng dân sự</a></li><li><a href="./dich-vu-hoi-vien-moi-gioi.html?v=fb671b8">Gói Hội viên cho Môi giới</a></li></ul></div>
     </div>
   </div>
 </section>
@@ -1295,7 +395,7 @@ footer.ft ul{gap:7px}
 <footer class="ft">
   <div class="wrap">
     <div class="cols">
-      <div class="ft-co"><a href="./trang-chu-cu-nang-cap.html"><img class="lg" src="./assets/cu/logo.webp" alt="Gnhà"></a><p class="ft-name">CÔNG TY CỔ PHẦN GNHÀ</p><ul><li>Mã số thuế: 0316896706</li><li>Đại diện pháp luật: ThS. LS Phan Quang Thắng</li><li>Địa chỉ: <a href="https://maps.app.goo.gl/chnEkyxo2EGBpS1D7" target="_blank" rel="noopener">180 đường Điện Biên Phủ, phường Xuân Hòa, TP.HCM</a></li><li>Hotline: <a class="hl" href="tel:1900588857">1900 58 88 57</a></li><li>CSKH: <a class="hl" href="tel:0901627939">090.162.7939</a></li><li>Email: <a href="mailto:cskh@gnha.vn">cskh@gnha.vn</a></li></ul><p class="ft-name ft-vp"><a href="https://masothue.com/0315809362-van-phong-luat-su-lai-thi-le-thanh" target="_blank" rel="noopener">VĂN PHÒNG LUẬT SƯ LẠI THỊ LỆ THANH</a></p><ul><li>Ngày cấp giấy phép: 23/07/2019</li><li>Địa chỉ: 180 đường Điện Biên Phủ, phường Xuân Hòa, TP.HCM</li></ul></div>
+      <div class="ft-co"><a href="./trang-chu-cu-nang-cap.html"><img class="lg" src="./assets/cu/logo.webp" alt="Gnhà" loading="lazy"></a><p class="ft-name">CÔNG TY CỔ PHẦN GNHÀ</p><ul><li>Mã số thuế: 0316896706</li><li>Đại diện pháp luật: ThS. LS Phan Quang Thắng</li><li>Địa chỉ: <a href="https://maps.app.goo.gl/chnEkyxo2EGBpS1D7" target="_blank" rel="noopener">180 đường Điện Biên Phủ, phường Xuân Hòa, TP.HCM</a></li><li>Hotline: <a class="hl" href="tel:1900588857">1900 58 88 57</a></li><li>CSKH: <a class="hl" href="tel:0901627939">090.162.7939</a></li><li>Email: <a href="mailto:cskh@gnha.vn">cskh@gnha.vn</a></li></ul><p class="ft-name ft-vp"><a href="https://masothue.com/0315809362-van-phong-luat-su-lai-thi-le-thanh" target="_blank" rel="noopener">VĂN PHÒNG LUẬT SƯ LẠI THỊ LỆ THANH</a></p><ul><li>Ngày cấp giấy phép: 23/07/2019</li><li>Địa chỉ: 180 đường Điện Biên Phủ, phường Xuân Hòa, TP.HCM</li></ul></div>
       <div><h4>PHÁP LÝ &amp; MUA BÁN</h4><ul><li><a href="./dich-vu-nhan-di-san-thua-ke.html?v=fb671b8">Nhận di sản Thừa kế</a></li><li><a href="./dich-vu-lap-di-chuc.html?v=fb671b8">Lập di chúc</a></li><li><a href="./dich-vu-hop-thuc-hoa-nha-dat.html?v=fb671b8">Hợp thức hoá nhà đất</a></li><li><a href="./dich-vu-cap-doi-giay-chung-nhan.html?v=fb671b8">Cấp đổi mới giấy chứng nhận</a></li><li><a href="./dich-vu-mua-ban-an-toan.html?v=fb671b8">Dịch vụ Mua bán An toàn</a></li><li><a href="./dich-vu-kiem-tra-bds-tron-goi.html?v=fb671b8">Dịch vụ Kiểm tra BĐS Trọn gói</a></li><li><a href="./dich-vu-khai-thue-dang-bo-sang-ten.html?v=fb671b8">Khai thuế đăng bộ sang tên</a></li></ul></div>
       <div><h4>XÂY DỰNG &amp; DỊCH VỤ KHÁC</h4><ul><li><a href="./dich-vu-xin-phep-xay-dung.html?v=fb671b8">Xin phép xây dựng</a></li><li><a href="./dich-vu-hoan-cong-sau-xay-dung.html?v=fb671b8">Hoàn công sau xây dựng</a></li><li><a href="./dich-vu-tu-van-vay-von-ngan-hang.html?v=fb671b8">Tư vấn hồ sơ vay vốn ngân hàng (70%)</a></li><li><a href="./dich-vu-to-tung-dan-su.html?v=fb671b8">Tố tụng dân sự</a></li><li><a href="./dich-vu-hoi-vien-moi-gioi.html?v=fb671b8">Gói Hội viên cho Môi giới (1.990.000 đ/năm)</a></li><li class="ft-sep"><a href="./trang-chu-cu-nang-cap.html">Trang chủ Gnhà</a></li></ul></div>
       <div><h4>TÀI KHOẢN &amp; HƯỚNG DẪN</h4><ul><li><a href="https://gnha.vn/dang-ky" target="_blank" rel="noopener">Đăng ký mở tài khoản</a></li><li><a href="https://gnha.vn/dang-nhap" target="_blank" rel="noopener">Đăng nhập</a></li><li><a href="https://gnha.vn/tai-khoan/vi-gnha" target="_blank" rel="noopener">Nạp ví GPay</a></li><li><a href="https://gnha.vn/huong-dan" target="_blank" rel="noopener">Video hướng dẫn sử dụng</a></li><li><a href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach" target="_blank" rel="noopener">Tra cứu quy hoạch</a></li><li><a href="https://gnha.vn/tai-khoan/bat-dong-san-ky-gui/ky-gui" target="_blank" rel="noopener">Đăng tin / Ký gửi BĐS</a></li><li><a href="https://gnha.vn/tin-dang-bds" target="_blank" rel="noopener">Mua – Thuê BĐS</a></li><li><a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener">Kho bản đồ quy hoạch</a></li><li><a href="https://gnha.vn/tin-tuc" target="_blank" rel="noopener">Tin tức pháp lý</a></li><li><a href="https://gnha.vn/download" target="_blank" rel="noopener">Tải ứng dụng Gnhà</a></li><li><a href="https://gnha.vn/chinh-sach-ung-dung" target="_blank" rel="noopener">Chính sách ứng dụng</a></li></ul></div>
@@ -1305,271 +405,60 @@ footer.ft ul{gap:7px}
 </footer>
 
 <div class="fab" aria-label="Liên hệ nhanh">
-  <a href="https://zalo.me/0901627939" title="Zalo"><img src="./assets/cu/icons/zalo.svg" alt="Zalo"></a>
+  <a href="https://zalo.me/0901627939" target="_blank" rel="noopener" title="Zalo"><img src="./assets/cu/icons/zalo.svg" alt="Zalo"></a>
   <a href="tel:1900588857" title="Hotline"><img src="./assets/cu/icons/phone.svg" alt="Hotline"></a>
 </div>
-
-<script>
-(function(){
-  function tabs(btnSel, attr, paneSel, paneAttr){
-    var btns = document.querySelectorAll(btnSel);
-    btns.forEach(function(b){ b.addEventListener('click', function(){
-      var k = b.getAttribute(attr);
-      btns.forEach(function(x){ var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
-      document.querySelectorAll(paneSel).forEach(function(p){ p.classList.toggle('on', p.getAttribute(paneAttr) === k); });
-    }); });
-  }
-  tabs('.stabs button', 'data-st', '.st-fields', 'data-sf');
-  tabs('.vtabs button', 'data-v', '.vpane', 'data-vp');
-  tabs('.ttabs button', 'data-t', '.tpane', 'data-tp');
-  var up = document.querySelector('.upload input');
-  if (up) up.addEventListener('change', function(){ var s = document.querySelector('.upload b'); if (up.files && up.files[0]) s.textContent = up.files[0].name; });
-})();
-</script>
-<script>
-(function(){
-  function carousel(root, slideSel, interval){
-    if(!root) return;
-    var slides=[].slice.call(root.querySelectorAll(slideSel)), dots=root.querySelector('.cr-dots'), i=0, timer=null;
-    slides.forEach(function(_,k){ var d=document.createElement('button'); d.type='button'; d.setAttribute('aria-label','Slide '+(k+1)); d.addEventListener('click', function(){ go(k); restart(); }); dots.appendChild(d); });
-    var db=[].slice.call(dots.children);
-    function go(k){ i=(k+slides.length)%slides.length; slides.forEach(function(s,j){ s.classList.toggle('on', j===i); }); db.forEach(function(d,j){ d.classList.toggle('on', j===i); }); }
-    function restart(){ if(timer) clearInterval(timer); if(interval) timer=setInterval(function(){ go(i+1); }, interval); }
-    root.querySelector('.prev').addEventListener('click', function(e){ e.preventDefault(); go(i-1); restart(); });
-    root.querySelector('.next').addEventListener('click', function(e){ e.preventDefault(); go(i+1); restart(); });
-    root.addEventListener('mouseenter', function(){ if(timer) clearInterval(timer); });
-    root.addEventListener('mouseleave', restart);
-    var x0=null;
-    root.addEventListener('touchstart', function(e){ x0=e.touches[0].clientX; }, {passive:true});
-    root.addEventListener('touchend', function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40){ go(i+(dx<0?1:-1)); restart(); } x0=null; });
-    go(0); restart();
-  }
-  carousel(document.getElementById('heroBanner'), '.bnr-sl', 5000);
-})();
-</script>
-<div class="lbx-data" hidden>
-  <img src="./assets/ban-do-quy-hoach-gnha-mau.jpg" alt="Bản đồ quy hoạch thật" data-cap="Bản đồ quy hoạch thật theo từng thửa đất">
-  <img src="./assets/so-mau-trang-3.jpg" alt="Sổ đỏ đã che thông tin" data-cap="Sổ đỏ mẫu — đã che thông tin cá nhân">
-  <img src="./assets/mau-quy-hoach.png" alt="Kết quả Quy hoạch" data-cap="1 · Quy hoạch: tỷ lệ 89,5% / 10,5%, bảng diện tích &amp; 7 chỉ số lộ giới">
-  <img src="./assets/mau-dinh-gia.png" alt="Kết quả Định giá" data-cap="2 · Định giá thị trường: đất + xây dựng, hạn mức vay 70%">
-  <img src="./assets/mau-khai-thue-gia-nha-nuoc.png" alt="Kết quả Giá khai thuế và Giá Nhà nước" data-cap="3–4 · Giá khai thuế &amp; Giá Nhà nước">
-  <img src="./assets/mau-xay-dung.png" alt="Kết quả Xây dựng" data-cap="5 · Xây dựng: đối chiếu GPXD lân cận">
-  <img src="./assets/mau-ngan-chan.png" alt="Kết quả Ngăn chặn" data-cap="6 · Ngăn chặn: 3/3 chỉ tiêu trước đặt cọc">
-</div>
-<div class="lbx" id="lbx" hidden role="dialog" aria-modal="true" aria-label="Ảnh phóng to">
-  <button type="button" class="lbx-x" aria-label="Đóng">×</button>
-  <button type="button" class="lbx-nav prev" aria-label="Ảnh trước">‹</button>
-  <figure><img alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="><figcaption></figcaption></figure>
-  <button type="button" class="lbx-nav next" aria-label="Ảnh sau">›</button>
-</div>
-<script>
-(function(){
-  var box=document.getElementById('lbx');
-  if(!box) return;
-  var items=[].slice.call(document.querySelectorAll('.lbx-data img')), k=0;
-  var img=box.querySelector('img'), cap=box.querySelector('figcaption');
-  function show(i){ k=(i+items.length)%items.length; var it=items[k]; img.src=it.getAttribute('src'); img.alt=it.alt||''; cap.innerHTML=it.getAttribute('data-cap')||''; }
-  function open(i){ show(i); box.hidden=false; document.body.style.overflow='hidden'; box.querySelector('.lbx-x').focus(); }
-  function close(){ box.hidden=true; document.body.style.overflow=''; }
-  document.querySelectorAll('[data-lb]').forEach(function(el){
-    el.addEventListener('click', function(e){ e.preventDefault(); open(+el.getAttribute('data-lb')); });
-    el.addEventListener('keydown', function(e){ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); open(+el.getAttribute('data-lb')); } });
-  });
-  var xm=document.getElementById('xemMauKq'); if(xm) xm.addEventListener('click', function(){ open(2); });
-  box.querySelector('.lbx-x').addEventListener('click', close);
-  box.querySelector('.lbx-nav.prev').addEventListener('click', function(){ show(k-1); });
-  box.querySelector('.lbx-nav.next').addEventListener('click', function(){ show(k+1); });
-  box.addEventListener('click', function(e){ if(e.target===box || e.target.tagName==='FIGURE') close(); });
-  document.addEventListener('keydown', function(e){ if(box.hidden) return; if(e.key==='Escape') close(); if(e.key==='ArrowLeft') show(k-1); if(e.key==='ArrowRight') show(k+1); });
-})();
-</script>
-<script>
-(function(){
-  var bar=document.querySelector('.prov-bar'); if(!bar) return;
-  var t=document.getElementById('provT');
-  bar.querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){ bar.querySelectorAll('button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); t.textContent=b.textContent; }); });
-})();
-</script>
-<script>
-(function(){
-  var tabs=[].slice.call(document.querySelectorAll('.tin-tabs button'));
-  tabs.forEach(function(b){ b.addEventListener('click', function(){
-    tabs.forEach(function(x){ x.classList.toggle('on', x===b); });
-    document.querySelectorAll('.tin-pane').forEach(function(pn){ var on=pn.getAttribute('data-tinp')===b.getAttribute('data-tin'); pn.classList.toggle('on', on); if(on) pn.removeAttribute('hidden'); else pn.setAttribute('hidden',''); });
-  }); });
-})();
-</script>
-<script>
-(function(){
-  /* Danh sách Phường/Xã sau sáp nhập */
-  var DATA={
-    'TP.HCM':['Phường Sài Gòn','Phường Bến Thành','Phường Xuân Hòa','Phường Nhiêu Lộc','Phường Tân Định','Phường Bàn Cờ'],
-    'Hà Nội':['Phường Hoàn Kiếm','Phường Ba Đình','Phường Đống Đa','Phường Hai Bà Trưng','Phường Cầu Giấy'],
-    'Đồng Nai':['Phường Trấn Biên','Phường Biên Hòa','Phường Tam Hiệp','Phường Long Khánh'],
-    'Bình Dương':['Phường Thủ Dầu Một','Phường Phú Lợi','Phường Thuận An','Phường Dĩ An'],
-    'Đà Nẵng':['Phường Hải Châu','Phường Thanh Khê','Phường Sơn Trà','Phường Hội An'],
-    'Cần Thơ':['Phường Ninh Kiều','Phường Cái Khế','Phường Tân An','Phường Bình Thủy'],
-    'BR-VT':['Phường Vũng Tàu','Phường Bà Rịa','Phường Phú Mỹ','Phường Long Điền'],
-    'Long An':['Phường Tân An','Phường Khánh Hậu','Phường Long An'],
-    'Khánh Hòa':['Phường Nha Trang','Phường Bắc Nha Trang','Phường Cam Ranh'],
-    'Hải Phòng':['Phường Hồng Bàng','Phường Lê Chân','Phường Ngô Quyền','Phường Hải An']
-  };
-  function fill(sel, arr, ph){ sel.innerHTML=''; var o=document.createElement('option'); o.value=''; o.textContent=ph; sel.appendChild(o); arr.forEach(function(x){ var op=document.createElement('option'); op.value=x; op.textContent=x; sel.appendChild(op); }); }
-  document.querySelectorAll('.casc').forEach(function(c){
-    var kind=c.getAttribute('data-casc'), t=c.querySelector('.c-tinh'), px=c.querySelector('.c-px'), out=c.querySelector('.c-out');
-    fill(t, Object.keys(DATA), '— Chọn Tỉnh/Thành phố —');
-    t.addEventListener('change', function(){
-      out.hidden=true;
-      if(!t.value){ fill(px, [], '— Chọn Phường/Xã —'); px.disabled=true; return; }
-      fill(px, DATA[t.value], '— Chọn Phường/Xã —'); px.disabled=false;
-      if(kind==='kho'){ document.getElementById('provT').textContent=t.value; }
-    });
-    px.addEventListener('change', function(){ out.hidden=true; if(kind==='kho' && t.value){ document.getElementById('provT').textContent=t.value+(px.value?' · '+px.value:''); } });
-    c.querySelector('.c-go').addEventListener('click', function(){
-      if(!t.value){ out.hidden=false; out.innerHTML='Vui lòng chọn Tỉnh/Thành phố trước.'; return; }
-      var where='<b>'+(px.value?px.value+', ':'')+t.value+'</b>';
-      var note='';
-      if(kind==='hc') out.innerHTML='Thông tin sáp nhập: '+where+' — đối chiếu tên phường/xã/quận/huyện cũ → mới. <a class="btn btn-o" href="#tru-1">Tra quy hoạch online thửa đất này →</a>'+note;
-      else if(kind==='kho'){ document.getElementById('provT').textContent=t.value+(px.value?' · '+px.value:''); out.innerHTML='Đã mở trên Map gnha.vn: '+where+' — xem cùng 1 cấp Bản đồ quy hoạch · Quyết định phê duyệt · Bảng giá đất Nhà nước. Bấm Tải file bên dưới để nhận file qua Nhóm Zalo Gnhà. <a class="lk" href="#tru-1">Gói Tra cứu Tháng →</a>'+note; }
-      else out.innerHTML='Tin chính chủ tại '+where+' (Mua bán &amp; Cho thuê). <a class="lk" href="https://gnha.vn/tin-dang-bds?tradeTypes=sale">Xem tin →</a>'+note;
-      out.hidden=false;
-    });
-  });
-})();
-</script>
-
-<script>
-/* BCLM-248: nút 3 gạch Danh mục — xổ 8 nhóm / 32 dịch vụ, bấm mục cuộn tới đúng phần và tự đóng */
-(function(){
-  var btn=document.getElementById('dmBtn'), menu=document.getElementById('dmMenu'), back=document.getElementById('dmBack');
-  if(!btn||!menu) return;
-  function openM(){ menu.hidden=false; back.hidden=false; btn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; document.getElementById('dmClose').focus(); }
-  function closeM(){ menu.hidden=true; back.hidden=true; btn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
-  btn.addEventListener('click', function(){ menu.hidden?openM():closeM(); });
-  document.getElementById('dmClose').addEventListener('click', closeM);
-  back.addEventListener('click', closeM);
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !menu.hidden) closeM(); });
-  menu.querySelectorAll('a[data-t]').forEach(function(a){
-    a.addEventListener('click', function(e){
-      var h=a.getAttribute('href')||'';
-      closeM();
-      if(h.charAt(0)==='#'){
-        var el=document.getElementById(h.slice(1));
-        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); try{history.replaceState(null,'',h);}catch(_){} }
-      }
-    });
-  });
-})();
-</script>
-<script>
-/* Lớp 6: 3 tab loại tài liệu + dải 10 tỉnh nóng + xem trước theo tỉnh */
-(function(){
-  var sec=document.getElementById('tru-6'); if(!sec) return;
-  var TYPES={
-    qh:{name:'Bản đồ quy hoạch', desc:'Bản đồ quy hoạch gốc theo từng phường/xã sau sáp nhập.', tag:'Bản đồ quy hoạch', cls:'qh', ic:'QH',
-        items:['Đồ án quy hoạch phân khu (QHPK) 1/2000','Bản đồ quy hoạch chung','Bản đồ quy hoạch chi tiết 1/500','Bản đồ lộ giới &amp; chỉ giới đường đỏ']},
-    qd:{name:'Quyết định quy hoạch', desc:'Quyết định phê duyệt đồ án quy hoạch và văn bản kèm theo.', tag:'Quyết định', cls:'qd', ic:'QĐ',
-        items:['Quyết định phê duyệt đồ án quy hoạch phân khu 1/2000','Quyết định phê duyệt quy hoạch chung','Quyết định điều chỉnh cục bộ quy hoạch','Quyết định phê duyệt quy hoạch chi tiết 1/500']},
-    bg:{name:'Bảng giá đất mới', desc:'Bảng giá đất 2026 mới nhất theo tuyến đường, vị trí.', tag:'Bảng giá đất', cls:'bg', ic:'₫',
-        items:['Bảng giá đất 2026','Quyết định ban hành Bảng giá đất 2026','Phụ lục giá đất theo tuyến đường, vị trí','Hệ số điều chỉnh giá đất']}
-  };
-  var state={type:'qh', prov:'', px:''};
-  var title=document.getElementById('k6Title'), desc=document.getElementById('k6Desc'), list=document.getElementById('k6List'), tag=document.getElementById('provT');
-  var casc=sec.querySelector('.casc[data-casc="kho"]'), tSel=casc.querySelector('.c-tinh'), pxSel=casc.querySelector('.c-px');
-  function render(){
-    var T=TYPES[state.type], where=state.prov?(state.prov+(state.px?' · '+state.px:'')):'';
-    title.textContent=T.name+' · '+(state.prov||'Toàn bộ 63 tỉnh/thành');
-    desc.textContent=T.desc;
-    tag.textContent=where||'Chọn tỉnh ở dải trên hoặc ô Tỉnh/Thành phố';
-    list.innerHTML=T.items.map(function(it){
-      return '<li><span class="pt '+T.cls+'">'+T.ic+'</span><span><b>'+it+(state.prov?' — '+state.prov:'')+'</b>'+(state.px?'<small class="k6-px">'+state.px+'</small>':'')+'</span><em>'+T.tag+'</em></li>';
-    }).join('');
-    sec.querySelectorAll('.k6-tab').forEach(function(b){ var on=b.getAttribute('data-k6')===state.type; b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false'); });
-    sec.querySelectorAll('.k6-chip').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-p')===state.prov); });
-  }
-  function setProv(p){
-    state.prov=p||''; state.px='';
-    tSel.value=state.prov;
-    tSel.dispatchEvent(new Event('change'));
-    render();
-  }
-  sec.querySelectorAll('.k6-tab').forEach(function(b){ b.addEventListener('click', function(){ state.type=b.getAttribute('data-k6'); render(); }); });
-  sec.querySelectorAll('.k6-chip').forEach(function(b){ b.addEventListener('click', function(){ setProv(b.getAttribute('data-p')===state.prov?'':b.getAttribute('data-p')); }); });
-  tSel.addEventListener('change', function(){ state.prov=tSel.value; state.px=''; render(); });
-  pxSel.addEventListener('change', function(){ state.px=pxSel.value; render(); });
-  render();
-  window.gnhaK6={state:state, render:render};
-})();
-</script>
 
 <div class="zp-back" id="zlPop" hidden>
   <div class="zp" role="dialog" aria-modal="true" aria-labelledby="zpTitle">
     <button type="button" class="zp-x" id="zpClose" aria-label="Đóng">×</button>
     <div class="zp-ic"><img src="./assets/cu/icons/zalo.svg" alt="Zalo"></div>
     <h3 id="zpTitle">Tham gia Nhóm Zalo Gnhà để nhận file</h3>
-    <p class="zp-file">File bạn muốn tải: <b id="zpFile">Bản đồ quy hoạch (PDF)</b><br><span id="zpWhere">Toàn bộ 63 tỉnh/thành</span></p>
+    <p class="zp-file">File bạn muốn tải: <b>Kho Bản đồ 63 tỉnh</b><br><span>Toàn bộ 63 tỉnh/thành</span></p>
     <ol>
       <li>Bấm <b>Tham gia Nhóm Zalo Gnhà</b> và chờ duyệt vào nhóm.</li>
       <li>Nhắn tên file + Tỉnh/Thành phố + Phường/Xã trong nhóm.</li>
       <li>Gnhà gửi file (PDF / AutoCAD / Bảng giá đất) ngay trong Nhóm Zalo.</li>
     </ol>
     <a class="btn btn-zl" href="https://zalo.me/0901627939" target="_blank" rel="noopener">Tham gia Nhóm Zalo Gnhà →</a>
-    
   </div>
 </div>
+
 <script>
-/* BCLM-255: Lớp 6 — bấm Tải file mở Popup mời tham gia Nhóm Zalo Gnhà (không phát link tải trực tiếp) */
 (function(){
-  var pop=document.getElementById('zlPop'); if(!pop) return;
-  var fEl=document.getElementById('zpFile'), wEl=document.getElementById('zpWhere'), last=null;
-  var casc=document.querySelector('#tru-6 .casc[data-casc="kho"]');
-  var tSel=casc.querySelector('.c-tinh'), pxSel=casc.querySelector('.c-px');
-  var dlWhere=document.getElementById('k6DlWhere');
-  function where(){
-    if(pxSel.value && tSel.value) return pxSel.value+', '+tSel.value;
-    if(tSel.value) return tSel.value+' (chưa chọn Phường/Xã)';
-    return 'Toàn bộ 63 tỉnh/thành';
-  }
-  function syncWhere(){ if(dlWhere) dlWhere.textContent = (tSel.value? 'Đang chọn: ':'') + where(); }
-  tSel.addEventListener('change', function(){ setTimeout(syncWhere,0); });
-  pxSel.addEventListener('change', syncWhere);
-  document.querySelectorAll('#tru-6 .k6-chip').forEach(function(c){ c.addEventListener('click', function(){ setTimeout(syncWhere,0); }); });
-  function openP(file, btn){
-    last=btn||null; fEl.textContent=file||'Bản đồ quy hoạch (PDF)'; wEl.textContent=where();
-    pop.hidden=false; document.body.style.overflow='hidden'; document.getElementById('zpClose').focus();
-  }
+  var mb=document.getElementById('mBtn'), mn=document.getElementById('mNav');
+  function setM(open){ mn.classList.toggle('open',open); mb.setAttribute('aria-expanded', open?'true':'false'); }
+  mb.addEventListener('click', function(){ setM(!mn.classList.contains('open')); });
+  mn.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setM(false); }); });
+
+  document.querySelectorAll('.cat-btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      var open=b.getAttribute('aria-expanded')==='true';
+      document.querySelectorAll('.cat-btn').forEach(function(x){ x.setAttribute('aria-expanded','false'); document.getElementById(x.getAttribute('aria-controls')).hidden=true; });
+      if(!open){ b.setAttribute('aria-expanded','true'); document.getElementById(b.getAttribute('aria-controls')).hidden=false; }
+    });
+  });
+
+  document.querySelectorAll('.shp-frame').forEach(function(fr){
+    var b=fr.querySelector('.shp-play'); if(!b) return;
+    b.addEventListener('click', function(){
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+fr.getAttribute('data-yt')+'?autoplay=1&rel=0';
+      f.title='Gnhà hợp tác UBND Phường Xuân Hòa triển khai số hoá dữ liệu quy hoạch';
+      f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.setAttribute('allowfullscreen',''); f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+      fr.innerHTML=''; fr.appendChild(f);
+    });
+  });
+
+  var pop=document.getElementById('zlPop'), kb=document.getElementById('khoBtn'), last=null;
+  function openP(){ last=document.activeElement; pop.hidden=false; document.body.style.overflow='hidden'; document.getElementById('zpClose').focus(); }
   function closeP(){ pop.hidden=true; document.body.style.overflow=''; if(last) last.focus(); }
-  document.querySelectorAll('#tru-6 .k6-dl-btn').forEach(function(b){ b.addEventListener('click', function(){ openP(b.getAttribute('data-file'), b); }); });
+  kb.addEventListener('click', openP);
   document.getElementById('zpClose').addEventListener('click', closeP);
   pop.addEventListener('click', function(e){ if(e.target===pop) closeP(); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !pop.hidden) closeP(); });
-  syncWhere();
-  window.gnhaZlPop={open:openP, close:closeP};
 })();
-</script>
-<script>
-/* BCLM-255: 8 card Dịch vụ & Tiện ích — bấm card sổ khay dịch vụ con tương ứng */
-(function(){
-  var root=document.getElementById('tam-card'); if(!root) return;
-  var tabs=[].slice.call(root.querySelectorAll('.lc[role="tab"]')), panes=[].slice.call(root.querySelectorAll('.lc-pane'));
-  function sel(i, focus){
-    tabs.forEach(function(t){ var on=+t.getAttribute('data-i')===i; t.classList.toggle('on',on); t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1; if(on&&focus) t.focus(); });
-    panes.forEach(function(p){ var on=+p.getAttribute('data-i')===i; p.classList.toggle('on',on); p.hidden=!on; });
-  }
-  tabs.forEach(function(t){
-    t.addEventListener('click', function(){ sel(+t.getAttribute('data-i')); });
-    t.addEventListener('keydown', function(e){
-      var i=+t.getAttribute('data-i'), n=tabs.length, k=null;
-      if(e.key==='ArrowRight'||e.key==='ArrowDown') k=(i+1)%n;
-      else if(e.key==='ArrowLeft'||e.key==='ArrowUp') k=(i-1+n)%n;
-      else if(e.key==='Home') k=0; else if(e.key==='End') k=n-1;
-      if(k!==null){ e.preventDefault(); sel(k,true); }
-    });
-  });
-  sel(0);
-  window.gnhaSelCard=sel;
-})();
-</script>
-<script src="./assets/gop-y.js" defer></script>
+<\/script>
 </body>
 </html>
