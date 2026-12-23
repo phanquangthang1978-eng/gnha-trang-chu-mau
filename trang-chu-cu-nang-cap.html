@@ -587,6 +587,21 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
 .bc-prod img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .bc-prod .btn{text-align:center}
 @media (max-width:1024px){.bc3{grid-template-columns:1fr}}
+
+/* Lưới ô kết quả mẫu */
+.tc1-img.gtiles{aspect-ratio:auto;border:0;box-shadow:none;overflow:visible;display:flex;flex-direction:column;gap:8px;background:transparent}
+.gt{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 4px 14px rgba(0,0,0,.06);transition:.15s}
+.gt:hover{border-color:var(--o);box-shadow:0 8px 22px rgba(253,109,65,.18)}
+.gt img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.gt.big{aspect-ratio:16/10}
+.gt-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gt-row .gt{aspect-ratio:4/3}
+.gt span{position:absolute;left:6px;bottom:6px;right:6px;background:rgba(36,31,31,.82);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:3px 7px;text-align:left;line-height:1.25}
+.gt.big span{font-size:13px;left:10px;bottom:10px;right:auto}
+.gt-hint{margin:0;font-size:12.5px;color:var(--mut);text-align:center}
+.six div[data-lb]{cursor:zoom-in}
+.six div[data-lb]:hover{border-color:var(--o)}
+@media (max-width:640px){.gt-row{grid-template-columns:repeat(2,minmax(0,1fr))}.gt span{font-size:11px}}
 </style>
 <script type="application/ld+json">
 {
@@ -666,27 +681,28 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
 <section class="blk" id="tru-1">
   <div class="wrap">
     <div class="tc1">
-      <div class="tc1-img icr" id="toolCarousel" aria-roledescription="carousel" aria-label="Hình minh họa Tra quy hoạch online">
-        <div class="icr-view">
-          <figure class="icr-sl on"><img src="./assets/ban-do-quy-hoach-gnha-mau.jpg" alt="Bản đồ quy hoạch thật theo từng thửa đất"><figcaption>Bản đồ quy hoạch thật theo từng thửa đất</figcaption></figure>
-          <figure class="icr-sl"><img src="./assets/ket-qua-tra-cuu-can-canh.png" alt="Cận cảnh mẫu kết quả: tỷ lệ 89,5% / 10,5%, bảng diện tích quy hoạch và tổng định giá" loading="lazy"><figcaption>Mẫu kết quả 6 công cụ nhận được ngay sau khi tra</figcaption></figure>
-          <figure class="icr-sl"><img src="./assets/so-mau-trang-2.jpg" alt="Giấy chứng nhận mẫu, đã che số vào sổ" loading="lazy"><figcaption>Đối chiếu trực tiếp theo Giấy chứng nhận</figcaption></figure>
+      <div class="tc1-img gtiles" id="toolGrid">
+        <button type="button" class="gt big" data-lb="0" aria-label="Phóng to: Bản đồ quy hoạch thật"><img src="./assets/ban-do-quy-hoach-gnha-mau.jpg" alt="Bản đồ quy hoạch thật" loading="lazy"><span>Bản đồ quy hoạch thật</span></button>
+        <div class="gt-row">
+          <button type="button" class="gt " data-lb="1" aria-label="Phóng to: Sổ đỏ mẫu (đã che thông tin)"><img src="./assets/so-mau-trang-3.jpg" alt="Sổ đỏ mẫu (đã che thông tin)" loading="lazy"><span>Sổ đỏ mẫu (đã che thông tin)</span></button>
+          <button type="button" class="gt " data-lb="2" aria-label="Phóng to: 1 · Quy hoạch"><img src="./assets/mau-quy-hoach.png" alt="1 · Quy hoạch" loading="lazy"><span>1 · Quy hoạch</span></button>
+          <button type="button" class="gt " data-lb="3" aria-label="Phóng to: 2 · Định giá thị trường"><img src="./assets/mau-dinh-gia.png" alt="2 · Định giá thị trường" loading="lazy"><span>2 · Định giá thị trường</span></button>
+          <button type="button" class="gt " data-lb="4" aria-label="Phóng to: 3–4 · Giá khai thuế &amp; Giá Nhà nước"><img src="./assets/mau-khai-thue-gia-nha-nuoc.png" alt="3–4 · Giá khai thuế &amp; Giá Nhà nước" loading="lazy"><span>3–4 · Giá khai thuế &amp; Giá Nhà nước</span></button>
+          <button type="button" class="gt " data-lb="5" aria-label="Phóng to: 5 · Xây dựng"><img src="./assets/mau-xay-dung.png" alt="5 · Xây dựng" loading="lazy"><span>5 · Xây dựng</span></button>
+          <button type="button" class="gt " data-lb="6" aria-label="Phóng to: 6 · Ngăn chặn"><img src="./assets/mau-ngan-chan.png" alt="6 · Ngăn chặn" loading="lazy"><span>6 · Ngăn chặn</span></button>
         </div>
-        <button type="button" class="icr-zoom" aria-label="Phóng to ảnh">⤢ Phóng to</button>
-        <button type="button" class="cr-btn prev" aria-label="Ảnh trước">‹</button>
-        <button type="button" class="cr-btn next" aria-label="Ảnh sau">›</button>
-        <div class="cr-dots" role="tablist"></div>
+        <p class="gt-hint">Bấm vào từng ô để xem phóng to</p>
       </div>
       <div class="tc1-txt">
         <span class="eyebrow">SẢN PHẨM TIÊN PHONG</span>
         <h2>Tra quy hoạch online</h2>
         <div class="six">
-          <div><i>1</i><b>Quy hoạch</b><span>Tỷ lệ % đất ở / lộ giới</span></div>
-          <div><i>2</i><b>Định giá thị trường</b><span>Đất + xây dựng · hạn mức vay 70%</span></div>
-          <div><i>3</i><b>Giá khai thuế</b><span>2% TNCN + 0,5% trước bạ</span></div>
-          <div><i>4</i><b>Giá Nhà nước</b><span>Bảng giá đất mới</span></div>
-          <div><i>5</i><b>Xây dựng</b><span>Đối chiếu GPXD lân cận</span></div>
-          <div><i>6</i><b>Ngăn chặn</b><span>3/3 chỉ tiêu trước đặt cọc</span></div>
+          <div role="button" tabindex="0" data-lb="2" title="Bấm để xem ảnh phóng to"><i>1</i><b>Quy hoạch</b><span>Tỷ lệ % đất ở / lộ giới</span></div>
+          <div role="button" tabindex="0" data-lb="3" title="Bấm để xem ảnh phóng to"><i>2</i><b>Định giá thị trường</b><span>Đất + xây dựng · hạn mức vay 70%</span></div>
+          <div role="button" tabindex="0" data-lb="4" title="Bấm để xem ảnh phóng to"><i>3</i><b>Giá khai thuế</b><span>2% TNCN + 0,5% trước bạ</span></div>
+          <div role="button" tabindex="0" data-lb="4" title="Bấm để xem ảnh phóng to"><i>4</i><b>Giá Nhà nước</b><span>Bảng giá đất mới</span></div>
+          <div role="button" tabindex="0" data-lb="5" title="Bấm để xem ảnh phóng to"><i>5</i><b>Xây dựng</b><span>Đối chiếu GPXD lân cận</span></div>
+          <div role="button" tabindex="0" data-lb="6" title="Bấm để xem ảnh phóng to"><i>6</i><b>Ngăn chặn</b><span>3/3 chỉ tiêu trước đặt cọc</span></div>
         </div>
         <div class="pk-month">
           <span class="pk-tag">CHỦ LỰC · TIẾT KIỆM NHẤT</span>
@@ -1029,9 +1045,17 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
     go(0); restart();
   }
   carousel(document.getElementById('heroBanner'), '.bnr-sl', 5000);
-  carousel(document.getElementById('toolCarousel'), '.icr-sl', 6000);
 })();
 </script>
+<div class="lbx-data" hidden>
+  <img src="./assets/ban-do-quy-hoach-gnha-mau.jpg" alt="Bản đồ quy hoạch thật" data-cap="Bản đồ quy hoạch thật theo từng thửa đất">
+  <img src="./assets/so-mau-trang-3.jpg" alt="Sổ đỏ mẫu đã che thông tin" data-cap="Sổ đỏ mẫu — đã che thông tin cá nhân">
+  <img src="./assets/mau-quy-hoach.png" alt="Mẫu kết quả Quy hoạch" data-cap="1 · Quy hoạch: tỷ lệ 89,5% / 10,5%, bảng diện tích &amp; 7 chỉ số lộ giới">
+  <img src="./assets/mau-dinh-gia.png" alt="Mẫu kết quả Định giá" data-cap="2 · Định giá thị trường: đất + xây dựng, hạn mức vay 70%">
+  <img src="./assets/mau-khai-thue-gia-nha-nuoc.png" alt="Mẫu kết quả Giá khai thuế và Giá Nhà nước" data-cap="3–4 · Giá khai thuế &amp; Giá Nhà nước">
+  <img src="./assets/mau-xay-dung.png" alt="Mẫu kết quả Xây dựng" data-cap="5 · Xây dựng: đối chiếu GPXD lân cận">
+  <img src="./assets/mau-ngan-chan.png" alt="Mẫu kết quả Ngăn chặn" data-cap="6 · Ngăn chặn: 3/3 chỉ tiêu trước đặt cọc">
+</div>
 <div class="lbx" id="lbx" hidden role="dialog" aria-modal="true" aria-label="Ảnh phóng to">
   <button type="button" class="lbx-x" aria-label="Đóng">×</button>
   <button type="button" class="lbx-nav prev" aria-label="Ảnh trước">‹</button>
@@ -1040,16 +1064,18 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
 </div>
 <script>
 (function(){
-  var car=document.getElementById('toolCarousel'), box=document.getElementById('lbx');
-  if(!car||!box) return;
-  var figs=[].slice.call(car.querySelectorAll('.icr-sl')), k=0;
+  var box=document.getElementById('lbx');
+  if(!box) return;
+  var items=[].slice.call(document.querySelectorAll('.lbx-data img')), k=0;
   var img=box.querySelector('img'), cap=box.querySelector('figcaption');
-  function show(i){ k=(i+figs.length)%figs.length; var f=figs[k], im=f.querySelector('img'); img.src=im.getAttribute('src'); img.alt=im.alt||''; cap.textContent=(f.querySelector('figcaption')||{}).textContent||''; }
+  function show(i){ k=(i+items.length)%items.length; var it=items[k]; img.src=it.getAttribute('src'); img.alt=it.alt||''; cap.innerHTML=it.getAttribute('data-cap')||''; }
   function open(i){ show(i); box.hidden=false; document.body.style.overflow='hidden'; box.querySelector('.lbx-x').focus(); }
   function close(){ box.hidden=true; document.body.style.overflow=''; }
-  figs.forEach(function(f,i){ f.querySelector('img').addEventListener('click', function(e){ e.preventDefault(); open(i); }); });
-  var xm=document.getElementById('xemMauKq'); if(xm) xm.addEventListener('click', function(){ open(1); });
-  car.querySelector('.icr-zoom').addEventListener('click', function(){ open(figs.findIndex(function(f){return f.classList.contains('on');})); });
+  document.querySelectorAll('[data-lb]').forEach(function(el){
+    el.addEventListener('click', function(e){ e.preventDefault(); open(+el.getAttribute('data-lb')); });
+    el.addEventListener('keydown', function(e){ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); open(+el.getAttribute('data-lb')); } });
+  });
+  var xm=document.getElementById('xemMauKq'); if(xm) xm.addEventListener('click', function(){ open(2); });
   box.querySelector('.lbx-x').addEventListener('click', close);
   box.querySelector('.lbx-nav.prev').addEventListener('click', function(){ show(k-1); });
   box.querySelector('.lbx-nav.next').addEventListener('click', function(){ show(k+1); });
