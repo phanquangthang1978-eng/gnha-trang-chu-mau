@@ -368,6 +368,18 @@ details.more .grp ul{margin:0}
 .pn-kho p{margin:2px 0 0;font-size:13.5px;color:#52525b;flex:1}
 .pn-kho>div{flex:1}
 @media (max-width:640px){.pn-kho{flex-wrap:wrap}}
+
+/* hàng ngang ngắn: xem thêm các dịch vụ khác */
+.sx{padding:18px 0;background:#fff;border-top:1px solid var(--line)}
+.sx-wrap{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.sx-h{flex:none;font-size:13.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+.sx-row{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0;min-width:0}
+.sx-row{scrollbar-width:thin;scrollbar-color:rgba(234,88,12,.35) transparent;-webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+.sx-row::-webkit-scrollbar{height:4px}
+.sx-row::-webkit-scrollbar-thumb{background:rgba(234,88,12,.35);border-radius:4px}
+.sx-pill{flex:none;font-size:13px;font-weight:600;color:#3f3f46;background:#FAFAFA;border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.sx-pill:hover{color:#C2410C;border-color:rgba(234,88,12,.4);background:#FFF7F2}
+@media (max-width:900px){.sx-row{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}}
 </style>
 </head>
 <body>
@@ -678,12 +690,6 @@ details.more .grp ul{margin:0}
         <a class="btn btn-k" href="#gui-ho-so">Tư vấn pháp lý đất</a>
       </div>
     </div>
-    <div class="svc12" aria-label="4 nhóm 12 dịch vụ Gnhà">
-      <div class="sg"><b>1 · Pháp lý BĐS</b><a href="./dich-vu-nhan-di-san-thua-ke.html">Nhận di sản Thừa kế</a><a href="./dich-vu-lap-di-chuc.html">Lập di chúc</a><a href="./dich-vu-hop-thuc-hoa-nha-dat.html">Hợp thức hoá nhà đất</a><a href="./dich-vu-cap-doi-giay-chung-nhan.html">Cấp đổi mới giấy chứng nhận</a></div>
-      <div class="sg"><b>2 · Mua bán an toàn</b><a href="./dich-vu-mua-ban-an-toan.html">Dịch vụ Mua bán An toàn (HOT)</a><a href="./dich-vu-kiem-tra-bds-tron-goi.html">Kiểm tra BĐS Trọn gói (BEST)</a><a href="./dich-vu-khai-thue-dang-bo-sang-ten.html">Khai thuế đăng bộ sang tên</a></div>
-      <div class="sg"><b>3 · Xây dựng</b><a class="cur" href="./dich-vu-xin-phep-xay-dung.html" aria-current="page">Xin phép xây dựng</a><a href="./dich-vu-hoan-cong-sau-xay-dung.html">Hoàn công sau xây dựng</a></div>
-      <div class="sg"><b>4 · Dịch vụ khác</b><a href="./dich-vu-tu-van-vay-von-ngan-hang.html">Tư vấn hồ sơ vay vốn ngân hàng</a><a href="./dich-vu-to-tung-dan-su.html">Tố tụng dân sự</a><a href="./dich-vu-hoi-vien-moi-gioi.html">Dành cho môi giới</a></div>
-    </div>
   </div>
 </section>
 
@@ -737,6 +743,14 @@ details.more .grp ul{margin:0}
 
 </main>
 
+
+<!-- XEM THÊM CÁC DỊCH VỤ KHÁC -->
+<section class="sx" id="dich-vu-khac" aria-label="Xem thêm các dịch vụ khác của Gnhà">
+  <div class="wrap sx-wrap">
+    <b class="sx-h">Xem thêm các dịch vụ khác của Gnhà</b>
+    <div class="sx-row"><a class="sx-pill" href="./dich-vu-nhan-di-san-thua-ke.html">Nhận di sản Thừa kế</a><a class="sx-pill" href="./dich-vu-lap-di-chuc.html">Lập di chúc</a><a class="sx-pill" href="./dich-vu-hop-thuc-hoa-nha-dat.html">Hợp thức hoá nhà đất</a><a class="sx-pill" href="./dich-vu-cap-doi-giay-chung-nhan.html">Cấp đổi mới giấy chứng nhận</a><a class="sx-pill" href="./dich-vu-mua-ban-an-toan.html">Dịch vụ Mua bán An toàn</a><a class="sx-pill" href="./dich-vu-kiem-tra-bds-tron-goi.html">Kiểm tra BĐS Trọn gói</a><a class="sx-pill" href="./dich-vu-khai-thue-dang-bo-sang-ten.html">Khai thuế đăng bộ sang tên</a><a class="sx-pill" href="./dich-vu-hoan-cong-sau-xay-dung.html">Hoàn công sau xây dựng</a><a class="sx-pill" href="./dich-vu-tu-van-vay-von-ngan-hang.html">Tư vấn hồ sơ vay vốn ngân hàng</a><a class="sx-pill" href="./dich-vu-to-tung-dan-su.html">Tố tụng dân sự</a><a class="sx-pill" href="./dich-vu-hoi-vien-moi-gioi.html">Dành cho môi giới</a></div>
+  </div>
+</section>
 
 <footer class="ft">
   <div class="wrap">
