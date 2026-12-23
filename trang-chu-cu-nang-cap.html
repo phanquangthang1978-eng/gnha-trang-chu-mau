@@ -701,7 +701,7 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
         <div class="pr1 pk-exp"><span>Cần Luật sư kiểm tra 1-1: Gói Chuyên gia 1.000.000 đ (1 thông tin) / 3.000.000 đ (trọn 6 thông tin)</span></div>
         <div class="cta-row">
           <a class="btn btn-o" href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach">Tra ngay</a>
-          <a class="btn btn-ol" href="./ket-qua-tra-cuu-mau.html">Xem mẫu kết quả chi tiết →</a>
+          <button type="button" class="btn btn-ol" id="xemMauKq">Xem kết quả mẫu</button>
         </div>
       </div>
     </div>
@@ -1048,6 +1048,7 @@ footer.ft .sw{display:inline-block;margin-top:10px;border:1px dashed #5c5452;bor
   function open(i){ show(i); box.hidden=false; document.body.style.overflow='hidden'; box.querySelector('.lbx-x').focus(); }
   function close(){ box.hidden=true; document.body.style.overflow=''; }
   figs.forEach(function(f,i){ f.querySelector('img').addEventListener('click', function(e){ e.preventDefault(); open(i); }); });
+  var xm=document.getElementById('xemMauKq'); if(xm) xm.addEventListener('click', function(){ open(1); });
   car.querySelector('.icr-zoom').addEventListener('click', function(){ open(figs.findIndex(function(f){return f.classList.contains('on');})); });
   box.querySelector('.lbx-x').addEventListener('click', close);
   box.querySelector('.lbx-nav.prev').addEventListener('click', function(){ show(k-1); });
