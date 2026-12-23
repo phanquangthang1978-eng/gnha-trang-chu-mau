@@ -74,7 +74,7 @@
     var sel = el('select'); sel.setAttribute('aria-label', 'Mục đang góp ý');
     SECTIONS.forEach(function(s){ var o = el('option', '', s[1]); o.value = s[0]; sel.appendChild(o); });
     row.appendChild(sel);
-    if (PAGE !== 'hero') { var pick = el('button', 'gy-pick', '📍 Chấm vị trí trên trang'); pick.type = 'button'; pick.addEventListener('click', function(){ startPick(F); }); row.appendChild(pick); }
+    if (PAGE !== 'hero') { var pick = el('button', 'gy-pick', 'Chấm vị trí trên trang'); pick.type = 'button'; pick.addEventListener('click', function(){ startPick(F); }); row.appendChild(pick); }
     f.appendChild(row);
     var pininfo = el('div', 'gy-pininfo'); pininfo.hidden = true; f.appendChild(pininfo);
     var ta = el('textarea'); ta.placeholder = 'Ghi góp ý của anh/chị tại đây… (Ctrl+Enter để gửi)'; ta.maxLength = MAX_TEXT; ta.setAttribute('aria-label', 'Nội dung bình luận');
@@ -111,7 +111,7 @@
     F.pininfo.textContent = '';
     if (!F.pin) { F.pininfo.hidden = true; return; }
     F.pininfo.hidden = false;
-    F.pininfo.appendChild(el('span', '', '📍 Đã chấm: ' + (F.pin.label || SEC_LABEL[F.pin.section] || '')));
+    F.pininfo.appendChild(el('span', '', 'Đã chấm: ' + (F.pin.label || SEC_LABEL[F.pin.section] || '')));
     var x = el('button', '', 'Bỏ chấm'); x.type = 'button'; x.addEventListener('click', function(){ F.pin = null; showPin(F); }); F.pininfo.appendChild(x);
   }
   function msgOf(F, t, cls){ F.msg.textContent = t || ''; F.msg.className = 'gy-msg' + (cls ? ' ' + cls : ''); }
@@ -148,7 +148,7 @@
       it.appendChild(el('div', 'gy-text', c.text));
       var acts = el('div', 'gy-acts');
       if (c.pin && isFinite(c.pin.x) && isFinite(c.pin.y) && (c.pin.page || 'index') === PAGE) {
-        var pl = el('button', '', '📍 Xem vị trí đã chấm'); pl.type = 'button'; pl.addEventListener('click', function(){ gotoPin(c); }); acts.appendChild(pl);
+        var pl = el('button', '', 'Xem vị trí đã chấm'); pl.type = 'button'; pl.addEventListener('click', function(){ gotoPin(c); }); acts.appendChild(pl);
       }
       var rb = el('button', '', '↩ Trả lời'); rb.type = 'button'; acts.appendChild(rb);
       if (m.indexOf(c.id) >= 0) { var del = el('button', '', '🗑 Xoá bình luận này'); del.type = 'button'; del.addEventListener('click', function(){ removeComment(c); }); acts.appendChild(del); }
@@ -201,7 +201,7 @@
       i++;
       if (!c.pin || !isFinite(c.pin.x) || !isFinite(c.pin.y) || (c.pin.page || 'index') !== PAGE) return;
       if (document.body.classList.contains('wx-ngan') || document.body.classList.contains('wx-ux')) return;
-      var p = el('div', 'gy-pin', ' + i); p.title = c.name + ': ' + c.text; p.dataset.id = c.id;
+      var p = el('div', 'gy-pin', '' + i); p.title = c.name + ': ' + c.text; p.dataset.id = c.id;
       var W = document.documentElement.scrollWidth, H = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
       p.style.left = (c.pin.x / 100 * W) + 'px'; p.style.top = (c.pin.y / 100 * H) + 'px';
       p.addEventListener('click', function(){ openDrawer(); flash(c.id); });
@@ -251,16 +251,16 @@
   function closeDrawer(){ document.body.classList.remove('gy-open'); drawer.setAttribute('aria-hidden', 'true'); }
   function init(){
     var fab = el('button', '', ''); fab.id = 'gyFab'; fab.type = 'button'; fab.setAttribute('aria-label', 'Mở góp ý / bình luận');
-    fab.appendChild(el('span', '', '💬 Góp ý / Bình luận')); var n = el('span', 'gy-n gy-count', '0'); fab.appendChild(n);
+    fab.appendChild(el('span', '', 'Góp ý / Bình luận')); var n = el('span', 'gy-n gy-count', '0'); fab.appendChild(n);
     fab.addEventListener('click', openDrawer);
     var back = el('div'); back.id = 'gyBack'; back.addEventListener('click', closeDrawer);
     drawer = el('aside'); drawer.id = 'gyDrawer'; drawer.setAttribute('aria-hidden', 'true'); drawer.setAttribute('aria-label', 'Góp ý / Bình luận');
-    var head = el('div', 'gy-head'); var ht = el('div'); ht.appendChild(el('b', '', '💬 Góp ý / Bình luận')); ht.appendChild(el('small', '', 'Không cần đăng nhập · lưu chung, ai mở link cũng thấy')); head.appendChild(ht);
+    var head = el('div', 'gy-head'); var ht = el('div'); ht.appendChild(el('b', '', 'Góp ý / Bình luận')); ht.appendChild(el('small', '', 'Không cần đăng nhập · lưu chung, ai mở link cũng thấy')); head.appendChild(ht);
     var x = el('button', 'gy-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Đóng'); x.addEventListener('click', closeDrawer); head.appendChild(x);
     drawer.appendChild(head);
     var list = el('div', 'gy-list'); lists.push(list); drawer.appendChild(list);
     var F = buildForm(true); drawer.appendChild(F.root);
-    pickBar = el('div'); pickBar.id = 'gyPickBar'; pickBar.appendChild(el('span', '', '📍 Bấm vào vị trí muốn góp ý trên trang'));
+    pickBar = el('div'); pickBar.id = 'gyPickBar'; pickBar.appendChild(el('span', '', 'Bấm vào vị trí muốn góp ý trên trang'));
     var pc = el('button', '', 'Huỷ'); pc.type = 'button'; pc.addEventListener('click', function(){ endPick(); openDrawer(); }); pickBar.appendChild(pc);
     document.body.appendChild(fab); document.body.appendChild(back); document.body.appendChild(drawer); document.body.appendChild(pickBar);
 
@@ -269,7 +269,7 @@
     if (foot) {
       var sec = el('section'); sec.id = 'gyInline'; sec.setAttribute('aria-label', 'Bình luận và góp ý trực tiếp');
       var w = el('div', 'gy-inwrap');
-      var left = el('div'); left.appendChild(el('h2', '', '💬 Bình luận & Góp ý trực tiếp'));
+      var left = el('div'); left.appendChild(el('h2', '', 'Bình luận & Góp ý trực tiếp'));
       left.appendChild(el('p', 'gy-sub', 'Anh Nam, chị Ngân và anh Thắng góp ý thẳng tại đây, không cần đăng nhập. Góp ý được lưu chung nên mọi người mở link từ máy khác đều thấy. Có '));
       var sub = left.querySelector('p.gy-sub'); sub.appendChild(el('b', 'gy-count', '0')); sub.appendChild(document.createTextNode(' góp ý.'));
       var F2 = buildForm(false); left.appendChild(F2.root);
