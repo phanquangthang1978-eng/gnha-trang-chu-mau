@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Khai thuế đăng bộ sang tên · Gnhà (bản mẫu landing dịch vụ)</title>
+<title>Khai thuế đăng bộ sang tên · Gnhà</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -380,6 +380,95 @@ details.more .grp ul{margin:0}
 .sx-pill{flex:none;font-size:13px;font-weight:600;color:#3f3f46;background:#FAFAFA;border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
 .sx-pill:hover{color:#C2410C;border-color:rgba(234,88,12,.4);background:#FFF7F2}
 @media (max-width:900px){.sx-row{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}}
+
+/* ===== v2 24/12: Hỏi đáp 2 cột · Các dịch vụ khác dạng thẻ · Số hoá BĐS cho Phường ===== */
+.cv{display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s;margin-top:-3px}
+.faq.faq2{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;align-items:start}
+.faq-col{display:grid;gap:12px;align-content:start;min-width:0}
+.faq2 .fq{border-radius:14px;box-shadow:0 1px 2px rgba(24,24,27,.04);transition:border-color .2s,box-shadow .2s}
+.faq2 .fq:hover{border-color:rgba(253,109,65,.45)}
+.faq2 .fq.open{border-color:rgba(253,109,65,.55);box-shadow:0 8px 22px rgba(253,109,65,.10)}
+.faq2 .fq button{padding:16px 18px;font-size:15.5px;line-height:1.4}
+.faq2 .fq .ans{padding:0 18px 16px;line-height:1.6}
+.fq-long .ans-in{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fq-long .ans.full .ans-in{display:block;-webkit-line-clamp:unset;overflow:visible}
+.ans-more{display:inline-flex!important;width:auto!important;align-items:center;gap:6px;margin-top:8px;padding:0!important;background:none!important;color:#E8531E!important;font-size:13.5px!important;font-weight:700!important}
+.ans-more .cv{width:7px;height:7px}
+.ans.full .ans-more .cv{transform:rotate(-135deg);margin-top:3px}
+
+.svc-more{background:linear-gradient(180deg,#FFF8F4 0%,#FFFDFB 100%);border-top:1px solid #FBE3D6;border-bottom:1px solid #FBE3D6;padding:56px 0}
+.sm-head{text-align:center;max-width:760px;margin:0 auto 30px}
+.sm-eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;color:#C2410C;background:#fff;border:1px solid rgba(253,109,65,.35);border-radius:999px;padding:6px 14px;margin-bottom:12px}
+.sm-head h2{font-size:30px;line-height:1.25;margin:0 0 8px;color:var(--ink)}
+.sm-head p{margin:0;color:#52525b;font-size:16px}
+.sc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sc{position:relative;display:flex;flex-direction:column;gap:8px;min-height:196px;padding:24px 22px 20px;background:#fff;border:1px solid #EFE3DB;border-radius:18px;box-shadow:0 6px 18px rgba(36,31,31,.05);color:var(--ink);text-decoration:none;overflow:hidden;transition:transform .22s,box-shadow .22s,border-color .22s}
+.sc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#FD6D41,#FC9900);opacity:0;transition:opacity .22s}
+.sc:hover{transform:translateY(-5px);border-color:#FD6D41;box-shadow:0 16px 34px rgba(253,109,65,.18)}
+.sc:hover::before{opacity:1}
+.sc-x{display:none}
+.sc-grid.all .sc-x{display:flex;animation:scIn .35s ease both}
+@keyframes scIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.sc-ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFF1EA,#FFF7E8);border:1px solid rgba(252,153,0,.25)}
+.sc-g{font-size:12px;font-weight:700;color:#9A6A4F;letter-spacing:.02em}
+.sc-t{font-size:18px;line-height:1.3;font-weight:800;color:var(--ink)}
+.sc-d{font-size:14.5px;line-height:1.45;color:#52525b}
+.sc-go{margin-top:auto;padding-top:10px;font-size:14.5px;font-weight:800;color:#E8531E;display:inline-flex;align-items:center;gap:6px}
+.sc-go i{font-style:normal;transition:transform .2s}
+.sc:hover .sc-go i{transform:translateX(4px)}
+.sc-badge{position:absolute;top:14px;right:14px;font-size:11.5px;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:4px 10px;color:#fff}
+.sc-badge.sc-hot{background:linear-gradient(90deg,#E11D48,#F97316)}
+.sc-badge.sc-best{background:linear-gradient(90deg,#B45309,#F59E0B)}
+.sc-badge.sc-price{background:#FFF1EA;color:#C2410C;border:1px solid rgba(253,109,65,.4)}
+.sc:has(.sc-badge) .sc-g{display:none}
+.sm-act{display:flex;justify-content:center;margin-top:28px}
+.sm-more{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(90deg,#FD6D41,#F97316);border:0;border-radius:999px;padding:14px 28px;cursor:pointer;box-shadow:0 10px 24px rgba(253,109,65,.30);transition:transform .2s,box-shadow .2s}
+.sm-more:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(253,109,65,.38)}
+.sm-more.open .cv{transform:rotate(-135deg);margin-top:3px}
+
+.shp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;margin-top:34px;padding:30px 32px;border-radius:22px;background:linear-gradient(135deg,#241F1F 0%,#3A2A24 100%);color:#fff;box-shadow:0 18px 40px rgba(36,31,31,.18)}
+.shp-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.1em;color:#FDBA74}
+.shp-eyebrow svg{stroke:#FDBA74!important}
+.shp-txt h3{font-size:26px;line-height:1.25;margin:10px 0 10px;color:#fff}
+.shp-txt p{margin:0 0 14px;color:#E7E5E4;font-size:15.5px;line-height:1.6}
+.shp-pts{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:9px}
+.shp-pts li{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:#F5F5F4}
+.shp-pts svg{flex:none;margin-top:3px;stroke:#FDBA74!important}
+.shp-link{color:#FDBA74;font-weight:700;font-size:14.5px}
+.shp-frame{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#000;box-shadow:0 10px 26px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12)}
+.shp-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.shp-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;display:block}
+.shp-play img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.shp-play:hover img{transform:scale(1.03)}
+.shp-play::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.35))}
+.shp-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#FD6D41,#F97316);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(253,109,65,.28),0 10px 24px rgba(0,0,0,.35);z-index:1;transition:transform .2s}
+.shp-btn svg{margin-left:4px}
+.shp-play:hover .shp-btn{transform:translate(-50%,-50%) scale(1.07)}
+.shp-cap{margin:10px 0 0;text-align:center;font-size:13.5px;color:#D6D3D1}
+@media (max-width:960px){
+  .sc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .shp{grid-template-columns:1fr;gap:22px;padding:24px 20px}
+}
+@media (max-width:760px){
+  .faq.faq2{grid-template-columns:1fr;gap:10px}
+  .faq-col{gap:10px}
+}
+@media (max-width:560px){
+  .svc-more{padding:40px 0}
+  .sm-head h2{font-size:24px}
+  .sm-head p{font-size:14.5px}
+  .sc-grid{grid-template-columns:1fr;gap:12px}
+  .sc{min-height:0;padding:18px 18px 16px;border-radius:16px;gap:6px}
+  .sc-ic{width:40px;height:40px;border-radius:12px}
+  .sc-t{font-size:15px}
+  .sc-d{font-size:13px}
+  .sc-go{font-size:13px}
+  .sc-badge{top:10px;right:10px;font-size:10px;padding:3px 7px}
+  .sm-more{font-size:14.5px;padding:12px 20px}
+  .shp-txt h3{font-size:22px}
+  .shp-btn{width:58px;height:58px}
+}
 </style>
 </head>
 <body>
@@ -391,7 +480,7 @@ details.more .grp ul{margin:0}
       <a href="./trang-chu-cu-nang-cap.html?v=76b2bcf">Trang chủ</a>
       <a href="#quy-trinh">Quy trình 5 bước</a>
       <a href="#bang-gia">Bảng giá</a>
-      <a href="./ket-qua-tra-cuu-mau.html">Kết quả tra cứu mẫu</a>
+      <a href="./ket-qua-tra-cuu-mau.html">Tra cứu quy hoạch</a>
       <a href="#hoi-dap">Hỏi đáp</a>
     </nav>
     <div class="hact">
@@ -421,7 +510,7 @@ details.more .grp ul{margin:0}
       <div class="cta">
         <a class="btn btn-o" href="https://zalo.me/0901627939">Tư vấn miễn phí qua Zalo</a>
         <a class="btn btn-k" href="tel:1900588857">Gọi Luật sư 1900 58 88 57</a>
-        <a class="sub-link" href="./ket-qua-tra-cuu-mau.html">Xem bảng kết quả kiểm tra 6 thông tin mẫu →</a>
+        <a class="sub-link" href="./ket-qua-tra-cuu-mau.html">Xem bảng kết quả kiểm tra 6 thông tin →</a>
       </div>
     </div>
     <figure class="hero-media">
@@ -592,7 +681,7 @@ details.more .grp ul{margin:0}
     <div class="say">
       <h2>Bảo vệ tiền tỷ của bạn — 6 giá trị cốt lõi của Gnhà</h2>
       <p class="hl">KIỂM TRA TRƯỚC KHI XUỐNG TIỀN. Kết quả sai hoặc không kiểm tra được thì Gnhà hoàn tiền.</p>
-      <a class="btn btn-o" href="./ket-qua-tra-cuu-mau.html">Xem kết quả mẫu →</a>
+      <a class="btn btn-o" href="./ket-qua-tra-cuu-mau.html">Xem báo cáo tra cứu →</a>
     </div>
   </div>
 </section>
@@ -609,13 +698,13 @@ details.more .grp ul{margin:0}
         <div class="price">3.000.000 đ</div>
         <p class="sub-p">1 thông tin chuyên gia: <b>1.000.000 đ</b><br>Tra cứu online lẻ: <b>99.000 đ/lượt</b> · 1 thông tin</p>
         <ul><li>Giá khai thuế 2% + 0,5%</li><li>Ngăn chặn / tranh chấp</li><li>Sai kết quả: hoàn tiền</li></ul>
-        <a class="btn btn-ol" href="./ket-qua-tra-cuu-mau.html">Xem kết quả mẫu</a>
+        <a class="btn btn-ol" href="./ket-qua-tra-cuu-mau.html">Xem báo cáo tra cứu</a>
       </div>
       <div class="pk hot">
         <span class="tag">SAU CÔNG CHỨNG</span>
         <h3>Khai thuế đăng bộ sang tên</h3>
         <p class="for">Cho khách đã công chứng, cần làm thủ tục thuế và sang tên.</p>
-        <div class="price later">Giá: cập nhật sau</div>
+        <div class="price later">Liên hệ báo giá theo hồ sơ</div>
         <p class="note">Báo phí minh bạch theo hồ sơ trước khi ký</p>
         <ul><li>Tính &amp; kê khai 2% TNCN, 0,5% trước bạ</li><li>Nộp &amp; theo dõi hồ sơ sang tên</li><li>Bàn giao Giấy chứng nhận mới</li></ul>
         <a class="btn btn-o" href="https://zalo.me/0901627939">Nhận báo phí qua Zalo</a>
@@ -624,7 +713,7 @@ details.more .grp ul{margin:0}
         <span class="tag">HOT</span>
         <h3>Dịch vụ Mua bán An toàn 5 bước</h3>
         <p class="for">Cho cả Người mua và Người bán cần Luật sư đi cùng từ đầu.</p>
-        <div class="price later">Giá: cập nhật sau</div>
+        <div class="price later">Liên hệ báo giá theo hồ sơ</div>
         <p class="note">Báo phí minh bạch theo hồ sơ trước khi ký</p>
         <ul><li>Kiểm tra → Ký cọc → Công chứng</li><li>Khai thuế &amp; đăng bộ sang tên</li><li>Luật sư đồng hành trọn quy trình</li></ul>
         <a class="btn btn-ol" href="./dich-vu-mua-ban-an-toan.html">Xem Mua bán An toàn</a>
@@ -667,7 +756,7 @@ details.more .grp ul{margin:0}
         <ul class="lf-files" id="lfFileList" aria-live="polite"></ul>
         <p class="lf-err" id="lfErr" role="alert" hidden></p>
         <button type="submit" class="btn btn-o lf-submit">Gửi hồ sơ &amp; nhận tư vấn miễn phí</button>
-        <div class="lf-ok" id="lfOk" role="status" hidden><svg class="gi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span><b>Đã ghi nhận thông tin của anh/chị.</b> Luật sư Gnhà sẽ gọi lại tư vấn trong 15 phút.<small>Bản mẫu giao diện — khi đưa lên gnha.vn sẽ nối biểu mẫu về hệ thống tiếp nhận hồ sơ.</small></span></div>
+        <div class="lf-ok" id="lfOk" role="status" hidden><svg class="gi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span><b>Đã ghi nhận thông tin của anh/chị.</b> Luật sư Gnhà sẽ gọi lại tư vấn trong 15 phút.</span></div>
         <p class="lf-note"><svg class="gi" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10" rx="2" fill="rgba(234,88,12,0.10)"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg>Thông tin và ảnh sổ được bảo mật, chỉ dùng để tư vấn.</p>
       </form>
     </div>
@@ -698,17 +787,45 @@ details.more .grp ul{margin:0}
 <!-- HỎI ĐÁP -->
 <section id="hoi-dap">
   <div class="wrap">
-    <div class="sh"><h2>Hỏi đáp thực tế</h2></div>
-    <div class="faq">
-      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-1">Thuế TNCN khi bán nhà đất là bao nhiêu?<i>+</i></button><div class="ans" id="fa-1">Thông thường 2% trên giá chuyển nhượng theo quy định; Gnhà tính sẵn số thuế cho từng hồ sơ.</div></div>
-      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-2">Lệ phí trước bạ là bao nhiêu?<i>+</i></button><div class="ans" id="fa-2">Thông thường 0,5% giá tính lệ phí trước bạ theo quy định, do bên mua thực hiện.</div></div>
-      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-3">Khai hai giá có rủi ro gì?<i>+</i></button><div class="ans" id="fa-3">Có thể bị ấn định thuế, xử phạt, bị trả hồ sơ và rủi ro pháp lý về sau; nên kê khai đúng giá giao dịch.</div></div>
-      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-4">Ai nộp thuế TNCN, ai nộp trước bạ?<i>+</i></button><div class="ans" id="fa-4">Thông thường bên bán kê khai thuế TNCN, bên mua kê khai lệ phí trước bạ, trừ khi hai bên có thỏa thuận khác.</div></div>
-      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-5">Mua bán giữa cha mẹ và con có phải nộp thuế không?<i>+</i></button><div class="ans" id="fa-5">Chuyển nhượng giữa một số quan hệ như vợ chồng, cha mẹ con được miễn thuế TNCN và lệ phí trước bạ theo quy định; vẫn làm thủ tục sang tên.</div></div>
-      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-6">Bao lâu nhận được sổ mới?<i>+</i></button><div class="ans" id="fa-6">Theo thời hạn giải quyết của cơ quan nhà nước và tùy địa phương; Gnhà báo lịch khi nhận hồ sơ.</div></div>
+    <div class="sh"><h2>Hỏi đáp thực tế</h2><p>Những câu hỏi khách hàng thường gặp khi làm Khai thuế đăng bộ sang tên</p></div>
+    <div class="faq faq2">
+      <div class="faq-col">
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-1"><span class="fq-q">Thuế TNCN khi bán nhà đất là bao nhiêu?</span><i>+</i></button><div class="ans" id="fa-1"><div class="ans-in">Thông thường 2% trên giá chuyển nhượng theo quy định; Gnhà tính sẵn số thuế cho từng hồ sơ.</div></div></div>
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-2"><span class="fq-q">Lệ phí trước bạ là bao nhiêu?</span><i>+</i></button><div class="ans" id="fa-2"><div class="ans-in">Thông thường 0,5% giá tính lệ phí trước bạ theo quy định, do bên mua thực hiện.</div></div></div>
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-3"><span class="fq-q">Khai hai giá có rủi ro gì?</span><i>+</i></button><div class="ans" id="fa-3"><div class="ans-in">Có thể bị ấn định thuế, xử phạt, bị trả hồ sơ và rủi ro pháp lý về sau; nên kê khai đúng giá giao dịch.</div></div></div>
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-4"><span class="fq-q">Ai nộp thuế TNCN, ai nộp trước bạ?</span><i>+</i></button><div class="ans" id="fa-4"><div class="ans-in">Thông thường bên bán kê khai thuế TNCN, bên mua kê khai lệ phí trước bạ, trừ khi hai bên có thỏa thuận khác.</div></div></div>
+      </div>
+      <div class="faq-col">
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-5"><span class="fq-q">Mua bán giữa cha mẹ và con có phải nộp thuế không?</span><i>+</i></button><div class="ans" id="fa-5"><div class="ans-in">Chuyển nhượng giữa một số quan hệ như vợ chồng, cha mẹ con được miễn thuế TNCN và lệ phí trước bạ theo quy định; vẫn làm thủ tục sang tên.</div></div></div>
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-6"><span class="fq-q">Bao lâu nhận được sổ mới?</span><i>+</i></button><div class="ans" id="fa-6"><div class="ans-in">Theo thời hạn giải quyết của cơ quan nhà nước và tùy địa phương; Gnhà báo lịch khi nhận hồ sơ.</div></div></div>
+      <div class="fq fq-long"><button type="button" aria-expanded="false" aria-controls="fa-7"><span class="fq-q">Khai thuế, sang tên cần những giấy tờ gì?</span><i>+</i></button><div class="ans" id="fa-7"><div class="ans-in">Thường gồm hợp đồng chuyển nhượng đã công chứng, Giấy chứng nhận, giấy tờ nhân thân hai bên và tờ khai thuế, lệ phí theo quy định. Gnhà rà soát hồ sơ hai bên trước khi nộp.</div><button type="button" class="ans-more" aria-expanded="false"><span>Xem thêm</span><i class="cv" aria-hidden="true"></i></button></div></div>
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="fa-8"><span class="fq-q">Nộp hồ sơ sang tên ở đâu?</span><i>+</i></button><div class="ans" id="fa-8"><div class="ans-in">Tại bộ phận một cửa hoặc cơ quan đăng ký đất đai theo quy định của địa phương. Gnhà hỗ trợ nộp và theo dõi đến khi nhận Giấy chứng nhận mới.</div></div></div>
+      </div>
     </div>
   </div>
 </section>
+
+<!-- CÁC DỊCH VỤ KHÁC CỦA GNHÀ -->
+<section class="svc-more" id="dich-vu-khac">
+  <div class="wrap">
+    <div class="sm-head"><span class="sm-eyebrow">HỆ SINH THÁI DỊCH VỤ GNHÀ</span><h2>Các dịch vụ khác của Gnhà</h2><p>Hệ sinh thái 12 dịch vụ pháp lý &amp; số hoá BĐS đồng hành trọn vòng đời nhà đất</p></div>
+    <div class="sc-grid" id="scGrid">
+      <a class="sc" href="./dich-vu-mua-ban-an-toan.html"><span class="sc-badge sc-hot">HOT</span><span class="sc-top"><span class="sc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1 1 0 1 1-3-3l2.8-2.8a5.8 5.8 0 0 1 7.1-.9l.5.3a2 2 0 0 0 1.4.2L21 4"/><path d="M21 3v11"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span><small class="sc-g">Mua bán an toàn</small></span><b class="sc-t">Dịch vụ Mua bán An toàn</b><span class="sc-d">Luật sư đi cùng từ cọc đến sổ</span><span class="sc-go">Xem chi tiết dịch vụ <i aria-hidden="true">→</i></span></a>
+      <a class="sc" href="./dich-vu-kiem-tra-bds-tron-goi.html"><span class="sc-badge sc-best">BEST · 3.000.000 đ</span><span class="sc-top"><span class="sc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="rgba(234,88,12,0.10)"/><path d="M14 2v6h6"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="m13.3 16.3 2.2 2.2"/></svg></span><small class="sc-g">Mua bán an toàn</small></span><b class="sc-t">Kiểm tra BĐS Trọn gói</b><span class="sc-d">Kiểm tra đủ 6 thông tin trước cọc</span><span class="sc-go">Xem chi tiết dịch vụ <i aria-hidden="true">→</i></span></a>
+      <a class="sc" href="./dich-vu-cap-doi-giay-chung-nhan.html"><span class="sc-top"><span class="sc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="rgba(234,88,12,0.10)"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16a3 3 0 0 1 6 0"/><path d="M14.5 10h4M14.5 14h4"/></svg></span><small class="sc-g">Pháp lý BĐS</small></span><b class="sc-t">Cấp đổi mới giấy chứng nhận</b><span class="sc-d">Đổi sổ, cấp lại, đính chính sổ</span><span class="sc-go">Xem chi tiết dịch vụ <i aria-hidden="true">→</i></span></a>
+      <a class="sc" href="./dich-vu-nhan-di-san-thua-ke.html"><span class="sc-top"><span class="sc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="4.5" rx="1" fill="rgba(234,88,12,0.10)"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5"/><path d="M10 12.5h4"/></svg></span><small class="sc-g">Pháp lý BĐS</small></span><b class="sc-t">Nhận di sản Thừa kế</b><span class="sc-d">Khai nhận, phân chia di sản đúng luật</span><span class="sc-go">Xem chi tiết dịch vụ <i aria-hidden="true">→</i></span></a>
+      <a class="sc" href="./dich-vu-tu-van-vay-von-ngan-hang.html"><span class="sc-top"><span class="sc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18"/><path d="M4 9.5h16"/><path d="m12 3 8.5 5h-17z" fill="rgba(234,88,12,0.10)"/><path d="M7 10v7M12 10v7M17 10v7"/><path d="M4 18h16"/></svg></span><small class="sc-g">Dịch vụ khác</small></span><b class="sc-t">Tư vấn hồ sơ vay vốn ngân hàng</b><span class="sc-d">Chuẩn bị hồ sơ vay hạn mức 70%</span><span class="sc-go">Xem chi tiết dịch vụ <i aria-hidden="true">→</i></span></a>
+      <a class="sc" href="./dich-vu-hop-thuc-hoa-nha-dat.html"><span class="sc-top"><span class="sc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3h6a2 2 0 0 1 2 2c0 2-1 3-1 5h2a2 2 0 0 1 2 2v3H4v-3a2 2 0 0 1 2-2h2c0-2-1-3-1-5a2 2 0 0 1 2-2z" fill="rgba(234,88,12,0.10)"/><path d="M4 19h16v2H4z"/></svg></span><small class="sc-g">Pháp lý BĐS</small></span><b class="sc-t">Hợp thức hoá nhà đất</b><span class="sc-d">Làm sổ lần đầu cho nhà đất</span><span class="sc-go">Xem chi tiết dịch vụ <i aria-hidden="true">→</i></span></a>
+      <a class="sc sc-x" href="./dich-vu-lap-di-chuc.html"><span class="sc-top"><span class="sc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" fill="rgba(234,88,12,0.10)"/></svg></span><small class="sc-g">Pháp lý BĐS</small></span><b class="sc-t">Lập di chúc</b><span class="sc-d">Di chúc hợp lệ, đúng ý nguyện</span><span class="sc-go">Xem chi tiết dịch vụ <i aria-hidden="true">→</i></span></a>
+      <a class="sc sc-x" href="./dich-vu-xin-phep-xay-dung.html"><span class="sc-top"><span class="sc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14.5 3.5 6 6"/><path d="M4 20l1-4L15.5 5.5a1.8 1.8 0 0 1 2.5 0l.5.5a1.8 1.8 0 0 1 0 2.5L8 19z" fill="rgba(234,88,12,0.10)"/><path d="m13.5 7.5 3 3"/></svg></span><small class="sc-g">Xây dựng</small></span><b class="sc-t">Xin phép xây dựng</b><span class="sc-d">Xin phép đúng quy hoạch, lộ giới</span><span class="sc-go">Xem chi tiết dịch vụ <i aria-hidden="true">→</i></span></a>
+      <a class="sc sc-x" href="./dich-vu-hoan-cong-sau-xay-dung.html"><span class="sc-top"><span class="sc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="1.5" fill="rgba(234,88,12,0.10)"/><path d="M9 7h1.5M13.5 7H15M9 11h1.5M13.5 11H15M9 15h1.5M13.5 15H15"/><path d="M10 21v-3h4v3"/></svg></span><small class="sc-g">Xây dựng</small></span><b class="sc-t">Hoàn công sau xây dựng</b><span class="sc-d">Hoàn công, cập nhật nhà lên sổ</span><span class="sc-go">Xem chi tiết dịch vụ <i aria-hidden="true">→</i></span></a>
+      <a class="sc sc-x" href="./dich-vu-to-tung-dan-su.html"><span class="sc-top"><span class="sc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m13.5 5.5 5 5"/><path d="m11 8 5-5 5 5-5 5z" fill="rgba(234,88,12,0.10)"/><path d="m14 11-9.5 9.5a1.4 1.4 0 0 1-2-2L12 9"/><path d="M3 21h8"/></svg></span><small class="sc-g">Dịch vụ khác</small></span><b class="sc-t">Tố tụng dân sự</b><span class="sc-d">Luật sư đại diện tranh chấp dân sự</span><span class="sc-go">Xem chi tiết dịch vụ <i aria-hidden="true">→</i></span></a>
+      <a class="sc sc-x" href="./dich-vu-hoi-vien-moi-gioi.html"><span class="sc-badge sc-price">1.990.000 đ/năm</span><span class="sc-top"><span class="sc-ic"><svg class="gi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5" fill="rgba(234,88,12,0.10)"/><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6"/><path d="M18 14.4a6.5 6.5 0 0 1 3.5 5.6"/></svg></span><small class="sc-g">Dành cho môi giới</small></span><b class="sc-t">Dành cho môi giới</b><span class="sc-d">Công cụ tra cứu, web riêng cho môi giới</span><span class="sc-go">Xem chi tiết dịch vụ <i aria-hidden="true">→</i></span></a>
+    </div>
+    <div class="sm-act"><button type="button" class="sm-more" id="scMore" aria-expanded="false" aria-controls="scGrid"><span>Xem thêm 5 dịch vụ khác của Gnhà</span><i class="cv" aria-hidden="true"></i></button></div>
+  </div>
+</section>
+
 
 <!-- ĐỘI NGŨ · BÁO CHÍ -->
 <section class="alt" id="doi-ngu">
@@ -719,6 +836,22 @@ details.more .grp ul{margin:0}
       <div class="tm"><img src="./assets/landing-cu/hoang-anh.webp" alt="Hoàng Anh"><b>Hoàng Anh</b><small>Giám đốc CN Gnhà</small></div>
       <div class="tm"><img src="./assets/landing-cu/nguyen-tran-thien-tan.webp" alt="Nguyễn Trần Thiên Tân"><b>Nguyễn Trần Thiên Tân</b><small>Trưởng phòng DV Ngân hàng - CN Gnhà</small></div>
       <div class="tm"><div class="plus">+2</div><b>Chuyên gia &amp; tư vấn viên khác</b><small>Đội ngũ pháp lý nhà đất</small></div>
+    </div>
+    <!-- ĐƠN VỊ ĐỒNG HÀNH SỐ HOÁ BĐS CHO PHƯỜNG -->
+    <div class="shp" id="so-hoa-phuong">
+      <div class="shp-txt">
+        <span class="shp-eyebrow"><svg class="gi" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z" fill="rgba(234,88,12,0.10)"/><path d="M9 4v13.5"/><path d="M15 6.5V20"/></svg>SỐ HOÁ BĐS · ĐỊNH DANH TỪNG THỬA ĐẤT</span>
+        <h3>Đơn vị đồng hành Số hoá BĐS cho Phường</h3>
+        <p>Gnhà là đơn vị tiên phong đồng hành cùng chính quyền địa phương số hoá dữ liệu bất động sản và quy hoạch, định danh từng thửa đất cho cấp Phường/Xã.</p>
+        <ul class="shp-pts"><li><svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Gnhà cùng UBND Phường Xuân Hòa (TP.HCM) triển khai số hoá dữ liệu quy hoạch — Phường thí điểm</span></li><li><svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#E8531E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Người dân tra cứu thông tin quy hoạch từng thửa trực tuyến, nhanh và trực quan</span></li></ul>
+        <a class="shp-link" href="https://www.youtube.com/@gnha7399" target="_blank" rel="noopener">Xem thêm video trên kênh YouTube Gnhà →</a>
+      </div>
+      <div class="shp-vid">
+        <div class="shp-frame" data-yt="wuG6_e_1lbM">
+          <button type="button" class="shp-play" aria-label="Phát video: Gnhà hợp tác UBND Phường Xuân Hòa triển khai số hoá dữ liệu quy hoạch"><img src="./assets/cu/yt-wuG6_e_1lbM.jpg" alt="Gnhà hợp tác UBND Phường Xuân Hòa triển khai số hoá dữ liệu quy hoạch" loading="lazy"><span class="shp-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></span></button>
+        </div>
+        <p class="shp-cap">Gnhà hợp tác UBND Phường Xuân Hòa triển khai số hoá dữ liệu quy hoạch</p>
+      </div>
     </div>
     <div class="press-h"><b>Gnhà trên báo chí &amp; truyền thông</b><img src="./assets/landing-cu/htv7.webp" alt="HTV7"><img src="./assets/landing-cu/net-viet-tv.webp" alt="NetViet TV"><img src="./assets/landing-cu/certificate.webp" alt="Đã đăng ký Bộ Công Thương"></div>
     <div class="press">
@@ -746,23 +879,15 @@ details.more .grp ul{margin:0}
 </main>
 
 
-<!-- XEM THÊM CÁC DỊCH VỤ KHÁC -->
-<section class="sx" id="dich-vu-khac" aria-label="Xem thêm các dịch vụ khác của Gnhà">
-  <div class="wrap sx-wrap">
-    <b class="sx-h">Xem thêm các dịch vụ khác của Gnhà</b>
-    <div class="sx-row"><a class="sx-pill" href="./dich-vu-nhan-di-san-thua-ke.html">Nhận di sản Thừa kế</a><a class="sx-pill" href="./dich-vu-lap-di-chuc.html">Lập di chúc</a><a class="sx-pill" href="./dich-vu-hop-thuc-hoa-nha-dat.html">Hợp thức hoá nhà đất</a><a class="sx-pill" href="./dich-vu-cap-doi-giay-chung-nhan.html">Cấp đổi mới giấy chứng nhận</a><a class="sx-pill" href="./dich-vu-mua-ban-an-toan.html">Dịch vụ Mua bán An toàn</a><a class="sx-pill" href="./dich-vu-kiem-tra-bds-tron-goi.html">Kiểm tra BĐS Trọn gói</a><a class="sx-pill" href="./dich-vu-xin-phep-xay-dung.html">Xin phép xây dựng</a><a class="sx-pill" href="./dich-vu-hoan-cong-sau-xay-dung.html">Hoàn công sau xây dựng</a><a class="sx-pill" href="./dich-vu-tu-van-vay-von-ngan-hang.html">Tư vấn hồ sơ vay vốn ngân hàng</a><a class="sx-pill" href="./dich-vu-to-tung-dan-su.html">Tố tụng dân sự</a><a class="sx-pill" href="./dich-vu-hoi-vien-moi-gioi.html">Dành cho môi giới</a></div>
-  </div>
-</section>
-
 <footer class="ft">
   <div class="wrap">
     <div class="cols">
       <div><img class="lg" src="./assets/cu/logo.webp" alt="Gnhà"><p style="margin:0 0 6px"><b style="color:#fff">CÔNG TY CỔ PHẦN GNHÀ</b></p><ul><li>Mã số thuế: 0316896706</li><li>Đại diện pháp luật: ThS. LS Phan Quang Thắng</li><li>180 đường Điện Biên Phủ, phường Xuân Hòa, TP.HCM</li><li>Hotline: <span class="hl">1900 58 88 57</span></li><li>CSKH: <span class="hl">090.162.7939</span></li><li>Email: cskh@gnha.vn</li></ul></div>
-      <div><h4>KHAI THUẾ ĐĂNG BỘ SANG TÊN</h4><ul><li><a href="#quy-trinh">Quy trình 5 bước</a></li><li><a href="#khac-biet">Sự khác biệt khi có Gnhà</a></li><li><a href="#bang-gia">Bảng giá</a></li><li><a href="./ket-qua-tra-cuu-mau.html">Kết quả tra cứu mẫu</a></li></ul></div>
-      <div><h4>DỊCH VỤ</h4><ul><li><a href="./dich-vu-nhan-di-san-thua-ke.html">Pháp lý BĐS</a></li><li><a href="./dich-vu-mua-ban-an-toan.html">Mua bán An toàn</a></li><li><a href="./dich-vu-xin-phep-xay-dung.html">Xây dựng</a></li><li><a href="./dich-vu-tu-van-vay-von-ngan-hang.html">Tư vấn hồ sơ vay vốn ngân hàng (70%)</a></li><li><a href="./dich-vu-hoi-vien-moi-gioi.html">Gói Hội viên cho Môi giới</a></li><li><a href="./trang-chu-cu-nang-cap.html">← Về Trang chủ mẫu</a></li></ul></div>
+      <div><h4>KHAI THUẾ ĐĂNG BỘ SANG TÊN</h4><ul><li><a href="#quy-trinh">Quy trình 5 bước</a></li><li><a href="#khac-biet">Sự khác biệt khi có Gnhà</a></li><li><a href="#bang-gia">Bảng giá</a></li><li><a href="./ket-qua-tra-cuu-mau.html">Tra cứu quy hoạch</a></li></ul></div>
+      <div><h4>DỊCH VỤ</h4><ul><li><a href="./dich-vu-nhan-di-san-thua-ke.html">Pháp lý BĐS</a></li><li><a href="./dich-vu-mua-ban-an-toan.html">Mua bán An toàn</a></li><li><a href="./dich-vu-xin-phep-xay-dung.html">Xây dựng</a></li><li><a href="./dich-vu-tu-van-vay-von-ngan-hang.html">Tư vấn hồ sơ vay vốn ngân hàng (70%)</a></li><li><a href="./dich-vu-hoi-vien-moi-gioi.html">Gói Hội viên cho Môi giới</a></li><li><a href="./trang-chu-cu-nang-cap.html">← Về Trang chủ</a></li></ul></div>
       <div><h4>VĂN PHÒNG LUẬT SƯ</h4><ul><li>VĂN PHÒNG LUẬT SƯ LẠI THỊ LỆ THANH</li><li>Ngày cấp giấy phép: 23/07/2019</li><li>180 đường Điện Biên Phủ, phường Xuân Hòa, TP.HCM</li></ul></div>
     </div>
-    <div class="cp">Bản quyền © 2026 thuộc về Công ty Cổ phần Gnhà · Bản mẫu landing dịch vụ</div>
+    <div class="cp">Bản quyền © 2026 thuộc về Công ty Cổ phần Gnhà</div>
   </div>
 </footer>
 
@@ -836,6 +961,27 @@ details.more .grp ul{margin:0}
     if (v.length < 9 || v.length > 11) { err.textContent = "Anh/chị vui lòng nhập Số điện thoại / Zalo hợp lệ để Luật sư gọi lại."; err.hidden = false; ok.hidden = true; sdt.focus(); return; }
     err.hidden = true; ok.hidden = false;
     var s = ok.querySelector("b"); s.textContent = "Đã ghi nhận thông tin của anh/chị" + (files.length ? " cùng " + files.length + " file hồ sơ" : "") + ".";
+  });
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.ans-more').forEach(function(b){
+    b.addEventListener('click', function(){ var a = b.parentNode; var on = a.classList.toggle('full'); b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.querySelector('span').textContent = on ? 'Thu gọn' : 'Xem thêm'; });
+  });
+  var m = document.getElementById('scMore'), g = document.getElementById('scGrid');
+  if (m && g) m.addEventListener('click', function(){ var on = g.classList.toggle('all'); m.setAttribute('aria-expanded', on ? 'true' : 'false'); m.classList.toggle('open', on); m.querySelector('span').textContent = on ? 'Thu gọn danh sách dịch vụ' : 'Xem thêm 5 dịch vụ khác của Gnhà'; });
+  document.querySelectorAll('.shp-frame').forEach(function(fr){
+    var b = fr.querySelector('.shp-play'); if (!b) return;
+    b.addEventListener('click', function(){
+      var id = fr.getAttribute('data-yt');
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+      f.title = 'Gnhà hợp tác UBND Phường Xuân Hòa triển khai số hoá dữ liệu quy hoạch';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.setAttribute('allowfullscreen', ''); f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      fr.innerHTML = ''; fr.appendChild(f);
+    });
   });
 })();
 </script>
