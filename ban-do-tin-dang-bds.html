@@ -901,6 +901,80 @@ span.cta{cursor:pointer}
  .kbtn{display:inline-flex!important}
  .tr .kbtn{font-size:12.5px}
 }
+
+/* Kho dữ liệu: 3 tài liệu cùng 1 cấp, xem trực tiếp, Popup Nhóm Zalo */
+.kfree{display:inline-block;background:#EA580C;color:#fff;font-size:11px;font-weight:900;padding:2px 8px;border-radius:999px;letter-spacing:.2px;vertical-align:middle}
+.kp{width:400px}
+.kp-hd h3{font-size:15.5px;line-height:1.3;padding-right:30px}
+.kp-use{margin:0 0 8px;font-size:12px;line-height:1.45;color:#334155}
+.kp-use b{color:#0F2744}
+.kp-srch{display:grid;grid-template-columns:1fr 1.3fr;gap:6px;margin:0 0 8px}
+.kp-srch select,.kp-srch input{height:36px;border:1.5px solid #E2E8F0;border-radius:10px;padding:0 10px;font:inherit;font-size:12.5px;color:#0F2744;background:#fff;min-width:0}
+.kp-srch button{grid-column:1/-1;height:38px;border:0;border-radius:10px;background:linear-gradient(135deg,#F97316,#EA580C);color:#fff;font:inherit;font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.kp-srch button svg{width:16px;height:16px}
+.kp-same{font-size:12px;font-weight:800;color:#1D4ED8;background:#EFF6FF;border-radius:10px;padding:6px 10px;margin:2px 0 8px}
+.kp-card{margin-bottom:8px;padding-bottom:8px}
+.kp-row{display:flex;gap:10px;padding:8px}
+.kp-thumb{width:92px;height:72px;object-fit:cover;border-radius:10px;flex:none;background:#F8FAFC;border:1px solid #E5EAF1}
+.kp-thumb.doc{object-fit:contain}
+.kp-card .kp-tx{padding:0;flex:1;min-width:0}
+.kp-no{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:6px;background:#0F2744;color:#fff;font-size:11px;font-weight:900;margin-right:6px}
+.kp-card b.t{display:inline;font-size:14px}
+.kp-s{display:block;font-size:12px;font-weight:800;color:#EA580C;margin-top:2px}
+.kp-card small{display:block;font-size:11.5px;color:#64748B}
+.kp-card .kp-act{padding:0 8px}
+.kp-act button,.kvw-ft button{flex:1;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;border:0}
+.kp-act button svg,.kvw-ft button svg{width:16px;height:16px}
+.kp-act button.p{background:linear-gradient(135deg,#F97316,#EA580C);color:#fff}
+.kp-act button.s,.kvw-ft button.s{border:1.5px solid #0F2744;color:#0F2744;background:#fff}
+.kp-files{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px 0}
+.kp-files button{border:1px dashed #FDBA74;background:#FFF7ED;color:#C2410C;border-radius:999px;font:inherit;font-size:11.5px;font-weight:800;padding:3px 10px;cursor:pointer}
+.kvw,.kzl{position:fixed;inset:0;z-index:5000;background:rgba(15,39,68,.62);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
+.kvw.open,.kzl.open{display:flex}
+.kvw-box{background:#fff;border-radius:20px;width:min(980px,100%);max-height:92dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.kvw-hd{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(135deg,#FFF7ED,#fff 60%,#EEF4FB);border-bottom:1px solid #EEF2F7}
+.kvw-hd>div:first-child{flex:1;min-width:0}
+.kvw-hd .kp-k{display:block;font-size:12px;font-weight:800;color:#C2410C}
+.kvw-hd b{display:block;color:#0F2744;font-size:16px}
+.kvw-hd small{color:#64748B;font-size:12px}
+.kvw-z{display:flex;gap:6px}
+.kvw-z button{width:34px;height:34px;border-radius:10px;border:1.5px solid #CBD5E1;background:#fff;font-size:18px;font-weight:800;color:#0F2744;cursor:pointer}
+.kvw-x{width:34px;height:34px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(15,39,68,.15);font-size:20px;cursor:pointer;color:#0F2744;flex:none}
+.kvw-note{padding:8px 16px;font-size:12.5px;color:#1D4ED8;background:#EFF6FF}
+.kvw-bd{flex:1;overflow:auto;background:linear-gradient(135deg,#FFF7ED,#F8FAFC 55%,#E8EEF7);display:flex;align-items:flex-start;justify-content:center;padding:12px;min-height:300px}
+.kvw-bd img{max-width:100%;max-height:72dvh;object-fit:contain;transition:transform .2s;transform-origin:top center;border-radius:8px;box-shadow:0 10px 30px rgba(15,39,68,.18)}
+.kvw-ft{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid #EEF2F7}
+.kvw-ft span{flex:1;font-size:13px;color:#52607A}
+.kvw-ft button{flex:none;padding:0 16px}
+.kzl-box{position:relative;background:#fff;border-radius:22px;width:min(640px,100%);max-height:92dvh;overflow:auto;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.kzl-box>.kvw-x{position:absolute;right:12px;top:12px;z-index:2}
+.kzl-top{padding:20px 22px 14px;background:radial-gradient(500px 200px at 90% -20%,#FDBA74 0%,rgba(253,186,116,0) 60%),linear-gradient(135deg,#FFF7ED,#fff 70%,#EEF4FB)}
+.kzl-top h3{margin:8px 30px 4px 0;font-size:20px;color:#0F2744;font-weight:900}
+.kzl-top p{margin:0;font-size:13.5px;color:#52607A}
+.kzl-bd{display:grid;grid-template-columns:190px 1fr;gap:18px;padding:16px 22px 22px}
+.kzl-bd[hidden]{display:none}
+.kzl-qr{text-align:center}
+.kzl-qr img{width:170px;height:170px;border-radius:14px;border:2px solid #FDBA74;padding:6px;background:#fff}
+.kzl-qr small{display:block;color:#64748B;font-size:12px;margin-top:4px}
+.kzl-name{display:block;color:#0F2744;font-size:15.5px;margin-bottom:8px}
+.kzl-join{display:flex;align-items:center;justify-content:center;height:42px;border-radius:12px;background:#0F2744;color:#fff;font-weight:800;text-decoration:none;margin-bottom:8px}
+.kzl-guide{margin:0 0 10px;font-size:13px;color:#C2410C;font-weight:700}
+.kzl-lb{display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px}
+.kzl-bd input[type=tel]{width:100%;height:40px;border:1.5px solid #E2E8F0;border-radius:10px;padding:0 12px;font:inherit;margin-bottom:8px}
+.kzl-ck{display:flex;gap:8px;align-items:center;font-size:13px;color:#0F2744;margin-bottom:10px}
+.kzl-ok{width:100%;height:42px;border:0;border-radius:12px;background:linear-gradient(135deg,#F97316,#EA580C);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.kzl-err{margin:6px 0 0;color:#DC2626;font-size:12.5px}
+.kzl-done{padding:10px 22px 24px;text-align:center}
+.kzl-done[hidden]{display:none}
+.kzl-tick{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#0F2744;color:#fff;font-size:28px;margin-bottom:8px}
+.kzl-done b{display:block;font-size:19px;color:#0F2744}
+.kzl-done p{margin:4px 0;font-weight:800;color:#EA580C}
+.kzl-done small{display:block;color:#52607A;margin-bottom:14px}
+@media (max-width:899px){
+ .kp-srch{grid-template-columns:1fr 1.2fr}
+ .kzl-bd{grid-template-columns:1fr}
+ .kvw-ft{flex-direction:column;align-items:stretch}
+}
 </style>
 </head>
 <body>
@@ -2817,50 +2891,151 @@ window.__gnhaPIP = pointInPoly;
   closeDetail=function(){ _cd(); clearSel(); dm.classList.remove('collapsed'); };
   window.addEventListener('resize', function(){ if(dm.classList.contains('open')) layoutPanel(); });
 })();
-
-// ===== Kho dữ liệu: Kho bản đồ · Quyết định QH · Bảng giá đất ngay trên bản đồ tương tác =====
+// ===== Kho bản đồ quy hoạch – Quyết định đồ án quy hoạch tầm nhìn 2030, 2045, 2060, tầm nhìn 100 năm – Bảng giá đất hằng năm Nhà nước — luồng 4 bước =====
 (function(){
   var ICO={
     map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 3 5v16l6-2 6 2 6-2V3l-6 2z"/><path d="M9 3v16M15 5v16"/></svg>',
     doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
     tbl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11"/></svg>',
-    pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'
+    pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+    eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+    dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>',
+    search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
   };
+  var PROV=[
+    {slug:'ho-chi-minh',name:'TP. Hồ Chí Minh'},
+    {slug:'ha-noi',name:'Hà Nội'},
+    {slug:'da-nang',name:'Đà Nẵng'},
+    {slug:'dong-nai',name:'Đồng Nai'},
+    {slug:'binh-duong',name:'Bình Dương'},
+    {slug:'long-an',name:'Long An'}
+  ];
+  var AREAS=[
+    {slug:'xuan-hoa',prov:'ho-chi-minh',ward:'Xuân Hoà',old:['Phường Võ Thị Sáu','Phường 1','Phường 2','Phường 3','Võ Thị Sáu','Quận 3'],ll:[10.7826,106.6852]},
+    {slug:'ban-co',prov:'ho-chi-minh',ward:'Bàn Cờ',old:['Phường 4','Phường 5','Phường 6'],ll:[10.7735,106.6790]},
+    {slug:'tan-dinh',prov:'ho-chi-minh',ward:'Tân Định',old:['Phường Tân Định cũ','Đa Kao'],ll:[10.7905,106.6905]},
+    {slug:'sai-gon',prov:'ho-chi-minh',ward:'Sài Gòn',old:['Bến Nghé','Bến Thành','Nguyễn Thái Bình','Quận 1'],ll:[10.7760,106.7010]},
+    {slug:'nhieu-loc',prov:'ho-chi-minh',ward:'Nhiêu Lộc',old:['Phường 9','Phường 11','Phường 12 Quận 3'],ll:[10.7830,106.6790]},
+    {slug:'cau-ong-lanh',prov:'ho-chi-minh',ward:'Cầu Ông Lãnh',old:['Cầu Kho','Nguyễn Cư Trinh'],ll:[10.7620,106.6930]},
+    {slug:'ba-dinh',prov:'ha-noi',ward:'Ba Đình',old:['Điện Biên','Quán Thánh','Ngọc Hà'],ll:[21.0340,105.8300]},
+    {slug:'hai-chau',prov:'da-nang',ward:'Hải Châu',old:['Hải Châu 1','Hải Châu 2','Bình Hiên'],ll:[16.0678,108.2208]},
+    {slug:'tran-bien',prov:'dong-nai',ward:'Trấn Biên',old:['Quyết Thắng','Trung Dũng','Thanh Bình'],ll:[10.9500,106.8200]},
+    {slug:'thu-dau-mot',prov:'binh-duong',ward:'Thủ Dầu Một',old:['Phú Cường','Hiệp Thành','Chánh Nghĩa'],ll:[10.9800,106.6500]},
+    {slug:'long-an',prov:'long-an',ward:'Long An',old:['Phường 1 Tân An','Phường 2 Tân An','TP. Tân An'],ll:[10.5350,106.4050]}
+  ];
+  function norm(s){ s=(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d'); return s.replace(/^(phuong|xa|p\.|p |quan|q\.|tp\.|thanh pho)\s*/,'').replace(/[^a-z0-9]+/g,' ').trim(); }
+  function provName(slug){ for(var i=0;i<PROV.length;i++) if(PROV[i].slug===slug) return PROV[i].name; return 'TP. Hồ Chí Minh'; }
+  function findArea(prov,text){
+    var q=norm(text), best=null;
+    AREAS.forEach(function(a){
+      if(prov && a.prov!==prov) return;
+      var names=[a.ward].concat(a.old).map(norm);
+      names.forEach(function(n){ if(!best && q && (n===q || n.indexOf(q)>=0 || q.indexOf(n)>=0)) best=a; });
+    });
+    return best;
+  }
+  function areaBySlug(prov,slug){ for(var i=0;i<AREAS.length;i++) if(AREAS[i].slug===slug && (!prov || AREAS[i].prov===prov)) return AREAS[i]; return null; }
   var tr=document.querySelector('.mapwrap .tr');
   var btn=document.createElement('button'); btn.type='button'; btn.className='mbtn kbtn'; btn.id='btnKho';
-  btn.innerHTML=ICO.layers=('<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5"/></svg>')+'Kho dữ liệu';
+  btn.innerHTML='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5"/></svg>Kho dữ liệu <span class="kfree">Tải miễn phí</span>';
   tr.insertBefore(btn, tr.firstChild);
-  var kp=document.createElement('aside'); kp.className='kp'; kp.id='khoPanel'; kp.setAttribute('aria-label','Kho bản đồ, Quyết định quy hoạch, Bảng giá đất');
-  kp.innerHTML='<div class="kp-hd"><div class="kp-k">Kho Bản đồ &amp; Dữ liệu 63 Tỉnh · Miễn phí</div><h3>Dữ liệu của khu vực đang xem</h3>'+
+  var kp=document.createElement('aside'); kp.className='kp'; kp.id='khoPanel'; kp.setAttribute('aria-label','Kho bản đồ quy hoạch – Quyết định đồ án quy hoạch tầm nhìn 2030, 2045, 2060, tầm nhìn 100 năm – Bảng giá đất hằng năm Nhà nước');
+  kp.innerHTML='<div class="kp-hd"><div class="kp-k">Trụ 6 · <span class="kfree">Tải miễn phí</span></div>'+
+    '<h3>Kho bản đồ quy hoạch – Quyết định đồ án quy hoạch tầm nhìn 2030, 2045, 2060, tầm nhìn 100 năm – Bảng giá đất hằng năm Nhà nước</h3>'+
+    '<p class="kp-use">Phục vụ <b>mua bán BĐS, làm dự án, ngân hàng và công ty thẩm định giá</b> kiểm tra bất động sản, thẩm định tài sản, trích dẫn Quyết định và đồ án quy hoạch trong chứng thư thẩm định và hồ sơ cho vay.</p>'+
+    '<div class="kp-srch"><select id="kpProv" aria-label="Tỉnh/Thành phố">'+PROV.map(function(p){return '<option value="'+p.slug+'">'+p.name+'</option>';}).join('')+'</select>'+
+    '<input id="kpWard" type="search" list="kpWards" placeholder="Phường/Xã (tên cũ hoặc tên mới)" autocomplete="off"><datalist id="kpWards"></datalist>'+
+    '<button type="button" id="kpGo">'+ICO.search+'Tìm &amp; Xem trên bản đồ</button></div>'+
     '<div class="kp-loc">'+ICO.pin+'<span><span id="kpLoc">P. Xuân Hoà, TP.HCM</span><small id="kpSub">Di chuyển bản đồ hoặc chấm một vị trí để đổi khu vực</small></span></div>'+
     '<button type="button" class="kp-x" id="kpX" aria-label="Đóng">×</button></div>'+
-    '<div class="kp-tabs" role="tablist">'+
-    '<button type="button" class="on" data-t="0" role="tab">'+ICO.map+'Kho bản đồ</button>'+
-    '<button type="button" data-t="1" role="tab">'+ICO.doc+'Quyết định QH</button>'+
-    '<button type="button" data-t="2" role="tab">'+ICO.tbl+'Bảng giá đất</button></div>'+
     '<div class="kp-bd" id="kpBd"></div>';
   document.querySelector('.mapwrap').appendChild(kp);
-  var tab=0, kpin=null, picked=null;
+  var kpin=null, picked=null, area=AREAS[0], fromSearch=false, zaloOk=false;
+  function fillWards(){
+    var p=kp.querySelector('#kpProv').value, dl=kp.querySelector('#kpWards'); dl.innerHTML='';
+    AREAS.forEach(function(a){ if(a.prov!==p) return; var o=document.createElement('option'); o.value='Phường '+a.ward; dl.appendChild(o); a.old.forEach(function(x){ if(/^(Phường|Xã)/.test(x)){ var o2=document.createElement('option'); o2.value=x+' (tên cũ)'; dl.appendChild(o2);} }); });
+  }
+  function locLabel(){ var pn=provName(area.prov); return 'P. '+area.ward+', '+(pn==='TP. Hồ Chí Minh'?'TP.HCM':pn); }
   function wardName(){
+    if(fromSearch) return locLabel();
     var ll=picked||map.getCenter(), n=nearestListing(ll);
     var w=(n&&n.ward)||'Xuân Hoà'; w=w.replace(/^Phường\s+/,'');
+    var a=null; AREAS.forEach(function(x){ if(norm(x.ward)===norm(w)) a=x; });
+    if(a) area=a;
     return 'P. '+w+', TP.HCM';
   }
-  function slugArea(){ return 'https://gnha.vn/kho-ban-do-quy-hoach/ho-chi-minh/xuan-hoa'; }
+  var DOCS=[
+    {k:'bd',ico:'map',img:'assets/kho-ban-do-quy-hoach-that.jpg',cls:'',n:'Bản đồ quy hoạch',s:'Tầm nhìn 2030, 2045, 2060, tầm nhìn 100 năm',d:'Quy hoạch sử dụng đất, phân khu và lộ giới, xem trực tiếp trên lớp bản đồ và phóng to.',files:['Bản đồ PDF','AutoCAD']},
+    {k:'qd',ico:'doc',img:'assets/quyet-dinh-quy-hoach-that.jpg',cls:' doc',n:'Quyết định đồ án quy hoạch',s:'Tầm nhìn 2030, 2045, 2060, tầm nhìn 100 năm',d:'Văn bản Quyết định phê duyệt đồ án quy hoạch, có số hiệu, chữ ký và dấu đỏ.',files:['Quyết định PDF']},
+    {k:'bg',ico:'tbl',img:'assets/bang-gia-dat-that.jpg',cls:' doc',n:'Bảng giá đất hằng năm Nhà nước',s:'Áp dụng mới nhất năm 2026',d:'Bảng giá đất Nhà nước theo từng tuyến đường, đoạn đường của đúng phường/xã.',files:['Bảng giá đất']}
+  ];
   function renderK(){
     var loc=wardName(); document.getElementById('kpLoc').textContent=loc;
-    document.getElementById('kpSub').textContent=picked?'Vị trí đã chấm trên bản đồ':'Khu vực đang hiển thị trên bản đồ';
-    var tabs=kp.querySelectorAll('.kp-tabs button'); tabs.forEach(function(b,i){ b.classList.toggle('on',i===tab); });
-    var C=[
-      {img:'assets/kho-ban-do-quy-hoach-that.jpg',cls:'',t:'Bản đồ quy hoạch · '+loc,d:'Quy hoạch sử dụng đất, phân khu và lộ giới của khu vực này, xem trực tiếp trên bản đồ tương tác.',a:'Xem bản đồ quy hoạch',h:slugArea(),dl:null},
-      {img:'assets/quyet-dinh-quy-hoach-that.jpg',cls:' doc',t:'Quyết định phê duyệt quy hoạch · '+loc,d:'Văn bản Quyết định phê duyệt đồ án quy hoạch phân khu áp dụng cho khu vực này, kèm số hiệu, chữ ký và dấu.',a:'Xem Quyết định',h:slugArea(),dl:'assets/quyet-dinh-quy-hoach-that.jpg'},
-      {img:'assets/bang-gia-dat-that.jpg',cls:' doc',t:'Bảng giá đất 2026 · '+loc,d:'Bảng giá đất chính thức theo từng tuyến đường, đoạn đường của phường/xã này.',a:'Xem Bảng giá đất',h:'https://gnha.vn/kho-ban-do-quy-hoach/ho-chi-minh/xuan-hoa',dl:'assets/bang-gia-dat-that.jpg'}
-    ][tab];
-    document.getElementById('kpBd').innerHTML='<div class="kp-card"><img class="kp-img'+C.cls+'" src="'+C.img+'" alt="'+C.t+'"><div class="kp-tx"><b class="t">'+C.t+'</b><p>'+C.d+'</p><div class="kp-act"><a class="p" href="'+C.h+'" target="_blank" rel="noopener">'+C.a+'</a>'+(C.dl?'<a class="s" href="'+C.dl+'" download>Tải về</a>':'<a class="s" href="'+C.h+'" target="_blank" rel="noopener">Mở toàn màn hình</a>')+'</div></div></div>'+
-      '<p class="kp-tip">Chấm một vị trí bất kỳ trên bản đồ để lấy dữ liệu đúng thửa, phường/xã đó.</p>';
+    document.getElementById('kpSub').textContent=fromSearch?'Khu vực đã tìm kiếm · hỗ trợ tên cũ và tên mới':(picked?'Vị trí đã chấm trên bản đồ':'Khu vực đang hiển thị trên bản đồ');
+    document.getElementById('kpBd').innerHTML='<div class="kp-same">3 loại tài liệu cùng 1 cấp · Xem trực tiếp miễn phí</div>'+
+      DOCS.map(function(D,i){
+        return '<div class="kp-card" data-doc="'+D.k+'"><div class="kp-row"><img class="kp-thumb'+D.cls+'" src="'+D.img+'" alt="'+D.n+' '+loc+'"><div class="kp-tx"><span class="kp-no">'+(i+1)+'</span><b class="t">'+D.n+'</b><span class="kp-s">'+D.s+'</span><small>'+loc+'</small></div></div>'+
+        '<div class="kp-act"><button type="button" class="p" data-view="'+i+'">'+ICO.eye+'Xem trực tiếp</button><button type="button" class="s" data-dl="'+i+'">'+ICO.dl+'Tải file</button></div>'+
+        '<div class="kp-files">'+D.files.map(function(f){return '<button type="button" data-dl="'+i+'">'+f+'</button>';}).join('')+'</div></div>';
+      }).join('')+
+      '<p class="kp-tip">Xem trực tiếp miễn phí ngay trên bản đồ. Muốn tải miễn phí: bấm «Tải file», đăng ký vào Nhóm Zalo tải dữ liệu Gnhà là được tải ngay.</p>';
+    var bd=document.getElementById('kpBd');
+    bd.querySelectorAll('[data-view]').forEach(function(b){ b.onclick=function(){ openView(+b.dataset.view); }; });
+    bd.querySelectorAll('[data-dl]').forEach(function(b){ b.onclick=function(){ openZalo(+b.dataset.dl); }; });
   }
-  function openK(){ kp.classList.add('open'); document.body.classList.add('kho-open'); btn.classList.add('on'); renderK(); }
-  function closeK(){ kp.classList.remove('open'); document.body.classList.remove('kho-open'); btn.classList.remove('on'); if(kpin){ map.removeLayer(kpin); kpin=null; } picked=null; }
+  // ---- Khung xem tài liệu trực tiếp ----
+  var vw=document.createElement('div'); vw.className='kvw'; vw.id='khoViewer'; vw.setAttribute('role','dialog'); vw.setAttribute('aria-modal','true');
+  document.body.appendChild(vw);
+  var zoom=1;
+  function openView(i){
+    var D=DOCS[i], loc=document.getElementById('kpLoc').textContent; zoom=1;
+    vw.innerHTML='<div class="kvw-box"><div class="kvw-hd"><div><span class="kp-k">Xem trực tiếp miễn phí</span><b>'+D.n+' · '+loc+'</b><small>'+D.s+'</small></div>'+
+      '<div class="kvw-z"><button type="button" data-z="-1" aria-label="Thu nhỏ">−</button><button type="button" data-z="1" aria-label="Phóng to">+</button></div>'+
+      '<button type="button" class="kvw-x" aria-label="Đóng">×</button></div>'+
+      (D.k==='bd'?'<div class="kvw-note">Lớp Bản đồ quy hoạch đang hiển thị trực tiếp trên Bản đồ tương tác phía sau; phóng to để xem chi tiết.</div>':'')+
+      '<div class="kvw-bd"><img id="kvwImg" class="'+(D.cls?'doc':'')+'" src="'+D.img+'" alt="'+D.n+' '+loc+'"></div>'+
+      '<div class="kvw-ft"><span>'+D.d+'</span><button type="button" class="s" id="kvwDl">'+ICO.dl+'Tải file ('+D.files.join(' / ')+')</button></div></div>';
+    vw.classList.add('open');
+    vw.querySelector('.kvw-x').onclick=closeView;
+    vw.querySelector('#kvwDl').onclick=function(){ closeView(); openZalo(i); };
+    vw.querySelectorAll('[data-z]').forEach(function(b){ b.onclick=function(){ zoom=Math.max(1,Math.min(3,zoom+0.5*(+b.dataset.z))); document.getElementById('kvwImg').style.transform='scale('+zoom+')'; }; });
+    if(D.k==='bd'){ try{ if(mapMode!=='qh'){ mapMode='qh'; if(typeof syncModeSw==='function') syncModeSw(); } setLayer('qh'); }catch(e){} }
+  }
+  function closeView(){ vw.classList.remove('open'); }
+  vw.addEventListener('click', function(e){ if(e.target===vw) closeView(); });
+  // ---- Popup đăng ký Nhóm Zalo tải dữ liệu ----
+  var zl=document.createElement('div'); zl.className='kzl'; zl.id='khoZalo'; zl.setAttribute('role','dialog'); zl.setAttribute('aria-modal','true');
+  document.body.appendChild(zl);
+  var ZALO='https://zalo.me/0901627939';
+  function openZalo(i){
+    var D=DOCS[i]||DOCS[0], loc=document.getElementById('kpLoc').textContent;
+    zl.innerHTML='<div class="kzl-box"><button type="button" class="kvw-x" aria-label="Đóng">×</button>'+
+      '<div class="kzl-top"><span class="kfree">Tải miễn phí</span><h3>Đăng ký vào Nhóm Zalo Tải Dữ Liệu Gnhà</h3><p>Để tải: <b>'+D.files.join(' / ')+'</b> — '+D.n+' · '+loc+'</p></div>'+
+      '<div class="kzl-bd"><div class="kzl-qr"><img src="assets/qr-zalo-gnha.png" alt="Mã QR Nhóm Zalo Tải dữ liệu quy hoạch 63 Tỉnh Gnhà"><small>Quét mã QR bằng Zalo</small></div>'+
+      '<div class="kzl-inf"><b class="kzl-name">Nhóm Zalo Tải dữ liệu quy hoạch 63 Tỉnh Gnhà</b>'+
+      '<a class="kzl-join" href="'+ZALO+'" target="_blank" rel="noopener">Vào Nhóm Zalo Tải Dữ Liệu</a>'+
+      '<p class="kzl-guide">Đăng ký tham gia nhóm xong là được duyệt tải miễn phí ngay.</p>'+
+      '<label class="kzl-lb" for="kzlPhone">Số điện thoại Zalo</label><input id="kzlPhone" type="tel" inputmode="tel" placeholder="Nhập SĐT Zalo của anh/chị">'+
+      '<label class="kzl-ck"><input type="checkbox" id="kzlJoined"> Tôi đã vào Nhóm Zalo Tải Dữ Liệu Gnhà</label>'+
+      '<button type="button" class="kzl-ok" id="kzlOk">Xác nhận đăng ký</button><p class="kzl-err" id="kzlErr"></p></div></div>'+
+      '<div class="kzl-done" id="kzlDone" hidden><span class="kzl-tick">✓</span><b>Đã đăng ký nhóm thành công</b><p>Mở quyền tải · Nhận file trong Nhóm Zalo</p><small>'+D.files.join(' / ')+' — '+loc+' sẽ được gửi trong Nhóm Zalo Tải dữ liệu quy hoạch 63 Tỉnh Gnhà.</small><button type="button" class="kzl-ok" id="kzlClose">Tiếp tục xem tài liệu</button></div></div>';
+    zl.classList.add('open');
+    zl.querySelector('.kvw-x').onclick=closeZalo;
+    zl.querySelector('#kzlOk').onclick=function(){
+      var ph=(zl.querySelector('#kzlPhone').value||'').replace(/\D/g,''), jn=zl.querySelector('#kzlJoined').checked;
+      if(ph.length<9 && !jn){ zl.querySelector('#kzlErr').textContent='Vui lòng nhập SĐT Zalo hoặc tích xác nhận đã vào nhóm.'; return; }
+      zaloOk=true; zl.querySelector('.kzl-bd').hidden=true; zl.querySelector('.kzl-top p').hidden=true;
+      zl.querySelector('#kzlDone').hidden=false;
+      zl.querySelector('#kzlClose').onclick=closeZalo;
+    };
+    if(zaloOk){ zl.querySelector('#kzlOk').click(); }
+  }
+  function closeZalo(){ zl.classList.remove('open'); }
+  zl.addEventListener('click', function(e){ if(e.target===zl) closeZalo(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeView(); closeZalo(); } });
+
+  function openK(){ kp.classList.add('open'); document.body.classList.add('kho-open'); btn.classList.add('on'); fillWards(); renderK(); }
+  function closeK(){ kp.classList.remove('open'); document.body.classList.remove('kho-open'); btn.classList.remove('on'); if(kpin){ map.removeLayer(kpin); kpin=null; } picked=null; fromSearch=false; }
   btn.onclick=function(e){ e.stopPropagation(); if(kp.classList.contains('open')) closeK(); else openK(); };
   var mrow2=document.querySelector('.mrow2');
   if(mrow2){
@@ -2871,20 +3046,53 @@ window.__gnhaPIP = pointInPoly;
     kp.querySelector('#kpX').addEventListener('click', function(){ mkb.classList.remove('on'); });
   }
   kp.querySelector('#kpX').onclick=closeK;
-  kp.querySelectorAll('.kp-tabs button').forEach(function(b){ b.onclick=function(){ tab=+b.dataset.t; renderK(); }; });
+  kp.querySelector('#kpProv').onchange=fillWards;
+  function goSearch(){
+    var p=kp.querySelector('#kpProv').value, w=kp.querySelector('#kpWard').value.replace(/\s*\(tên cũ\)\s*$/,'');
+    var a=w?findArea(p,w):null;
+    if(!a){ AREAS.forEach(function(x){ if(!a && x.prov===p) a=x; }); }
+    if(!a) a=AREAS[0];
+    goArea(a);
+  }
+  function goArea(a){
+    area=a; fromSearch=true; picked=null;
+    if(kpin){ map.removeLayer(kpin); kpin=null; }
+    map.flyTo(a.ll, a.prov==='ho-chi-minh'?15:13, {duration:.9});
+    kp.querySelector('#kpProv').value=a.prov; kp.querySelector('#kpWard').value='Phường '+a.ward;
+    setTimeout(renderK,950);
+    renderK();
+  }
+  kp.querySelector('#kpGo').onclick=goSearch;
+  kp.querySelector('#kpWard').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); goSearch(); } });
   L.DomEvent.disableClickPropagation(kp); L.DomEvent.disableScrollPropagation(kp);
   var mvT=null;
-  map.on('moveend', function(){ if(!kp.classList.contains('open')||picked) return; clearTimeout(mvT); mvT=setTimeout(renderK,120); });
+  map.on('moveend', function(){ if(!kp.classList.contains('open')||picked||fromSearch) return; clearTimeout(mvT); mvT=setTimeout(renderK,120); });
+  map.on('dragstart', function(){ fromSearch=false; });
   map.on('click', function(e){
     if(!kp.classList.contains('open')) return;
     if(drawing) return;
-    picked=e.latlng;
+    picked=e.latlng; fromSearch=false;
     if(kpin) map.removeLayer(kpin);
     kpin=L.marker(e.latlng,{icon:L.divIcon({className:'kpin-w',iconSize:[30,30],iconAnchor:[15,30],html:'<div class="kpin"><i></i></div>'}),interactive:false,zIndexOffset:900}).addTo(map);
     renderK();
   });
   window.__gnhaOpenKho=openK;
-  if((location.hash||'').indexOf('kho-du-lieu')>=0) setTimeout(openK,600);
+  function readHash(){
+    var h=decodeURIComponent(location.hash||'');
+    if(h.indexOf('kho-du-lieu')<0) return;
+    setTimeout(function(){
+      openK();
+      var m=h.match(/area=([a-z0-9-]+)(?:\/([a-z0-9-]+))?/i);
+      if(m){
+        var a=m[2]?areaBySlug(m[1],m[2]):null;
+        if(!a && m[2]){ var w=m[2].replace(/-/g,' '); a=findArea(m[1],w); }
+        if(!a) AREAS.forEach(function(x){ if(!a && x.prov===m[1]) a=x; });
+        if(a) goArea(a);
+      }
+    },600);
+  }
+  readHash();
+  window.addEventListener('hashchange', readHash);
 })();
 
 
