@@ -447,6 +447,43 @@ button{font:inherit;cursor:pointer}
  .vay-big b{font-size:26px}
  .ft-top{grid-template-columns:1fr;gap:28px}
 }
+
+html{scroll-padding-top:140px}
+.ssb{position:fixed;left:0;right:0;top:68px;z-index:55;background:rgba(255,255,255,.97);backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--ln);box-shadow:0 10px 24px -18px rgba(15,23,42,.45);transform:translateY(-110%);opacity:0;visibility:hidden;transition:transform .32s cubic-bezier(.2,.7,.3,1),opacity .25s,visibility .32s}
+.ssb.on{transform:none;opacity:1;visibility:visible}
+.ssb .wrap{padding-top:9px;padding-bottom:9px}
+.ssb-f{display:flex;align-items:center;gap:10px}
+.ssb-in{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border:1.5px solid var(--ln);border-radius:12px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.ssb-in:focus-within{border-color:var(--o);box-shadow:0 0 0 4px rgba(242,101,34,.12)}
+.ssb-in .ic{color:var(--mu);width:19px;height:19px}
+.ssb-in input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:15px;color:var(--ink);background:transparent}
+.ssb-sel{height:44px;border:1.5px solid var(--ln);border-radius:12px;padding:0 12px;font:inherit;font-size:14px;color:var(--tx);background:#fff;outline:0;max-width:180px}
+.ssb-sel:focus{border-color:var(--o)}
+.ssb-mode{display:flex;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:3px;gap:2px}
+.ssb-mode button{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:13.5px;font-weight:600;color:var(--tx);white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
+.ssb-mode button .ic{width:16px;height:16px}
+.ssb-mode button.on{background:#fff;color:var(--od);box-shadow:0 2px 6px -2px rgba(15,23,42,.25)}
+.ssb-go{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 22px;border:0;border-radius:12px;background:var(--o);color:#fff;font:inherit;font-weight:700;font-size:15px;white-space:nowrap;box-shadow:0 8px 18px -8px rgba(242,101,34,.7);transition:background .2s,transform .2s}
+.ssb-go:hover{background:var(--od);transform:translateY(-1px)}.ssb-go .ic{width:18px;height:18px}
+/* service cards: title first */
+.sv-grid{gap:18px;grid-auto-rows:1fr}
+.sv-im{aspect-ratio:auto;height:112px}
+.sv-ico{width:42px;height:42px;margin:-22px 0 0 16px}
+.sv-bd{padding:10px 16px 16px}
+.sv-bd h3{font-size:18.5px;font-weight:800;line-height:1.3;color:#0F172A;letter-spacing:-.01em;min-height:48px;margin:2px 0 6px}
+.sv:hover .sv-bd h3{color:var(--od)}
+.sv-bd p{font-size:14px;line-height:1.45;color:#475569;min-height:61px}
+.sv-ft .pr{font-size:13px;color:#334155}
+.sv-ft .go{font-size:14px}
+@media (max-width:1024px){.ssb-mode{display:none}}
+@media (max-width:720px){
+ html{scroll-padding-top:118px}
+ .ssb{top:60px}.ssb .wrap{padding-top:7px;padding-bottom:7px}
+ .ssb-f{gap:8px}.ssb-sel{display:none}
+ .ssb-in{height:40px;padding:0 11px}.ssb-in input{font-size:14px}
+ .ssb-go{height:40px;padding:0 14px;font-size:14px}
+ .sv-im{height:96px}.sv-bd{padding:8px 11px 12px}.sv-bd h3{font-size:15.5px;min-height:40px}.sv-bd p{font-size:12.8px;min-height:0}
+}
 </style>
 </head>
 <body>
@@ -464,6 +501,12 @@ button{font:inherit;cursor:pointer}
 </nav>
 <div class="hr"><a class="hot" href="tel:1900588857"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>1900 58 88 57</a><a class="btn btn-l" href="https://gnha.vn/dang-nhap" target="_blank" rel="noopener">Đăng nhập</a><a class="btn btn-o" href="https://gnha.vn/dang-ky" target="_blank" rel="noopener">Đăng ký</a></div>
 </div></header>
+<div class="ssb" id="ssb" aria-hidden="true"><div class="wrap"><form class="ssb-f" id="ssbF" role="search" action="https://gnha.vn/tra-cuu/thong-tin-quy-hoach" method="get" target="_blank">
+<label class="ssb-in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input id="ssbQ" type="text" name="q" placeholder="Nhập địa chỉ, số tờ, số thửa…" aria-label="Nhập địa chỉ, số tờ, số thửa" tabindex="-1"></label>
+<select class="ssb-sel" name="tinh" aria-label="Chọn tỉnh/thành" tabindex="-1"><option value="">Tỉnh/thành</option><option>TP. Hồ Chí Minh</option><option>Hà Nội</option><option>Đà Nẵng</option><option>Bình Dương</option><option>Đồng Nai</option><option>Long An</option><option>Bà Rịa – Vũng Tàu</option><option>Cần Thơ</option><option>Khánh Hòa</option><option>Lâm Đồng</option></select>
+<div class="ssb-mode" role="radiogroup" aria-label="Chế độ tra cứu"><button type="button" class="on" data-m="qh" role="radio" aria-checked="true" tabindex="-1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-layers"/></svg>Quy hoạch</button><button type="button" data-m="tin" role="radio" aria-checked="false" tabindex="-1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-map"/></svg>Bản đồ tin đăng</button></div>
+<button type="submit" class="ssb-go" tabindex="-1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span>Tra cứu</span></button>
+</form></div></div>
 <div class="mov" id="mOv" hidden></div>
 <aside class="mdr" id="mDr" aria-label="Menu Gnhà" aria-hidden="true">
 <div class="mdr-hd"><img src="./assets/cu/logo.webp" alt="Gnhà" class="mdr-lg"><button type="button" class="mdr-x" id="mX" aria-label="Đóng menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
@@ -600,6 +643,17 @@ var ops=document.querySelectorAll('.opt'),pd=document.getElementById('pd'),cta=d
 function $(id){return document.getElementById(id)}
 function sel(i){if(i===pi)return;pi=i;ops.forEach(function(o){var on=+o.getAttribute('data-p')===i;o.classList.toggle('on',on);o.setAttribute('aria-checked',on?'true':'false')});pd.classList.add('sw');clearTimeout(tm);tm=setTimeout(function(){var p=PL[i];$('pdN').textContent='Gói '+p.n+' lượt · '+p.l;$('pdA').textContent=p.a;$('v1').textContent=p.n;$('v2').textContent=Math.floor(p.n/6);$('v3').textContent=p.n;$('pdB').textContent=p.b;$('pdCt').textContent=p.c;cta.href='https://gnha.vn/tra-cuu/thong-tin-quy-hoach?goi='+p.n;pd.classList.remove('sw');cta.classList.remove('bump');void cta.offsetWidth;cta.classList.add('bump')},160)}
 ops.forEach(function(o){var i=+o.getAttribute('data-p');o.addEventListener('mouseenter',function(){if(hv)sel(i)});o.addEventListener('click',function(){sel(i)})});
+})();
+</script>
+<script>
+(function(){
+var bar=document.getElementById('ssb'),f=document.getElementById('ssbF'),hs=document.querySelector('.hero .sbox');if(!bar||!f)return;
+var mode='qh';
+function show(o){bar.classList.toggle('on',o);bar.setAttribute('aria-hidden',o?'false':'true');bar.querySelectorAll('input,select,button').forEach(function(e){e.tabIndex=o?0:-1})}
+function chk(){var r=hs.getBoundingClientRect();show(r.bottom<70)}
+window.addEventListener('scroll',chk,{passive:true});window.addEventListener('resize',chk);chk();
+bar.querySelectorAll('.ssb-mode button').forEach(function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-m');bar.querySelectorAll('.ssb-mode button').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on?'true':'false')});document.getElementById('ssbQ').placeholder=mode==='qh'?'Nhập địa chỉ, số tờ, số thửa…':'Nhập khu vực, đường, phường để xem tin đăng…'})});
+f.addEventListener('submit',function(){if(mode==='tin'){f.action='./ban-do-tin-dang-bds.html';f.target='_self'}else{f.action='https://gnha.vn/tra-cuu/thong-tin-quy-hoach';f.target='_blank'}});
 })();
 </script>
 </body>
