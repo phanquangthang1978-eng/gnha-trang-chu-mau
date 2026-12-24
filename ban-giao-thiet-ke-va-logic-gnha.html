@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bàn giao Thiết kế Web/App &amp; Logic bố cục Gnhà</title>
+<link rel="icon" href="./assets/cu/logo.webp">
+<style>
+:root{--cam:#EA580C;--cam2:#F97316;--camnhat:#FFF1E6;--navy:#0F2744;--xanh:#1D4ED8;--xanh2:#0284C7;--nen:#F6F8FB;--vien:#E5EAF1;--chu:#1E293B;--mo:#52607A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:"Be Vietnam Pro","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--chu);background:var(--nen);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--xanh);text-decoration:none}
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--vien);box-shadow:0 4px 18px rgba(15,39,68,.06)}
+.top .in{max-width:1160px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 18px}
+.top img{height:38px}
+.top .t{font-weight:800;color:var(--navy);font-size:15px;flex:1;line-height:1.25}
+.nav{display:flex;gap:6px}
+.nav a{padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px;color:var(--navy);background:#F1F4F8;transition:.2s}
+.nav a:hover{background:var(--cam);color:#fff;transform:translateY(-2px)}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1200px 500px at 80% -10%,#FDBA74 0%,rgba(253,186,116,0) 60%),linear-gradient(135deg,#F97316 0%,#EA580C 55%,#C2410C 100%)}
+.hero:before{content:"";position:absolute;inset:0;background:url('./assets/hero-sai-gon-song.jpg') center/cover;opacity:.16;mix-blend-mode:luminosity}
+.hero:after{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;border:60px solid rgba(255,255,255,.08)}
+.hero .in{position:relative;z-index:2;max-width:1160px;margin:auto;padding:56px 18px 64px}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:6px 14px;border-radius:999px;font-weight:700;font-size:13px;letter-spacing:.3px}
+.hero h1{font-size:clamp(28px,4.4vw,46px);line-height:1.15;margin:16px 0 12px;font-weight:900;text-shadow:0 2px 14px rgba(124,45,18,.25)}
+.hero p{font-size:clamp(15px,1.6vw,18px);max-width:760px;margin:0;color:#FFF7ED}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips span{background:#fff;color:var(--navy);font-weight:800;padding:8px 16px;border-radius:999px;box-shadow:0 8px 20px rgba(124,45,18,.18);font-size:14px}
+.chips span b{color:var(--cam)}
+main{max-width:1160px;margin:-34px auto 0;padding:0 18px 60px;position:relative;z-index:3}
+.part{background:#fff;border-radius:26px;box-shadow:0 18px 44px rgba(15,39,68,.10);padding:30px;margin-bottom:28px;border:1px solid var(--vien)}
+.ph{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.ph .L{flex:none;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:28px;font-weight:900;color:#fff;box-shadow:0 10px 22px rgba(15,39,68,.18)}
+.A .L{background:linear-gradient(135deg,#F97316,#EA580C)}
+.B .L{background:linear-gradient(135deg,#FB923C,#EA580C)}
+.C .L{background:linear-gradient(135deg,#1E3A8A,#0F2744)}
+.ph h2{margin:0;font-size:clamp(21px,2.6vw,30px);color:var(--navy);font-weight:900;line-height:1.2}
+.ph small{display:block;color:var(--mo);font-weight:600;font-size:14px;margin-top:3px}
+h3{font-size:clamp(17px,1.9vw,21px);color:var(--navy);margin:28px 0 12px;font-weight:800;display:flex;align-items:center;gap:10px}
+h3:before{content:"";width:6px;height:22px;border-radius:3px;background:var(--cam)}
+.C h3:before{background:var(--xanh)}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.big{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:20px;color:#fff;position:relative;overflow:hidden;transition:.25s;box-shadow:0 12px 28px rgba(15,39,68,.16)}
+.big:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(15,39,68,.22)}
+.b1{background:linear-gradient(135deg,#F97316,#C2410C)}
+.b2{background:linear-gradient(135deg,#1D4ED8,#0F2744)}
+.big .k{font-size:13px;font-weight:700;opacity:.9}
+.big .n{font-size:21px;font-weight:900;line-height:1.25}
+.big .u{font-size:12.5px;opacity:.85;word-break:break-all}
+.big .o{margin-top:8px;align-self:flex-start;background:#fff;color:var(--navy);font-weight:800;padding:6px 14px;border-radius:999px;font-size:13px}
+.grid12{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lk{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:#fff;border:1.5px solid var(--vien);transition:.22s;color:var(--navy)}
+.lk:hover{transform:translateY(-4px);border-color:var(--cam);box-shadow:0 14px 28px rgba(234,88,12,.16)}
+.lk .no{flex:none;width:34px;height:34px;border-radius:12px;background:var(--camnhat);color:var(--cam);font-weight:900;display:grid;place-items:center}
+.lk .nm{font-weight:800;flex:1;font-size:15px;line-height:1.3}
+.lk .go{color:var(--cam);font-weight:800;font-size:13px;white-space:nowrap}
+.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.col{border-radius:20px;padding:18px;border:1px solid var(--vien);background:#fff;box-shadow:0 8px 20px rgba(15,39,68,.06)}
+.sw{display:flex;gap:8px;margin-bottom:12px}
+.sw i{flex:1;height:54px;border-radius:14px;box-shadow:inset 0 -8px 16px rgba(0,0,0,.08)}
+.col b{display:block;color:var(--navy);font-size:17px}
+.col code{font-size:13px;color:var(--mo)}
+.col p{margin:6px 0 0;font-size:14.5px}
+ul.ck{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.ck li{position:relative;padding:12px 14px 12px 44px;background:#FAFBFD;border:1px solid var(--vien);border-radius:14px}
+ul.ck li:before{content:"";position:absolute;left:14px;top:16px;width:20px;height:20px;border-radius:50%;background:var(--cam) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12l5 5L20 7'/></svg>") center/13px no-repeat}
+.C ul.ck li:before{background-color:var(--xanh)}
+.blk{border-radius:22px;padding:20px;margin-top:14px;border:1px solid var(--vien);position:relative;overflow:hidden}
+.blk.o{background:linear-gradient(135deg,#FFF7ED,#FFEDD5)}
+.blk.b{background:linear-gradient(135deg,#EFF6FF,#E0ECFF)}
+.blk.w{background:#fff}
+.blk h4{margin:0 0 10px;font-size:17px;color:var(--navy);font-weight:800}
+table{width:100%;border-collapse:separate;border-spacing:0;border-radius:16px;overflow:hidden;border:1px solid var(--vien);background:#fff;font-size:15px}
+th{background:var(--navy);color:#fff;text-align:left;padding:11px 14px;font-weight:800}
+td{padding:11px 14px;border-top:1px solid var(--vien);vertical-align:top}
+tr:nth-child(even) td{background:#FAFBFD}
+td.c{text-align:center;font-weight:900;color:var(--cam)}
+.tru{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tc{border-radius:18px;padding:16px;border:1px solid var(--vien);background:#fff;transition:.22s;box-shadow:0 6px 16px rgba(15,39,68,.05)}
+.tc:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(15,39,68,.12)}
+.tc .t{display:inline-block;font-size:12px;font-weight:900;color:#fff;background:var(--cam);padding:3px 10px;border-radius:999px}
+.tc b{display:block;margin:8px 0 4px;color:var(--navy);font-size:17px;line-height:1.3}
+.tc p{margin:0;font-size:14px;color:var(--mo)}
+.tc.t1{background:linear-gradient(160deg,#fff,#FFF1E6)}
+.tc.t2{background:linear-gradient(160deg,#fff,#FFEDD5)}
+.tc.t3{background:linear-gradient(160deg,#fff,#EFF6FF)}
+.tc.t4{background:linear-gradient(160deg,#fff,#E0F2FE)}
+.tc.t5{background:linear-gradient(160deg,#fff,#FFF7ED)}
+.tc.t6{background:linear-gradient(160deg,#fff,#F1F5F9)}
+.flow{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+.step{background:#fff;border:1.5px solid var(--vien);border-radius:18px;padding:16px}
+.step .s{display:inline-block;background:var(--navy);color:#fff;font-weight:900;font-size:12px;padding:3px 10px;border-radius:999px}
+.step b{display:inline;margin:0 0 4px;color:var(--navy);font-size:16px}
+.step p{margin:0;font-size:14px;color:var(--mo)}
+.arr{display:grid;place-items:center;font-size:26px;color:var(--cam);font-weight:900}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rail{display:flex;gap:8px;flex-wrap:wrap}
+.rail span{background:#fff;border:1.5px solid #FED7AA;color:var(--navy);font-weight:800;padding:8px 14px;border-radius:14px;font-size:14px;box-shadow:0 4px 10px rgba(234,88,12,.08)}
+.rail span:first-child{background:var(--cam);color:#fff;border-color:var(--cam)}
+.six{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.six div{background:#fff;border:1.5px dashed #FDBA74;border-radius:14px;padding:12px;font-weight:800;color:var(--navy);display:flex;gap:10px;align-items:center}
+.six div i{font-style:normal;width:28px;height:28px;border-radius:9px;background:var(--camnhat);color:var(--cam);display:grid;place-items:center;font-size:13px;flex:none}
+.stages{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+.stg{border-radius:20px;padding:20px;color:#fff}
+.stg.s1{background:linear-gradient(135deg,#F97316,#C2410C)}
+.stg.s2{background:linear-gradient(135deg,#1D4ED8,#0F2744)}
+.stg .s{font-size:12px;font-weight:800;opacity:.9}
+.stg b{display:block;font-size:20px;margin:4px 0 6px}
+.stg p{margin:0;font-size:14.5px;opacity:.95}
+footer{background:var(--navy);color:#CBD5E1;text-align:center;padding:26px 18px;font-size:14px}
+footer b{color:#fff}
+@media (max-width:900px){.grid12,.tru{grid-template-columns:repeat(2,1fr)}.colors{grid-template-columns:1fr}}
+@media (max-width:640px){
+ .top .t{font-size:13px}.nav{display:none}
+ .part{padding:20px 16px;border-radius:20px}
+ .big2,.grid12,.tru,.two,.six{grid-template-columns:1fr}
+ .flow,.stages{grid-template-columns:1fr}
+ .arr{transform:rotate(90deg)}
+ .ph .L{width:48px;height:48px;font-size:23px;border-radius:15px}
+ table{font-size:13.5px}th,td{padding:9px 10px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+ <img src="./assets/cu/logo.webp" alt="Gnhà">
+ <div class="t">Bàn giao Thiết kế Web/App &amp; Logic bố cục Gnhà</div>
+ <nav class="nav"><a href="#phan-a">A · Link</a><a href="#phan-b">B · Chị Ngân</a><a href="#phan-c">C · Anh Nam</a></nav>
+</div></header>
+
+<section class="hero"><div class="in">
+ <span class="eyebrow">Gnhà · Web &amp; App · Cam – Trắng – Xanh navy</span>
+ <h1>Bàn giao Thiết kế Web/App<br>&amp; Logic bố cục gnha.vn</h1>
+ <p>Trọn bộ link mở xem trực tiếp, yêu cầu thiết kế UX/UI cho chị Ngân và logic nghiệp vụ để anh Nam code sau khi thiết kế được duyệt.</p>
+ <div class="chips"><span><b>A</b> · Link mở xem</span><span><b>B</b> · Thiết kế UX/UI — Chị Ngân</span><span><b>C</b> · Logic &amp; Code — Anh Nam</span></div>
+</div></section>
+
+<main>
+<!-- A -->
+<section class="part A" id="phan-a">
+ <div class="ph"><div class="L">A</div><div><h2>Toàn bộ link mở xem &amp; bấm thử trực tiếp</h2><small>Mở trên máy tính và điện thoại để xem đầy đủ bố cục, tương tác</small></div></div>
+ <div class="big2">
+  <a class="big b1" href="https://phanquangthang1978-eng.github.io/gnha-trang-chu-mau/trang-chu-cu-nang-cap.html?v=2cae754" target="_blank" rel="noopener"><span class="k">TRANG CHỦ MỚI · CAM – TRẮNG – XANH · HERO CAM</span><span class="n">Trang chủ Gnhà — 6 Trụ cột</span><span class="u">…/gnha-trang-chu-mau/trang-chu-cu-nang-cap.html?v=2cae754</span><span class="o">Mở Trang chủ ›</span></a>
+  <a class="big b2" href="https://phanquangthang1978-eng.github.io/gnha-trang-chu-mau/ban-do-tin-dang-bds.html?v=8f91b03" target="_blank" rel="noopener"><span class="k">BẢN ĐỒ 2 CHIỀU</span><span class="n">Bản đồ Tin đăng BĐS &amp; Quy hoạch</span><span class="u">…/gnha-trang-chu-mau/ban-do-tin-dang-bds.html?v=8f91b03</span><span class="o">Mở Bản đồ ›</span></a>
+ </div>
+ <h3>12 trang Landing dịch vụ</h3>
+ <div class="grid12">
+<a class="lk" href="https://phanquangthang1978-eng.github.io/gnha-trang-chu-mau/dich-vu-kiem-tra-bds-tron-goi.html?v=fb671b8" target="_blank" rel="noopener"><span class="no">1</span><span class="nm">Kiểm tra BĐS Trọn gói</span><span class="go">Mở ›</span></a>
+<a class="lk" href="https://phanquangthang1978-eng.github.io/gnha-trang-chu-mau/dich-vu-mua-ban-an-toan.html?v=fb671b8" target="_blank" rel="noopener"><span class="no">2</span><span class="nm">Mua bán An toàn</span><span class="go">Mở ›</span></a>
+<a class="lk" href="https://phanquangthang1978-eng.github.io/gnha-trang-chu-mau/dich-vu-khai-thue-dang-bo-sang-ten.html?v=fb671b8" target="_blank" rel="noopener"><span class="no">3</span><span class="nm">Khai thuế – Đăng bộ – Sang tên</span><span class="go">Mở ›</span></a>
+<a class="lk" href="https://phanquangthang1978-eng.github.io/gnha-trang-chu-mau/dich-vu-nhan-di-san-thua-ke.html?v=fb671b8" target="_blank" rel="noopener"><span class="no">4</span><span class="nm">Nhận di sản Thừa kế</span><span class="go">Mở ›</span></a>
+<a class="lk" href="https://phanquangthang1978-eng.github.io/gnha-trang-chu-mau/dich-vu-lap-di-chuc.html?v=fb671b8" target="_blank" rel="noopener"><span class="no">5</span><span class="nm">Lập Di chúc</span><span class="go">Mở ›</span></a>
+<a class="lk" href="https://phanquangthang1978-eng.github.io/gnha-trang-chu-mau/dich-vu-hop-thuc-hoa-nha-dat.html?v=fb671b8" target="_blank" rel="noopener"><span class="no">6</span><span class="nm">Hợp thức hoá Nhà đất</span><span class="go">Mở ›</span></a>
+<a class="lk" href="https://phanquangthang1978-eng.github.io/gnha-trang-chu-mau/dich-vu-cap-doi-giay-chung-nhan.html?v=fb671b8" target="_blank" rel="noopener"><span class="no">7</span><span class="nm">Cấp đổi Giấy chứng nhận</span><span class="go">Mở ›</span></a>
+<a class="lk" href="https://phanquangthang1978-eng.github.io/gnha-trang-chu-mau/dich-vu-xin-phep-xay-dung.html?v=fb671b8" target="_blank" rel="noopener"><span class="no">8</span><span class="nm">Xin phép Xây dựng</span><span class="go">Mở ›</span></a>
+<a class="lk" href="https://phanquangthang1978-eng.github.io/gnha-trang-chu-mau/dich-vu-hoan-cong-sau-xay-dung.html?v=fb671b8" target="_blank" rel="noopener"><span class="no">9</span><span class="nm">Hoàn công sau Xây dựng</span><span class="go">Mở ›</span></a>
+<a class="lk" href="https://phanquangthang1978-eng.github.io/gnha-trang-chu-mau/dich-vu-to-tung-dan-su.html?v=fb671b8" target="_blank" rel="noopener"><span class="no">10</span><span class="nm">Tố tụng Dân sự</span><span class="go">Mở ›</span></a>
+<a class="lk" href="https://phanquangthang1978-eng.github.io/gnha-trang-chu-mau/dich-vu-tu-van-vay-von-ngan-hang.html?v=fb671b8" target="_blank" rel="noopener"><span class="no">11</span><span class="nm">Tư vấn hồ sơ vay vốn ngân hàng</span><span class="go">Mở ›</span></a>
+<a class="lk" href="https://phanquangthang1978-eng.github.io/gnha-trang-chu-mau/dich-vu-hoi-vien-moi-gioi.html?v=fb671b8" target="_blank" rel="noopener"><span class="no">12</span><span class="nm">Gói Hội viên Môi giới</span><span class="go">Mở ›</span></a>
+ </div>
+</section>
+
+<!-- B -->
+<section class="part B" id="phan-b">
+ <div class="ph"><div class="L">B</div><div><h2>Dành cho chị Ngân — Thiết kế lại UX/UI cho Web &amp; App Gnhà</h2><small>Bảng màu · Phong cách thị giác · Bố cục Trang chủ, Bản đồ và 12 trang dịch vụ</small></div></div>
+
+ <h3>B1. Bảng màu thương hiệu chuẩn: Cam – Trắng – Xanh navy</h3>
+ <div class="colors">
+  <div class="col"><div class="sw"><i style="background:#EA580C"></i><i style="background:#F97316"></i><i style="background:#FFEDD5"></i></div><b>Cam Gnhà</b><code>#EA580C · #F97316 · #FFEDD5</code><p>Điểm nhấn chủ đạo, nút hành động và <b>Hero đầu trang</b>.</p></div>
+  <div class="col"><div class="sw"><i style="background:#FFFFFF;border:1px solid #E5EAF1"></i><i style="background:#F8FAFC;border:1px solid #E5EAF1"></i><i style="background:#F1F5F9"></i></div><b>Trắng</b><code>#FFFFFF · #F8FAFC</code><p>Nền sạch, thoáng, dễ đọc.</p></div>
+  <div class="col"><div class="sw"><i style="background:#0F2744"></i><i style="background:#1D4ED8"></i><i style="background:#0284C7"></i></div><b>Xanh navy</b><code>#0F2744 · #1D4ED8 · #0284C7</code><p>Chữ tiêu đề, tạo độ tin cậy pháp lý, chân trang.</p></div>
+ </div>
+ <p style="margin:12px 0 0;color:var(--mo)">Bỏ các màu lạc tông như <b>tím</b> và <b>xanh lá chói</b> trong bố cục chính.</p>
+
+ <h3>B2. Chuẩn phong cách thị giác</h3>
+ <ul class="ck">
+  <li><b>Sáng sủa, sang trọng, có chiều sâu:</b> không thiết kế phẳng 2D đơn điệu trên nền trắng trơn; không đóng khung vuông vức, góc thẳng đơ. Dùng nền chuyển sắc Cam – Trắng – Xanh, ánh sáng nhẹ, độ khối và đổ bóng sang trọng, các khối bo tròn mềm mại.</li>
+  <li><b>Chia rõ từng khối:</b> mỗi khối trụ cột có nền màu dịu riêng kèm ảnh nền chìm tinh tế, bo trọn cả cụm để các thẻ bên trong nổi lên.</li>
+  <li><b>Tiêu đề và tên dịch vụ to, đậm, rõ nét</b> — không để ảnh làm chìm chữ.</li>
+  <li><b>Icon vector SVG cao cấp</b> — không dùng emoji hệ điều hành làm icon thẻ.</li>
+  <li><b>Tương tác rõ ràng:</b> rê chuột tới đâu nổi động tới đó (thẻ nhấc nhẹ, viền màu, đổ bóng sâu, ảnh phóng nhẹ, mũi tên trượt).</li>
+  <li><b>Dùng ảnh thật của Gnhà:</b> đội ngũ Luật sư, văn phòng 180 Điện Biên Phủ, báo chí – truyền hình, kho ảnh thật của anh Thắng tại văn phòng. <b>Không dùng ảnh AI</b> cho các trang dịch vụ; giữ tinh thần thiết kế và hình ảnh thật từ các trang landing cũ của gnha.vn.</li>
+ </ul>
+
+ <h3>B3. Bố cục Trang chủ (Web + App)</h3>
+ <div class="two">
+  <div class="blk o"><h4>Hero chuẩn</h4><p style="margin:0">«Kiểm tra pháp lý BĐS online — Trước khi mua bán — Có Luật sư kiểm chứng»<br>«Số hoá BĐS &amp; Định danh từng thửa đất»<br>Nền cam chủ đạo, chữ navy rõ nét.</p></div>
+  <div class="blk b"><h4>Điều hướng luôn sẵn sàng</h4><p style="margin:0"><b>Thanh tìm kiếm ngang</b> (Tỉnh/thành · Địa chỉ · Số tờ / số thửa) trượt lên cố định ngay dưới header khi cuộn qua Hero.<br><b>Nút ☰ Menu kèm chữ «Menu»</b> luôn nổi cố định trên máy tính và điện thoại, khi cuộn trang; mở đủ <b>6 Trụ cột &amp; 12 dịch vụ</b>.</p></div>
+ </div>
+ <p>Đưa <b>toàn bộ công cụ &amp; dịch vụ lên ngay đầu trang</b> dạng <b>lưới thẻ đồng đều kích thước</b>, bỏ đoạn hướng dẫn/chú thích dư gây rối, sắp theo <b>6 Trụ cột ưu tiên doanh thu</b>:</p>
+ <div class="tru">
+  <div class="tc t1"><span class="t">TRỤ 1</span><b>Tra cứu pháp lý BĐS</b><p>6 công cụ: Quy hoạch · Định giá 70% · Giá khai thuế · Giá Nhà nước · Xây dựng · Ngăn chặn. Đẩy <b>Gói Tra cứu Tháng 10 / 36 / 90 / 240 lượt</b> làm chủ lực; gói lẻ 99.000 đ/lượt để phụ.</p></div>
+  <div class="tc t2"><span class="t">TRỤ 2</span><b>Gói Hội viên Môi giới</b><p><b>1.990.000 đ/năm</b> — công cụ tra cứu nhanh + website cá nhân cho Môi giới.</p></div>
+  <div class="tc t3"><span class="t">TRỤ 3</span><b>Dịch vụ Pháp lý BĐS 1-1</b><p>10 dịch vụ với Luật sư, tách riêng từng dịch vụ, thẻ đều nhau.</p></div>
+  <div class="tc t4"><span class="t">TRỤ 4</span><b>Bản đồ &amp; Tin đăng Chính chủ</b><p>Bản đồ 2 chiều: tin đăng ⇄ quy hoạch.</p></div>
+  <div class="tc t5"><span class="t">TRỤ 5</span><b>Tư vấn hồ sơ vay vốn ngân hàng</b><p>Hạn mức tới <b>70%</b>, kết nối ngân hàng đối tác.</p></div>
+  <div class="tc t6"><span class="t">TRỤ 6</span><b>Kho Bản đồ &amp; Dữ liệu 63 Tỉnh</b><p>3 bộ dữ liệu miễn phí: Bản đồ quy hoạch · Quyết định quy hoạch · Bảng giá đất 2026.</p></div>
+ </div>
+
+ <h3>B4. Bố cục Bản đồ Tin đăng &amp; Quy hoạch (Web + App)</h3>
+ <div class="blk w">
+  <h4>Máy tính — thanh menu dọc gọn bên trái (68px, kiểu WPS), 7 nút</h4>
+  <div class="rail"><span>☰ Menu</span><span>Tin Bán/Thuê</span><span>Quy hoạch</span><span>Đăng tin</span><span>Gói đăng tin</span><span>Đã lưu</span><span>Quản lý tin</span></div>
+  <h4 style="margin-top:16px">App / Điện thoại</h4>
+  <div class="rail"><span>☰ Menu cố định</span><span>＋ Đăng tin (nút nổi)</span><span>Gói đăng tin (nút nổi)</span></div>
+ </div>
+ <div class="flow" style="margin-top:14px">
+  <div class="step"><span class="s">BƯỚC 1</span><b>Bấm ghim giá trên bản đồ</b><p>Mở <b>thẻ Xem nhanh</b> gọn ở cột phải; bản đồ bên trái vẫn giữ nguyên để so sánh nhiều căn.</p></div>
+  <div class="arr">→</div>
+  <div class="step"><span class="s">BƯỚC 2</span><b>Bấm «Xem chi tiết &amp; Pháp lý 99.000 đ»</b><p>Mới mở toàn bộ chi tiết tin và 6 hạng mục pháp lý.</p></div>
+ </div>
+
+ <h3>B5. Bố cục 12 trang Landing dịch vụ</h3>
+ <ul class="ck">
+  <li>Giữ tinh thần thiết kế và hình ảnh thật của landing cũ; <b>rút gọn chữ cho dễ đọc</b> nhưng giữ <b>100% giá trị chuyên môn pháp lý</b>. Trang nhiều chữ thì xếp gọn phần nhìn đầu, phần chi tiết cho khách bấm mở xem.</li>
+  <li>Luôn giữ khối <b>«Sự khác biệt khi có Gnhà đồng hành»</b>.</li>
+  <li><b>Bảng giá công khai</b> kèm câu: <b>«Giá chính xác chốt sau khi Luật sư xem sổ, cam kết không phát sinh»</b>.</li>
+  <li><b>Form để lại thông tin &amp; tải ảnh sổ đỏ/sổ hồng</b> để Luật sư liên hệ tư vấn.</li>
+  <li><b>Upsale sát nghiệp vụ</b>, không ghép chéo lệch giá trị dịch vụ:
+   <br>• Nhóm Xin phép xây dựng · Hoàn công · Hợp thức hoá · Cấp đổi sổ: có gói <b>Kiểm tra hiện trạng thực tế 2.000.000 đ</b>.
+   <br>• Hồ sơ khó/phức tạp (tranh chấp, thừa kế phức tạp, hợp thức hoá vướng, tố tụng): thu <b>Phí tư vấn pháp lý chuyên sâu</b> trước khi nhận làm trọn gói.</li>
+ </ul>
+
+ <h3>B6. Chuẩn chữ sạch 100%</h3>
+ <ul class="ck">
+  <li>Luôn viết đúng <b>«Gnhà»</b>.</li>
+  <li>Không để chữ ghi chú tạm hay chữ ngoài nội dung dành cho khách — chốt xong là gắn lên web chạy thật.</li>
+  <li>Tên dịch vụ ghi đúng <b>«Tư vấn hồ sơ vay vốn ngân hàng»</b>.</li>
+ </ul>
+</section>
+
+<!-- C -->
+<section class="part C" id="phan-c">
+ <div class="ph"><div class="L">C</div><div><h2>Dành cho anh Nam — Logic bố cục &amp; Luồng nghiệp vụ</h2><small>Code sau khi chị Ngân thiết kế xong và được anh Thắng duyệt</small></div></div>
+
+ <h3>C1. Chuyển đổi 2 chiều Bản đồ Quy hoạch ↔ Bản đồ Tin đăng</h3>
+ <ul class="ck">
+  <li>Hai chế độ dùng chung <b>1 bản đồ thật của gnha.vn</b>: thay lớp nền minh hoạ bằng <b>lớp quy hoạch &amp; ranh thửa thật của gnha.vn</b>.</li>
+  <li><b>Ở Bản đồ quy hoạch:</b> vẫn hiện ghim tin đăng; bấm vào ghim là chuyển sang xem chi tiết tin ngay trên bản đồ.</li>
+  <li><b>Ở Bản đồ tin đăng:</b> bấm vào vùng/thửa <b>không có tin đăng</b> → hiện hộp hỏi «Bạn có muốn kiểm tra quy hoạch thửa đất này không?» → bấm <b>Đồng ý</b> là chuyển thẳng sang <b>Bản đồ kiểm tra quy hoạch đúng thửa đất đó</b>.</li>
+ </ul>
+
+ <h3>C2. Xem tin 2 bước &amp; Chia sẻ link</h3>
+ <div class="flow">
+  <div class="step"><span class="s">BƯỚC 1</span><b>Bấm ghim giá</b><p>Mở <b>thẻ Xem nhanh</b>, không che bản đồ.</p></div>
+  <div class="arr">→</div>
+  <div class="step"><span class="s">BƯỚC 2</span><b>«Xem chi tiết &amp; Pháp lý 99.000 đ»</b><p>Mở chi tiết đầy đủ với 6 hạng mục khóa <b>99.000 đ/lượt (1 lượt = 1 thông tin)</b>.</p></div>
+ </div>
+ <div class="six" style="margin-top:12px"><div><i>1</i>Quy hoạch</div><div><i>2</i>Định giá 70%</div><div><i>3</i>Giá khai thuế</div><div><i>4</i>Giá Nhà nước</div><div><i>5</i>Xây dựng</div><div><i>6</i>Ngăn chặn</div></div>
+ <div class="blk b"><h4>Nút «Sao chép link tin»</h4><p style="margin:0">Tạo link riêng của từng tin (<code>#tin-&lt;id&gt;</code> hoặc slug riêng) để môi giới gửi Zalo cho khách; mở link đó sẽ mở đúng chi tiết tin.</p></div>
+
+ <h3>C3. Kết quả công cụ «Thông tin ngăn chặn» chuẩn</h3>
+ <ul class="ck">
+  <li><b>Chủ sở hữu</b> (ẩn một phần tên)</li>
+  <li><b>Ngăn chặn giao dịch</b> (tòa án, thi hành án, công an)</li>
+  <li><b>Thế chấp</b> (đang vay ngân hàng)</li>
+  <li><b>Hợp đồng ủy quyền</b></li>
+  <li><b>Ngày cập nhật</b></li>
+  <li><b>Cảnh báo hạn chế giao dịch</b> (chưa thừa kế, thiếu chủ sở hữu)</li>
+ </ul>
+
+ <h3>C4. Đăng tin 3 bước &amp; Gói đăng tin</h3>
+ <table>
+  <tr><th style="width:90px">Bước</th><th>Nội dung</th></tr>
+  <tr><td class="c">1</td><td>Chọn <b>Nhà đất bán / Cho thuê</b> — đồng bộ với bộ lọc <b>Mua bán / Cho thuê</b> thật trên bản đồ &amp; danh sách.</td></tr>
+  <tr><td class="c">2</td><td><b>Chấm vị trí trên bản đồ</b> hoặc <b>nhập số tờ / số thửa</b>; điền thông tin &amp; tải ảnh sổ/nhà.</td></tr>
+  <tr><td class="c">3</td><td>Chọn gói đăng tin: <b>Tin Thường miễn phí / Tin VIP / Đẩy tin ưu tiên</b> — giá để dạng cấu hình linh hoạt để anh Thắng chốt cuối; kèm luồng gợi ý nâng cấp <b>Hội viên Môi giới 1.990.000 đ/năm</b>.</td></tr>
+ </table>
+
+ <h3>C5. Bảng giá &amp; Trừ lượt</h3>
+ <table>
+  <tr><th>Gói</th><th>Giá</th><th>Lượt / Thông tin</th></tr>
+  <tr><td>Tra lẻ</td><td><b>99.000 đ</b></td><td>1 lượt = 1 thông tin</td></tr>
+  <tr><td rowspan="4"><b>Gói Tra cứu Tháng</b> (chủ lực)</td><td>300.000 đ / 1 tháng</td><td>10 lượt</td></tr>
+  <tr><td>750.000 đ / 3 tháng</td><td>36 lượt</td></tr>
+  <tr><td>1.200.000 đ / 6 tháng</td><td>90 lượt</td></tr>
+  <tr><td>1.500.000 đ / 12 tháng</td><td>240 lượt</td></tr>
+  <tr><td>Gói Chuyên gia</td><td>1.000.000 đ</td><td>1 thông tin</td></tr>
+  <tr><td>Kiểm tra Trọn gói</td><td>3.000.000 đ</td><td>Trọn bộ 6 thông tin</td></tr>
+  <tr><td>Hội viên Môi giới</td><td><b>1.990.000 đ/năm</b></td><td>—</td></tr>
+ </table>
+ <p style="color:var(--mo);margin:10px 0 0">Giá gói tháng chưa gồm VAT. Hội viên Môi giới chỉ dùng giá <b>1.990.000 đ/năm</b>; không hiển thị giá cũ và mốc hạn cũ.</p>
+
+ <h3>C6. Điều hướng chuẩn</h3>
+ <ul class="ck">
+  <li>«Tra cứu quy hoạch» trỏ <a href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach" target="_blank" rel="noopener"><b>https://gnha.vn/tra-cuu/thong-tin-quy-hoach</b></a>.</li>
+  <li>Nút <b>☰ Menu</b> cố định, đồng bộ Web + App, mở đủ 6 Trụ cột &amp; 12 dịch vụ.</li>
+  <li>Thanh tìm kiếm ngang trượt lên cố định ngay dưới header khi cuộn qua Hero.</li>
+ </ul>
+
+ <h3>C7. Quy trình phối hợp 2 chặng</h3>
+ <div class="stages">
+  <div class="stg s1"><span class="s">CHẶNG 1</span><b>Chị Ngân — Thiết kế UX/UI</b><p>Thiết kế UX/UI hoàn chỉnh cho <b>Web &amp; App</b> theo bộ trang và tài liệu này → trình <b>anh Thắng duyệt</b>.</p></div>
+  <div class="arr">→</div>
+  <div class="stg s2"><span class="s">CHẶNG 2</span><b>Anh Nam — Code &amp; ghép logic</b><p>Nhận bản thiết kế đã duyệt của chị Ngân và code ghép toàn bộ logic nghiệp vụ ở Phần C lên <b>gnha.vn &amp; App Gnhà</b>.</p></div>
+ </div>
+</section>
+</main>
+<footer><b>Công ty Cổ phần Gnhà</b> · 180 Điện Biên Phủ, Phường Xuân Hòa, TP.HCM · Hotline 1900 58 88 57</footer>
+</body>
+</html>
