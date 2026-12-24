@@ -723,6 +723,26 @@ span.cta{cursor:pointer}
   .mrow2 .m-extra.m-post{display:none}
   #q{font-size:12.5px}
 }
+
+/* Đăng tin / Ký gửi tương tác trên bản đồ: chấm thửa tự nạp dữ liệu, khách chỉ nhập giá */
+.pk-mapbox{position:relative;border-radius:18px;overflow:hidden;border:2px solid #FDBA74;box-shadow:0 14px 34px rgba(234,88,12,.16);margin-bottom:14px;background:#fff}
+.pk-map{height:380px;width:100%;cursor:crosshair}
+.pk-hint{position:absolute;z-index:600;left:12px;top:12px;right:12px;display:flex;align-items:center;gap:8px;pointer-events:none}
+.pk-hint span{background:rgba(15,39,68,.9);color:#fff;font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.pk-hint.ok span{background:rgba(234,88,12,.95)}
+.pk-auto{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#15803D;background:#DCFCE7;border-radius:999px;padding:3px 10px;margin-left:6px;vertical-align:middle}
+.pk-auto.wait{color:#9A3412;background:#FFEDD5}
+.fg input.pk-ro{background:#F1F5F9;color:#0F2744;font-weight:700;border-color:#E2E8F0}
+.pk-price{grid-column:1/-1;background:linear-gradient(135deg,#FFF7ED,#FFEDD5);border:2px solid #FDBA74;border-radius:16px;padding:14px 16px;box-shadow:0 10px 24px rgba(234,88,12,.12);transition:.25s}
+.pk-price label{font-size:15px!important;color:#0F2744!important;font-weight:900!important}
+.pk-price input{height:52px!important;font-size:20px!important;font-weight:800;border:2px solid #FB923C!important;border-radius:12px!important}
+.pk-price.hl{animation:pkPulse 1.1s ease 2;border-color:#EA580C;box-shadow:0 0 0 6px rgba(234,88,12,.18),0 14px 30px rgba(234,88,12,.2)}
+@keyframes pkPulse{0%{box-shadow:0 0 0 0 rgba(234,88,12,.45)}100%{box-shadow:0 0 0 12px rgba(234,88,12,0)}}
+.pk-or{font-size:12.5px;color:#64748B;margin:2px 0 10px}
+.pk-parcel-lbl{background:#EA580C;color:#fff;border:0;font-weight:800;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.pk-parcel-lbl:before{display:none}
+.pk-map .leaflet-container{cursor:crosshair}
+@media (max-width:700px){.pk-map{height:270px}.pk-hint span{font-size:12px;padding:6px 11px}}
 </style>
 </head>
 <body>
@@ -2160,26 +2180,37 @@ window.__gnhaPIP = pointInPoly;
   }
 
   /* ---- Đăng tin 3 bước ---- */
-  var post={step:1, deal:'ban', pkg:'vip', picking:false, pos:null};
+  var post={step:1, deal:'ban', pkg:'vip', picking:false, pos:null, parcel:null, price:'', v:{}};
   function stepBar(){
     var names=['Loại tin &amp; vị trí thửa','Thông tin &amp; hình ảnh','Chọn gói đăng tin'];
     return '<div class="steps">'+names.map(function(n,i){ var k=i+1; return '<div class="'+(post.step===k?'on':'')+(post.step>k?' done':'')+'"><i>'+(post.step>k?'✓':k)+'</i><span>'+n+'</span></div>'; }).join('')+'</div>';
   }
   function postBody(){
-    if(post.step===1) return stepBar()+
+    if(post.step===1){
+      var P=post.parcel||{}, v=post.v||{};
+      function ro(id,label,val,ph){ return '<div><label>'+label+'</label><input id="'+id+'" class="pk-ro" readonly value="'+esc(val||'')+'" placeholder="'+ph+'"></div>'; }
+      var loaded=!!post.parcel;
+      return stepBar()+
       '<div class="seg"><button type="button" data-deal="ban" class="'+(post.deal==='ban'?'on':'')+'">'+VI.home+'Nhà đất bán</button><button type="button" data-deal="thue" class="'+(post.deal==='thue'?'on':'')+'">'+VI.key+'Nhà đất cho thuê</button></div>'+
-      '<div class="fg" style="margin-top:14px">'+
+      '<div class="pk-mapbox" style="margin-top:14px"><div id="pkMap" class="pk-map"></div><div class="pk-hint'+(loaded?' ok':'')+'" id="pkHint"><span>'+(loaded?'✓ Đã chọn thửa '+esc(P.thua)+' · tờ '+esc(P.to)+' — thông tin thửa đã được nạp tự động':'Chạm chọn thửa đất trên bản đồ — Gnhà tự nạp toàn bộ thông tin thửa')+'</span></div></div>'+
+      '<div class="fg">'+
+      '<div class="pk-price'+(post.focusPrice?' hl':'')+'" id="pkPriceBox"><label for="pPrice">'+'Giá bán / Giá thuê (VNĐ) *'+'</label><input id="pPrice" inputmode="numeric" value="'+esc(post.price||'')+'" placeholder="'+(post.deal==='thue'?'Ví dụ: 35000000':'Ví dụ: 12800000000')+'"><div class="pk-or" style="margin:6px 0 0">'+(loaded?'Anh/chị chỉ cần nhập giá là đăng tin xong.':'Chọn thửa trên bản đồ trước, sau đó chỉ cần nhập giá.')+'</div></div>'+
+      '</div>'+
+      '<div style="margin:16px 0 8px;font-weight:800;color:#0F2744">Thông tin thửa đất <span class="pk-auto'+(loaded?'':' wait')+'">'+(loaded?'✓ Tự động nạp từ bản đồ Gnhà':'Chạm thửa trên bản đồ để tự nạp')+'</span></div>'+
+      '<div class="fg">'+
+      ro('pTinh','Tỉnh / Thành phố',P.tinh,'Tự động điền khi chọn thửa')+
+      ro('pHuyen','Quận / Huyện',P.huyen,'Tự động điền khi chọn thửa')+
+      ro('pWard','Phường / Xã',P.ward,'Tự động điền khi chọn thửa')+
+      ro('pTo','Số tờ',P.to,'Tự động')+
+      ro('pThua','Số thửa',P.thua,'Tự động')+
+      ro('pArea','Diện tích (m²)',P.area,'Tự động')+
+      ro('pQH','Loại đất / Quy hoạch',P.qh,'Tự động')+
       '<div><label>Loại bất động sản</label><select id="pType"><option>Nhà phố</option><option>Biệt thự</option><option>Đất nền</option><option>Căn hộ</option><option>Mặt bằng kinh doanh</option></select></div>'+
-      '<div><label>Phường/Xã</label><input id="pWard" placeholder="Ví dụ: P. Xuân Hoà, TP.HCM"></div>'+
-      '<div class="full"><label>Địa chỉ (số nhà, tên đường)</label><input id="pAddr" placeholder="Ví dụ: 12 Đường Trần Quốc Thảo"></div>'+
-      '<div><label>Số tờ</label><input id="pTo" inputmode="numeric" placeholder="Ví dụ: 12"></div>'+
-      '<div><label>Số thửa</label><input id="pThua" inputmode="numeric" placeholder="Ví dụ: 45"></div>'+
-      '<div class="full"><div class="pinpick">'+VI.pin+'<span id="pPosTxt">'+(post.pos?'Đã chấm vị trí thửa: '+post.pos:'Nhập Số tờ – Số thửa để Gnhà định danh thửa đất, hoặc chấm vị trí ngay trên bản đồ.')+'</span><button type="button" id="pPick">Chấm vị trí trên bản đồ</button></div></div>'+
+      '<div><label>Địa chỉ (không bắt buộc)</label><input id="pAddr" value="'+esc(v.addr||'')+'" placeholder="Số nhà, tên đường nếu có"></div>'+
       '</div>';
+    }
     if(post.step===2) return stepBar()+
       '<div class="fg">'+
-      '<div><label>'+(post.deal==='thue'?'Giá thuê (triệu/tháng)':'Giá bán (tỷ đồng)')+'</label><input id="pPrice" inputmode="decimal" placeholder="'+(post.deal==='thue'?'Ví dụ: 35':'Ví dụ: 12,8')+'"></div>'+
-      '<div><label>Diện tích (m²)</label><input id="pArea" inputmode="decimal" placeholder="Ví dụ: 70"></div>'+
       '<div><label>Hẻm / Mặt tiền</label><select id="pHem"><option>Mặt tiền</option><option>Hẻm xe hơi</option><option>Hẻm ba gác</option><option>Hẻm nhỏ</option></select></div>'+
       '<div><label>Kết cấu</label><select id="pKc"><option>Nhà phố nhiều tầng</option><option>Nhà cấp 4</option><option>Biệt thự</option><option>Đất trống</option></select></div>'+
       '<div class="full"><label>Tình trạng pháp lý</label><select id="pLegal"><option>Sổ hồng riêng</option><option>Sổ đỏ riêng</option><option>Đang chờ cấp sổ</option><option>Hợp đồng mua bán</option></select></div>'+
@@ -2202,7 +2233,7 @@ window.__gnhaPIP = pointInPoly;
       '<div class="gm-bd">'+postBody()+'</div><div class="gm-ft">'+postFoot()+'</div>';
     box.querySelectorAll('[data-close]').forEach(function(b){ b.onclick=function(){ postM.classList.remove('open'); }; });
     box.querySelectorAll('[data-deal]').forEach(function(b){ b.onclick=function(){ post.deal=b.dataset.deal; renderPost(); }; });
-    var pk=box.querySelector('#pPick'); if(pk) pk.onclick=function(){ post.picking=true; window.__gnhaPicking=true; postM.classList.remove('open'); toast('Chạm vào vị trí thửa đất trên bản đồ để chấm vị trí'); map.getContainer().style.cursor='crosshair'; };
+    if(post.step===1) initPkMap(box);
     var nx=box.querySelector('#pNext'); if(nx) nx.onclick=function(){ post.step++; renderPost(); };
     var pv=box.querySelector('#pPrev'); if(pv) pv.onclick=function(){ post.step--; renderPost(); };
     var dn=box.querySelector('#pDone'); if(dn) dn.onclick=function(){ post.step=4; renderPost(); };
@@ -2210,16 +2241,64 @@ window.__gnhaPIP = pointInPoly;
   }
   function openPost(pkg){
     closeAllModals(); closeMenu(); closeQuick();
-    post.step=1; if(pkg) post.pkg=pkg;
+    post.step=1; if(pkg) post.pkg=pkg; post.parcel=null; post.price=''; post.v={}; post.focusPrice=false;
     renderPost(); postM.classList.add('open');
   }
-  map.on('click', function(e){
-    if(!post.picking) return;
-    post.picking=false; window.__gnhaPicking=false; map.getContainer().style.cursor='';
-    post.pos=e.latlng.lat.toFixed(5).replace('.',',')+' · '+e.latlng.lng.toFixed(5).replace('.',',');
-    renderPost(); postM.classList.add('open');
-    L.DomEvent.stopPropagation(e);
-  });
+
+
+
+  /* ---- Bản đồ chọn thửa trong khung Đăng tin: chấm thửa → tự nạp dữ liệu → chỉ nhập giá ---- */
+  var pkMap=null;
+  var PK_PARCELS=[];
+  (function buildParcels(){
+    var lat0=10.78420, lng0=106.68420, dLat=0.000135, dLng=0.000175, skew=0.000022;
+    var qhs=['Đất ở đô thị · Không lộ giới','Đất ở đô thị · Không lộ giới','Đất ở đô thị · Lộ giới một phần','Đất ở đô thị · Không lộ giới','Đất ở hiện hữu · Không lộ giới'];
+    var cols=['#FDBA74','#FDBA74','#FCA5A5','#86EFAC','#93C5FD','#FDBA74'];
+    for(var r=0;r<6;r++){ for(var c=0;c<9;c++){
+      var la=lat0 - r*dLat + c*skew*0.3, ln=lng0 + c*dLng + r*skew;
+      var j1=((r*7+c*3)%5-2)*0.000006, j2=((r*5+c*11)%5-2)*0.000007;
+      var pts=[[la+j1,ln],[la+dLat*0.92,ln+j2],[la+dLat*0.95-j1,ln+dLng*0.9],[la+j2,ln+dLng*0.94]];
+      var h=Math.abs((r+1)*131+(c+1)*977);
+      var area=(48+(h%90))+((h%10)/10);
+      PK_PARCELS.push({r:r,c:c,pts:pts,to:String((r%4)+11),thua:String(20+r*9+c),area:(Math.round(area*10)/10).toLocaleString('vi-VN'),
+        tinh:'TP. Hồ Chí Minh',huyen:'Quận 3 (cũ)',ward:'Phường Xuân Hoà',qh:qhs[(r+c)%qhs.length],col:cols[(r*2+c)%cols.length]});
+    }}
+  })();
+  function savePostInputs(box){
+    var pr=box.querySelector('#pPrice'); if(pr) post.price=pr.value;
+    var ad=box.querySelector('#pAddr'); if(ad) post.v.addr=ad.value;
+  }
+  function initPkMap(box){
+    var el=box.querySelector('#pkMap'); if(!el) return;
+    if(pkMap){ try{ pkMap.remove(); }catch(e){} pkMap=null; }
+    pkMap=L.map(el,{zoomControl:true,attributionControl:false,scrollWheelZoom:false,doubleClickZoom:false});
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:16}).addTo(pkMap);
+    var all=[];
+    PK_PARCELS.forEach(function(pc){
+      var sel=post.parcel && post.parcel.r===pc.r && post.parcel.c===pc.c;
+      var pg=L.polygon(pc.pts,{color:sel?'#EA580C':'#94A3B8',weight:sel?3.5:1,fillColor:sel?'#6B7280':pc.col,fillOpacity:sel?.72:.55}).addTo(pkMap);
+      pg.bindTooltip('Tờ '+pc.to+' · Thửa '+pc.thua,{direction:'top',className:sel?'pk-parcel-lbl':''});
+      pg.on('mouseover',function(){ if(!(post.parcel&&post.parcel.r===pc.r&&post.parcel.c===pc.c)) pg.setStyle({weight:2.5,color:'#EA580C'}); });
+      pg.on('mouseout',function(){ if(!(post.parcel&&post.parcel.r===pc.r&&post.parcel.c===pc.c)) pg.setStyle({weight:1,color:'#94A3B8'}); });
+      pg.on('click',function(e){
+        L.DomEvent.stopPropagation(e);
+        savePostInputs(box);
+        post.parcel=pc; post.focusPrice=true;
+        renderPost();
+      });
+      pc.pts.forEach(function(p){ all.push(p); });
+    });
+    var pkB=L.latLngBounds(all);
+    pkMap.invalidateSize();
+    pkMap.fitBounds(pkB,{padding:[6,6],animate:false});
+    setTimeout(function(){ if(pkMap){ pkMap.invalidateSize(); pkMap.fitBounds(pkB,{padding:[6,6],animate:false}); } },150);
+    var pr=box.querySelector('#pPrice');
+    if(pr){ pr.oninput=function(){ post.price=pr.value; }; }
+    if(post.focusPrice && pr){
+      post.focusPrice=false;
+      setTimeout(function(){ try{ pr.focus({preventScroll:true}); }catch(e){ pr.focus(); } var bx=box.querySelector('#pkPriceBox'); if(bx) bx.scrollIntoView({block:'nearest',behavior:'smooth'}); },160);
+    }
+  }
 
   /* ---- Quản lý tin ---- */
   function openMy(){

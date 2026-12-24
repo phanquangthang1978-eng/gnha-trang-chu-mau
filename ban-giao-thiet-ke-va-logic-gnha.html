@@ -121,6 +121,16 @@ footer b{color:#fff}
  .ph .L{width:48px;height:48px;font-size:23px;border-radius:15px}
  table{font-size:13.5px}th,td{padding:9px 10px}
 }
+
+.spot{border-radius:22px;padding:22px;margin-top:16px;border:2px solid #FDBA74;background:linear-gradient(135deg,#FFF7ED 0%,#FFEDD5 60%,#FFF 100%);box-shadow:0 14px 32px rgba(234,88,12,.14);position:relative;overflow:hidden}
+.spot.navy{border-color:#93C5FD;background:linear-gradient(135deg,#EFF6FF 0%,#E0ECFF 60%,#FFF 100%);box-shadow:0 14px 32px rgba(29,78,216,.12)}
+.spot .tag{display:inline-block;background:var(--cam);color:#fff;font-weight:900;font-size:12px;padding:4px 12px;border-radius:999px;letter-spacing:.3px}
+.spot.navy .tag{background:var(--navy)}
+.spot h4{margin:10px 0 8px;font-size:clamp(17px,2vw,21px);color:var(--navy);font-weight:900;line-height:1.3}
+.spot p{margin:6px 0}
+.spot .flow{grid-template-columns:1fr auto 1fr auto 1fr}
+@media (max-width:640px){.spot .flow{grid-template-columns:1fr}}
+.spot .ref{font-size:13.5px;color:var(--mo);word-break:break-all}
 </style>
 </head>
 <body>
@@ -212,6 +222,25 @@ footer b{color:#fff}
   <div class="step"><span class="s">BƯỚC 2</span><b>Bấm «Xem chi tiết &amp; Pháp lý 99.000 đ»</b><p>Mới mở toàn bộ chi tiết tin và 6 hạng mục pháp lý.</p></div>
  </div>
 
+
+ <div class="spot">
+  <span class="tag">ĐIỂM KHÁC BIỆT CỦA GNHÀ · GIỮ NGUYÊN &amp; LÀM NỔI BẬT</span>
+  <h4>Đăng tin / Ký gửi tương tác trên bản đồ — Chấm thửa tự nạp toàn bộ dữ liệu, khách chỉ nhập giá</h4>
+  <p>Giữ nguyên cơ chế đang chạy thật trên trang Đăng tin / Ký gửi BĐS của gnha.vn: <a href="https://gnha.vn/tai-khoan/bat-dong-san-ky-gui/ky-gui" target="_blank" rel="noopener"><b>https://gnha.vn/tai-khoan/bat-dong-san-ky-gui/ky-gui</b></a></p>
+  <ul class="ck" style="margin-top:10px">
+   <li><b>Đặt bản đồ chọn thửa lên ngay đầu</b> khung Đăng tin / Ký gửi BĐS: hiển thị bản đồ quy hoạch &amp; ranh thửa địa chính thật của Gnhà.</li>
+   <li>Khách chỉ cần <b>chấm chọn trực tiếp thửa đất trên bản đồ</b> là hệ thống <b>tự động nạp toàn bộ dữ liệu thửa</b>: Tỉnh/Thành phố, Quận/Huyện, Phường/Xã, số tờ, số thửa, diện tích, loại đất/thông tin quy hoạch. Các ô này hiển thị dạng đã tự điền.</li>
+   <li><b>Làm nổi bật ô «Giá bán / Giá thuê (VNĐ) *»</b> ngay dưới bản đồ: sau khi chọn thửa, ô Giá được tô sáng và sẵn sàng để nhập. Khách <b>chỉ cần nhập giá</b> (thêm ảnh/mô tả nếu muốn) là đăng xong, không phải gõ tay địa chỉ hay thông số thửa như các trang BĐS khác.</li>
+  </ul>
+  <div class="flow" style="margin-top:12px">
+   <div class="step"><span class="s">1</span><b>Chấm thửa trên bản đồ</b><p>Bản đồ quy hoạch &amp; ranh thửa ở ngay đầu khung Đăng tin.</p></div>
+   <div class="arr">→</div>
+   <div class="step"><span class="s">2</span><b>Tự nạp dữ liệu thửa</b><p>Tỉnh/Thành · Quận/Huyện · Phường/Xã · Số tờ · Số thửa · Diện tích · Quy hoạch.</p></div>
+   <div class="arr">→</div>
+   <div class="step"><span class="s">3</span><b>Chỉ nhập giá</b><p>Ô «Giá bán / Giá thuê (VNĐ) *» nổi bật, rồi chọn gói đăng tin.</p></div>
+  </div>
+ </div>
+
  <h3>B5. Bố cục 12 trang Landing dịch vụ</h3>
  <ul class="ck">
   <li>Giữ tinh thần thiết kế và hình ảnh thật của landing cũ; <b>rút gọn chữ cho dễ đọc</b> nhưng giữ <b>100% giá trị chuyên môn pháp lý</b>. Trang nhiều chữ thì xếp gọn phần nhìn đầu, phần chi tiết cho khách bấm mở xem.</li>
@@ -264,10 +293,23 @@ footer b{color:#fff}
  <h3>C4. Đăng tin 3 bước &amp; Gói đăng tin</h3>
  <table>
   <tr><th style="width:90px">Bước</th><th>Nội dung</th></tr>
-  <tr><td class="c">1</td><td>Chọn <b>Nhà đất bán / Cho thuê</b> — đồng bộ với bộ lọc <b>Mua bán / Cho thuê</b> thật trên bản đồ &amp; danh sách.</td></tr>
-  <tr><td class="c">2</td><td><b>Chấm vị trí trên bản đồ</b> hoặc <b>nhập số tờ / số thửa</b>; điền thông tin &amp; tải ảnh sổ/nhà.</td></tr>
+  <tr><td class="c">1</td><td>Chọn <b>Nhà đất bán / Cho thuê</b> — đồng bộ với bộ lọc <b>Mua bán / Cho thuê</b> thật trên bản đồ &amp; danh sách; bản đồ quy hoạch &amp; ranh thửa đặt ngay đầu khung.</td></tr>
+  <tr><td class="c">2</td><td><b>Chấm chọn thửa trên bản đồ</b> ở ngay đầu khung Đăng tin → hệ thống <b>tự nạp toàn bộ dữ liệu thửa</b>; khách <b>chỉ nhập giá</b> bán/thuê, thêm ảnh/mô tả nếu muốn.</td></tr>
   <tr><td class="c">3</td><td>Chọn gói đăng tin: <b>Tin Thường miễn phí / Tin VIP / Đẩy tin ưu tiên</b> — giá để dạng cấu hình linh hoạt để anh Thắng chốt cuối; kèm luồng gợi ý nâng cấp <b>Hội viên Môi giới 1.990.000 đ/năm</b>.</td></tr>
  </table>
+
+
+ <div class="spot navy">
+  <span class="tag">GIỮ NGUYÊN CƠ CHẾ ĐANG CHẠY THẬT</span>
+  <h4>Đăng tin / Ký gửi tương tác trên bản đồ — Chấm thửa tự nạp toàn bộ dữ liệu, khách chỉ nhập giá</h4>
+  <p>Trang thật đang chạy: <a href="https://gnha.vn/tai-khoan/bat-dong-san-ky-gui/ky-gui" target="_blank" rel="noopener"><b>https://gnha.vn/tai-khoan/bat-dong-san-ky-gui/ky-gui</b></a></p>
+  <ul class="ck" style="margin-top:10px">
+   <li><b>Giữ nguyên và kết nối trực tiếp</b> phần nạp dữ liệu thửa từ <b>bản đồ địa chính/quy hoạch của gnha.vn</b> vào <b>form Đăng tin 3 bước</b>; không bắt khách nhập tay lại thông tin thửa.</li>
+   <li>Khi khách chấm một thửa trên bản đồ ở đầu khung Đăng tin, hệ thống tự điền: <b>Tỉnh/Thành phố, Quận/Huyện, Phường/Xã, số tờ, số thửa, diện tích, loại đất/thông tin quy hoạch</b>; thửa đã chọn được tô nổi trên bản đồ.</li>
+   <li>Sau khi chọn thửa, chuyển con trỏ vào ô <b>«Giá bán / Giá thuê (VNĐ) *»</b>. Khách chỉ nhập giá, thêm ảnh/mô tả nếu muốn, rồi chọn gói đăng tin.</li>
+   <li>Nếu khách đổi sang thửa khác, dữ liệu thửa được nạp lại theo thửa mới; giá đã nhập được giữ nguyên.</li>
+  </ul>
+ </div>
 
  <h3>C5. Bảng giá &amp; Trừ lượt</h3>
  <table>
