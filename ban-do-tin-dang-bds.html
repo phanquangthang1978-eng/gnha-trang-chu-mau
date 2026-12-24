@@ -2891,7 +2891,7 @@ window.__gnhaPIP = pointInPoly;
   closeDetail=function(){ _cd(); clearSel(); dm.classList.remove('collapsed'); };
   window.addEventListener('resize', function(){ if(dm.classList.contains('open')) layoutPanel(); });
 })();
-// ===== Kho bản đồ quy hoạch – Quyết định đồ án quy hoạch tầm nhìn 2030, 2045, 2060, tầm nhìn 100 năm – Bảng giá đất hằng năm Nhà nước — luồng 4 bước =====
+// ===== Kho bản đồ quy hoạch – Quyết định đồ án quy hoạch tầm nhìn 2030, 2045, 2060, tầm nhìn 100 năm – Bảng giá đất hằng năm Nhà nước (63 tỉnh thành cả nước) — luồng 4 bước =====
 (function(){
   var ICO={
     map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 3 5v16l6-2 6 2 6-2V3l-6 2z"/><path d="M9 3v16M15 5v16"/></svg>',
@@ -2939,9 +2939,9 @@ window.__gnhaPIP = pointInPoly;
   var btn=document.createElement('button'); btn.type='button'; btn.className='mbtn kbtn'; btn.id='btnKho';
   btn.innerHTML='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5"/></svg>Kho dữ liệu <span class="kfree">Tải miễn phí</span>';
   tr.insertBefore(btn, tr.firstChild);
-  var kp=document.createElement('aside'); kp.className='kp'; kp.id='khoPanel'; kp.setAttribute('aria-label','Kho bản đồ quy hoạch – Quyết định đồ án quy hoạch tầm nhìn 2030, 2045, 2060, tầm nhìn 100 năm – Bảng giá đất hằng năm Nhà nước');
+  var kp=document.createElement('aside'); kp.className='kp'; kp.id='khoPanel'; kp.setAttribute('aria-label','Kho bản đồ quy hoạch – Quyết định đồ án quy hoạch tầm nhìn 2030, 2045, 2060, tầm nhìn 100 năm – Bảng giá đất hằng năm Nhà nước (63 tỉnh thành cả nước)');
   kp.innerHTML='<div class="kp-hd"><div class="kp-k">Trụ 6 · <span class="kfree">Tải miễn phí</span></div>'+
-    '<h3>Kho bản đồ quy hoạch – Quyết định đồ án quy hoạch tầm nhìn 2030, 2045, 2060, tầm nhìn 100 năm – Bảng giá đất hằng năm Nhà nước</h3>'+
+    '<h3>Kho bản đồ quy hoạch – Quyết định đồ án quy hoạch tầm nhìn 2030, 2045, 2060, tầm nhìn 100 năm – Bảng giá đất hằng năm Nhà nước (63 tỉnh thành cả nước)</h3>'+
     '<p class="kp-use">Phục vụ <b>mua bán BĐS, làm dự án, ngân hàng và công ty thẩm định giá</b> kiểm tra bất động sản, thẩm định tài sản, trích dẫn Quyết định và đồ án quy hoạch trong chứng thư thẩm định và hồ sơ cho vay.</p>'+
     '<div class="kp-srch"><select id="kpProv" aria-label="Tỉnh/Thành phố">'+PROV.map(function(p){return '<option value="'+p.slug+'">'+p.name+'</option>';}).join('')+'</select>'+
     '<input id="kpWard" type="search" list="kpWards" placeholder="Phường/Xã (tên cũ hoặc tên mới)" autocomplete="off"><datalist id="kpWards"></datalist>'+
@@ -2967,7 +2967,7 @@ window.__gnhaPIP = pointInPoly;
   var DOCS=[
     {k:'bd',ico:'map',img:'assets/kho-ban-do-quy-hoach-that.jpg',cls:'',n:'Bản đồ quy hoạch',s:'Tầm nhìn 2030, 2045, 2060, tầm nhìn 100 năm',d:'Quy hoạch sử dụng đất, phân khu và lộ giới, xem trực tiếp trên lớp bản đồ và phóng to.',files:['Bản đồ PDF','AutoCAD']},
     {k:'qd',ico:'doc',img:'assets/quyet-dinh-quy-hoach-that.jpg',cls:' doc',n:'Quyết định đồ án quy hoạch',s:'Tầm nhìn 2030, 2045, 2060, tầm nhìn 100 năm',d:'Văn bản Quyết định phê duyệt đồ án quy hoạch, có số hiệu, chữ ký và dấu đỏ.',files:['Quyết định PDF']},
-    {k:'bg',ico:'tbl',img:'assets/bang-gia-dat-that.jpg',cls:' doc',n:'Bảng giá đất hằng năm Nhà nước',s:'Áp dụng mới nhất năm 2026',d:'Bảng giá đất Nhà nước theo từng tuyến đường, đoạn đường của đúng phường/xã.',files:['Bảng giá đất']}
+    {k:'bg',ico:'tbl',img:'assets/bang-gia-dat-that.jpg',cls:' doc',n:'Bảng giá đất hằng năm Nhà nước (63 tỉnh thành cả nước)',s:'Áp dụng mới nhất năm 2026',d:'Bảng giá đất Nhà nước theo từng tuyến đường, đoạn đường của đúng phường/xã.',files:['Bảng giá đất']}
   ];
   function renderK(){
     var loc=wardName(); document.getElementById('kpLoc').textContent=loc;
