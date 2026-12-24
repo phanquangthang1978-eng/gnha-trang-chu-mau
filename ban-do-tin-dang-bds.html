@@ -743,6 +743,164 @@ span.cta{cursor:pointer}
 .pk-parcel-lbl:before{display:none}
 .pk-map .leaflet-container{cursor:crosshair}
 @media (max-width:700px){.pk-map{height:270px}.pk-hint span{font-size:12px;padding:6px 11px}}
+
+/* ===== Thẻ nổi nhỏ nhẹ ngay tại ghim giá (kiểu Zillow) ===== */
+.zcard{position:absolute;z-index:1200;width:292px;background:#fff;border-radius:16px;box-shadow:0 18px 44px rgba(15,39,68,.28),0 2px 6px rgba(15,39,68,.12);overflow:hidden;cursor:pointer;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .2s ease,transform .22s cubic-bezier(.2,.8,.2,1);font-family:inherit}
+.zcard.on{opacity:1;transform:none}
+.zcard .zc-img{position:relative;height:164px;background:#e9ecef;overflow:hidden}
+.zcard .zc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s ease}
+.zcard .zc-img img.on{opacity:1}
+.zcard .zc-nav{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#0F2744;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:18px;line-height:1;font-weight:800}
+.zcard .zc-nav.p{left:8px}.zcard .zc-nav.n{right:8px}
+.zcard .zc-dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px}
+.zcard .zc-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6)}
+.zcard .zc-dots i.on{background:#fff;transform:scale(1.25)}
+.zcard .zc-cnt{position:absolute;left:8px;bottom:8px;background:rgba(15,39,68,.75);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.zcard .zc-top{position:absolute;right:8px;top:8px;display:flex;gap:6px;z-index:2}
+.zcard .zc-top button{width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.94);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);color:#0F2744}
+.zcard .zc-top button svg{width:17px;height:17px}
+.zcard .zc-top .zc-heart.on{color:#fff;background:#EA580C}
+.zcard .zc-top .zc-heart.on svg{fill:#fff}
+.zcard .zc-b{padding:10px 14px 12px}
+.zcard .zc-st{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#15803D;margin-bottom:2px}
+.zcard .zc-st i{width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.2)}
+.zcard .zc-price{display:flex;align-items:baseline;gap:8px}
+.zcard .zc-price b{font-size:24px;color:#0F2744;letter-spacing:-.3px}
+.zcard .zc-price span{font-size:12.5px;color:#64748B;font-weight:600}
+.zcard .zc-specs{font-size:13.5px;font-weight:700;color:#1f2937;margin-top:2px}
+.zcard .zc-addr{font-size:12.5px;color:#52607A;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zcard .zc-more{margin-top:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(135deg,#FFF7ED,#FFEDD5);border:1px solid #FDBA74;border-radius:10px;padding:7px 10px;font-size:12.5px;font-weight:800;color:#C2410C}
+.zcard .zc-more span.ar{transition:transform .2s}
+.zcard:hover .zc-more span.ar{transform:translateX(3px)}
+.zcard .zc-arrow{position:absolute;width:16px;height:16px;background:#fff;transform:rotate(45deg);box-shadow:2px 2px 4px rgba(15,39,68,.08)}
+.zcard.below .zc-arrow{top:-8px;left:calc(50% - 8px)}
+.zcard.above .zc-arrow{bottom:-8px;left:calc(50% - 8px)}
+@media (max-width:899px){.zcard{width:270px}.zcard .zc-img{height:140px}}
+/* ===== Bản đồ động theo khu vực ===== */
+@keyframes pinPopIn{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}70%{transform:translate(-50%,-50%) scale(1.12);opacity:1}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes pinPulse{0%{box-shadow:0 0 0 0 rgba(234,88,12,.55)}100%{box-shadow:0 0 0 12px rgba(234,88,12,0)}}
+.pin.popin{animation:pinPopIn .42s cubic-bezier(.2,.8,.2,1) both, pinPulse .9s ease-out .25s 1}
+@keyframes cardSlideIn{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
+.cards.area-anim .card{animation:cardSlideIn .38s ease both}
+.cards.area-anim .card:nth-child(2){animation-delay:.04s}
+.cards.area-anim .card:nth-child(3){animation-delay:.08s}
+.cards.area-anim .card:nth-child(4){animation-delay:.12s}
+.cards.area-anim .card:nth-child(5){animation-delay:.16s}
+.cards.area-anim .card:nth-child(n+6){animation-delay:.2s}
+.area-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.area-pill{display:inline-flex;align-items:center;gap:6px;background:#FFF1E6;color:#C2410C;border:1px solid #FDBA74;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:800;transition:.2s}
+.area-pill.bump{animation:pillBump .45s ease}
+@keyframes pillBump{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+.area-all{border:1px solid #CBD5E1;background:#fff;color:#0F2744;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:800;cursor:pointer;transition:.2s}
+.area-all:hover{border-color:#EA580C;color:#EA580C;transform:translateY(-1px)}
+.area-all[hidden]{display:none}
+#map.area-flash:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:500;box-shadow:inset 0 0 0 4px rgba(234,88,12,.55);animation:areaFlash .7s ease both}
+@keyframes areaFlash{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.pin.popin,.cards.area-anim .card{animation:none}}
+
+/* ===== Nhịp 2: chi tiết tin dạng cột bên phải, bản đồ giữ ranh thửa ===== */
+@media (min-width:900px){
+  #detailModal.dm{left:auto;right:0;top:var(--dmTop,120px);bottom:0;width:var(--dmW,480px);background:transparent;pointer-events:none;transition:width .28s ease}
+  #detailModal .dm-bg{display:none}
+  #detailModal .dm-box{pointer-events:auto;left:auto;right:0;top:0;transform:none;width:100%;height:100%;border-radius:18px 0 0 0;box-shadow:-14px 0 40px rgba(15,39,68,.18);animation:dmSide .28s cubic-bezier(.2,.8,.2,1);border-left:1px solid #E5E7EB}
+  @keyframes dmSide{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+  #detailModal .dm-top{grid-template-columns:1fr!important;display:block!important}
+  #detailModal .dm-mapbox{display:none!important}
+  #detailModal.collapsed{width:0!important;overflow:visible}
+  #detailModal.collapsed .dm-fold{left:auto;right:0;border-radius:12px 0 0 12px;width:30px}
+  #detailModal.collapsed .dm-box{overflow:visible;box-shadow:none;border:0;background:transparent}
+  #detailModal.collapsed .dm-hd,#detailModal.collapsed .dm-bd,#detailModal.collapsed .dm-foot,#detailModal.collapsed .pay{visibility:hidden}
+  #detailModal.collapsed .dm-fold{visibility:visible}
+  #detailModal .dm-fold{position:absolute;left:-18px;top:50%;transform:translateY(-50%);width:36px;height:56px;border-radius:12px 0 0 12px;border:1px solid #E5E7EB;border-right:0;background:#fff;box-shadow:-6px 0 16px rgba(15,39,68,.14);display:grid;place-items:center;cursor:pointer;z-index:5;color:#0F2744;font-size:22px;font-weight:900}
+  #detailModal .dm-fold:hover{color:#EA580C}
+}
+@media (max-width:899px){#detailModal .dm-fold{display:none}
+  body.sheet-detail #shMap{display:none!important}
+  #detailModal .dm-box{display:flex;flex-direction:column}
+  #detailModal .dm-bd{flex:1;min-height:0}
+  #detailModal .dm-foot{position:sticky;bottom:0;z-index:6}
+  body.sheet-2.sheet-detail .dm-gal{height:150px}
+}
+.dm-sec{padding:16px 20px;border-top:8px solid #F3F4F6}
+.dm-sec h3{margin:0 0 10px;font-size:18px;color:#0F2744;font-weight:900}
+.dm-sec p{margin:6px 0;font-size:14px;line-height:1.55;color:#1f2937}
+.dm-sec p b{color:#0F2744}
+.dm-kv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dm-kv div{background:#F8FAFC;border:1px solid #E5EAF1;border-radius:12px;padding:9px 11px}
+.dm-kv small{display:block;color:#64748B;font-size:12px}
+.dm-kv b{font-size:14px;color:#0F2744}
+.dm-amen{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.dm-amen span{display:flex;align-items:center;gap:8px;font-size:14px;color:#1f2937}
+.dm-amen svg{width:20px;height:20px;color:#64748B;flex:none}
+.dm-legalhd{margin:0 20px;padding:14px 16px;border:2px dashed #FDBA74;border-radius:16px;background:#FFF7ED}
+.dm-legalhd b{display:block;color:#0F2744;font-size:15.5px}
+.dm-legalhd span{font-size:13px;color:#52607A}
+.dm-foot{flex:none;display:flex;gap:10px;padding:10px 16px;border-top:1px solid #E5E7EB;background:#fff;box-shadow:0 -6px 18px rgba(15,39,68,.06)}
+.dm-foot a{flex:1;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;text-decoration:none}
+.dm-foot a.f1{background:linear-gradient(135deg,#F97316,#EA580C);color:#fff}
+.dm-foot a.f2{background:#fff;color:#0F2744;border:1.5px solid #CBD5E1}
+.dm-foot a:hover{transform:translateY(-1px)}
+.dm-gal .dm-galcount{position:absolute;right:12px;bottom:12px;background:rgba(15,39,68,.78);color:#fff;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px}
+/* ghim G + thẻ tin chính chủ trên bản đồ */
+.gpinw{background:transparent;border:0}
+.gpin{width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,#FB923C,#EA580C);border:3px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.3);display:grid;place-items:center}
+.gpin b{transform:rotate(45deg);color:#fff;font-weight:900;font-size:15px;font-family:inherit}
+.lcardw{background:transparent;border:0}
+.lcard{width:330px;background:#fff;border-radius:14px;box-shadow:0 14px 34px rgba(15,39,68,.26);display:flex;gap:10px;padding:10px;position:relative;font-family:inherit;animation:cardSlideIn .35s ease both}
+.lcard:after{content:"";position:absolute;left:34px;bottom:-8px;width:16px;height:16px;background:#fff;transform:rotate(45deg)}
+.lcard img{width:92px;height:78px;object-fit:cover;border-radius:10px;flex:none}
+.lcard .lc-hd{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.lcard .lc-hd b{font-size:11px;color:#0F2744;letter-spacing:.2px}
+.lcard .lc-hd span{font-size:11px;font-weight:800;color:#15803D;background:#DCFCE7;border-radius:999px;padding:2px 8px}
+.lcard .lc-pr{display:flex;justify-content:space-between;align-items:baseline;margin-top:3px}
+.lcard .lc-pr b{color:#EA580C;font-size:18px}
+.lcard .lc-pr span{font-size:12.5px;font-weight:700;color:#0F2744}
+.lcard .lc-t{font-size:11.5px;font-weight:700;color:#1f2937;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcard .lc-s{font-size:11.5px;color:#52607A;margin-top:2px}
+.parcel-sel-anim{animation:parcelGlow 1.2s ease-out 1}
+@keyframes parcelGlow{0%{stroke-opacity:0;fill-opacity:0}100%{stroke-opacity:1}}
+
+/* ===== Kho dữ liệu trên bản đồ tương tác ===== */
+.m-kho{border-color:#FDBA74!important;color:#C2410C!important;background:#FFF7ED!important;font-weight:800!important}
+ .kbtn{background:#FFF7ED!important;border-color:#FDBA74!important;color:#C2410C!important;font-weight:800!important}
+.kbtn.on{background:#EA580C!important;color:#fff!important;border-color:#EA580C!important}
+.kp{position:absolute;right:12px;top:64px;z-index:1150;width:372px;max-height:calc(100% - 84px);overflow:auto;background:#fff;border:1px solid #E5E7EB;border-radius:18px;box-shadow:0 22px 50px rgba(15,39,68,.26);display:none;font-family:inherit}
+.kp.open{display:block;animation:kpIn .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes kpIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.kp-hd{position:sticky;top:0;background:linear-gradient(135deg,#FFF7ED,#fff 60%,#EEF4FB);padding:14px 16px 12px;border-bottom:1px solid #EEF2F7;z-index:2}
+.kp-hd .kp-k{font-size:12px;font-weight:800;color:#C2410C;letter-spacing:.2px}
+.kp-hd h3{margin:2px 0 8px;font-size:18px;color:#0F2744;font-weight:900}
+.kp-loc{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #FDBA74;border-radius:12px;padding:8px 10px;font-size:13.5px;font-weight:800;color:#0F2744}
+.kp-loc svg{width:18px;height:18px;color:#EA580C;flex:none}
+.kp-loc small{display:block;font-weight:600;color:#64748B;font-size:11.5px}
+.kp-x{position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(15,39,68,.15);font-size:18px;cursor:pointer;color:#0F2744}
+.kp-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 12px 4px}
+.kp-tabs button{border:1.5px solid #E5E7EB;background:#fff;border-radius:12px;padding:8px 4px;font:inherit;font-size:12.5px;font-weight:800;color:#0F2744;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:all .2s}
+.kp-tabs button svg{width:20px;height:20px;color:#EA580C}
+.kp-tabs button.on{border-color:#EA580C;background:#FFF7ED;box-shadow:0 8px 18px -12px rgba(234,88,12,.7)}
+.kp-bd{padding:8px 12px 14px}
+.kp-card{border:1px solid #E5EAF1;border-radius:14px;overflow:hidden;background:#fff}
+.kp-card .kp-img{background:linear-gradient(135deg,#FFF7ED,#F8FAFC 55%,#E8EEF7);display:block;width:100%;height:210px;object-fit:cover}
+.kp-card .kp-img.doc{object-fit:contain}
+.kp-card .kp-tx{padding:12px 14px}
+.kp-card b.t{display:block;font-size:15.5px;color:#0F2744}
+.kp-card p{margin:4px 0 10px;font-size:13px;color:#52607A;line-height:1.5}
+.kp-act{display:flex;gap:8px}
+.kp-act a{flex:1;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13.5px;text-decoration:none}
+.kp-act a.p{background:linear-gradient(135deg,#F97316,#EA580C);color:#fff}
+.kp-act a.s{border:1.5px solid #CBD5E1;color:#0F2744;background:#fff}
+.kp-tip{margin:10px 2px 0;font-size:12.5px;color:#64748B}
+.kpin-w{background:transparent;border:0}
+.kpin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#0F2744;border:3px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.3);display:grid;place-items:center}
+.kpin i{transform:rotate(45deg);width:10px;height:10px;border-radius:50%;background:#FB923C;display:block}
+@media (max-width:899px){
+ body.kho-open .mpost, body.kho-open .m-post, body.kho-open .fab-post, body.kho-open .post-fab, body.kho-open .m-fab,body.kho-open .mfab,body.kho-open #mFab,body.kho-open .fab{display:none!important}
+ .kp{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:64dvh;border-radius:18px 18px 0 0;z-index:2600}
+ .kp.open{animation:kpUp .28s ease both}
+ @keyframes kpUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+ .kbtn{display:inline-flex!important}
+ .tr .kbtn{font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -825,6 +983,7 @@ span.cta{cursor:pointer}
         <h1 id="listTitle">Nhà đất đang bán trong khu vực</h1>
         <div class="lrow">
           <div class="cnt-line" id="countLine">Đang hiển thị 0 / 0 BĐS trong vùng</div>
+          <div class="area-bar"><span class="area-pill" id="areaPill">Đang hiển thị 0 căn trong khu vực này</span><button type="button" class="area-all" id="areaAll" hidden>Xem toàn khu vực</button></div>
           <label class="sort">Sắp xếp: <select id="sort"><option value="fit">Phù hợp nhất</option><option value="asc">Giá thấp đến cao</option><option value="desc">Giá cao đến thấp</option><option value="new">Mới nhất</option></select></label>
         </div>
         <div class="chips" id="chips"></div>
@@ -1421,6 +1580,7 @@ function askQh(ll){
 }
 function onEmptyParcel(e){
   if(window.__gnhaPicking) return;
+  var kpo=document.getElementById('khoPanel'); if(kpo && kpo.classList.contains('open')) return;
   if(drawing || Date.now()-lastDrawEnd<700) return;
   var t=e.originalEvent && e.originalEvent.target;
   if(t && t.closest && t.closest('.leaflet-marker-icon,.leaflet-popup,.cl,.pin')) return;
@@ -1971,6 +2131,7 @@ window.__gnhaPIP = pointInPoly;
       btn.style.display = snap===3 ? 'none' : '';
     }
   }
+  window.__gnhaSheetSnap=function(n){ if(isSheet()) setSnap(n); };
   document.getElementById('shExpand').onclick=function(e){ e.stopPropagation(); setSnap(snap===1?2:3); };
   shMap.onclick=function(){ setSnap(1); };
 
@@ -2380,7 +2541,8 @@ window.__gnhaPIP = pointInPoly;
   DATA.concat(RENT).forEach(function(d){
     var m=markers[d.id]; if(!m) return;
     m.off('click');
-    m.on('click', function(e){ L.DomEvent.stopPropagation(e); openQuick(d.id); });
+    m.on('click', function(e){ L.DomEvent.stopPropagation(e); if(window.__gnhaZCardId && window.__gnhaZCardId()===d.id && window.__gnhaBeat2){ window.__gnhaBeat2(d.id); } else if(window.__gnhaZCard) window.__gnhaZCard(d.id); else openQuick(d.id); });
+    m.on('mouseover', function(){ if(window.matchMedia('(hover:hover)').matches && window.__gnhaZCard && !(window.__gnhaZCardId && window.__gnhaZCardId()===d.id)) window.__gnhaZCard(d.id); });
   });
 
   /* ---- Sao chép link tin + mở theo #tin-<id> ---- */
@@ -2420,7 +2582,314 @@ window.__gnhaPIP = pointInPoly;
 })();
 
 
+/* ===== Thẻ nổi nhỏ nhẹ ngay tại ghim giá (kiểu Zillow) + Bản đồ động theo khu vực ===== */
+(function(){
+  var mapEl=document.getElementById('map');
+  var zc=document.createElement('div'); zc.className='zcard'; zc.id='zcard'; zc.setAttribute('role','dialog'); zc.setAttribute('aria-label','Xem nhanh tin đăng');
+  mapEl.appendChild(zc);
+  var zcId=null, zcIdx=0, zcBelow=false;
+  var HEART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
+  function photos(d){ return [d.img, 'assets/so-mau-trang-2.jpg', 'assets/so-mau-trang-3.jpg']; }
+  function zHtml(d){
+    var sp=specsParts(d);
+    var price=d.deal==='thue'?(d.rent+' triệu/tháng'):fmtTy(d.price);
+    var unit=d.deal==='thue'?esc(sp.area):esc(d.unit);
+    var ph=photos(d), on=saved.has(d.id);
+    return '<div class="zc-img">'+ph.map(function(s,i){return '<img src="'+s+'" alt="'+esc(d.addr)+'" class="'+(i===zcIdx?'on':'')+'">';}).join('')+
+      '<button type="button" class="zc-nav p" aria-label="Ảnh trước">‹</button><button type="button" class="zc-nav n" aria-label="Ảnh sau">›</button>'+
+      '<div class="zc-dots">'+ph.map(function(s,i){return '<i class="'+(i===zcIdx?'on':'')+'"></i>';}).join('')+'</div>'+
+      '<span class="zc-cnt">'+(zcIdx+1)+' / '+ph.length+' ảnh</span>'+
+      '<div class="zc-top"><button type="button" class="zc-heart'+(on?' on':'')+'" aria-label="Lưu tin" aria-pressed="'+on+'">'+HEART+'</button><button type="button" class="zc-x" aria-label="Đóng">✕</button></div></div>'+
+      '<div class="zc-b"><div class="zc-st"><i></i>'+(d.deal==='thue'?'Đang cho thuê':'Đang bán')+'</div>'+
+      '<div class="zc-price"><b>'+price+'</b><span>'+unit+'</span></div>'+
+      '<div class="zc-specs">'+esc(d.specs)+'</div>'+
+      '<div class="zc-addr">'+esc(d.addr)+'</div>'+
+      '<div class="zc-more"><span>Bấm để xem chi tiết &amp; Pháp lý 99.000 đ</span><span class="ar">›</span></div></div>'+
+      '<div class="zc-arrow"></div>';
+  }
+  function place(){
+    if(zcId==null) return;
+    var d=findD(zcId); if(!d) return;
+    var pt=map.latLngToContainerPoint([d.lat,d.lng]);
+    var W=mapEl.clientWidth, H=mapEl.clientHeight, w=zc.offsetWidth, h=zc.offsetHeight;
+    var left=Math.max(8, Math.min(W-w-8, pt.x - w/2));
+    var top=pt.y - h - 22;
+    zcBelow=false;
+    if(top < 8){ top=pt.y + 26; zcBelow=true; }
+    if(top + h > H - 8) top=Math.max(8, H - h - 8);
+    zc.style.left=left+'px'; zc.style.top=top+'px';
+    zc.classList.toggle('below', zcBelow); zc.classList.toggle('above', !zcBelow);
+    var ax=Math.max(14, Math.min(w-30, pt.x-left-8));
+    var ar=zc.querySelector('.zc-arrow'); if(ar) ar.style.left=ax+'px';
+  }
+  function showSlide(){
+    zc.querySelectorAll('.zc-img img').forEach(function(im,i){ im.classList.toggle('on', i===zcIdx); });
+    zc.querySelectorAll('.zc-dots i').forEach(function(im,i){ im.classList.toggle('on', i===zcIdx); });
+    var c=zc.querySelector('.zc-cnt'); if(c) c.textContent=(zcIdx+1)+' / '+photos(findD(zcId)).length+' ảnh';
+  }
+  function openZ(id){
+    var d=findD(id); if(!d) return;
+    if(window.__gnhaCloseQuick) window.__gnhaCloseQuick();
+    zcId=id; zcIdx=0;
+    zc.innerHTML=zHtml(d);
+    zc.classList.add('on');
+    if(!map.getBounds().pad(-0.15).contains([d.lat,d.lng])) map.panTo([d.lat,d.lng]);
+    place();
+    document.querySelectorAll('#map .pin.sel').forEach(function(p){ p.classList.remove('sel'); });
+    if(markers[id]){ var el=markers[id].getElement(); var pp=el&&el.querySelector('.pin'); if(pp) pp.classList.add('sel'); }
+    zc.querySelector('.zc-nav.p').onclick=function(e){ e.stopPropagation(); zcIdx=(zcIdx+photos(d).length-1)%photos(d).length; showSlide(); };
+    zc.querySelector('.zc-nav.n').onclick=function(e){ e.stopPropagation(); zcIdx=(zcIdx+1)%photos(d).length; showSlide(); };
+    zc.querySelector('.zc-x').onclick=function(e){ e.stopPropagation(); closeZ(); };
+    zc.querySelector('.zc-heart').onclick=function(e){
+      e.stopPropagation();
+      if(saved.has(id)) saved.delete(id); else saved.add(id);
+      try{ localStorage.setItem('gnha_bds_saved', JSON.stringify(Array.from(saved))); }catch(err){}
+      var hb=zc.querySelector('.zc-heart'); hb.classList.toggle('on', saved.has(id)); hb.setAttribute('aria-pressed', saved.has(id));
+      updateSavedCnt(); render();
+      toast(saved.has(id)?'Đã lưu tin':'Đã bỏ lưu tin');
+    };
+    zc.onclick=function(e){ if(e.target.closest('.zc-nav,.zc-heart,.zc-x')) return; closeZ(true); openDetail(id); };
+    L.DomEvent.disableClickPropagation(zc);
+    L.DomEvent.disableScrollPropagation(zc);
+  }
+  function closeZ(keepSel){
+    if(zcId==null) return;
+    zcId=null; zc.classList.remove('on');
+    if(!keepSel) document.querySelectorAll('#map .pin.sel').forEach(function(p){ p.classList.remove('sel'); });
+  }
+  window.__gnhaZCard=openZ;
+  window.__gnhaCloseZCard=closeZ;
+  map.on('move zoom', place);
+  map.on('click', function(){ closeZ(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeZ(); });
+
+  /* ---- Bản đồ động theo khu vực ---- */
+  var prevPins=null, areaMoved=false, userMoved=false;
+  map.on('movestart zoomstart', function(){ userMoved=true; });
+  var pill=document.getElementById('areaPill'), btnAll=document.getElementById('areaAll');
+  var _r=render;
+  render=function(){
+    var before=prevPins;
+    _r();
+    var vis=lastShown||[];
+    var now={}; vis.forEach(function(d){ now[d.id]=1; });
+    if(before){
+      vis.forEach(function(d,i){
+        if(before[d.id]) return;
+        var m=markers[d.id]; if(!m || !map.hasLayer(m)) return;
+        var el=m.getElement(); var pn=el&&el.querySelector('.pin');
+        if(pn){ pn.classList.remove('popin'); void pn.offsetWidth; pn.style.animationDelay=(Math.min(i,8)*35)+'ms, '+(250+Math.min(i,8)*35)+'ms'; pn.classList.add('popin'); }
+      });
+    }
+    prevPins=now;
+    if(pill){
+      var txt='Đang hiển thị '+vis.length+' căn trong khu vực này';
+      if(pill.textContent!==txt){ pill.textContent=txt; pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump'); }
+    }
+    if(btnAll){ var base=baseSet(); btnAll.hidden = !(vis.length < base.length); }
+    if(before && userMoved){
+      cardsEl.classList.remove('area-anim'); void cardsEl.offsetWidth; cardsEl.classList.add('area-anim');
+      mapEl.classList.remove('area-flash'); void mapEl.offsetWidth; mapEl.classList.add('area-flash');
+    }
+    if(zcId!=null){
+      if(markers[zcId]){ var e2=markers[zcId].getElement(); var p2=e2&&e2.querySelector('.pin'); if(p2) p2.classList.add('sel'); }
+      place();
+    }
+  };
+  if(btnAll) btnAll.onclick=function(){
+    closeZ();
+    if(S.poly && typeof clearPolygon==='function') clearPolygon();
+    var base=baseSet();
+    if(!base.length) return;
+    var b=L.latLngBounds(base.map(function(d){ return [d.lat,d.lng]; }));
+    map.fitBounds(b.pad(0.25), {animate:true, maxZoom:16});
+  };
+  render();
 })();
+
+
+
+/* ===== Nhịp 1 hover/bấm nhẹ: thẻ nổi ngay trên đầu ghim · Nhịp 2: zoom + bo đậm ranh thửa + cột chi tiết ===== */
+(function(){
+  window.__gnhaZCardId=function(){ var z=document.getElementById('zcard'); return (z && z.classList.contains('on') && z.dataset.id) ? +z.dataset.id : null; };
+  var z=document.getElementById('zcard');
+  // ghi nhớ id đang mở trên thẻ nổi
+  var _open=window.__gnhaZCard, panTries=0;
+  window.__gnhaZCard=function(id){ panTries=0; _open(id); z.dataset.id=id; requestAnimationFrame(function(){ placeAbove(id); }); };
+  function placeAbove(id){
+    var d=findD(id); if(!d || !z.classList.contains('on')) return;
+    var mapEl=document.getElementById('map');
+    var pt=map.latLngToContainerPoint([d.lat,d.lng]);
+    var h=z.offsetHeight, w=z.offsetWidth, W=mapEl.clientWidth;
+    if(!h){ setTimeout(function(){ placeAbove(id); },60); return; }
+    if(pt.y - h - 24 < 8 && panTries<2){ panTries++; map.panBy([0, (pt.y - h - 24) - 8], {animate:true}); return; }
+    var left=Math.max(8, Math.min(W-w-8, pt.x - w/2));
+    z.style.left=left+'px'; z.style.top=(pt.y - h - 22)+'px';
+    z.classList.remove('below'); z.classList.add('above');
+    var ar=z.querySelector('.zc-arrow'); if(ar) ar.style.left=Math.max(14, Math.min(w-30, pt.x-left-8))+'px';
+  }
+  map.on('move zoom', function(){ var id=window.__gnhaZCardId(); if(id) placeAbove(id); });
+  map.on('moveend', function(){ var id=window.__gnhaZCardId(); if(id) placeAbove(id); });
+
+  // ---- lớp ranh thửa trên bản đồ chính ----
+  var selLayer=L.layerGroup().addTo(map), selId=null, prevLayer=null;
+  function clearSel(){ selLayer.clearLayers(); selId=null; if(prevLayer){ setLayer(prevLayer); prevLayer=null; } }
+  function showParcel(d){
+    selLayer.clearLayers(); selId=d.id;
+    if(S.layer!=='qh'){ if(prevLayer===null) prevLayer=S.layer; setLayer('qh'); }
+    var pts=parcelPoly(d);
+    var halo=L.polygon(pts,{color:'#ffffff',weight:9,fill:false,interactive:false}).addTo(selLayer);
+    var pg=L.polygon(pts,{color:'#111111',weight:4,fillColor:'#111111',fillOpacity:.10,interactive:false,className:'parcel-sel-anim'}).addTo(selLayer);
+    var nb=L.latLngBounds(pts).getNorth(), sb=L.latLngBounds(pts).getSouth();
+    var gp=L.latLng(nb-(nb-sb)*0.18, d.lng);
+    var g=L.marker(gp,{icon:L.divIcon({className:'gpinw',iconSize:[34,34],iconAnchor:[17,34],html:'<div class="gpin"><b>G</b></div>'}),interactive:false,zIndexOffset:800}).addTo(selLayer);
+    var sp=specsParts(d);
+    var price=d.deal==='thue'?(d.rent+' triệu/tháng'):fmtTy(d.price);
+    var w=Math.sqrt(d.area/2.2), len=d.area/w;
+    var sub=(Math.round(w*10)/10).toLocaleString('vi-VN')+' × '+(Math.round(len*10)/10).toLocaleString('vi-VN')+' m · '+floorsOf(d)+' tầng · '+(isFront(d)?'Mặt tiền':'Hẻm '+hemOf(d)+'m');
+    var card=L.marker([d.lat,d.lng],{icon:L.divIcon({className:'lcardw',iconSize:[330,100],iconAnchor:[165,215],html:
+      '<div class="lcard"><img src="'+d.img+'" alt=""><div style="flex:1;min-width:0"><div class="lc-hd"><b>TIN ĐĂNG CHÍNH CHỦ BĐS NÀY</b><span>'+(d.deal==='thue'?'Đang cho thuê':'Đang bán')+'</span></div>'+
+      '<div class="lc-pr"><b>'+price+'</b><span>'+esc(sp.area)+'</span></div>'+
+      '<div class="lc-t">'+esc(d.addr.toUpperCase())+'</div>'+
+      '<div class="lc-s">'+sub+' · '+esc(sp.hem)+'</div></div></div>'}),interactive:false,zIndexOffset:900}).addTo(selLayer);
+    var b=pg.getBounds();
+    var mob=window.innerWidth<900;
+    if(mob && window.__gnhaSheetSnap) window.__gnhaSheetSnap(2);
+    if(mob) setTimeout(function(){ if(selId===d.id && window.__gnhaSheetSnap) window.__gnhaSheetSnap(2); },380);
+    if(mob){ map.flyToBounds(b.pad(0.4),{maxZoom:19,duration:.8}); }
+    else map.flyToBounds(b.pad(0.6),{maxZoom:20,duration:.8});
+    setTimeout(function(){ if(selId!==d.id) return; if(mob){ var mr=map.getContainer().getBoundingClientRect(); var bx=dm.querySelector('.dm-box').getBoundingClientRect(); var top=mr.top, bot=Math.min(mr.bottom,bx.top); var want=bot-120; var cur=map.latLngToContainerPoint(b.getCenter()).y+mr.top; map.panBy([0,cur-want],{animate:true}); } else map.panBy([0,-70],{animate:true}); },1000);
+  }
+
+  // ---- cột chi tiết ----
+  var box=dm.querySelector('.dm-box');
+  var fold=document.createElement('button'); fold.type='button'; fold.className='dm-fold'; fold.id='dmFold'; fold.setAttribute('aria-label','Thu gọn / mở rộng chi tiết'); fold.innerHTML='‹';
+  box.appendChild(fold);
+  fold.onclick=function(){ dm.classList.toggle('collapsed'); fold.innerHTML=dm.classList.contains('collapsed')?'›':'‹'; setTimeout(function(){ map.invalidateSize(); },300); };
+  var foot=document.createElement('div'); foot.className='dm-foot';
+  foot.innerHTML='<a class="f1" href="tai-khoan.html" onclick="return false" id="dmSend">Gửi bất động sản</a><a class="f2" href="tel:1900588857">Tư vấn ngay</a>';
+  box.appendChild(foot);
+  foot.querySelector('#dmSend').onclick=function(){ openPost(); };
+
+  function sections(d){
+    var sp=specsParts(d), fl=floorsOf(d);
+    var w=Math.sqrt(d.area/2.2), len=d.area/w;
+    var ngang=(Math.round(w*10)/10).toLocaleString('vi-VN'), dai=(Math.round(len*10)/10).toLocaleString('vi-VN');
+    var san=Math.round(d.area*fl*0.9);
+    var ic=function(p){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'; };
+    return '<div class="dm-sec"><h3>Thông tin chung</h3><div class="dm-kv">'+
+      '<div><small>Loại tin</small><b>'+(d.deal==='thue'?'Cho thuê':'Mua bán')+'</b></div>'+
+      '<div><small>Loại BĐS</small><b>'+(d.type==='bietthu'?'Biệt thự':'Nhà phố')+'</b></div>'+
+      '<div><small>Số tờ / Số thửa</small><b>'+esc(d.to)+' / '+esc(d.thua)+'</b></div>'+
+      '<div><small>Pháp lý</small><b>'+(d.sohong?'Sổ hồng riêng':'Pháp lý rõ ràng')+'</b></div></div></div>'+
+    '<div class="dm-sec"><h3>Tổng quan</h3>'+
+      '<p><b>Diện tích đất:</b> '+esc(sp.area)+' · ngang '+ngang+'m × dài '+dai+'m.</p>'+
+      '<p><b>Diện tích sàn:</b> khoảng '+san.toLocaleString('vi-VN')+' m².</p>'+
+      '<p><b>Kết cấu:</b> '+esc(sp.kc)+'.</p>'+
+      '<p><b>Công năng:</b> nhà '+fl+' tầng, phù hợp để ở, làm văn phòng hoặc cho thuê.</p></div>'+
+    '<div class="dm-sec"><h3>Vị trí</h3>'+
+      '<p><b>Tiện ích xung quanh:</b> gần chợ, trường học, công viên và khu dân cư hiện hữu tại P. '+esc(d.ward)+'.</p>'+
+      '<p><b>Kết nối giao thông:</b> '+(isFront(d)?'nhà mặt tiền đường '+esc(d.street):'hẻm '+hemOf(d)+'m đường '+esc(d.street))+', kết nối nhanh các trục chính khu vực.</p></div>'+
+    '<div class="dm-sec"><h3>Tiện ích</h3><div class="dm-amen">'+
+      '<span>'+ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>')+'Sân thượng</span>'+
+      '<span>'+ic('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 10h16"/>')+'Chỗ để xe</span>'+
+      '<span>'+ic('<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>')+'Máy nước nóng</span>'+
+      '<span>'+ic('<path d="M12 3v18M3 12h18"/>')+'Ban công</span></div></div>'+
+    '<div class="dm-sec" style="padding-left:0;padding-right:0"><h3 style="padding:0 20px">Kiểm tra pháp lý trước khi đặt cọc</h3><div class="dm-legalhd"><b>Kiểm tra pháp lý căn này trước khi đặt cọc</b><span>Luật sư Gnhà rà soát 6 hạng mục: Quy hoạch · Định giá 70% · Giá khai thuế · Giá Nhà nước · Xây dựng · Ngăn chặn — mở khóa 99.000 đ/lượt (1 lượt = 1 thông tin).</span></div></div>';
+  }
+  function layoutPanel(){
+    var l=document.querySelector('.list');
+    if(l && window.innerWidth>=900){ var r=l.getBoundingClientRect(); dm.style.setProperty('--dmTop', r.top+'px'); dm.style.setProperty('--dmW', Math.max(420, r.width)+'px'); }
+  }
+  var _od=openDetail;
+  openDetail=function(id){
+    var d=findD(id); if(!d) return;
+    if(window.__gnhaCloseZCard) window.__gnhaCloseZCard(true);
+    layoutPanel();
+    dm.classList.remove('collapsed'); fold.innerHTML='‹';
+    _od(id);
+    var gal=dmBody.querySelector('.dm-gal'); if(gal && !gal.querySelector('.dm-galcount')) gal.insertAdjacentHTML('beforeend','<span class="dm-galcount">Ảnh nhà &amp; sổ</span>');
+    dmBody.insertAdjacentHTML('beforeend', sections(d));
+    showParcel(d);
+  };
+  window.__gnhaBeat2=openDetail;
+  var _cd=closeDetail;
+  closeDetail=function(){ _cd(); clearSel(); dm.classList.remove('collapsed'); };
+  window.addEventListener('resize', function(){ if(dm.classList.contains('open')) layoutPanel(); });
+})();
+
+// ===== Kho dữ liệu: Kho bản đồ · Quyết định QH · Bảng giá đất ngay trên bản đồ tương tác =====
+(function(){
+  var ICO={
+    map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 3 5v16l6-2 6 2 6-2V3l-6 2z"/><path d="M9 3v16M15 5v16"/></svg>',
+    doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
+    tbl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11"/></svg>',
+    pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'
+  };
+  var tr=document.querySelector('.mapwrap .tr');
+  var btn=document.createElement('button'); btn.type='button'; btn.className='mbtn kbtn'; btn.id='btnKho';
+  btn.innerHTML=ICO.layers=('<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5"/></svg>')+'Kho dữ liệu';
+  tr.insertBefore(btn, tr.firstChild);
+  var kp=document.createElement('aside'); kp.className='kp'; kp.id='khoPanel'; kp.setAttribute('aria-label','Kho bản đồ, Quyết định quy hoạch, Bảng giá đất');
+  kp.innerHTML='<div class="kp-hd"><div class="kp-k">Kho Bản đồ &amp; Dữ liệu 63 Tỉnh · Miễn phí</div><h3>Dữ liệu của khu vực đang xem</h3>'+
+    '<div class="kp-loc">'+ICO.pin+'<span><span id="kpLoc">P. Xuân Hoà, TP.HCM</span><small id="kpSub">Di chuyển bản đồ hoặc chấm một vị trí để đổi khu vực</small></span></div>'+
+    '<button type="button" class="kp-x" id="kpX" aria-label="Đóng">×</button></div>'+
+    '<div class="kp-tabs" role="tablist">'+
+    '<button type="button" class="on" data-t="0" role="tab">'+ICO.map+'Kho bản đồ</button>'+
+    '<button type="button" data-t="1" role="tab">'+ICO.doc+'Quyết định QH</button>'+
+    '<button type="button" data-t="2" role="tab">'+ICO.tbl+'Bảng giá đất</button></div>'+
+    '<div class="kp-bd" id="kpBd"></div>';
+  document.querySelector('.mapwrap').appendChild(kp);
+  var tab=0, kpin=null, picked=null;
+  function wardName(){
+    var ll=picked||map.getCenter(), n=nearestListing(ll);
+    var w=(n&&n.ward)||'Xuân Hoà'; w=w.replace(/^Phường\s+/,'');
+    return 'P. '+w+', TP.HCM';
+  }
+  function slugArea(){ return 'https://gnha.vn/kho-ban-do-quy-hoach/ho-chi-minh/xuan-hoa'; }
+  function renderK(){
+    var loc=wardName(); document.getElementById('kpLoc').textContent=loc;
+    document.getElementById('kpSub').textContent=picked?'Vị trí đã chấm trên bản đồ':'Khu vực đang hiển thị trên bản đồ';
+    var tabs=kp.querySelectorAll('.kp-tabs button'); tabs.forEach(function(b,i){ b.classList.toggle('on',i===tab); });
+    var C=[
+      {img:'assets/kho-ban-do-quy-hoach-that.jpg',cls:'',t:'Bản đồ quy hoạch · '+loc,d:'Quy hoạch sử dụng đất, phân khu và lộ giới của khu vực này, xem trực tiếp trên bản đồ tương tác.',a:'Xem bản đồ quy hoạch',h:slugArea(),dl:null},
+      {img:'assets/quyet-dinh-quy-hoach-that.jpg',cls:' doc',t:'Quyết định phê duyệt quy hoạch · '+loc,d:'Văn bản Quyết định phê duyệt đồ án quy hoạch phân khu áp dụng cho khu vực này, kèm số hiệu, chữ ký và dấu.',a:'Xem Quyết định',h:slugArea(),dl:'assets/quyet-dinh-quy-hoach-that.jpg'},
+      {img:'assets/bang-gia-dat-that.jpg',cls:' doc',t:'Bảng giá đất 2026 · '+loc,d:'Bảng giá đất chính thức theo từng tuyến đường, đoạn đường của phường/xã này.',a:'Xem Bảng giá đất',h:'https://gnha.vn/kho-ban-do-quy-hoach/ho-chi-minh/xuan-hoa',dl:'assets/bang-gia-dat-that.jpg'}
+    ][tab];
+    document.getElementById('kpBd').innerHTML='<div class="kp-card"><img class="kp-img'+C.cls+'" src="'+C.img+'" alt="'+C.t+'"><div class="kp-tx"><b class="t">'+C.t+'</b><p>'+C.d+'</p><div class="kp-act"><a class="p" href="'+C.h+'" target="_blank" rel="noopener">'+C.a+'</a>'+(C.dl?'<a class="s" href="'+C.dl+'" download>Tải về</a>':'<a class="s" href="'+C.h+'" target="_blank" rel="noopener">Mở toàn màn hình</a>')+'</div></div></div>'+
+      '<p class="kp-tip">Chấm một vị trí bất kỳ trên bản đồ để lấy dữ liệu đúng thửa, phường/xã đó.</p>';
+  }
+  function openK(){ kp.classList.add('open'); document.body.classList.add('kho-open'); btn.classList.add('on'); renderK(); }
+  function closeK(){ kp.classList.remove('open'); document.body.classList.remove('kho-open'); btn.classList.remove('on'); if(kpin){ map.removeLayer(kpin); kpin=null; } picked=null; }
+  btn.onclick=function(e){ e.stopPropagation(); if(kp.classList.contains('open')) closeK(); else openK(); };
+  var mrow2=document.querySelector('.mrow2');
+  if(mrow2){
+    var mkb=document.createElement('button'); mkb.type='button'; mkb.className='m-extra m-kho'; mkb.id='mKhoBtn';
+    mkb.innerHTML='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5"/></svg>Kho dữ liệu';
+    mrow2.appendChild(mkb);
+    mkb.onclick=function(e){ e.stopPropagation(); if(kp.classList.contains('open')) closeK(); else openK(); mkb.classList.toggle('on', kp.classList.contains('open')); };
+    kp.querySelector('#kpX').addEventListener('click', function(){ mkb.classList.remove('on'); });
+  }
+  kp.querySelector('#kpX').onclick=closeK;
+  kp.querySelectorAll('.kp-tabs button').forEach(function(b){ b.onclick=function(){ tab=+b.dataset.t; renderK(); }; });
+  L.DomEvent.disableClickPropagation(kp); L.DomEvent.disableScrollPropagation(kp);
+  var mvT=null;
+  map.on('moveend', function(){ if(!kp.classList.contains('open')||picked) return; clearTimeout(mvT); mvT=setTimeout(renderK,120); });
+  map.on('click', function(e){
+    if(!kp.classList.contains('open')) return;
+    if(drawing) return;
+    picked=e.latlng;
+    if(kpin) map.removeLayer(kpin);
+    kpin=L.marker(e.latlng,{icon:L.divIcon({className:'kpin-w',iconSize:[30,30],iconAnchor:[15,30],html:'<div class="kpin"><i></i></div>'}),interactive:false,zIndexOffset:900}).addTo(map);
+    renderK();
+  });
+  window.__gnhaOpenKho=openK;
+  if((location.hash||'').indexOf('kho-du-lieu')>=0) setTimeout(openK,600);
+})();
+
+
+})();
+
 
 </script>
 </body>

@@ -131,6 +131,21 @@ footer b{color:#fff}
 .spot .flow{grid-template-columns:1fr auto 1fr auto 1fr}
 @media (max-width:640px){.spot .flow{grid-template-columns:1fr}}
 .spot .ref{font-size:13.5px;color:var(--mo);word-break:break-all}
+ .figs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+ .figs.f3{grid-template-columns:repeat(3,1fr)}
+ .fig{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--vien);background:#fff;box-shadow:0 10px 24px rgba(15,39,68,.08)}
+ .fig img{display:block;width:100%;height:auto}
+ .fig figcaption{padding:10px 14px;font-size:13.5px;color:var(--navy);font-weight:700;background:linear-gradient(135deg,#FFF7ED,#fff)}
+ .figs.mob{grid-template-columns:repeat(2,minmax(0,260px));justify-content:start}
+ .kv{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+ .kv div{background:#fff;border:1.5px solid #FED7AA;border-radius:12px;padding:9px 12px;font-weight:700;color:var(--navy);font-size:14px;display:flex;gap:10px;align-items:center}
+ .kv div i{font-style:normal;flex:none;width:26px;height:26px;border-radius:8px;background:var(--cam);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:900}
+ .kv.req div{border-color:#93C5FD}
+ .kv.req div i{background:var(--navy)}
+ @media (max-width:760px){.figs,.figs.f3,.kv{grid-template-columns:1fr}}
+ .ck ul.sub{margin:8px 0 0 4px;padding-left:18px;list-style:disc}
+ .ck ul.sub li{list-style:disc;background:none;border:0;padding:3px 0;box-shadow:none}
+ .ck ul.sub li:before{display:none}
 </style>
 </head>
 <body>
@@ -209,6 +224,39 @@ footer b{color:#fff}
   <div class="tc t6"><span class="t">TRỤ 6</span><b>Kho Bản đồ &amp; Dữ liệu 63 Tỉnh</b><p>3 bộ dữ liệu miễn phí: Bản đồ quy hoạch · Quyết định quy hoạch · Bảng giá đất 2026.</p></div>
  </div>
 
+ <div class="spot" id="b3-tin-tuc">
+  <span class="tag">TRANG CHỦ · KHỐI TIN TỨC</span>
+  <h4>Khối «Tin tức &amp; Kiến thức Pháp lý Nhà đất»</h4>
+  <ul class="ck" style="margin-top:10px">
+   <li>Trang chủ có hẳn một khối <b>Tin tức &amp; Kiến thức Pháp lý Nhà đất</b> rõ ràng, nổi bật, đặt ngay trước chân trang: <b>1 bài nổi bật lớn</b> bên trái và <b>3 bài mới</b> bên phải.</li>
+   <li>Dùng <b>đúng bài viết và ảnh bìa thật</b> từ <a href="https://gnha.vn/tin-tuc" target="_blank" rel="noopener"><b>gnha.vn/tin-tuc</b></a>: mỗi thẻ có ảnh bìa, nhãn chuyên mục (Xin phép xây dựng – Hoàn công · Thừa kế – Di chúc – Tặng cho · Tách thửa – Hợp thửa), tiêu đề, mô tả ngắn và «Đọc bài viết →»; bấm thẻ mở đúng bài trên gnha.vn.</li>
+   <li>Nút <b>«Xem tất cả tin tức»</b> trỏ <a href="https://gnha.vn/tin-tuc" target="_blank" rel="noopener"><b>https://gnha.vn/tin-tuc</b></a>.</li>
+   <li>Mục <b>«Tin tức»</b> có trên <b>thanh điều hướng</b> đầu trang và trong <b>Menu 3 gạch</b> («Tin tức &amp; Kiến thức Pháp lý»); chân trang cũng có liên kết Tin tức.</li>
+   <li>Trên điện thoại các thẻ xếp dọc, ảnh bìa giữ tỉ lệ, chữ tiêu đề to rõ.</li>
+  </ul>
+  <div class="figs"><figure class="fig"><img src="./assets/ban-giao/trang-chu-tin-tuc.jpg" alt="Khối Tin tức & Kiến thức Pháp lý Nhà đất trên Trang chủ" loading="lazy"><figcaption>Trang chủ — khối Tin tức &amp; Kiến thức Pháp lý Nhà đất và mục «Tin tức» trên thanh điều hướng</figcaption></figure></div>
+ </div>
+
+ <div class="spot navy" id="b3-kho">
+  <span class="tag">TRANG CHỦ · TRỤ 6</span>
+  <h4>Trụ 6 «Kho Bản đồ &amp; Dữ liệu 63 Tỉnh» — ảnh minh hoạ đúng &amp; dẫn thẳng vào Bản đồ tương tác</h4>
+  <ul class="ck" style="margin-top:10px">
+   <li><b>Ảnh minh hoạ đúng từng bộ dữ liệu</b>, bấm từng dòng bên trái để đổi ảnh xem trước bên phải:
+    <ul class="sub">
+     <li><b>Bản đồ quy hoạch</b>: ảnh bản đồ quy hoạch thật (màu phân khu chức năng, ranh khu vực) lấy từ Kho bản đồ quy hoạch gnha.vn.</li>
+     <li><b>Quyết định quy hoạch</b>: ảnh văn bản Quyết định phê duyệt đồ án quy hoạch thật, có <b>số hiệu, chữ ký và dấu đỏ</b>.</li>
+     <li><b>Bảng giá đất 2026</b>: ảnh Bảng giá đất chính thức thật theo tuyến đường, đoạn đường của phường/xã.</li>
+    </ul></li>
+   <li>Thể hiện rõ <b>cách lấy dữ liệu nằm trên Bản đồ tương tác</b>, không chỉ là danh sách file: dải 3 bước <b>① Mở Bản đồ tương tác → ② Chọn khu vực hoặc chấm vị trí → ③ Xem &amp; tải dữ liệu đúng nơi đó</b>, nhãn «Chấm vị trí · Lấy đúng nơi đó» trên ảnh.</li>
+   <li>Nút chính <b>«Mở Bản đồ tương tác để lấy dữ liệu»</b> mở thẳng Bản đồ tương tác với ngăn <b>Kho dữ liệu</b> đang mở; liên kết phụ «Xem danh sách Kho bản đồ theo tỉnh» trỏ <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener">gnha.vn/kho-ban-do-quy-hoach</a>.</li>
+  </ul>
+  <div class="figs f3">
+   <figure class="fig"><img src="./assets/ban-giao/trang-chu-kho-ban-do.jpg" alt="Trụ 6 Bản đồ quy hoạch" loading="lazy"><figcaption>Bản đồ quy hoạch</figcaption></figure>
+   <figure class="fig"><img src="./assets/ban-giao/trang-chu-quyet-dinh.jpg" alt="Trụ 6 Quyết định quy hoạch có dấu đỏ" loading="lazy"><figcaption>Quyết định quy hoạch — số hiệu, chữ ký, dấu đỏ</figcaption></figure>
+   <figure class="fig"><img src="./assets/ban-giao/trang-chu-bang-gia-dat.jpg" alt="Trụ 6 Bảng giá đất 2026" loading="lazy"><figcaption>Bảng giá đất 2026</figcaption></figure>
+  </div>
+ </div>
+
  <h3>B4. Bố cục Bản đồ Tin đăng &amp; Quy hoạch (Web + App)</h3>
  <div class="blk w">
   <h4>Máy tính — thanh menu dọc gọn bên trái (68px, kiểu WPS), 7 nút</h4>
@@ -216,11 +264,39 @@ footer b{color:#fff}
   <h4 style="margin-top:16px">App / Điện thoại</h4>
   <div class="rail"><span>☰ Menu cố định</span><span>＋ Đăng tin (nút nổi)</span><span>Gói đăng tin (nút nổi)</span></div>
  </div>
- <div class="flow" style="margin-top:14px">
-  <div class="step"><span class="s">BƯỚC 1</span><b>Bấm ghim giá trên bản đồ</b><p>Mở <b>thẻ Xem nhanh</b> gọn ở cột phải; bản đồ bên trái vẫn giữ nguyên để so sánh nhiều căn.</p></div>
+ <p style="margin-top:6px"><b>Chuẩn xem tin trên Bản đồ Tin đăng BĐS — 2 nhịp kiểu Zillow</b> (tham chiếu Zillow và trang tin thật <a href="https://gnha.vn/tin-dang-bds/mua-ban/Q1-214752" target="_blank" rel="noopener"><b>gnha.vn/tin-dang-bds/mua-ban/Q1-214752</b></a>):</p>
+ <div class="flow" style="margin-top:10px">
+  <div class="step"><span class="s">NHỊP 1</span><b>Rê chuột hoặc bấm nhẹ ghim giá</b><p>Hiện <b>thẻ nổi nhỏ, nhẹ ngay phía trên ghim</b> kiểu Zillow: ảnh trượt (carousel) có mũi tên, <b>giá to rõ</b>, diện tích · ngang × dài · hẻm · hướng, trạng thái <b>«Đang bán»</b>, nút tim lưu. Thẻ nhỏ, <b>không che bản đồ</b>.</p></div>
   <div class="arr">→</div>
-  <div class="step"><span class="s">BƯỚC 2</span><b>Bấm «Xem chi tiết &amp; Pháp lý 99.000 đ»</b><p>Mới mở toàn bộ chi tiết tin và 6 hạng mục pháp lý.</p></div>
+  <div class="step"><span class="s">NHỊP 2</span><b>Bấm vào thẻ nổi (hoặc bấm ghim lần 2)</b><p>Bản đồ <b>phóng tới căn đó và vẽ đậm viền bô thửa</b> trên nền quy hoạch, ghim G cam của Gnhà; đồng thời mở <b>bảng chi tiết lớn</b> bên phải.</p></div>
  </div>
+ <div class="two" style="margin-top:14px">
+  <div class="blk o"><h4>Bản đồ theo khu vực đang xem</h4><p style="margin:0">Khi khách <b>kéo, thu phóng hoặc chuyển sang khu vực khác</b>, các ghim giá trong vùng đang xem <b>hiện ra mượt kèm hiệu ứng nổi bật</b> (bật lên / nhấp nhẹ), bộ đếm ghi <b>«Đang hiển thị X / Y BĐS trong vùng»</b> và <b>danh sách bên phải tự lọc theo đúng khu vực đang xem</b>. Nút <b>«Xem toàn khu vực»</b> để hiện lại tất cả.</p></div>
+  <div class="blk b"><h4>Cột chi tiết tin (theo trang tin thật gnha.vn)</h4><p style="margin:0">Nút <b>‹</b> thu gọn / mở rộng cột; các mục rõ ràng: <b>Thông tin chung · Tổng quan</b> (diện tích đất, diện tích sàn, kết cấu, công năng) <b>· Vị trí</b> (tiện ích xung quanh, kết nối giao thông) <b>· Tiện ích · Kiểm tra pháp lý trước khi đặt cọc</b> (6 hạng mục khóa 99.000 đ/lượt). Thanh cố định cuối cột có 2 nút <b>«Gửi bất động sản»</b> và <b>«Tư vấn ngay»</b>; đầu cột có «Quay lại», «Sao chép link tin» (<code>#tin-&lt;id&gt;</code>), tim lưu và đóng.</p></div>
+ </div>
+ <p><b>Bản đồ bên cạnh chi tiết:</b> luôn thấy rõ <b>đa giác bô thửa viền đen đậm</b> trên nền quy hoạch, <b>ghim G cam của Gnhà</b> và thẻ nhỏ <b>«TIN ĐĂNG CHÍNH CHỦ BĐS NÀY»</b> (ảnh, giá, diện tích, ngang × dài, phòng ngủ, WC, hướng, trạng thái Đang bán).</p>
+ <div class="figs">
+  <figure class="fig"><img src="./assets/ban-giao/xem-tin-nhip-1-the-noi.jpg" alt="Nhịp 1: thẻ nổi kiểu Zillow trên ghim giá" loading="lazy"><figcaption>Nhịp 1 — thẻ nổi nhỏ ngay trên ghim giá, không che bản đồ</figcaption></figure>
+  <figure class="fig"><img src="./assets/ban-giao/xem-tin-nhip-2-bo-thua.jpg" alt="Nhịp 2: bô thửa và bảng chi tiết" loading="lazy"><figcaption>Nhịp 2 — bô thửa viền đậm, ghim G, thẻ «Tin đăng chính chủ BĐS này» và cột chi tiết</figcaption></figure>
+ </div>
+
+ <div class="spot" id="b4-kho">
+  <span class="tag">BẢN ĐỒ TƯƠNG TÁC · KHO DỮ LIỆU</span>
+  <h4>Lấy Kho bản đồ · Quyết định quy hoạch · Bảng giá đất ngay trên Bản đồ tương tác</h4>
+  <ul class="ck" style="margin-top:10px">
+   <li>Trên Bản đồ tương tác dùng chung (cả chế độ <b>Bản đồ tin đăng BĐS</b> và <b>Bản đồ kiểm tra quy hoạch</b>) có nút <b>«Kho dữ liệu»</b>: máy tính ở thanh công cụ phía trên bản đồ, điện thoại là nút «Kho dữ liệu» trên hàng bộ lọc.</li>
+   <li>Bấm nút mở <b>ngăn Kho dữ liệu</b> với 3 thẻ: <b>Kho bản đồ · Quyết định QH · Bảng giá đất</b>. Đầu ngăn hiện <b>khu vực đang xem</b> (phường/xã, tỉnh/thành).</li>
+   <li>Khách <b>di chuyển / thu phóng bản đồ</b> sang khu vực khác thì ngăn <b>tự cập nhật theo khu vực đang hiển thị</b>; <b>chấm một vị trí</b> bất kỳ (tỉnh / huyện / xã / thửa) thì ghim cam được cắm tại đó và ngăn hiện dữ liệu đúng vị trí đã chấm.</li>
+   <li>Mỗi thẻ cho <b>xem và tải trực tiếp</b>: (a) <b>Bản đồ quy hoạch</b> của khu vực đó, (b) <b>Văn bản Quyết định phê duyệt quy hoạch</b> (số hiệu, chữ ký, dấu đỏ), (c) <b>Bảng giá đất chính thức</b> của khu vực đó — ảnh minh hoạ đúng từng loại dữ liệu.</li>
+   <li><b>Đồng bộ 1 chạm</b>: ngăn dùng chung một bản đồ với 2 chế độ, chuyển qua lại giữa Tin đăng và Quy hoạch vẫn giữ nguyên khu vực và vị trí đã chấm. Khi ngăn đang mở, chấm bản đồ chỉ chọn vị trí lấy dữ liệu, không bật hộp hỏi quy hoạch.</li>
+   <li>Liên kết từ Trang chủ: nút «Mở Bản đồ tương tác để lấy dữ liệu» mở Bản đồ với ngăn Kho dữ liệu sẵn sàng (<code>#kho-du-lieu</code>).</li>
+  </ul>
+  <div class="figs">
+   <figure class="fig"><img src="./assets/ban-giao/kho-du-lieu-tren-ban-do.jpg" alt="Ngăn Kho dữ liệu trên bản đồ tương tác" loading="lazy"><figcaption>Máy tính — nút «Kho dữ liệu» và ngăn 3 thẻ Kho bản đồ · Quyết định QH · Bảng giá đất</figcaption></figure>
+   <figure class="fig"><img src="./assets/ban-giao/kho-du-lieu-cham-vi-tri.jpg" alt="Chấm vị trí trên bản đồ để lấy dữ liệu" loading="lazy"><figcaption>Điện thoại — chấm một vị trí, ngăn lấy dữ liệu đúng phường/xã đã chấm</figcaption></figure>
+  </div>
+ </div>
+
 
 
  <div class="spot">
@@ -240,6 +316,16 @@ footer b{color:#fff}
    <div class="step"><span class="s">3</span><b>Chỉ nhập giá</b><p>Ô «Giá bán / Giá thuê (VNĐ) *» nổi bật, rồi chọn gói đăng tin.</p></div>
   </div>
  </div>
+
+  <h4 style="margin-top:18px">Luồng thực tế đã kiểm chứng trên trang Ký gửi gnha.vn — 10 trường tự nạp</h4>
+  <ul class="ck">
+   <li>Khi khách <b>chấm thửa đất trên bản đồ</b>, trang gọi <code>POST https://alpha.gnha.vn/land-service/v1/land_estimates</code>; kết quả trả về <b>ghim thửa</b> và <b>vẽ viền đa giác thửa đất</b>, đồng thời <b>tự động nạp sẵn 10 trường</b>:</li>
+  </ul>
+  <div class="kv"><div><i>1</i>Tỉnh/Thành phố</div><div><i>2</i>Quận/Huyện</div><div><i>3</i>Phường/Xã</div><div><i>4</i>Số thửa</div><div><i>5</i>Số tờ</div><div><i>6</i>Địa chỉ cụ thể</div><div><i>7</i>Loại hình (Bán / Cho thuê)</div><div><i>8</i>Tình trạng (khoá tự động)</div><div><i>9</i>Chiều rộng (m)</div><div><i>10</i>Hẻm nhỏ nhất (m)</div></div>
+  <p style="margin-top:12px"><b>Khách chỉ cần nhập các mục bắt buộc:</b></p>
+  <div class="kv req"><div><i>1</i>Giá bán (VNĐ) *</div><div><i>2</i>Hình ảnh bất động sản * — tối đa 10 ảnh, ≤ 10MB/ảnh</div><div><i>3</i>Hình ảnh pháp lý * — tối đa 10 ảnh, ≤ 10MB/ảnh</div></div>
+  <p style="margin-top:12px">Có <b>3 khối tuỳ chọn gấp gọn</b>: <b>«Thông tin chi tiết (x/13)»</b>, <b>«Dịch vụ tiện ích»</b> (12 mục) và <b>«Mô tả thông tin»</b>; cuối form là nút <b>«Tạo ký gửi»</b>.</p>
+
 
  <h3>B5. Bố cục 12 trang Landing dịch vụ</h3>
  <ul class="ck">
@@ -272,11 +358,18 @@ footer b{color:#fff}
  </ul>
 
  <h3>C2. Xem tin 2 bước &amp; Chia sẻ link</h3>
+ <p><b>Chuẩn 2 nhịp kiểu Zillow</b> — tham chiếu Zillow và trang tin thật <a href="https://gnha.vn/tin-dang-bds/mua-ban/Q1-214752" target="_blank" rel="noopener"><b>gnha.vn/tin-dang-bds/mua-ban/Q1-214752</b></a>.</p>
  <div class="flow">
-  <div class="step"><span class="s">BƯỚC 1</span><b>Bấm ghim giá</b><p>Mở <b>thẻ Xem nhanh</b>, không che bản đồ.</p></div>
+  <div class="step"><span class="s">NHỊP 1</span><b>Rê chuột / bấm nhẹ ghim giá</b><p>Hiện <b>thẻ nổi nhỏ ngay trên ghim</b>: ảnh trượt, giá to rõ, diện tích · kích thước · hướng, «Đang bán», nút tim lưu. Không che bản đồ. Rê ra ngoài / bấm chỗ trống thì đóng thẻ.</p></div>
   <div class="arr">→</div>
-  <div class="step"><span class="s">BƯỚC 2</span><b>«Xem chi tiết &amp; Pháp lý 99.000 đ»</b><p>Mở chi tiết đầy đủ với 6 hạng mục khóa <b>99.000 đ/lượt (1 lượt = 1 thông tin)</b>.</p></div>
+  <div class="step"><span class="s">NHỊP 2</span><b>Bấm thẻ nổi hoặc bấm ghim lần 2</b><p>Bản đồ <b>phóng tới căn và vẽ đậm viền bô thửa</b> trên nền quy hoạch + ghim G cam; mở <b>bảng chi tiết lớn</b> với 6 hạng mục khóa <b>99.000 đ/lượt (1 lượt = 1 thông tin)</b>. Bô thửa luôn thấy rõ trên bản đồ.</p></div>
  </div>
+ <ul class="ck" style="margin-top:12px">
+  <li><b>Sự kiện:</b> <code>mouseover</code>/<code>click</code> lần 1 trên ghim → mở thẻ nổi gắn toạ độ ghim (neo phía trên ghim); <code>click</code> trên thẻ nổi hoặc <code>click</code> lần 2 cùng ghim → vào nhịp 2. Trên điện thoại: chạm 1 = thẻ nổi, chạm thẻ = chi tiết.</li>
+  <li><b>Nhịp 2:</b> <code>flyToBounds</code> theo đa giác bô thửa (phóng tối đa), vẽ lớp <code>polygon</code> viền đen đậm, đặt ghim G ở mép trên thửa, hiện thẻ «TIN ĐĂNG CHÍNH CHỦ BĐS NÀY»; trên điện thoại đẩy thửa lên phần bản đồ còn thấy phía trên bảng trượt.</li>
+  <li><b>Cột chi tiết:</b> nút <b>‹</b> thu gọn/mở rộng; các mục <b>Thông tin chung · Tổng quan · Vị trí · Tiện ích · Kiểm tra pháp lý trước khi đặt cọc</b>; chân cột cố định 2 nút <b>«Gửi bất động sản»</b> và <b>«Tư vấn ngay»</b>.</li>
+  <li><b>Theo khu vực đang xem:</b> lắng nghe <code>moveend</code>/<code>zoomend</code> → lấy khung nhìn hiện tại (<code>map.getBounds()</code>) → lọc tin nằm trong khung → vẽ lại ghim kèm hiệu ứng hiện ra, cập nhật bộ đếm <b>«Đang hiển thị X / Y BĐS trong vùng»</b> và danh sách bên phải; nút <b>«Xem toàn khu vực»</b> bỏ lọc.</li>
+ </ul>
  <div class="six" style="margin-top:12px"><div><i>1</i>Quy hoạch</div><div><i>2</i>Định giá 70%</div><div><i>3</i>Giá khai thuế</div><div><i>4</i>Giá Nhà nước</div><div><i>5</i>Xây dựng</div><div><i>6</i>Ngăn chặn</div></div>
  <div class="blk b"><h4>Nút «Sao chép link tin»</h4><p style="margin:0">Tạo link riêng của từng tin (<code>#tin-&lt;id&gt;</code> hoặc slug riêng) để môi giới gửi Zalo cho khách; mở link đó sẽ mở đúng chi tiết tin.</p></div>
 
@@ -311,6 +404,37 @@ footer b{color:#fff}
   </ul>
  </div>
 
+  <h4 style="margin-top:18px">Luồng thực tế đã kiểm chứng — API và 10 trường tự nạp</h4>
+  <ul class="ck">
+   <li><b>API:</b> khi chấm thửa trên bản đồ, gọi <code>POST https://alpha.gnha.vn/land-service/v1/land_estimates</code> → trả về ghim thửa, hình đa giác thửa đất và dữ liệu thửa.</li>
+   <li><b>Hiển thị:</b> đặt ghim tại thửa, vẽ viền đa giác thửa trên bản đồ, rồi <b>tự động nạp sẵn 10 trường</b> vào form (hiển thị dạng đã tự điền):</li>
+  </ul>
+  <div class="kv"><div><i>1</i>Tỉnh/Thành phố</div><div><i>2</i>Quận/Huyện</div><div><i>3</i>Phường/Xã</div><div><i>4</i>Số thửa</div><div><i>5</i>Số tờ</div><div><i>6</i>Địa chỉ cụ thể</div><div><i>7</i>Loại hình (Bán / Cho thuê)</div><div><i>8</i>Tình trạng (khoá tự động)</div><div><i>9</i>Chiều rộng (m)</div><div><i>10</i>Hẻm nhỏ nhất (m)</div></div>
+  <p style="margin-top:12px"><b>Khách nhập bắt buộc:</b></p>
+  <div class="kv req"><div><i>1</i>Giá bán (VNĐ) *</div><div><i>2</i>Hình ảnh bất động sản * — tối đa 10 ảnh, ≤ 10MB/ảnh</div><div><i>3</i>Hình ảnh pháp lý * — tối đa 10 ảnh, ≤ 10MB/ảnh</div></div>
+  <ul class="ck" style="margin-top:12px">
+   <li><b>3 khối tuỳ chọn gấp gọn:</b> «Thông tin chi tiết (x/13)» · «Dịch vụ tiện ích» (12 mục) · «Mô tả thông tin».</li>
+   <li>Nút <b>«Tạo ký gửi»</b> gửi tin; kiểm tra đủ 3 mục bắt buộc trước khi gửi.</li>
+   <li>Giữ nguyên API và luồng đang chạy thật này khi ghép vào giao diện mới.</li>
+  </ul>
+
+
+ <h3>C4.1. Lấy Kho bản đồ · Quyết định quy hoạch · Bảng giá đất trên Bản đồ tương tác</h3>
+ <div class="flow" style="margin-top:10px">
+  <div class="step"><span class="s">1</span><b>Mở «Kho dữ liệu»</b><p>Nút trên Bản đồ tương tác (máy tính: thanh công cụ trên bản đồ; điện thoại: hàng bộ lọc) hoặc từ Trang chủ qua liên kết <code>#kho-du-lieu</code>.</p></div>
+  <div class="arr">→</div>
+  <div class="step"><span class="s">2</span><b>Chọn khu vực / chấm vị trí</b><p>Di chuyển, thu phóng bản đồ hoặc chấm 1 vị trí (tỉnh / huyện / xã / thửa). Hệ thống xác định đơn vị hành chính chứa điểm giữa khung nhìn hoặc điểm đã chấm.</p></div>
+  <div class="arr">→</div>
+  <div class="step"><span class="s">3</span><b>Xem &amp; tải dữ liệu đúng nơi đó</b><p>Ngăn hiện 3 thẻ: Bản đồ quy hoạch · Quyết định phê duyệt quy hoạch · Bảng giá đất chính thức của khu vực đó, kèm nút Xem và Tải về.</p></div>
+ </div>
+ <ul class="ck" style="margin-top:12px">
+  <li><b>Đầu vào:</b> toạ độ điểm giữa khung nhìn khi <code>moveend</code> (có chống gọi liên tục ~120ms), hoặc toạ độ điểm <code>click</code> khi ngăn đang mở (cắm ghim vị trí đã chấm).</li>
+  <li><b>Tra cứu:</b> từ toạ độ → xác định tỉnh/thành, quận/huyện, phường/xã (và thửa nếu có) bằng dữ liệu địa chính/quy hoạch của gnha.vn → lấy 3 bộ dữ liệu tương ứng trong <b>Kho bản đồ quy hoạch</b> (<a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener">gnha.vn/kho-ban-do-quy-hoach</a>): lớp bản đồ quy hoạch, tệp Quyết định phê duyệt, Bảng giá đất của phường/xã.</li>
+  <li><b>Đồng bộ 2 chế độ:</b> ngăn Kho dữ liệu gắn vào bản đồ dùng chung, nên chuyển giữa <b>Bản đồ tin đăng BĐS</b> và <b>Bản đồ kiểm tra quy hoạch</b> vẫn giữ khu vực, vị trí đã chấm và thẻ đang xem.</li>
+  <li><b>Không xung đột thao tác:</b> khi ngăn Kho dữ liệu đang mở, chấm vào vùng/thửa không mở hộp hỏi kiểm tra quy hoạch; đóng ngăn thì trả lại hành vi bình thường và xoá ghim vị trí.</li>
+  <li><b>Trang chủ Trụ 6:</b> nút «Mở Bản đồ tương tác để lấy dữ liệu» dẫn tới Bản đồ tương tác mở sẵn ngăn này; ảnh xem trước của 3 dòng dùng đúng ảnh bản đồ quy hoạch, Quyết định có dấu đỏ và Bảng giá đất.</li>
+ </ul>
+
  <h3>C5. Bảng giá &amp; Trừ lượt</h3>
  <table>
   <tr><th>Gói</th><th>Giá</th><th>Lượt / Thông tin</th></tr>
@@ -330,6 +454,7 @@ footer b{color:#fff}
   <li>«Tra cứu quy hoạch» trỏ <a href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach" target="_blank" rel="noopener"><b>https://gnha.vn/tra-cuu/thong-tin-quy-hoach</b></a>.</li>
   <li>Nút <b>☰ Menu</b> cố định, đồng bộ Web + App, mở đủ 6 Trụ cột &amp; 12 dịch vụ.</li>
   <li>Thanh tìm kiếm ngang trượt lên cố định ngay dưới header khi cuộn qua Hero.</li>
+  <li>Mục <b>«Tin tức»</b> trên thanh điều hướng và trong Menu 3 gạch trỏ <a href="https://gnha.vn/tin-tuc" target="_blank" rel="noopener"><b>https://gnha.vn/tin-tuc</b></a>; khối Tin tức trên Trang chủ lấy bài mới nhất từ nguồn tin của gnha.vn (news.gnha.vn).</li>
  </ul>
 
  <h3>C7. Quy trình phối hợp 2 chặng</h3>
