@@ -99,6 +99,8 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .cta{margin-top:auto;display:inline-flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px dashed var(--line);padding-top:9px;font-size:13px;font-weight:700;color:var(--o2)}
 .cta:hover{color:#c2410c}
 .cta svg{width:15px;height:15px}
+span.cta{cursor:pointer}
+.hb svg{stroke:currentColor;fill:none}
 
 /* Map pins */
 .leaflet-div-icon.pinw{background:transparent;border:0}
@@ -206,6 +208,237 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
   .mswitch{display:inline-flex;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:1200;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;border:0;background:#111827;color:#fff;font-weight:700;font-size:14.5px;box-shadow:0 8px 22px rgba(0,0,0,.3)}
   .toast{bottom:76px;width:max-content;max-width:92vw}
 }
+
+/* ===== Gom cụm tin đăng theo mức phóng to ===== */
+.leaflet-div-icon.clw{background:transparent;border:0}
+.cl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800;border:3px solid rgba(255,255,255,.92);box-shadow:0 6px 18px rgba(36,31,31,.28);cursor:pointer;transition:transform .18s,box-shadow .18s;text-align:center;line-height:1.05}
+.cl:hover{transform:translate(-50%,-50%) scale(1.08);box-shadow:0 10px 24px rgba(36,31,31,.34)}
+.cl b{font-size:15px;letter-spacing:-.2px}
+.cl span{font-size:10.5px;font-weight:700;opacity:.95;margin-top:2px;max-width:88%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl.c1{background:linear-gradient(145deg,#FF8A63,#FD6D41)}
+.cl.c2{background:linear-gradient(145deg,#F97316,#EA580C)}
+.cl.c3{background:linear-gradient(145deg,#EA580C,#C2410C)}
+.cl.local{outline:3px solid rgba(253,109,65,.28);outline-offset:2px}
+
+/* ===== Cửa sổ chi tiết 1 tin đăng ===== */
+.dm{position:fixed;inset:0;z-index:2500;display:none}
+.dm.open{display:block}
+.dm-bg{position:absolute;inset:0;background:rgba(17,24,39,.58);backdrop-filter:blur(2px)}
+.dm-box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1180px,calc(100vw - 48px));height:min(900px,calc(100vh - 40px));background:#fff;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.38);display:flex;flex-direction:column;overflow:hidden;animation:dmIn .22s ease}
+@keyframes dmIn{from{opacity:0;transform:translate(-50%,-48%) scale(.985)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.dm-hd{flex:none;height:58px;display:flex;align-items:center;gap:12px;padding:0 14px 0 20px;border-bottom:1px solid var(--line);background:#fff}
+.dm-hd .bk{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;font-weight:700;font-size:14px;color:#3f3f46;cursor:pointer;padding:8px 10px;border-radius:8px}
+.dm-hd .bk:hover{background:var(--soft)}
+.dm-hd .bk svg{width:18px;height:18px}
+.dm-hd .tt{font-weight:700;font-size:15px;color:#27272a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.dm-hd .hb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#374151}
+.dm-hd .hb svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2}
+.dm-hd .hb.on{color:#E11D48;border-color:#FECDD3;background:#FFF1F2}
+.dm-hd .hb.on svg{fill:#E11D48}
+.dm-x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#111827;transition:background .18s,transform .18s}
+.dm-x:hover{background:#111827;color:#fff;transform:rotate(90deg)}
+.dm-x svg{width:20px;height:20px}
+.dm-bd{flex:1;overflow-y:auto;background:#fff;scrollbar-width:thin}
+.dm-gal{position:relative;height:340px;background:#e9ecef}
+.dm-gal img{width:100%;height:100%;object-fit:cover;display:block}
+.dm-gal .badge{left:18px;top:18px;font-size:12.5px;padding:5px 10px}
+.dm-in{padding:22px 26px 34px}
+.dm-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.dm-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.dm-price b{font-size:34px;letter-spacing:-.6px;line-height:1.1}
+.dm-price span{font-size:15px;color:var(--mut);font-weight:600}
+.dm-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 14px}
+.dm-facts div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--soft)}
+.dm-facts small{display:block;font-size:12px;color:var(--mut);font-weight:600;margin-bottom:3px}
+.dm-facts b{font-size:15.5px}
+.dm-addr{font-size:16px;font-weight:700;line-height:1.4}
+.dm-addr2{font-size:13.5px;color:var(--mut);margin-top:3px}
+.dm-parcel{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dm-parcel span{display:inline-flex;align-items:center;gap:6px;border:1px solid #FFD9CB;background:#FFF4EF;color:#9A3412;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700}
+.dm-desc{margin:14px 0 0;font-size:14.5px;line-height:1.6;color:#3f3f46}
+.dm-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.dm-acts .btn{height:44px;padding:0 18px;font-size:14.5px}
+.dm-mapbox{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.dm-maphd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.dm-maphd b{font-size:14.5px;display:inline-flex;align-items:center;gap:7px}
+.dm-maphd b svg{width:17px;height:17px;color:var(--o2)}
+.dm-maphd a{font-size:12.5px;font-weight:700;color:var(--blue)}
+.dm-mapwrap{position:relative;height:330px}
+.dm-map{position:absolute;inset:0;background:#eef1f3}
+.dm-togs{position:absolute;left:10px;top:10px;z-index:600;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 20px)}
+.dm-tog{height:32px;padding:0 11px;border-radius:999px;border:1px solid #d4d4d8;background:#fff;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.14);display:inline-flex;align-items:center;gap:6px}
+.dm-tog i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.dm-tog.on{background:#111827;border-color:#111827;color:#fff}
+.dm-lg{position:absolute;right:10px;bottom:10px;z-index:600;background:rgba(255,255,255,.95);border:1px solid #e5e7eb;border-radius:9px;padding:6px 9px;font-size:11.5px;display:flex;flex-direction:column;gap:3px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.dm-lg span{display:inline-flex;align-items:center;gap:6px}
+.dm-lg i{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.12)}
+.dm-lg i.ln{height:4px;border-radius:2px}
+.dm-lg i.bd{background:rgba(253,109,65,.25);border:2px solid #FD6D41}
+.parcel-lbl{background:#FD6D41;color:#fff;border:0;border-radius:6px;font-weight:800;font-size:11.5px;padding:2px 7px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.parcel-lbl::before{display:none}
+.npin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#1D4ED8;color:#fff;border:1.5px solid #fff;border-radius:999px;padding:2px 7px;font-size:11.5px;font-weight:800;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+
+.dm-status{margin:22px 0 0;display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:14px;background:linear-gradient(90deg,#ECFDF5,#F0FDF4);border:1px solid #BBF7D0;color:#14532D;font-weight:700;font-size:14.5px}
+.dm-status .ic{width:34px;height:34px;border-radius:50%;background:#16A34A;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.dm-status .ic svg{width:19px;height:19px}
+.dm-status small{display:block;font-weight:600;color:#166534;font-size:12.5px;margin-top:2px}
+
+.chk{margin-top:26px}
+.chk-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.chk-hd h2{margin:0;font-size:21px;letter-spacing:-.2px}
+.chk-hd p{margin:4px 0 0;font-size:13.5px;color:var(--mut)}
+.relock{display:none;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:700;color:#3f3f46;cursor:pointer}
+.relock.show{display:inline-flex}
+.relock:hover{background:var(--soft)}
+.relock svg{width:14px;height:14px}
+
+.conv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-bottom:16px}
+.cv-main{position:relative;border:2px solid var(--o);border-radius:16px;padding:18px 20px;background:linear-gradient(135deg,#FFF7F3,#fff);box-shadow:0 10px 26px rgba(253,109,65,.16)}
+.cv-main .tag{position:absolute;top:-12px;left:18px;background:var(--o);color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 11px;letter-spacing:.2px}
+.cv-main h3{margin:2px 0 4px;font-size:19px}
+.cv-main p{margin:0 0 12px;font-size:14px;color:#3f3f46}
+.packs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.packs span{border:1px solid #FFD9CB;background:#fff;border-radius:10px;padding:6px 12px;font-weight:800;font-size:14px;color:#9A3412}
+.packs span small{font-weight:600;color:var(--mut);margin-left:3px}
+.cv-btns{display:flex;gap:10px;flex-wrap:wrap}
+.cv-btns .btn{height:44px;font-size:14.5px}
+.cv-side{display:flex;flex-direction:column;gap:10px}
+.cv-s{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.cv-s b{font-size:14.5px}
+.cv-s span{font-size:12.5px;color:var(--mut);line-height:1.45}
+.cv-s button,.cv-s a{align-self:flex-start;margin-top:2px;height:34px;padding:0 12px;border-radius:9px;border:1px solid #d4d4d8;background:#fff;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center}
+.cv-s button:hover,.cv-s a:hover{border-color:var(--o);color:var(--o2)}
+
+.k6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kc{position:relative;border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px 16px 14px;display:flex;flex-direction:column;min-height:250px;transition:border-color .2s,box-shadow .2s}
+.kc.open{border-color:#86EFAC;box-shadow:0 6px 18px rgba(22,163,74,.10)}
+.kc-h{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.kc-h .n{width:30px;height:30px;border-radius:9px;background:#FFF4EF;color:var(--o2);font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;flex:none}
+.kc-h b{font-size:15px;line-height:1.35;flex:1}
+.kc-st{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 8px;flex:none}
+.kc-st.lk{background:#F4F4F5;color:#52525B}
+.kc-st.ok{background:#DCFCE7;color:#15803D}
+.kc-st svg{width:12px;height:12px}
+.kc-b{position:relative;flex:1}
+.kc-data{font-size:13.5px;line-height:1.5;color:#27272a;transition:filter .3s}
+.kc-data dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 10px}
+.kc-data dt{color:var(--mut)}
+.kc-data dd{margin:0;font-weight:700;text-align:right}
+.kc-data .big{font-size:20px;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}
+.kc-data .note{margin-top:9px;font-size:12.5px;color:#92400E;background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:6px 9px;line-height:1.45}
+.kc-data .note.ok{color:#166534;background:#F0FDF4;border-color:#BBF7D0}
+.kc.lock .kc-data{filter:blur(5px);user-select:none;-webkit-user-select:none;pointer-events:none}
+.kc-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:6px}
+.kc.open .kc-ov{display:none}
+.kc-ov .lk{width:40px;height:40px;border-radius:50%;background:#111827;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.22)}
+.kc-ov .lk svg{width:19px;height:19px}
+.kc-ov span{font-size:12.5px;font-weight:700;color:#27272a;background:rgba(255,255,255,.82);border-radius:8px;padding:3px 8px}
+.kc-ov button{height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--o);background:#fff;color:var(--o2);font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 3px 10px rgba(253,109,65,.18)}
+.kc-ov button:hover{background:var(--o);color:#fff}
+
+.pay{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(17,24,39,.5);padding:16px}
+.pay.open{display:flex}
+.pay-box{width:min(420px,100%);background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.35);padding:20px 22px 18px;position:relative}
+.pay-box h3{margin:0 0 4px;font-size:18px}
+.pay-box .sub{font-size:13.5px;color:var(--mut);margin-bottom:14px}
+.pay-row{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:9px 0;border-top:1px solid #f1f1f3}
+.pay-row b{text-align:right}
+.pay-m{display:flex;flex-direction:column;gap:8px;margin:6px 0 14px}
+.pay-m label{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;padding:10px 12px;cursor:pointer;font-size:14px;font-weight:600}
+.pay-m label.on{border-color:var(--o);background:#FFF7F3}
+.pay-m input{accent-color:var(--o);width:17px;height:17px;margin:0}
+.pay-m small{margin-left:auto;color:var(--mut);font-weight:600}
+.pay-btns{display:flex;gap:10px;justify-content:flex-end}
+.pay-btns .btn{height:42px}
+.pay-x{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;border:0;background:var(--soft);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pay-x svg{width:16px;height:16px}
+
+@media (max-width:980px){
+  .dm-top{grid-template-columns:1fr}
+  .k6{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .conv{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .dm-box{left:0;top:0;transform:none;width:100vw;height:100dvh;border-radius:0;animation:none}
+  .dm-hd{height:52px;padding:0 10px 0 8px}
+  .dm-hd .tt{font-size:14px}
+  .dm-gal{height:230px}
+  .dm-in{padding:16px 14px 30px}
+  .dm-price b{font-size:28px}
+  .dm-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .dm-facts div{padding:8px 9px}
+  .dm-facts b{font-size:14px}
+  .dm-mapwrap{height:300px}
+  .dm-acts .btn{flex:1;padding:0 10px}
+  .k6{grid-template-columns:1fr}
+  .kc{min-height:230px}
+  .cv-main{padding:18px 14px 14px}
+  .cv-btns .btn{width:100%}
+  .cl b{font-size:13.5px}
+}
+
+.cl span{font-size:10px;margin-top:2px;max-width:86%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cln{position:absolute;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.94);border:1px solid #e5e7eb;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700;color:#27272a;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.12);pointer-events:none}
+.leaflet-control-zoom{display:none}
+.dm-map .leaflet-top.leaflet-left{top:44px}
+
+/* chuyển chế độ bản đồ */
+.modesw{position:absolute;top:12px;left:12px;z-index:650;display:flex;background:#fff;border:1px solid #d4d4d8;border-radius:999px;padding:3px;box-shadow:0 3px 12px rgba(0,0,0,.16)}
+.modesw button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;font-weight:700;font-size:13.5px;color:#3f3f46;cursor:pointer;white-space:nowrap}
+.modesw button svg{width:16px;height:16px}
+.modesw button.on{background:#111827;color:#fff}
+.modesw button[data-mode="qh"].on{background:var(--o);color:#fff}
+.clear-draw{top:64px}
+
+/* bảng kiểm tra quy hoạch thửa */
+.qhp{position:absolute;left:12px;top:64px;z-index:640;width:350px;max-height:calc(100% - 90px);overflow-y:auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 36px rgba(0,0,0,.22);display:none;scrollbar-width:thin}
+.qhp.open{display:block}
+.qhp-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 14px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+.qhp-hd b{font-size:15.5px;display:inline-flex;align-items:center;gap:7px}
+.qhp-hd b svg{width:17px;height:17px;color:var(--o2)}
+.qhp-hd button{width:30px;height:30px;border-radius:50%;border:0;background:var(--soft);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.qhp-hd button svg{width:15px;height:15px}
+.qhp-bd{padding:12px 14px 14px}
+.qhp-loc{font-size:13px;color:#3f3f46;line-height:1.5;margin-bottom:8px}
+.qhp-loc b{color:var(--txt)}
+.qhp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.qhp-tags span{display:inline-flex;border:1px solid #FFD9CB;background:#FFF4EF;color:#9A3412;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700}
+.qhp-st{display:flex;gap:8px;align-items:center;background:#F0FDF4;border:1px solid #BBF7D0;color:#14532D;border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:700;margin-bottom:12px}
+.qhp-st svg{width:16px;height:16px;flex:none}
+.qhp .cvq{border:2px solid var(--o);border-radius:12px;padding:10px 12px;background:#FFF7F3;margin-bottom:10px}
+.qhp .cvq b{display:block;font-size:14px}
+.qhp .cvq span{display:block;font-size:12px;color:#3f3f46;margin:2px 0 8px}
+.qhp .cvq .btn{height:36px;width:100%;font-size:13.5px}
+.qhp .cvq .alt{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:12px;color:var(--mut)}
+.qhp .cvq .alt button{border:0;background:transparent;color:var(--o2);font-weight:700;font-size:12px;cursor:pointer;padding:0}
+.qk{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.qk.open{border-color:#86EFAC}
+.qk-h{display:flex;align-items:center;gap:8px;padding:9px 11px;font-size:13.5px;font-weight:700}
+.qk-h .n{width:22px;height:22px;border-radius:7px;background:#FFF4EF;color:var(--o2);font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.qk-h span.t{flex:1;line-height:1.3}
+.qk-h button{height:28px;padding:0 9px;border-radius:8px;border:1px solid var(--o);background:#fff;color:var(--o2);font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.qk-h button:hover{background:var(--o);color:#fff}
+.qk-h .ok{display:inline-flex;align-items:center;gap:3px;color:#15803D;font-size:11.5px;font-weight:800}
+.qk-h .ok svg{width:12px;height:12px}
+.qk-b{position:relative;padding:0 11px 10px}
+.qk-b .kc-data{font-size:12.5px}
+.qk-b .kc-data .big{font-size:16px}
+.qk.lock .qk-b .kc-data{filter:blur(4.5px);user-select:none;pointer-events:none}
+.qhp-back{width:100%;height:38px;margin-top:4px}
+.pp .row .b{cursor:pointer}
+.parcel-q{background:#111827}
+
+@media (max-width:1180px) and (min-width:821px){
+  .modesw button{padding:0 10px;font-size:12.5px}
+}
+@media (max-width:820px){
+  .modesw{top:56px;left:10px;right:10px;transform:none}
+  .modesw button{flex:1;justify-content:center;padding:0 6px;font-size:12.5px;height:32px}
+  .tr{top:10px}
+  .draw-hint{top:100px}
+  .clear-draw{top:100px}
+  .qhp{left:8px;right:8px;width:auto;top:auto;bottom:74px;max-height:58%}
+}
 </style>
 </head>
 <body>
@@ -250,6 +483,11 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 
     <section class="mapwrap" aria-label="Bản đồ BĐS">
       <div id="map"></div>
+      <div class="modesw" id="modeSw" role="tablist" aria-label="Chế độ bản đồ">
+        <button type="button" data-mode="tin" class="on" role="tab" aria-selected="true"><svg class="i" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Bản đồ tin đăng BĐS</button>
+        <button type="button" data-mode="qh" role="tab" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><path d="M9 3 3 5v16l6-2 6 2 6-2V3l-6 2z"/><path d="M9 3v16M15 5v16"/></svg>Bản đồ kiểm tra quy hoạch</button>
+      </div>
+      <aside class="qhp" id="qhPanel" aria-label="Kiểm tra quy hoạch thửa đất"></aside>
       <div class="tr">
         <button class="mbtn" id="btnPoi"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Tiện ích</button>
         <button class="mbtn" id="btnDraw"><svg class="i" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Khoanh vùng</button>
@@ -351,8 +589,9 @@ function pinIcon(d){
 }
 DATA.concat(RENT).forEach(function(d){
   var m = L.marker([d.lat,d.lng],{icon:pinIcon(d), keyboard:false, riseOnHover:true});
-  m.on('click',function(){ focusCard(d.id); });
+  m.on('click',function(){ openDetail(d.id); });
   m.on('dblclick',function(e){ L.DomEvent.stopPropagation(e); });
+  m.on('click',function(e){ L.DomEvent.stopPropagation(e); });
   markers[d.id]=m;
 });
 
@@ -424,7 +663,7 @@ function cardHtml(d){
       '<div class="specs">'+esc(d.specs)+'</div>'+
       '<div class="addr">'+esc(d.addr)+'</div>'+
       '<div class="qh'+(d.qhWarn?' warn':'')+'">'+ICON.check+'<span>'+esc(d.qh)+'</span></div>'+
-      '<a class="cta" href="'+QH_URL+'" target="_blank" rel="noopener"><span>Kiểm tra quy hoạch &amp; định giá thửa này</span>'+ICON.arrow+'</a>'+
+      '<span class="cta" data-detail="'+d.id+'"><span>Xem chi tiết</span>'+ICON.arrow+'</span>'+
     '</div></article>';
 }
 var lastShown=[];
@@ -435,10 +674,15 @@ function render(){
   var all = DATA.concat(RENT);
   all.forEach(function(d){ if(map.hasLayer(markers[d.id])) map.removeLayer(markers[d.id]); });
   var b = map.getBounds();
-  base.forEach(function(d){
-    var inPoly = !S.poly || pointInPoly(d.lat,d.lng,S.poly);
-    if(inPoly || !b.contains([d.lat,d.lng])) markers[d.id].addTo(map);
-  });
+  if(isClusterMode()){
+    drawClusters();
+  } else {
+    clearClusters();
+    base.forEach(function(d){
+      var inPoly = !S.poly || pointInPoly(d.lat,d.lng,S.poly);
+      if(inPoly || !b.contains([d.lat,d.lng])) markers[d.id].addTo(map);
+    });
+  }
   cardsEl.innerHTML = vis.length ? vis.map(cardHtml).join('') : '<div class="empty"><b>Chưa có BĐS phù hợp trong vùng này</b>Kéo bản đồ sang khu lân cận, xoá vùng khoanh hoặc bỏ bớt bộ lọc.</div>';
   document.getElementById('countLine').innerHTML = 'Đang hiển thị <b>'+vis.length+' / '+base.length+'</b> BĐS trong vùng';
   document.getElementById('listTitle').textContent = S.deal==='thue' ? 'Nhà đất cho thuê trong khu vực' : 'Nhà đất đang bán trong khu vực';
@@ -450,6 +694,7 @@ function render(){
 function bindCards(){
   cardsEl.querySelectorAll('.card').forEach(function(c){
     var id=+c.dataset.id;
+    c.addEventListener('click',function(e){ if(e.target.closest('[data-heart]')) return; openDetail(id); });
     c.addEventListener('mouseenter',function(){ setPinHot(id,true); });
     c.addEventListener('mouseleave',function(){ setPinHot(id,false); });
   });
@@ -572,7 +817,7 @@ document.getElementById('btnPoi').onclick=function(){
 };
 
 /* ---------- Khoanh vùng (vẽ tự do) ---------- */
-var drawing=false, drawPts=[], tempLine=null, polyLayer=null;
+var drawing=false, drawPts=[], tempLine=null, polyLayer=null, lastDrawEnd=0;
 var mapEl=document.getElementById('map');
 var btnDraw=document.getElementById('btnDraw'), drawHint=document.getElementById('drawHint'), clearBtn=document.getElementById('clearDraw');
 function setDrawing(on){
@@ -610,7 +855,7 @@ function onUp(e){
     S.poly=drawPts.map(function(p){return [p.lat,p.lng];});
     polyLayer=L.polygon(S.poly,{color:'#FD6D41',weight:3,fillColor:'#FD6D41',fillOpacity:.16,interactive:false}).addTo(map);
     clearBtn.style.display='inline-flex';
-    setDrawing(false);
+    setDrawing(false); lastDrawEnd=Date.now();
     render();
     toast('Đã lọc '+lastShown.length+' BĐS trong vùng khoanh');
   } else { drawPts=[]; }
@@ -717,25 +962,127 @@ layersPop.addEventListener('click',function(e){ e.stopPropagation(); });
 layersPop.querySelectorAll('input[name=layer]').forEach(function(r){ r.addEventListener('change',function(){ if(r.checked) setLayer(r.value); }); });
 document.addEventListener('click',function(e){ if(!layersPop.contains(e.target)) layersPop.classList.remove('open'); });
 
-/* ---------- Bấm 2 lần vào thửa chưa có tin đăng ---------- */
-map.on('dblclick',function(e){
-  if(drawing) return;
-  var html='<div class="pp"><div class="t">Thửa đất này chưa có tin đăng bán</div>'+
-   '<div class="d">Chuyển sang Tra cứu Thông tin quy hoạch &amp; 6 dữ liệu Gnhà cho thửa này?</div>'+
-   '<div class="row"><a class="b p" href="'+QH_URL+'" target="_blank" rel="noopener">Tra cứu quy hoạch thửa này</a><button class="b" type="button" data-six>Xem 6 thông tin Gnhà</button></div>'+
-   '<div class="six" data-sixbox><ul>'+
-    '<li><b>Quy hoạch:</b> tỷ lệ % đất xây dựng / lộ giới theo QH 1/2000</li>'+
-    '<li><b>Định giá thị trường:</b> giá trị đất + giá trị xây dựng, hạn mức vay 70%</li>'+
-    '<li><b>Giá khai thuế:</b> tính sẵn 2% TNCN + 0,5% trước bạ</li>'+
-    '<li><b>Giá Nhà nước:</b> theo Bảng giá đất mới</li>'+
-    '<li><b>Xây dựng:</b> đối chiếu GPXD thực tế lân cận + tổng sàn</li>'+
-    '<li><b>Ngăn chặn &amp; tranh chấp:</b> cảnh báo pháp lý của thửa</li>'+
-   '</ul><div class="pr">Tra lẻ 99.000 đ/lượt (1 thông tin) · Chuyên gia 1 thông tin 1.000.000 đ · Chuyên gia trọn gói 6 thông tin 3.000.000 đ</div></div></div>';
-  var p=L.popup({maxWidth:340, closeButton:true, autoPan:true, closeOnClick:false}).setLatLng(e.latlng).setContent(html).openOn(map);
+/* ---------- Chuyển đổi 2 chiều: Bản đồ tin đăng BĐS <-> Bản đồ kiểm tra quy hoạch ---------- */
+var mapMode='tin', qhParcel=null, qhMarker=null, qhUn={}, qhTarget=null, lastMapClick=0;
+var qhPanel=document.getElementById('qhPanel');
+function setRadio(k){ var r=layersPop.querySelector('input[name=layer][value="'+k+'"]'); if(r) r.checked=true; }
+function syncModeSw(){
+  document.querySelectorAll('#modeSw button').forEach(function(b){ var on=b.dataset.mode===mapMode; b.classList.toggle('on',on); b.setAttribute('aria-selected',on); });
+}
+function setMode(mode){
+  if(mode===mapMode) return;
+  mapMode=mode; syncModeSw();
+  if(mode==='qh'){ setLayer('qh'); setRadio('qh'); }
+  else { setLayer('none'); setRadio('none'); clearQhParcel(); }
+}
+document.querySelectorAll('#modeSw button').forEach(function(b){ b.onclick=function(){ setMode(b.dataset.mode); }; });
+var _setLayer=setLayer;
+setLayer=function(k){
+  _setLayer(k);
+  var m = (k==='qh') ? 'qh' : 'tin';
+  if(m!==mapMode){ mapMode=m; syncModeSw(); if(m==='tin') clearQhParcel(); }
+};
+function clearQhParcel(){
+  if(qhParcel){ map.removeLayer(qhParcel); qhParcel=null; }
+  if(qhMarker){ map.removeLayer(qhMarker); qhMarker=null; }
+  qhPanel.classList.remove('open'); qhPanel.innerHTML=''; qhTarget=null;
+}
+function qhChecksHtml(){
+  var d=qhTarget, data=checkData(d), un=qhUn;
+  var left=data.filter(function(c){return !un[c.k];}).length;
+  var h='';
+  if(left){
+    h+='<div class="cvq"><b>Gói Tra cứu Tháng (10 / 36 / 90 / 240 lượt)</b><span>Dùng mở nhanh nhiều thửa · Tiết kiệm nhất</span>'+
+      '<button class="btn btn-o" type="button" data-qunlock="month1">Mở bằng 1 lượt Gói Tháng</button>'+
+      '<div class="alt"><button type="button" data-qunlock="single">Mở lẻ 1 thông tin · 99.000 đ</button><button type="button" data-qunlock="all">Trọn bộ 6 thông tin · '+(left<6?left+' lượt':'6 lượt')+'</button></div></div>';
+  }
+  h+=data.map(function(c,i){
+    var op=!!un[c.k];
+    return '<div class="qk '+(op?'open':'lock')+'" data-k="'+c.k+'"><div class="qk-h"><span class="n">'+(i+1)+'</span><span class="t">'+c.t+'</span>'+
+      (op?'<span class="ok">'+ICON.check+'Đã mở khóa</span>':'<button type="button" data-qunlock="one" data-k="'+c.k+'">99.000 đ</button>')+'</div>'+
+      '<div class="qk-b"><div class="kc-data"'+(op?'':' aria-hidden="true"')+'>'+c.html+'</div></div></div>';
+  }).join('');
+  if(!left || Object.keys(un).length) h+='<button class="relock show" type="button" id="qhRelock" style="margin:2px 0 8px">'+DICON.relock+'Khóa lại để xem trạng thái ban đầu</button>';
+  h+='<button class="btn qhp-back" type="button" id="qhBack">'+DICON.back+'Về Bản đồ tin đăng BĐS</button>';
+  return h;
+}
+function renderQhPanel(){
+  var d=qhTarget; if(!d) return;
+  qhPanel.innerHTML='<div class="qhp-hd"><b>'+ICON.map+'Kiểm tra quy hoạch thửa đất</b><button type="button" id="qhClose" aria-label="Đóng">'+ICON.x+'</button></div>'+
+   '<div class="qhp-bd"><div class="qhp-loc">Thửa đất đã chọn gần <b>đường '+esc(d.street)+'</b>, P. '+esc(d.ward)+', TP.HCM</div>'+
+   '<div class="qhp-tags"><span>Vị trí '+d.lat0.toFixed(5).replace('.',',')+' · '+d.lng0.toFixed(5).replace('.',',')+'</span><span>QH 1/2000</span></div>'+
+   '<div class="qhp-st">'+DICON.shield+'<span>Thửa đất đã định danh trên hệ thống Gnhà · Có đủ 6 bộ dữ liệu kiểm chứng</span></div>'+
+   qhChecksHtml()+'</div>';
+  qhPanel.classList.add('open');
+  document.getElementById('qhClose').onclick=function(){ qhPanel.classList.remove('open'); };
+  document.getElementById('qhBack').onclick=function(){ setMode('tin'); };
+  var rl=document.getElementById('qhRelock'); if(rl) rl.onclick=function(){ qhUn={}; renderQhPanel(); };
+  qhPanel.querySelectorAll('[data-qunlock]').forEach(function(b){
+    b.onclick=function(){
+      var mode=b.dataset.qunlock, k=b.dataset.k||null;
+      if(mode==='all'){ checkData(qhTarget).forEach(function(c){ qhUn[c.k]=true; }); }
+      else {
+        if(!k){ var nx=checkData(qhTarget).filter(function(c){return !qhUn[c.k];})[0]; k=nx?nx.k:null; }
+        if(k) qhUn[k]=true;
+      }
+      renderQhPanel();
+      toast(mode==='all'?'Đã mở khóa trọn bộ 6 thông tin':'Đã mở khóa: '+(CHECK_NAME[k]||''));
+    };
+  });
+}
+function nearestListing(ll){
+  var best=null, bd=Infinity;
+  DATA.forEach(function(d){ var dist=map.distance(ll,[d.lat,d.lng]); if(dist<bd){bd=dist;best=d;} });
+  return best;
+}
+function openQhFor(ll){
+  map.closePopup();
+  if(mapMode!=='qh'){ mapMode='qh'; syncModeSw(); }
+  setLayer('qh'); setRadio('qh');
+  if(qhParcel) map.removeLayer(qhParcel);
+  if(qhMarker) map.removeLayer(qhMarker);
+  var near=nearestListing(ll);
+  var seed={id:Math.abs(Math.round(ll.lat*1e4+ll.lng*1e4))%97+11, area: near.area, specs: near.specs, price: near.price, khongqh:true, gpxd:near.gpxd, sohong:true, street:near.street, ward:near.ward, type:near.type, deal:'ban'};
+  // số tờ / số thửa của thửa được chọn, suy ra ổn định theo vị trí
+  var hsh=Math.abs(Math.round(ll.lat*1e5)*7+Math.round(ll.lng*1e5)*13);
+  seed.to=String((hsh%28)+1); seed.thua=String((hsh%240)+3);
+  seed.lat0=ll.lat; seed.lng0=ll.lng; qhTarget=seed; qhUn={};
+  var pts=parcelPoly({id:seed.id, area:Math.max(seed.area,60)*16, lat:ll.lat, lng:ll.lng});
+  qhParcel=L.polygon(pts,{color:'#FD6D41',weight:3.5,fillColor:'#FD6D41',fillOpacity:.30}).addTo(map);
+  qhParcel.bindTooltip('Thửa đất đã chọn',{permanent:true,direction:'top',offset:[0,-22],className:'parcel-lbl parcel-q'});
+  map.setView(ll, 17, {animate:false});
+  var pw=qhPanel.offsetWidth||350;
+  if(isMobile()) map.panBy([0, Math.round(map.getSize().y*0.22)], {animate:false});
+  else map.panBy([-Math.round((pw+24)/2), 0], {animate:false});
+  renderQhPanel();
+}
+function askQh(ll){
+  if(drawing || Date.now()-lastDrawEnd<700) return;
+  if(mapMode==='qh'){ openQhFor(ll); return; }
+  var html='<div class="pp"><div class="t">Bạn có muốn kiểm tra quy hoạch thửa đất này không?</div>'+
+   '<div class="d">Thửa đất này chưa có tin đăng BĐS. Chuyển sang Bản đồ kiểm tra quy hoạch để xem QH 1/2000, lộ giới và 6 dữ liệu Gnhà của thửa.</div>'+
+   '<div class="row"><button class="b p" type="button" data-qhyes>Đồng ý, kiểm tra quy hoạch</button><button class="b" type="button" data-qhno>Không</button></div></div>';
+  var p=L.popup({maxWidth:340, closeButton:true, autoPan:true, closeOnClick:false}).setLatLng(ll).setContent(html).openOn(map);
   var el=p.getElement();
-  if(el){ L.DomEvent.disableClickPropagation(el); L.DomEvent.disableScrollPropagation(el); }
-  if(el){ var b=el.querySelector('[data-six]'); if(b) b.onclick=function(){ el.querySelector('[data-sixbox]').classList.toggle('open'); }; }
+  if(el){
+    L.DomEvent.disableClickPropagation(el); L.DomEvent.disableScrollPropagation(el);
+    var y=el.querySelector('[data-qhyes]'); if(y) y.onclick=function(){ openQhFor(ll); };
+    var n=el.querySelector('[data-qhno]'); if(n) n.onclick=function(){ map.closePopup(); };
+  }
+}
+function onEmptyParcel(e){
+  if(drawing || Date.now()-lastDrawEnd<700) return;
+  var t=e.originalEvent && e.originalEvent.target;
+  if(t && t.closest && t.closest('.leaflet-marker-icon,.leaflet-popup,.cl,.pin')) return;
+  askQh(e.latlng);
+}
+map.on('dblclick', onEmptyParcel);
+map.on('click', function(e){
+  if(drawing) return;
+  if(layersPop.classList.contains('open')) return;
+  onEmptyParcel(e);
 });
+window.__gnhaMode=function(){ return mapMode; };
 
 /* ---------- Di chuyển / zoom bản đồ -> lọc danh sách ---------- */
 map.on('moveend zoomend', function(){ render(); });
@@ -756,6 +1103,435 @@ window.addEventListener('resize',function(){ map.invalidateSize(); });
 
 render();
 map.whenReady(function(){ setTimeout(function(){ map.invalidateSize(); render(); },200); });
+
+/* ---------- Gom cụm tin đăng khi thu nhỏ bản đồ ---------- */
+var CLUSTER_ZOOM = 14;
+var clusterLayer = L.layerGroup();
+function fmtNum(n){ return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
+function areaClusters(){
+  var k = S.deal==='thue' ? 0.36 : 1;
+  var list = [
+    {n:'Xuân Hoà – Bàn Cờ', lat:10.7824, lng:106.6858, c:12480, local:true},
+    {n:'Phú Nhuận', lat:10.7990, lng:106.6770, c:8640},
+    {n:'Quận 1', lat:10.7765, lng:106.7005, c:7920},
+    {n:'Quận 10', lat:10.7728, lng:106.6668, c:9310},
+    {n:'Bình Thạnh', lat:10.8070, lng:106.7080, c:11250},
+    {n:'Tân Bình', lat:10.8015, lng:106.6530, c:10240},
+    {n:'TP. Thủ Đức', lat:10.8230, lng:106.7380, c:28600},
+    {n:'Gò Vấp', lat:10.8330, lng:106.6680, c:8970},
+    {n:'Quận 5', lat:10.7555, lng:106.6670, c:5430},
+    {n:'Quận 7', lat:10.7370, lng:106.7220, c:9680},
+    {n:'Quận 4', lat:10.7590, lng:106.7050, c:3120},
+    {n:'Tân Phú', lat:10.7900, lng:106.6280, c:7650},
+    {n:'Quận 8', lat:10.7390, lng:106.6650, c:6240},
+    {n:'Bình Tân', lat:10.7650, lng:106.6040, c:11380},
+    {n:'Quận 11', lat:10.7630, lng:106.6480, c:4870},
+    {n:'Quận 6', lat:10.7460, lng:106.6350, c:5210},
+    {n:'Quận 12', lat:10.8560, lng:106.6540, c:8340},
+    {n:'Nhà Bè', lat:10.6960, lng:106.7330, c:3980},
+    {n:'Bình Chánh', lat:10.7290, lng:106.6000, c:7120}
+  ];
+  var out = list.map(function(a){ return {n:a.n, lat:a.lat, lng:a.lng, local:a.local, c:Math.round(a.c*k)}; });
+  return out;
+}
+function clusterIcon(a){
+  var size = a.c>=20000 ? 78 : a.c>=9000 ? 68 : a.c>=5000 ? 60 : 52;
+  var cls = a.c>=20000 ? 'c3' : a.c>=9000 ? 'c2' : 'c1';
+  var short={'Xuân Hoà – Bàn Cờ':'Xuân Hoà','TP. Thủ Đức':'Thủ Đức'}[a.n]||a.n;
+  return L.divIcon({className:'clw', iconSize:[0,0], html:'<div class="cl '+cls+(a.local?' local':'')+'" data-cluster="'+esc(a.n)+'" title="'+esc(a.n)+'" style="width:'+size+'px;height:'+size+'px"><b>'+fmtNum(a.c)+'</b><span>'+esc(short)+'</span></div>'});
+}
+function isClusterMode(){ return map.getZoom() < CLUSTER_ZOOM; }
+function clearClusters(){ if(!clusterLayer) clusterLayer=L.layerGroup(); clusterLayer.clearLayers(); if(map.hasLayer(clusterLayer)) map.removeLayer(clusterLayer); }
+function drawClusters(){
+  if(!clusterLayer) clusterLayer=L.layerGroup();
+  clusterLayer.clearLayers();
+  var items=areaClusters().map(function(a){
+    var size = a.c>=20000 ? 78 : a.c>=9000 ? 68 : a.c>=5000 ? 60 : 52;
+    var pt=map.latLngToLayerPoint([a.lat,a.lng]);
+    return {a:a, size:size, x:pt.x, y:pt.y, ox:pt.x, oy:pt.y};
+  });
+  for(var it=0; it<80; it++){
+    for(var i=0;i<items.length;i++) for(var j=i+1;j<items.length;j++){
+      var A=items[i], B=items[j];
+      var dx=B.x-A.x, dy=B.y-A.y, dist=Math.sqrt(dx*dx+dy*dy)||0.01;
+      var need=(A.size+B.size)/2+6;
+      if(dist<need){
+        var push=(need-dist)/2, ux=dx/dist, uy=dy/dist;
+        A.x-=ux*push; A.y-=uy*push; B.x+=ux*push; B.y+=uy*push;
+      }
+    }
+    items.forEach(function(I){ I.x+=(I.ox-I.x)*0.01; I.y+=(I.oy-I.y)*0.01; });
+  }
+  for(var it2=0; it2<200; it2++){
+    var moved=false;
+    for(var i=0;i<items.length;i++) for(var j=i+1;j<items.length;j++){
+      var A=items[i], B=items[j];
+      var dx=B.x-A.x, dy=B.y-A.y, dist=Math.sqrt(dx*dx+dy*dy)||0.01;
+      var need=(A.size+B.size)/2+6;
+      if(dist<need-0.5){
+        moved=true;
+        var push=(need-dist)/2, ux=dx/dist, uy=dy/dist;
+        A.x-=ux*push; A.y-=uy*push; B.x+=ux*push; B.y+=uy*push;
+      }
+    }
+    if(!moved) break;
+  }
+  items.forEach(function(I){
+    var a=I.a;
+    var m = L.marker(map.layerPointToLatLng([I.x,I.y]),{icon:clusterIcon(a), keyboard:false, riseOnHover:true});
+    m.on('click',function(){ map.closePopup(); map.flyTo([a.lat,a.lng], a.local?15:14, {duration:.7}); });
+    m.on('dblclick',function(e){ L.DomEvent.stopPropagation(e); });
+    clusterLayer.addLayer(m);
+  });
+  if(!map.hasLayer(clusterLayer)) clusterLayer.addTo(map);
+  setTimeout(hideOverlappingClusterLabels, 30);
+}
+function hideOverlappingClusterLabels(){
+  var labels=[].slice.call(document.querySelectorAll('#map .cln'));
+  var bubbles=[].slice.call(document.querySelectorAll('#map .cl'));
+  function rc(e){ return e.getBoundingClientRect(); }
+  function hit(a,b){ return !(a.right+2<b.left || b.right+2<a.left || a.bottom+1<b.top || b.bottom+1<a.top); }
+  function place(l,mode){
+    var bub=l.parentNode.querySelector('.cl'); var size=bub?parseFloat(bub.style.width)||60:60;
+    l.style.visibility=''; l.style.top=''; l.style.left=''; l.style.right=''; l.style.transform='';
+    if(mode==='below'){ l.style.top=(size/2+3)+'px'; }
+    else if(mode==='above'){ l.style.top='auto'; l.style.bottom=(size/2+3)+'px'; l.style.top=''; l.style.marginTop=''; l.style.transform='translate(-50%,0)'; l.style.top=(-size/2-3-18)+'px'; }
+    else if(mode==='right'){ l.style.left=(size/2+5)+'px'; l.style.transform='none'; l.style.top=(-9)+'px'; }
+    else if(mode==='left'){ l.style.left='auto'; l.style.right=(size/2+5)+'px'; l.style.transform='none'; l.style.top=(-9)+'px'; }
+  }
+  labels.forEach(function(l){ l.style.bottom=''; place(l,'below'); });
+  var kept=[];
+  // ưu tiên cụm trung tâm trước
+  labels.sort(function(a,b){ var pa=a.parentNode.querySelector('.cl.local')?0:1, pb=b.parentNode.querySelector('.cl.local')?0:1; return pa-pb; });
+  labels.forEach(function(l){
+    var ok=false;
+    ['below','above','right','left'].some(function(mode){
+      place(l,mode);
+      var r=rc(l), bad=false;
+      bubbles.forEach(function(bb){ if(bb.parentNode!==l.parentNode && hit(r, rc(bb))) bad=true; });
+      kept.forEach(function(k){ if(hit(r, rc(k))) bad=true; });
+      if(!bad){ ok=true; return true; }
+      return false;
+    });
+    if(ok) kept.push(l); else l.style.visibility='hidden';
+  });
+}
+
+/* ---------- Cửa sổ chi tiết 1 tin đăng ---------- */
+var DICON = {
+ lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>',
+ phone:'<svg class="i" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+ relock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>'
+};
+var OLD_WARD = {'Xuân Hoà':'P. Võ Thị Sáu, Q.3 cũ', 'Bàn Cờ':'P. Võ Thị Sáu, Q.3 cũ', 'Tân Định':'P. Tân Định, Q.1 cũ'};
+var dm = document.createElement('div');
+dm.className='dm'; dm.id='detailModal';
+dm.innerHTML='<div class="dm-bg" data-dmclose></div>'+
+ '<div class="dm-box" role="dialog" aria-modal="true" aria-labelledby="dmTitle">'+
+  '<div class="dm-hd"><button class="bk" type="button" data-dmclose>'+DICON.back+'<span>Quay lại</span></button><div class="tt" id="dmTitle"></div>'+
+   '<button class="hb" type="button" id="dmHeart" aria-label="Lưu tin">'+ICON.heart+'</button>'+
+   '<button class="dm-x" type="button" data-dmclose aria-label="Đóng">'+ICON.x+'</button></div>'+
+  '<div class="dm-bd" id="dmBody"></div>'+
+  '<div class="pay" id="dmPay" role="dialog" aria-modal="true"></div>'+
+ '</div>';
+document.body.appendChild(dm);
+var dmBody=document.getElementById('dmBody'), dmPay=document.getElementById('dmPay'), dmHeart=document.getElementById('dmHeart');
+var curD=null, dmap=null, dLayers={}, dTog={qh:true, lg:true, near:true};
+var unlocked={};
+
+function findD(id){ return DATA.concat(RENT).filter(function(d){return d.id===id;})[0]; }
+function fmtTr(v){ return fmtNum(v)+' triệu'; }
+function fmtTyD(v){ return (Math.round(v*100)/100).toString().replace('.',',')+' tỷ'; }
+function money(tr){ return tr>=1000 ? fmtTyD(tr/1000) : fmtTr(Math.round(tr)); }
+function specsParts(d){
+  var p=d.specs.split('·').map(function(s){return s.trim();});
+  return {area:p[0]||'', hem:p[1]||'', kc:p[2]||''};
+}
+function floorsOf(d){ var m=d.specs.match(/(\d+)\s*tầng/); if(m) return +m[1]; if(/cấp 4/i.test(d.specs)) return 1; return 2; }
+function hemOf(d){ var seg=specsParts(d).hem; var m=seg.match(/(\d+(?:[.,]\d+)?)\s*m/); return m ? m[1].replace('.',',') : '5'; }
+function isFront(d){ return /Mặt tiền/i.test(d.specs); }
+
+/* Số liệu kiểm tra tính theo giá & diện tích của chính căn nhà */
+function checkData(d){
+  var sp=specsParts(d), fl=floorsOf(d), hem=hemOf(d), front=isFront(d);
+  var priceTr = (d.price||0)*1000;
+  var unit = priceTr/d.area;
+  var xd = d.khongqh ? 100 : 84;
+  var lg = 100-xd;
+  var landShare = Math.min(.93, .80 + fl*0.02);
+  var land = priceTr*landShare, build = priceTr-land;
+  var loan = priceTr*0.70;
+  var nnUnit = unit*(front?0.46:0.40);
+  var nnTotal = nnUnit*d.area;
+  var tncn = priceTr*0.02, tb = priceTr*0.005;
+  var dens = d.area>=150 ? 60 : d.area>=100 ? 70 : 80;
+  var maxFl = front ? (parseFloat(hem.replace(',','.'))>=8?7:6) : (parseFloat(hem.replace(',','.'))>=5?5:4);
+  var floorArea = d.area*dens/100*fl + d.area*0.5;
+  return [
+   {k:'qh', t:'Thông tin Quy hoạch 1/2000 &amp; Lộ giới', html:
+     '<div class="big">'+xd+'% đất xây dựng · '+lg+'% lộ giới</div><dl>'+
+     '<dt>Chức năng theo QH 1/2000</dt><dd>Đất ở đô thị</dd>'+
+     '<dt>Diện tích thửa</dt><dd>'+esc(sp.area)+'</dd>'+
+     '<dt>Diện tích được xây dựng</dt><dd>'+(Math.round(d.area*xd/10)/10).toString().replace('.',',')+' m²</dd>'+
+     '<dt>Diện tích dính lộ giới</dt><dd>'+(Math.round(d.area*lg/10)/10).toString().replace('.',',')+' m²</dd>'+
+     '<dt>Lộ giới đường/hẻm</dt><dd>'+(lg? 'Có lộ giới một phần' : (front?'Theo mặt tiền hiện hữu':'Hẻm '+hem+' m, không mở rộng'))+'</dd></dl>'+
+     (lg?'<div class="note">Phần '+lg+'% dính lộ giới được khấu trừ khi định giá và tính thuế.</div>':'<div class="note ok">Thửa không dính lộ giới, sử dụng trọn diện tích theo sổ.</div>')},
+   {k:'dg', t:'Định giá thị trường chuẩn Chứng thư', html:
+     '<div class="big">'+fmtTyD(priceTr/1000)+'</div><dl>'+
+     '<dt>Giá trị đất</dt><dd>'+money(land)+'</dd>'+
+     '<dt>Giá trị xây dựng</dt><dd>'+money(build)+'</dd>'+
+     '<dt>Đơn giá đất tham khảo</dt><dd>'+fmtNum(land/d.area)+' tr/m²</dd>'+
+     '<dt>Hạn mức vay ngân hàng tối đa 70%</dt><dd>'+money(loan)+'</dd></dl>'+
+     '<div class="note ok">Đối chiếu 5 tài sản so sánh lân cận theo chuẩn Chứng thư thẩm định giá.</div>'},
+   {k:'thue', t:'Giá khai thuế chuyển nhượng', html:
+     '<div class="big">'+money(nnTotal)+'</div><dl>'+
+     '<dt>Giá tính thuế theo Bảng giá đất</dt><dd>'+fmtNum(nnUnit)+' tr/m²</dd>'+
+     '<dt>Thuế TNCN 2%</dt><dd>'+money(tncn)+'</dd>'+
+     '<dt>Lệ phí trước bạ 0,5%</dt><dd>'+money(tb)+'</dd>'+
+     '<dt>Tổng thuế, phí dự kiến</dt><dd>'+money(tncn+tb)+'</dd></dl>'+
+     '<div class="note">Không khai hai giá: giá trên hợp đồng thấp hơn giá tính thuế sẽ bị cơ quan thuế ấn định lại, phát sinh phạt chậm nộp.</div>'},
+   {k:'nn', t:'Giá đất Nhà nước', html:
+     '<div class="big">'+fmtNum(nnUnit)+' triệu/m²</div><dl>'+
+     '<dt>Căn cứ</dt><dd>Bảng giá đất mới</dd>'+
+     '<dt>Vị trí</dt><dd>'+(front?'Mặt tiền đường':'Hẻm '+hem+' m')+'</dd>'+
+     '<dt>Tuyến đường</dt><dd>'+esc(d.street)+'</dd>'+
+     '<dt>Giá trị đất theo giá Nhà nước</dt><dd>'+money(nnTotal)+'</dd></dl>'},
+   {k:'xd', t:'Chỉ tiêu xây dựng &amp; GPXD lân cận', html:
+     '<div class="big">'+maxFl+' tầng · mật độ '+dens+'%</div><dl>'+
+     '<dt>Hiện trạng công trình</dt><dd>'+esc(sp.kc)+'</dd>'+
+     '<dt>Tầng cao tối đa</dt><dd>'+maxFl+' tầng</dd>'+
+     '<dt>Mật độ xây dựng</dt><dd>'+dens+'%</dd>'+
+     '<dt>Tổng diện tích sàn tham khảo</dt><dd>'+fmtNum(floorArea)+' m²</dd>'+
+     '<dt>GPXD nhà lân cận</dt><dd>'+(d.gpxd?'Có GPXD, phù hợp hiện trạng':'Cần đối chiếu GPXD')+'</dd></dl>'},
+   {k:'nc', t:'Thông tin Ngăn chặn &amp; Pháp lý thửa đất', html:
+     '<div class="big">Không có ngăn chặn</div><dl>'+
+     '<dt>Ngăn chặn giao dịch</dt><dd>Không ghi nhận</dd>'+
+     '<dt>Tranh chấp</dt><dd>Không ghi nhận</dd>'+
+     '<dt>Kê biên</dt><dd>Không</dd>'+
+     '<dt>Thế chấp ngân hàng</dt><dd>Không</dd>'+
+     '<dt>Giấy chứng nhận</dt><dd>'+(d.sohong?'Sổ hồng riêng':'Cần kiểm tra sổ')+'</dd></dl>'+
+     '<div class="note ok">Luật sư Gnhà kiểm chứng thông tin ngăn chặn tại cơ quan đăng ký đất đai trước khi đặt cọc.</div>'}
+  ];
+}
+
+function parcelPoly(d){
+  var a=d.area, w=Math.sqrt(a/2.2), h=a/w;
+  var dLat=h/111320, dLng=w/(111320*Math.cos(d.lat*Math.PI/180));
+  var r=((d.id*37)%30-15)*Math.PI/180, cx=d.lat, cy=d.lng;
+  var pts=[[-.5,-.5],[.5,-.46],[.46,.5],[-.48,.44]].map(function(p){
+    var x=p[0]*dLng, y=p[1]*dLat;
+    return [cx + (x*Math.sin(r)+y*Math.cos(r)), cy + (x*Math.cos(r)-y*Math.sin(r))];
+  });
+  return pts;
+}
+function buildDetailMap(d){
+  if(dmap){ dmap.remove(); dmap=null; }
+  dmap = L.map('dmMap',{center:[d.lat,d.lng], zoom:18, zoomControl:true, attributionControl:false, doubleClickZoom:true});
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:20, maxNativeZoom:16}).addTo(dmap);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:20, maxNativeZoom:16}).addTo(dmap);
+  var pp=parcelPoly(d);
+  var parcel=L.polygon(pp,{color:'#FD6D41',weight:3.5,fillColor:'#FD6D41',fillOpacity:.28}).addTo(dmap);
+  parcel.bindTooltip('Thửa '+d.thua+' · Tờ '+d.to,{permanent:true,direction:'center',className:'parcel-lbl'});
+  dmap.fitBounds(parcel.getBounds().pad(1.6),{maxZoom:19, animate:false});
+
+  var qh=L.layerGroup();
+  var b=parcel.getBounds(), sw=b.getSouthWest(), ne=b.getNorthEast();
+  var dy=(ne.lat-sw.lat)*3.2, dx=(ne.lng-sw.lng)*3.2;
+  var mix = !d.khongqh;
+  L.rectangle([[d.lat-dy, d.lng-dx*1.6],[d.lat+dy*.35, d.lng+dx*.2]],{color:'#C99A1E',weight:1,fillColor:'#F6C453',fillOpacity:.40,interactive:false}).addTo(qh);
+  L.rectangle([[d.lat+dy*.35, d.lng-dx*1.6],[d.lat+dy*1.3, d.lng+dx*1.6]],{color: mix?'#B23B3B':'#C99A1E',weight:1,fillColor: mix?'#E57373':'#F6C453',fillOpacity:.38,interactive:false}).addTo(qh);
+  L.rectangle([[d.lat-dy, d.lng+dx*.2],[d.lat+dy*.35, d.lng+dx*1.6]],{color:'#2F855A',weight:1,fillColor:'#68D391',fillOpacity:.36,interactive:false}).addTo(qh);
+  var lg=L.layerGroup();
+  var front=isFront(d);
+  L.polyline([[d.lat-dy*1.2, d.lng-dx*(front?.55:.62)],[d.lat+dy*1.4, d.lng-dx*(front?.50:.58)]],{color:'#F28C28',weight:front?12:8,opacity:.75,interactive:false}).addTo(lg);
+  L.polyline([[d.lat-dy*.62, d.lng-dx*1.7],[d.lat-dy*.70, d.lng+dx*1.7]],{color:'#F28C28',weight:5,opacity:.65,interactive:false}).addTo(lg);
+  var near=L.layerGroup();
+  DATA.concat(RENT).forEach(function(o){
+    if(o.id===d.id || o.deal!==d.deal) return;
+    var dist=Math.hypot((o.lat-d.lat)*111320,(o.lng-d.lng)*109000);
+    if(dist>900) return;
+    var p = o.deal==='thue' ? (o.rent+' tr/th') : o.pin;
+    L.marker([o.lat,o.lng],{icon:L.divIcon({className:'pinw',iconSize:[0,0],html:'<div class="npin">'+esc(p)+'</div>'}),keyboard:false})
+      .bindTooltip(esc(o.addr),{direction:'top',offset:[0,-10]}).addTo(near);
+  });
+  dLayers={qh:qh, lg:lg, near:near};
+  ['qh','lg','near'].forEach(function(k){ if(dTog[k]) dLayers[k].addTo(dmap); });
+  setTimeout(function(){ if(dmap){ dmap.invalidateSize(); dmap.fitBounds(parcel.getBounds().pad(1.6),{maxZoom:19, animate:false}); } },120);
+  setTimeout(function(){ if(dmap) dmap.invalidateSize(); },450);
+}
+
+function convHtml(){
+  return '<div class="conv">'+
+   '<div class="cv-main"><span class="tag">Gói chủ lực · Tiết kiệm nhất</span>'+
+    '<h3>Gói Tra cứu Tháng</h3>'+
+    '<p>Dùng mở nhanh nhiều căn khi đi xem nhà · Tiết kiệm nhất</p>'+
+    '<div class="packs"><span>10<small>lượt</small></span><span>36<small>lượt</small></span><span>90<small>lượt</small></span><span>240<small>lượt</small></span></div>'+
+    '<div class="cv-btns"><button class="btn btn-o" type="button" data-unlock="month1">Mở bằng 1 lượt Gói Tháng</button>'+
+    '<button class="btn" type="button" data-unlock="month6">Mở trọn 6 thông tin bằng lượt</button></div></div>'+
+   '<div class="cv-side">'+
+    '<div class="cv-s"><b>Mở lẻ 1 thông tin · 99.000 đ / 1 lượt</b><span>Thanh toán qua Ví GPay, mở đúng thông tin anh/chị cần.</span><button type="button" data-unlock="single">Mở 1 thông tin · 99.000 đ</button></div>'+
+    '<div class="cv-s"><b>Gói Chuyên gia có Luật sư kiểm chứng</b><span>1 thông tin 1.000.000 đ · Trọn bộ 6 thông tin 3.000.000 đ</span><button type="button" data-unlock="expert">Mở trọn bộ 6 thông tin · 3.000.000 đ</button></div>'+
+   '</div></div>';
+}
+function checksHtml(d){
+  var un=unlocked[d.id]||{};
+  var data=checkData(d);
+  var anyOpen=data.some(function(c){return un[c.k];});
+  var allOpen=data.every(function(c){return un[c.k];});
+  var cards=data.map(function(c,i){
+    var op=!!un[c.k];
+    return '<div class="kc '+(op?'open':'lock')+'" data-k="'+c.k+'">'+
+     '<div class="kc-h"><span class="n">'+(i+1)+'</span><b>'+c.t+'</b>'+
+      (op?'<span class="kc-st ok">'+ICON.check+'Đã mở khóa</span>':'<span class="kc-st lk">'+DICON.lock+'Đang khóa</span>')+'</div>'+
+     '<div class="kc-b"><div class="kc-data"'+(op?'':' aria-hidden="true"')+'>'+c.html+'</div>'+
+      '<div class="kc-ov"><span class="lk">'+DICON.lock+'</span><span>Mở khóa để xem số liệu chi tiết thửa đất này</span>'+
+      '<button type="button" data-unlock="one" data-k="'+c.k+'">Mở 1 thông tin · 99.000 đ</button></div></div></div>';
+  }).join('');
+  return '<section class="chk" id="dmChecks">'+
+   '<div class="chk-hd"><div><h2>Bộ 6 kiểm tra pháp lý &amp; định giá thửa đất</h2><p>Số liệu gắn với đúng thửa '+d.thua+', tờ '+d.to+' · Mở từng thông tin hoặc mở trọn bộ</p></div>'+
+   '<button class="relock'+(anyOpen?' show':'')+'" type="button" id="dmRelock">'+DICON.relock+'Khóa lại để xem trạng thái ban đầu</button></div>'+
+   (allOpen?'':convHtml())+
+   '<div class="k6">'+cards+'</div></section>';
+}
+function refreshChecks(){
+  if(!curD) return;
+  var old=document.getElementById('dmChecks'); if(!old) return;
+  var tmp=document.createElement('div'); tmp.innerHTML=checksHtml(curD);
+  old.replaceWith(tmp.firstChild);
+  bindChecks();
+}
+function bindChecks(){
+  dmBody.querySelectorAll('[data-unlock]').forEach(function(b){
+    b.onclick=function(){
+      var mode=b.dataset.unlock, k=b.dataset.k||null;
+      if(mode==='month1' || mode==='single'){
+        var un=unlocked[curD.id]||{};
+        if(!k){ var nx=checkData(curD).filter(function(c){return !un[c.k];})[0]; k = nx ? nx.k : null; }
+        if(!k){ toast('Đã mở đủ 6 thông tin của thửa này'); return; }
+      }
+      openPay(mode,k);
+    };
+  });
+  var rl=document.getElementById('dmRelock');
+  if(rl) rl.onclick=function(){ unlocked[curD.id]={}; refreshChecks(); toast('Đã khóa lại bộ 6 kiểm tra'); };
+}
+var CHECK_NAME={qh:'Thông tin Quy hoạch 1/2000 & Lộ giới',dg:'Định giá thị trường chuẩn Chứng thư',thue:'Giá khai thuế chuyển nhượng',nn:'Giá đất Nhà nước',xd:'Chỉ tiêu xây dựng & GPXD lân cận',nc:'Thông tin Ngăn chặn & Pháp lý thửa đất'};
+function openPay(mode,k){
+  var title, sub, rows='', methods='', cost='';
+  var nm = k ? CHECK_NAME[k] : '';
+  if(mode==='one' || mode==='single'){
+    title='Mở 1 thông tin · 99.000 đ'; sub=nm;
+    methods='<label class="on"><input type="radio" name="pm" checked>Ví GPay<small>99.000 đ</small></label><label><input type="radio" name="pm">Trừ 1 lượt Gói Tra cứu Tháng<small>1 lượt</small></label>';
+    cost='99.000 đ / 1 lượt';
+  } else if(mode==='month1'){
+    title='Mở bằng 1 lượt Gói Tháng'; sub=nm;
+    methods='<label class="on"><input type="radio" name="pm" checked>Trừ 1 lượt Gói Tra cứu Tháng<small>1 lượt</small></label>';
+    cost='1 lượt';
+  } else if(mode==='month6'){
+    var un=unlocked[curD.id]||{}; var left=checkData(curD).filter(function(c){return !un[c.k];}).length;
+    title='Mở trọn 6 thông tin bằng lượt'; sub='Mở toàn bộ bộ 6 kiểm tra của thửa '+curD.thua+', tờ '+curD.to;
+    methods='<label class="on"><input type="radio" name="pm" checked>Trừ lượt Gói Tra cứu Tháng<small>'+left+' lượt</small></label>';
+    cost=left+' lượt'; k=null;
+  } else {
+    title='Gói Chuyên gia trọn bộ 6 thông tin'; sub='Có Luật sư kiểm chứng · thửa '+curD.thua+', tờ '+curD.to;
+    methods='<label class="on"><input type="radio" name="pm" checked>Ví GPay<small>3.000.000 đ</small></label>';
+    cost='3.000.000 đ'; k=null;
+  }
+  rows='<div class="pay-row"><span>Thửa đất</span><b>Thửa '+curD.thua+' · Tờ '+curD.to+'</b></div><div class="pay-row"><span>Thanh toán</span><b>'+cost+'</b></div>';
+  dmPay.innerHTML='<div class="pay-box"><button class="pay-x" type="button" data-payclose aria-label="Đóng">'+ICON.x+'</button>'+
+   '<h3>'+title+'</h3><div class="sub">'+esc(sub)+'</div>'+rows+
+   '<div class="pay-m">'+methods+'</div>'+
+   '<div class="pay-btns"><button class="btn" type="button" data-payclose>Huỷ</button><button class="btn btn-o" type="button" id="payOk">Xác nhận mở khóa</button></div></div>';
+  dmPay.classList.add('open');
+  dmPay.dataset.k = k||''; dmPay.dataset.mode=mode;
+  dmPay.querySelectorAll('.pay-m label').forEach(function(l){ l.onclick=function(){ dmPay.querySelectorAll('.pay-m label').forEach(function(x){x.classList.remove('on');}); l.classList.add('on'); }; });
+  dmPay.querySelectorAll('[data-payclose]').forEach(function(b){ b.onclick=closePay; });
+  document.getElementById('payOk').onclick=function(){
+    var kk=dmPay.dataset.k;
+    unlocked[curD.id]=unlocked[curD.id]||{};
+    if(kk) unlocked[curD.id][kk]=true; else checkData(curD).forEach(function(c){ unlocked[curD.id][c.k]=true; });
+    closePay(); refreshChecks();
+    toast(kk ? 'Đã mở khóa: '+CHECK_NAME[kk] : 'Đã mở khóa trọn bộ 6 thông tin');
+    var el=dmBody.querySelector('.kc[data-k="'+(kk||'qh')+'"]'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
+  };
+}
+function closePay(){ dmPay.classList.remove('open'); dmPay.innerHTML=''; }
+
+function syncHeart(btn,id){ var on=saved.has(id); btn.classList.toggle('on',on); btn.setAttribute('aria-pressed',on); }
+function openDetail(id){
+  var d=findD(id); if(!d) return;
+  curD=d;
+  closePay();
+  var sp=specsParts(d);
+  var price = d.deal==='thue' ? (d.rent+' triệu/tháng') : fmtTy(d.price);
+  var unit = d.deal==='thue' ? esc(sp.area) : esc(d.unit);
+  var oldW = OLD_WARD[d.ward] || '';
+  var addrNew = 'Đường '+d.street+', P. '+d.ward+', TP.HCM';
+  var desc = (d.type==='bietthu'?'Biệt thự':'Nhà')+' '+esc(sp.kc.replace(/^Nhà\s*(phố\s*)?/i,''))+' diện tích '+esc(sp.area)+', '+(isFront(d)?'mặt tiền đường '+esc(d.street):'trong hẻm '+hemOf(d)+' m đường '+esc(d.street))+', P. '+esc(d.ward)+'. Kết cấu '+esc(sp.kc.toLowerCase())+', sổ hồng riêng. Thửa đất đã được định danh trên hệ thống Gnhà, xem ranh thửa và lớp quy hoạch ngay trên bản đồ.';
+  if(d.deal==='thue') desc = 'Cho thuê '+esc(sp.kc.toLowerCase())+' diện tích '+esc(sp.area)+', đường '+esc(d.street)+', P. '+esc(d.ward)+'. Thửa đất đã được định danh trên hệ thống Gnhà.';
+  document.getElementById('dmTitle').textContent = addrNew;
+  dmBody.innerHTML=
+   '<div class="dm-gal"><img src="'+d.img+'" alt="'+esc(d.addr)+'"><span class="badge '+d.badgeCls+'">'+esc(d.badge)+'</span></div>'+
+   '<div class="dm-in"><div class="dm-top"><div>'+
+     '<div class="dm-price"><b>'+price+'</b><span>'+unit+'</span></div>'+
+     '<div class="dm-facts"><div><small>Diện tích</small><b>'+esc(sp.area)+'</b></div><div><small>'+(isFront(d)?'Mặt tiền':'Hẻm / đường')+'</small><b>'+esc(sp.hem)+'</b></div><div><small>Kết cấu</small><b>'+esc(sp.kc)+'</b></div></div>'+
+     '<div class="dm-addr">'+esc(addrNew)+'</div>'+
+     '<div class="dm-addr2">Địa chỉ cũ: Đường '+esc(d.street)+', '+esc(oldW)+', TP.HCM</div>'+
+     '<div class="dm-parcel"><span>Số tờ '+esc(d.to)+'</span><span>Số thửa '+esc(d.thua)+'</span><span>'+(d.sohong?'Sổ hồng riêng':'')+'</span></div>'+
+     '<p class="dm-desc">'+desc+'</p>'+
+     '<div class="dm-acts"><a class="btn btn-o" href="tel:1900588857">'+DICON.phone+'Liên hệ chính chủ / Môi giới</a><button class="btn" type="button" id="dmSave">'+ICON.heart.replace('<svg','<svg class="i"')+'Lưu tin</button></div>'+
+   '</div>'+
+   '<div class="dm-mapbox"><div class="dm-maphd"><b>'+ICON.map+'Bản đồ thửa đất Gnhà</b><a href="'+QH_URL+'" target="_blank" rel="noopener">Mở trên trang Tra cứu quy hoạch</a></div>'+
+    '<div class="dm-mapwrap"><div class="dm-map" id="dmMap"></div>'+
+     '<div class="dm-togs"><button class="dm-tog'+(dTog.qh?' on':'')+'" type="button" data-dtog="qh"><i style="background:#F6C453"></i>Quy hoạch 1/2000</button>'+
+      '<button class="dm-tog'+(dTog.lg?' on':'')+'" type="button" data-dtog="lg"><i style="background:#F28C28"></i>Lộ giới hẻm</button>'+
+      '<button class="dm-tog'+(dTog.near?' on':'')+'" type="button" data-dtog="near"><i style="background:#1D4ED8"></i>Tin đăng lân cận</button></div>'+
+     '<div class="dm-lg"><span><i class="bd"></i>Ranh thửa '+d.thua+'</span><span><i class="ln" style="background:#F28C28"></i>Lộ giới</span><span><i style="background:#F6C453"></i>Đất ở</span></div>'+
+    '</div></div>'+
+   '</div>'+
+   '<div class="dm-status"><span class="ic">'+DICON.shield+'</span><div>Thửa đất đã định danh trên hệ thống Gnhà · Có đủ 6 bộ dữ liệu kiểm chứng từ Luật sư &amp; dữ liệu quy hoạch<small>Mở từng thông tin để xem số liệu chi tiết của thửa '+d.thua+', tờ '+d.to+'</small></div></div>'+
+   checksHtml(d)+
+   '</div>';
+  dm.classList.add('open');
+  dmBody.scrollTop=0;
+  syncHeart(dmHeart,d.id);
+  var sv=document.getElementById('dmSave'); syncHeart(sv,d.id);
+  function toggleSave(){
+    if(saved.has(d.id)) saved.delete(d.id); else saved.add(d.id);
+    try{ localStorage.setItem('gnha_bds_saved', JSON.stringify(Array.from(saved))); }catch(err){}
+    syncHeart(dmHeart,d.id); syncHeart(sv,d.id); updateSavedCnt(); render();
+    toast(saved.has(d.id)?'Đã lưu tin':'Đã bỏ lưu tin');
+  }
+  sv.onclick=toggleSave; dmHeart.onclick=toggleSave;
+  dmBody.querySelectorAll('[data-dtog]').forEach(function(b){
+    b.onclick=function(){
+      var k=b.dataset.dtog; dTog[k]=!dTog[k]; b.classList.toggle('on',dTog[k]);
+      if(!dmap) return;
+      if(dTog[k]) dLayers[k].addTo(dmap); else dmap.removeLayer(dLayers[k]);
+    };
+  });
+  bindChecks();
+  buildDetailMap(d);
+}
+function closeDetail(){
+  if(!dm.classList.contains('open')) return;
+  closePay();
+  dm.classList.remove('open');
+  if(dmap){ dmap.remove(); dmap=null; }
+  curD=null;
+}
+dm.querySelectorAll('[data-dmclose]').forEach(function(b){ b.addEventListener('click',closeDetail); });
+dmPay.addEventListener('click',function(e){ if(e.target===dmPay) closePay(); });
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape') return;
+  if(dmPay.classList.contains('open')){ closePay(); return; }
+  closeDetail();
+});
+window.__gnhaOpenDetail = openDetail;
+window.__gnhaDetailMap = function(){ return dmap; };
+
 window.__gnhaMap = map;
 window.__gnhaState = S;
 window.__gnhaShown = function(){ return lastShown.map(function(d){return d.id;}); };
