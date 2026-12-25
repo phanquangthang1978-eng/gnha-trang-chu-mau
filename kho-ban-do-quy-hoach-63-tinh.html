@@ -399,6 +399,100 @@ h1, h2, h3 { margin: 0; }
   background: var(--soft);
   color: var(--muted);
 }
+
+/* V6: Searchable Combobox for Wards */
+.combobox-wrap {
+  position: relative;
+}
+.combobox-wrap .combobox-input {
+  width: 100%;
+  padding: 14px 16px;
+  padding-right: 40px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: inherit;
+  background: #fff;
+  color: var(--ink);
+  transition: .15s;
+  cursor: pointer;
+}
+.combobox-wrap .combobox-input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px rgba(253,109,65,.12);
+}
+.combobox-wrap .combobox-input:disabled {
+  background: var(--soft);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.combobox-wrap .combobox-input::placeholder {
+  color: var(--muted);
+}
+.combobox-wrap::after {
+  content: "▼";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  color: var(--muted);
+  pointer-events: none;
+  transition: transform .2s;
+}
+.combobox-wrap.open::after {
+  transform: translateY(-50%) rotate(180deg);
+}
+.combobox-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 260px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1.5px solid var(--brand);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.15);
+  z-index: 100;
+  margin-top: 4px;
+  display: none;
+}
+.combobox-wrap.open .combobox-dropdown {
+  display: block;
+}
+.combobox-option {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  transition: background .15s;
+}
+.combobox-option:last-child {
+  border-bottom: none;
+}
+.combobox-option:hover, .combobox-option.highlighted {
+  background: var(--brand-50);
+}
+.combobox-option.selected {
+  background: var(--brand);
+  color: #fff;
+}
+.combobox-option mark {
+  background: rgba(253,109,65,.3);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+.combobox-empty {
+  padding: 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
 .select-label {
   display: block;
   font-size: 12px;
@@ -1599,11 +1693,11 @@ footer {
             <option value="">-- Chọn Quận/Huyện --</option>
           </select>
         </div>
-        <div class="select-wrap">
+        <div class="combobox-wrap" id="wardCombobox">
           <label class="select-label">Phường/Xã</label>
-          <select id="wardSelect" aria-label="Chọn Phường/Xã" disabled>
-            <option value="">-- Chọn Phường/Xã --</option>
-          </select>
+          <input type="text" class="combobox-input" id="wardInput" placeholder="-- Chọn hoặc gõ tìm Phường/Xã --" aria-label="Chọn Phường/Xã" disabled autocomplete="off">
+          <div class="combobox-dropdown" id="wardDropdown"></div>
+          <input type="hidden" id="wardSelect" value="">
         </div>
         <div class="select-wrap input-wrap">
           <label class="select-label">Tên đường (tuỳ chọn)</label>
@@ -1619,11 +1713,11 @@ footer {
             <option value="">-- Chọn Tỉnh/TP --</option>
           </select>
         </div>
-        <div class="select-wrap">
-          <label class="select-label">Phường/Xã (tất cả trong Tỉnh)</label>
-          <select id="wardSelect2" aria-label="Chọn Phường/Xã" disabled>
-            <option value="">-- Chọn Phường/Xã --</option>
-          </select>
+        <div class="combobox-wrap" id="wardCombobox2">
+          <label class="select-label">Phường/Xã (gõ tìm kiếm)</label>
+          <input type="text" class="combobox-input" id="wardInput2" placeholder="-- Gõ tên Phường/Xã (vd: an kh, xuan) --" aria-label="Chọn Phường/Xã" disabled autocomplete="off">
+          <div class="combobox-dropdown" id="wardDropdown2"></div>
+          <input type="hidden" id="wardSelect2" value="">
         </div>
         <div class="select-wrap input-wrap">
           <label class="select-label">Tên đường (tuỳ chọn)</label>
@@ -1720,8 +1814,7 @@ footer {
                   </div>
                 </div>
                 <div class="preview-cta-row">
-                  <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="btn btn-primary" id="previewMapBtn">Tra cứu ngay trên Bản đồ Gnhà →</a>
-                  <a href="https://gnha.vn/mau-ket-qua-tra-cuu" target="_blank" rel="noopener" class="btn btn-outline">Xem kết quả mẫu đầy đủ</a>
+                  <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="btn btn-primary" id="previewMapBtn">Xem & Tải miễn phí ngay trên Bản đồ Gnhà →</a>
                 </div>
               </div>
               
@@ -1755,8 +1848,7 @@ footer {
                   </div>
                 </div>
                 <div class="preview-cta-row">
-                  <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="btn btn-primary previewMapBtnAlt">Tra cứu ngay trên Bản đồ Gnhà →</a>
-                  <a href="https://gnha.vn/mau-ket-qua-tra-cuu" target="_blank" rel="noopener" class="btn btn-outline">Xem kết quả mẫu đầy đủ</a>
+                  <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="btn btn-primary previewMapBtnAlt">Xem & Tải miễn phí ngay trên Bản đồ Gnhà →</a>
                 </div>
               </div>
               
@@ -1790,8 +1882,7 @@ footer {
                   </div>
                 </div>
                 <div class="preview-cta-row">
-                  <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="btn btn-primary previewMapBtnAlt">Tra cứu ngay trên Bản đồ Gnhà →</a>
-                  <a href="https://gnha.vn/mau-ket-qua-tra-cuu" target="_blank" rel="noopener" class="btn btn-outline">Xem kết quả mẫu đầy đủ</a>
+                  <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="btn btn-primary previewMapBtnAlt">Xem & Tải miễn phí ngay trên Bản đồ Gnhà →</a>
                 </div>
               </div>
               
@@ -1833,7 +1924,7 @@ footer {
           </div>
           
           <!-- Showcase link to full tool -->
-          <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="showcase-link">
+          <a href="https://gnha.vn/tra-cuu" target="_blank" rel="noopener" class="showcase-link">
             <span>🔍</span>
             <span>Khám phá trọn bộ công cụ tra cứu thửa đất Gnhà</span>
             <span class="arrow">→</span>
@@ -2143,7 +2234,7 @@ footer {
         <b>Dịch vụ pháp lý</b>
         <a href="https://gnha.vn/dich-vu/kiem-tra-phap-ly-bat-dong-san-tron-goi" target="_blank" rel="noopener">Kiểm tra BĐS trọn gói</a>
         <a href="https://gnha.vn/dich-vu/mua-ban-an-toan" target="_blank" rel="noopener">Mua bán an toàn</a>
-        <a href="https://gnha.vn/dich-vu/nhan-di-san-thua-ke" target="_blank" rel="noopener">Thừa kế nhà đất</a>
+        <a href="./dich-vu-nhan-di-san-thua-ke.html" target="_blank" rel="noopener">Thừa kế nhà đất</a>
       </div>
       <div class="footer-col">
         <b>Liên kết</b>
@@ -2476,38 +2567,241 @@ function populateDistricts(provinceCode, selectId) {
   select.disabled = districts.length === 0;
 }
 
-function populateWards(districtCode, selectId) {
-  const select = document.getElementById(selectId);
-  if (!select || !vnData) return;
+// ========================================
+// V6: Searchable Combobox for Wards
+// ========================================
+function removeDiacritics(str) {
+  return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+function matchesSearch(text, query) {
+  if (!query) return true;
+  const normalizedText = removeDiacritics(text);
+  const normalizedQuery = removeDiacritics(query);
+  return normalizedText.includes(normalizedQuery);
+}
+
+// Store ward data for each combobox
+const wardComboboxData = {
+  wardSelect: [],
+  wardSelect2: []
+};
+
+function populateWardCombobox(wards, comboboxId, is2Tier = false) {
+  const hiddenSelect = document.getElementById(comboboxId);
+  const inputId = comboboxId.replace('Select', 'Input');
+  const dropdownId = comboboxId.replace('Select', 'Dropdown');
+  const wrapId = comboboxId.replace('Select', 'Combobox');
   
-  select.innerHTML = '<option value="">-- Chọn Phường/Xã --</option>';
-  const wards = vnData.wards[districtCode] || [];
-  wards.forEach(w => {
-    const opt = document.createElement('option');
-    opt.value = w.code;
-    opt.textContent = w.name;
-    opt.dataset.name = w.name;
-    select.appendChild(opt);
+  const input = document.getElementById(inputId);
+  const dropdown = document.getElementById(dropdownId);
+  const wrap = document.getElementById(wrapId);
+  
+  if (!input || !dropdown || !hiddenSelect) return;
+  
+  // Sort wards alphabetically using Vietnamese locale
+  const sortedWards = [...wards].sort((a, b) => 
+    a.name.localeCompare(b.name, 'vi', { sensitivity: 'base' })
+  );
+  
+  // Store data for filtering
+  wardComboboxData[comboboxId] = sortedWards.map(w => ({
+    code: w.code,
+    name: w.name,
+    // V6: For 2-tier, just show ward name (no district suffix)
+    displayName: is2Tier ? w.name : w.name,
+    districtCode: w.districtCode || '',
+    districtName: w.districtName || ''
+  }));
+  
+  // Enable input
+  input.disabled = sortedWards.length === 0;
+  input.value = '';
+  hiddenSelect.value = '';
+  
+  // Render dropdown
+  renderWardDropdown(comboboxId, '');
+}
+
+function renderWardDropdown(comboboxId, searchQuery) {
+  const dropdownId = comboboxId.replace('Select', 'Dropdown');
+  const dropdown = document.getElementById(dropdownId);
+  if (!dropdown) return;
+  
+  const wards = wardComboboxData[comboboxId] || [];
+  const filtered = wards.filter(w => matchesSearch(w.displayName, searchQuery));
+  
+  if (filtered.length === 0) {
+    dropdown.innerHTML = '<div class="combobox-empty">Không tìm thấy Phường/Xã nào</div>';
+    return;
+  }
+  
+  dropdown.innerHTML = filtered.map(w => {
+    let displayHtml = w.displayName;
+    if (searchQuery) {
+      // Highlight matching text
+      const regex = new RegExp(`(${searchQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+      displayHtml = w.displayName.replace(regex, '<mark>$1</mark>');
+    }
+    return `<div class="combobox-option" data-value="${w.code}" data-name="${w.name}" data-district-code="${w.districtCode}" data-district-name="${w.districtName}">${displayHtml}</div>`;
+  }).join('');
+}
+
+function initWardCombobox(comboboxId) {
+  const hiddenSelect = document.getElementById(comboboxId);
+  const inputId = comboboxId.replace('Select', 'Input');
+  const dropdownId = comboboxId.replace('Select', 'Dropdown');
+  const wrapId = comboboxId.replace('Select', 'Combobox');
+  
+  const input = document.getElementById(inputId);
+  const dropdown = document.getElementById(dropdownId);
+  const wrap = document.getElementById(wrapId);
+  
+  if (!input || !dropdown || !wrap || !hiddenSelect) return;
+  
+  // Open dropdown on focus/click
+  input.addEventListener('focus', () => {
+    wrap.classList.add('open');
+    renderWardDropdown(comboboxId, input.value);
   });
-  select.disabled = wards.length === 0;
+  
+  input.addEventListener('click', () => {
+    wrap.classList.add('open');
+  });
+  
+  // Filter on input
+  input.addEventListener('input', () => {
+    renderWardDropdown(comboboxId, input.value);
+  });
+  
+  // Handle option click
+  dropdown.addEventListener('click', (e) => {
+    const option = e.target.closest('.combobox-option');
+    if (option) {
+      const value = option.dataset.value;
+      const name = option.dataset.name;
+      const districtCode = option.dataset.districtCode;
+      const districtName = option.dataset.districtName;
+      
+      input.value = name;
+      hiddenSelect.value = value;
+      wrap.classList.remove('open');
+      
+      // Dispatch change event with data
+      const event = new CustomEvent('wardSelected', {
+        detail: { code: value, name, districtCode, districtName }
+      });
+      hiddenSelect.dispatchEvent(event);
+    }
+  });
+  
+  // Close dropdown on outside click
+  document.addEventListener('click', (e) => {
+    if (!wrap.contains(e.target)) {
+      wrap.classList.remove('open');
+    }
+  });
+  
+  // Keyboard navigation
+  input.addEventListener('keydown', (e) => {
+    const options = dropdown.querySelectorAll('.combobox-option');
+    const highlighted = dropdown.querySelector('.combobox-option.highlighted');
+    
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      wrap.classList.add('open');
+      if (!highlighted && options.length > 0) {
+        options[0].classList.add('highlighted');
+      } else if (highlighted && highlighted.nextElementSibling?.classList.contains('combobox-option')) {
+        highlighted.classList.remove('highlighted');
+        highlighted.nextElementSibling.classList.add('highlighted');
+        highlighted.nextElementSibling.scrollIntoView({ block: 'nearest' });
+      }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (highlighted && highlighted.previousElementSibling?.classList.contains('combobox-option')) {
+        highlighted.classList.remove('highlighted');
+        highlighted.previousElementSibling.classList.add('highlighted');
+        highlighted.previousElementSibling.scrollIntoView({ block: 'nearest' });
+      }
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (highlighted) {
+        highlighted.click();
+      }
+    } else if (e.key === 'Escape') {
+      wrap.classList.remove('open');
+    }
+  });
+}
+
+// Initialize comboboxes
+initWardCombobox('wardSelect');
+initWardCombobox('wardSelect2');
+
+// Legacy function - now populates combobox instead
+function populateWards(districtCode, selectId) {
+  if (!vnData) return;
+  
+  const wards = vnData.wards[districtCode] || [];
+  
+  // If selectId is a combobox (wardSelect), populate it
+  if (selectId === 'wardSelect' || selectId === 'formWard') {
+    if (selectId === 'wardSelect') {
+      populateWardCombobox(wards, 'wardSelect', false);
+    } else {
+      // Form select - keep as regular select
+      const select = document.getElementById(selectId);
+      if (!select) return;
+      select.innerHTML = '<option value="">-- Chọn Phường/Xã --</option>';
+      wards.forEach(w => {
+        const opt = document.createElement('option');
+        opt.value = w.code;
+        opt.textContent = w.name;
+        opt.dataset.name = w.name;
+        select.appendChild(opt);
+      });
+      select.disabled = wards.length === 0;
+    }
+  } else {
+    // Regular select
+    const select = document.getElementById(selectId);
+    if (!select) return;
+    select.innerHTML = '<option value="">-- Chọn Phường/Xã --</option>';
+    wards.forEach(w => {
+      const opt = document.createElement('option');
+      opt.value = w.code;
+      opt.textContent = w.name;
+      opt.dataset.name = w.name;
+      select.appendChild(opt);
+    });
+    select.disabled = wards.length === 0;
+  }
 }
 
 function populateWardsByProvince(provinceCode, selectId) {
-  const select = document.getElementById(selectId);
-  if (!select || !vnData) return;
+  if (!vnData) return;
   
-  select.innerHTML = '<option value="">-- Chọn Phường/Xã --</option>';
+  // V6: Get wards and sort alphabetically, NO district suffix for 2-tier
   const wards = vnData.wardsByProvince[provinceCode] || [];
-  wards.forEach(w => {
-    const opt = document.createElement('option');
-    opt.value = w.code;
-    opt.textContent = `${w.name} (${w.districtName})`;
-    opt.dataset.name = w.name;
-    opt.dataset.districtCode = w.districtCode;
-    opt.dataset.districtName = w.districtName;
-    select.appendChild(opt);
-  });
-  select.disabled = wards.length === 0;
+  
+  if (selectId === 'wardSelect2') {
+    populateWardCombobox(wards, 'wardSelect2', true);
+  } else {
+    const select = document.getElementById(selectId);
+    if (!select) return;
+    select.innerHTML = '<option value="">-- Chọn Phường/Xã --</option>';
+    wards.forEach(w => {
+      const opt = document.createElement('option');
+      opt.value = w.code;
+      opt.textContent = w.name; // V6: No "(Quận X)" suffix
+      opt.dataset.name = w.name;
+      opt.dataset.districtCode = w.districtCode;
+      opt.dataset.districtName = w.districtName;
+      select.appendChild(opt);
+    });
+    select.disabled = wards.length === 0;
+  }
 }
 
 // ========================================
@@ -2547,11 +2841,20 @@ document.getElementById('provinceSelect').addEventListener('change', function() 
   selectedLocation.wardName = '';
   
   populateDistricts(code, 'districtSelect');
-  document.getElementById('wardSelect').innerHTML = '<option value="">-- Chọn Phường/Xã --</option>';
-  document.getElementById('wardSelect').disabled = true;
+  // V6: Reset ward combobox
+  document.getElementById('wardInput').value = '';
+  document.getElementById('wardInput').disabled = true;
+  document.getElementById('wardSelect').value = '';
+  document.getElementById('wardDropdown').innerHTML = '';
+  wardComboboxData.wardSelect = [];
   
   // V3: Update deep links
   updateGnhaMapButtons();
+  
+  // V6: Update preview headings
+  if (typeof updatePreviewTabLocations === 'function') {
+    updatePreviewTabLocations();
+  }
   
   // Sync to form
   document.getElementById('formProvince').value = code;
@@ -2575,20 +2878,30 @@ document.getElementById('districtSelect').addEventListener('change', function() 
   // V3: Update deep links
   updateGnhaMapButtons();
   
+  // V6: Update preview headings
+  if (typeof updatePreviewTabLocations === 'function') {
+    updatePreviewTabLocations();
+  }
+  
   // Sync to form
   document.getElementById('formDistrict').value = code;
   populateWards(code, 'formWard');
 });
 
-document.getElementById('wardSelect').addEventListener('change', function() {
-  const code = this.value;
-  const name = this.options[this.selectedIndex]?.dataset?.name || '';
+// V6: Listen to custom wardSelected event from combobox
+document.getElementById('wardSelect').addEventListener('wardSelected', function(e) {
+  const { code, name, districtCode, districtName } = e.detail;
   
   selectedLocation.wardCode = code;
   selectedLocation.wardName = name;
   
   // V3: Update deep links
   updateGnhaMapButtons();
+  
+  // V6: Update preview headings with full ward name
+  if (typeof updatePreviewTabLocations === 'function') {
+    updatePreviewTabLocations();
+  }
   
   // Sync to form
   document.getElementById('formWard').value = code;
@@ -2622,26 +2935,33 @@ document.getElementById('provinceSelect2').addEventListener('change', function()
   // V3: Update deep links
   updateGnhaMapButtons();
   
+  // V6: Update preview headings
+  if (typeof updatePreviewTabLocations === 'function') {
+    updatePreviewTabLocations();
+  }
+  
   // Sync to form
   document.getElementById('formProvince').value = code;
   
   updateQuickChips(code);
 });
 
-document.getElementById('wardSelect2').addEventListener('change', function() {
-  const opt = this.options[this.selectedIndex];
-  const code = this.value;
-  const name = opt?.dataset?.name || '';
-  const districtCode = opt?.dataset?.districtCode || '';
-  const districtName = opt?.dataset?.districtName || '';
+// V6: Listen to custom wardSelected event from 2-tier combobox
+document.getElementById('wardSelect2').addEventListener('wardSelected', function(e) {
+  const { code, name, districtCode, districtName } = e.detail;
   
   selectedLocation.wardCode = code;
   selectedLocation.wardName = name;
-  selectedLocation.districtCode = districtCode;
-  selectedLocation.districtName = districtName;
+  selectedLocation.districtCode = districtCode || '';
+  selectedLocation.districtName = districtName || '';
   
   // V3: Update deep links
   updateGnhaMapButtons();
+  
+  // V6: Update preview headings with full ward name
+  if (typeof updatePreviewTabLocations === 'function') {
+    updatePreviewTabLocations();
+  }
   
   // Sync to form (populate district then ward)
   populateDistricts(selectedLocation.provinceCode, 'formDistrict');
@@ -3007,17 +3327,19 @@ document.querySelectorAll('.preview-card[data-tab]').forEach(card => {
 });
 
 // Update preview tab locations when location changes
+// V6 FIX: Keep full ward prefix (Phường 12, Xã Xuân Thới Thượng) in display headings
+// stripPrefix() is ONLY for URL slugs, not for display text
 function updatePreviewTabLocations() {
   const locationText = buildLocationText() || 'khu vực đã chọn';
-  const shortLocation = selectedLocation.wardName 
-    ? stripPrefix(selectedLocation.wardName)
+  const displayLocation = selectedLocation.wardName 
+    ? selectedLocation.wardName  // Keep full name: "Phường 12", "Xã Xuân Thới Thượng"
     : selectedLocation.provinceName 
-      ? stripPrefix(selectedLocation.provinceName) 
+      ? selectedLocation.provinceName 
       : 'khu vực';
   
-  document.getElementById('previewTab1Loc').textContent = shortLocation;
+  document.getElementById('previewTab1Loc').textContent = displayLocation;
   document.querySelectorAll('.previewTabLoc').forEach(el => {
-    el.textContent = shortLocation;
+    el.textContent = displayLocation;
   });
 }
 
