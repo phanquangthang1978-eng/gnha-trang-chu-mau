@@ -1540,7 +1540,7 @@ footer {
     </a>
     <div class="hdr-right">
       <a href="https://gnha.vn" class="hdr-link" target="_blank" rel="noopener">Trang chủ</a>
-      <a href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach" class="btn btn-primary btn-sm" target="_blank" rel="noopener" id="navMapBtn">Mở Bản đồ Gnhà →</a>
+      <a href="https://gnha.vn/kho-ban-do-quy-hoach" class="btn btn-primary btn-sm" target="_blank" rel="noopener" id="navMapBtn">Mở Bản đồ Gnhà →</a>
     </div>
   </div>
 </header>
@@ -1631,7 +1631,7 @@ footer {
       </div>
       
       <div class="search-cta">
-        <a href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach" target="_blank" rel="noopener" class="btn-search" id="heroMapBtn" onclick="showResults()">🗺️ Tìm & Mở ngay trên Bản đồ Gnhà →</a>
+        <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="btn-search" id="heroMapBtn" onclick="showResults()">🗺️ Tìm & Mở ngay trên Bản đồ Gnhà →</a>
         <button type="button" class="btn btn-zalo btn-lg" onclick="document.getElementById('registerForm').scrollIntoView({behavior:'smooth'})">📥 Tải miễn phí về Zalo</button>
       </div>
       
@@ -1861,7 +1861,7 @@ footer {
           </div>
           
           <!-- Showcase link to full tool -->
-          <a href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach" target="_blank" rel="noopener" class="showcase-link">
+          <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="showcase-link">
             <span>🔍</span>
             <span>Khám phá trọn bộ công cụ tra cứu thửa đất Gnhà</span>
             <span class="arrow">→</span>
@@ -1981,7 +1981,7 @@ footer {
         </div>
         <div class="cta-row">
           <a href="./ket-qua-tra-cuu-mau.html" class="btn btn-outline">Xem trang kết quả mẫu</a>
-          <a href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach" target="_blank" rel="noopener" class="btn btn-primary" id="faqMapBtn">Tra cứu trên Bản đồ Gnhà →</a>
+          <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="btn btn-primary" id="faqMapBtn">Tra cứu trên Bản đồ Gnhà →</a>
         </div>
       </div>
     </div>
@@ -2426,33 +2426,17 @@ function buildGnhaMapUrl() {
   }
   
   // Determine the best URL strategy
+  // V3-fix: ALL map buttons go ONLY to /kho-ban-do-quy-hoach routes, NEVER /tim-kiem
   let url, label, shortLabel;
   
-  // If user entered a specific street, use search
-  if (street && street.trim()) {
-    const fullLocation = buildLocationText();
-    const searchQuery = encodeURIComponent(fullLocation);
-    url = `https://gnha.vn/tim-kiem?q=${searchQuery}`;
-    label = `Tìm «${street}» trên Bản đồ Gnhà →`;
-    shortLabel = `Tìm ${street} trên Gnhà →`;
-  }
   // If we have a valid ward slug, deep link to ward
-  else if (wardSlug) {
+  if (wardSlug) {
     url = `https://gnha.vn/kho-ban-do-quy-hoach/${provinceSlug}/${wardSlug}`;
     const shortWard = stripPrefix(wardName);
     label = `Mở bản đồ Gnhà tại ${shortWard} →`;
     shortLabel = `Mở tại ${shortWard} →`;
   }
-  // If legacy 3-tier ward (numbered) or no ward slug found, use search for precision
-  else if (wardName && /\d/.test(wardName)) {
-    const fullLocation = [wardName, districtName, provinceName].filter(Boolean).join(', ');
-    const searchQuery = encodeURIComponent(fullLocation);
-    url = `https://gnha.vn/tim-kiem?q=${searchQuery}`;
-    const shortWard = stripPrefix(wardName);
-    label = `Tìm ${shortWard} trên Bản đồ Gnhà →`;
-    shortLabel = `Tìm ${shortWard} →`;
-  }
-  // Fall back to province page
+  // For legacy 3-tier numbered wards, street input, or any other case - fall back to province page
   else {
     url = `https://gnha.vn/kho-ban-do-quy-hoach/${provinceSlug}`;
     const shortProvince = stripPrefix(provinceName);
