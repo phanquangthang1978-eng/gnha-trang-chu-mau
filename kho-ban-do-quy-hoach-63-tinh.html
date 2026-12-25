@@ -1631,8 +1631,8 @@ footer {
       </div>
       
       <div class="search-cta">
-        <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="btn-search" id="heroMapBtn" onclick="showResults()">🗺️ Tìm & Mở ngay trên Bản đồ Gnhà →</a>
-        <button type="button" class="btn btn-zalo btn-lg" onclick="document.getElementById('registerForm').scrollIntoView({behavior:'smooth'})">📥 Tải miễn phí về Zalo</button>
+        <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="btn-search" id="heroMapBtn" onclick="showResults()">🗺️ Xem & Tải miễn phí trên Bản đồ Gnhà →</a>
+        <a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener noreferrer" class="btn btn-zalo btn-lg">📥 Tải miễn phí về Zalo</a>
       </div>
       
       <!-- V2: Results Panel -->
@@ -2457,11 +2457,11 @@ function updateGnhaMapButtons() {
     navBtn.href = url;
   }
   
-  // Hero CTA
+  // Hero CTA - only update href, keep label clean and benefit-driven
   const heroBtn = document.getElementById('heroMapBtn');
   if (heroBtn) {
     heroBtn.href = url;
-    heroBtn.textContent = label;
+    // Do NOT change text - keep it as «Xem & Tải miễn phí trên Bản đồ Gnhà →»
   }
   
   // Results panel
