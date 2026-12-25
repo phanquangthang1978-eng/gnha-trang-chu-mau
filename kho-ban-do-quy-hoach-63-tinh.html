@@ -440,6 +440,104 @@ h1, h2, h3 { margin: 0; }
   color: #fff;
 }
 
+/* V3: Data Selection Chips (Bước 1) */
+.step-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.step-label .step-num {
+  width: 22px;
+  height: 22px;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.data-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.data-chip {
+  background: #fff;
+  border: 2px solid var(--line);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all var(--duration-pop) var(--ease-pop);
+  will-change: transform, box-shadow;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.data-chip .chip-icon {
+  font-size: 16px;
+}
+.data-chip:hover {
+  transform: translateY(-5px) scale(1.015);
+  border-color: var(--brand);
+  box-shadow: 0 8px 20px rgba(253,109,65,.2), 0 0 0 2px rgba(253,109,65,.1);
+}
+.data-chip.active {
+  background: var(--navy-50);
+  border-color: var(--navy);
+  color: var(--navy);
+  box-shadow: 0 4px 12px rgba(30,58,138,.15), 0 0 0 2px rgba(30,58,138,.1);
+}
+.data-chip.active .chip-check {
+  display: inline-flex;
+}
+.data-chip .chip-check {
+  display: none;
+  width: 18px;
+  height: 18px;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 11px;
+  align-items: center;
+  justify-content: center;
+}
+.select-all-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 8px 14px;
+  background: var(--soft);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  transition: all var(--duration-pop) var(--ease-pop);
+}
+.select-all-toggle:hover {
+  border-color: var(--brand);
+  color: var(--ink);
+}
+.select-all-toggle.active {
+  background: var(--green-50);
+  border-color: var(--green);
+  color: var(--green);
+}
+.select-all-toggle input { display: none; }
+
 /* V2: Search Button */
 .search-cta {
   display: flex;
@@ -1560,10 +1658,32 @@ footer {
 
     <!-- Province Selector Box -->
     <div class="selector-box" id="selectorBox">
-      <div class="selector-title">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        Chọn khu vực cần xem dữ liệu quy hoạch
+      <!-- Bước 1: Chọn bộ dữ liệu -->
+      <div class="step-label"><span class="step-num">1</span> Chọn bộ dữ liệu cần tìm</div>
+      <div class="data-chips" id="dataChips">
+        <label class="data-chip active" data-value="map">
+          <span class="chip-icon">🗺️</span>
+          <span>Kho bản đồ quy hoạch</span>
+          <span class="chip-check">✓</span>
+        </label>
+        <label class="data-chip active" data-value="decision">
+          <span class="chip-icon">📜</span>
+          <span>Quyết định đồ án quy hoạch</span>
+          <span class="chip-check">✓</span>
+        </label>
+        <label class="data-chip active" data-value="price">
+          <span class="chip-icon">💰</span>
+          <span>Bảng giá đất hằng năm Nhà nước</span>
+          <span class="chip-check">✓</span>
+        </label>
+        <label class="select-all-toggle active" id="selectAllToggle">
+          <input type="checkbox" checked>
+          <span>✓ Chọn cả 3 bộ</span>
+        </label>
       </div>
+      
+      <!-- Bước 2: Chọn khu vực -->
+      <div class="step-label" style="margin-top:8px;"><span class="step-num">2</span> Chọn khu vực</div>
       
       <!-- V2: Mode Toggle -->
       <div class="mode-toggle" id="modeToggle">
@@ -1945,48 +2065,6 @@ footer {
   </div>
 </section>
 
-<!-- Preview Section -->
-<section class="section" id="preview">
-  <div class="wrap">
-    <div class="preview-grid">
-      <div class="preview-visual">
-        <img src="./assets/ket-qua-tra-cuu-preview.png" alt="Mẫu kết quả tra cứu Gnhà">
-        <span class="preview-label">Mẫu minh hoạ kết quả tra cứu tại thửa đất</span>
-      </div>
-      <div class="preview-content">
-        <span class="sec-kicker">XEM TRƯỚC KẾT QUẢ</span>
-        <h2>3 kết quả anh/chị nhận được ngay</h2>
-        <div class="preview-items">
-          <div class="preview-item">
-            <span class="num">1</span>
-            <div>
-              <b>Bản đồ quy hoạch & cảnh báo dính quy hoạch</b>
-              <small>Biết ngay thửa đất có dính quy hoạch giao thông, công viên, giáo dục... hay không</small>
-            </div>
-          </div>
-          <div class="preview-item">
-            <span class="num">2</span>
-            <div>
-              <b>Quyết định đồ án quy hoạch trích dẫn được ngay</b>
-              <small>Số QĐ, ngày ban hành, cơ quan phê duyệt – đưa thẳng vào chứng thư / hồ sơ vay</small>
-            </div>
-          </div>
-          <div class="preview-item">
-            <span class="num">3</span>
-            <div>
-              <b>Bảng giá đất hằng năm Nhà nước tại đúng thửa đất</b>
-              <small>Đối chiếu giá thị trường, tính thuế phí sang tên chính xác</small>
-            </div>
-          </div>
-        </div>
-        <div class="cta-row">
-          <a href="./ket-qua-tra-cuu-mau.html" class="btn btn-outline">Xem trang kết quả mẫu</a>
-          <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="btn btn-primary" id="faqMapBtn">Tra cứu trên Bản đồ Gnhà →</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- Form Section -->
 <section class="section form-section" id="form-section">
@@ -2489,11 +2567,6 @@ function updateGnhaMapButtons() {
     successBtn.textContent = shortLabel;
   }
   
-  // FAQ section
-  const faqBtn = document.getElementById('faqMapBtn');
-  if (faqBtn) {
-    faqBtn.href = url;
-  }
 }
 
 // ========================================
@@ -2898,7 +2971,85 @@ document.querySelectorAll('.data-check').forEach(check => {
       checkbox.checked = !checkbox.checked;
     }
     check.classList.toggle('active', check.querySelector('input').checked);
+    
+    // Sync with hero data chips
+    syncFormToDataChips();
   });
+});
+
+// ========================================
+// V3: Hero Data Chips (Bước 1) - Sync with Form
+// ========================================
+const dataChipMap = {
+  'map': 0,      // Bản đồ quy hoạch
+  'decision': 1, // Quyết định đồ án
+  'price': 2     // Bảng giá đất
+};
+
+function syncDataChipsToForm() {
+  const formCheckboxes = document.querySelectorAll('.data-check input[type="checkbox"]');
+  
+  document.querySelectorAll('.data-chip[data-value]').forEach(chip => {
+    const value = chip.dataset.value;
+    const index = dataChipMap[value];
+    if (index !== undefined && formCheckboxes[index]) {
+      formCheckboxes[index].checked = chip.classList.contains('active');
+      formCheckboxes[index].closest('.data-check').classList.toggle('active', chip.classList.contains('active'));
+    }
+  });
+  
+  updateSelectAllToggle();
+}
+
+function syncFormToDataChips() {
+  const formCheckboxes = document.querySelectorAll('.data-check input[type="checkbox"]');
+  
+  document.querySelectorAll('.data-chip[data-value]').forEach(chip => {
+    const value = chip.dataset.value;
+    const index = dataChipMap[value];
+    if (index !== undefined && formCheckboxes[index]) {
+      chip.classList.toggle('active', formCheckboxes[index].checked);
+    }
+  });
+  
+  updateSelectAllToggle();
+}
+
+function updateSelectAllToggle() {
+  const chips = document.querySelectorAll('.data-chip[data-value]');
+  const allActive = Array.from(chips).every(c => c.classList.contains('active'));
+  const toggle = document.getElementById('selectAllToggle');
+  if (toggle) {
+    toggle.classList.toggle('active', allActive);
+    toggle.querySelector('input').checked = allActive;
+  }
+}
+
+// Data chip click handler
+document.querySelectorAll('.data-chip[data-value]').forEach(chip => {
+  chip.addEventListener('click', () => {
+    chip.classList.toggle('active');
+    syncDataChipsToForm();
+  });
+});
+
+// Select All toggle handler
+document.getElementById('selectAllToggle')?.addEventListener('click', (e) => {
+  e.preventDefault(); // Prevent checkbox default toggle
+  
+  const toggle = document.getElementById('selectAllToggle');
+  const isActive = toggle.classList.contains('active');
+  const newState = !isActive;
+  
+  // Toggle all chips
+  document.querySelectorAll('.data-chip[data-value]').forEach(chip => {
+    chip.classList.toggle('active', newState);
+  });
+  
+  toggle.classList.toggle('active', newState);
+  toggle.querySelector('input').checked = newState;
+  
+  syncDataChipsToForm();
 });
 
 // ========================================
