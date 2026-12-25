@@ -567,80 +567,7 @@ h1, h2, h3 { margin: 0; }
   color: #fff;
 }
 
-/* V2: Results Panel */
-.results-panel {
-  display: none;
-  background: linear-gradient(135deg, #FAFAFA, #fff);
-  border: 2px solid var(--brand);
-  border-radius: 20px;
-  padding: 24px;
-  margin-top: 20px;
-  animation: slideIn .3s ease;
-}
-.results-panel.show { display: block; }
-@keyframes slideIn {
-  from { opacity: 0; transform: translateY(-10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.results-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--line);
-}
-.results-header .icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--brand), var(--brand-dark));
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-}
-.results-header h3 {
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--ink);
-}
-.results-header h3 span {
-  display: block;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--brand-dark);
-  margin-top: 2px;
-}
-.results-items {
-  display: grid;
-  gap: 14px;
-}
-.result-item {
-  background: #fff;
-  border: 1.5px solid var(--line);
-  border-radius: 16px;
-  padding: 18px 20px;
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  transition: all var(--duration-pop) var(--ease-pop);
-  will-change: transform, box-shadow;
-}
-.result-item:hover {
-  border-color: var(--brand);
-  box-shadow: 0 12px 32px rgba(253,109,65,.18), 0 0 0 3px rgba(253,109,65,.1);
-  transform: translateY(-6px) scale(1.015);
-}
-.result-item.highlight {
-  border-color: var(--navy);
-  background: var(--navy-50);
-  box-shadow: 0 8px 24px rgba(30,58,138,.15), 0 0 0 3px rgba(30,58,138,.1);
-  transform: translateY(-4px) scale(1.01);
-}
-
-/* Preview Block */
+/* V5: Preview Block (pulled up directly under search bar) */
 .preview-block {
   margin-top: 24px;
   padding: 20px;
@@ -954,39 +881,6 @@ h1, h2, h3 { margin: 0; }
   .preview-actions { flex-direction: column; }
   .preview-actions .btn { min-width: 100%; }
 }
-.result-item .num {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: var(--brand);
-  color: #fff;
-  font-size: 16px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-}
-.result-item .content { flex: 1; }
-.result-item .content b {
-  display: block;
-  font-size: 15px;
-  color: var(--ink);
-  margin-bottom: 4px;
-}
-.result-item .content small {
-  display: block;
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 10px;
-}
-.result-item .actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.result-item .btn { font-size: 13px; padding: 8px 14px; }
-
 /* Value Cards */
 .section { padding: 56px 0; }
 .section.alt { background: linear-gradient(180deg, #FAFAFA, #fff); }
@@ -1752,51 +1646,9 @@ footer {
       
       <div class="search-cta">
         <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="btn-search" id="heroMapBtn" onclick="showResults()">🗺️ Xem & Tải miễn phí trên Bản đồ Gnhà →</a>
-        <a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener noreferrer" class="btn btn-zalo btn-lg">📥 Tải miễn phí về Zalo</a>
       </div>
       
-      <!-- V2: Results Panel -->
-      <div class="results-panel" id="resultsPanel">
-        <div class="results-header">
-          <div class="icon">📍</div>
-          <h3>Dữ liệu có sẵn tại<span id="resultsLocation">--</span></h3>
-        </div>
-        <div class="results-items">
-          <div class="result-item" data-preview="map">
-            <span class="num">1</span>
-            <div class="content">
-              <b>Bản đồ quy hoạch tại <span class="loc-text">khu vực đã chọn</span></b>
-              <small>Mở xem dùng ngay, biết rõ thửa đất có dính quy hoạch giao thông, công viên, giáo dục... hay không</small>
-              <div class="actions">
-                <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="btn btn-primary btn-sm" id="resultsMapBtn">Xem trực tiếp trên Bản đồ Gnhà →</a>
-                <button type="button" class="btn btn-green btn-sm" data-doc="map">Tải miễn phí</button>
-              </div>
-            </div>
-          </div>
-          <div class="result-item" data-preview="doc">
-            <span class="num">2</span>
-            <div class="content">
-              <b>Quyết định đồ án quy hoạch tầm nhìn 2030, 2045, 2060, tầm nhìn 100 năm tại <span class="loc-text">khu vực đã chọn</span></b>
-              <small>Số QĐ, ngày ban hành, cơ quan phê duyệt – trích dẫn thẳng vào chứng thư thẩm định & hồ sơ vay</small>
-              <div class="actions">
-                <button type="button" class="btn btn-green btn-sm" data-doc="decision">Nhận file miễn phí</button>
-              </div>
-            </div>
-          </div>
-          <div class="result-item" data-preview="price">
-            <span class="num">3</span>
-            <div class="content">
-              <b>Bảng giá đất hằng năm Nhà nước tại <span class="loc-text">khu vực đã chọn</span></b>
-              <small>Tới từng thửa đất, đối chiếu giá thị trường, tính thuế phí sang tên chính xác</small>
-              <div class="actions">
-                <button type="button" class="btn btn-green btn-sm" data-doc="price">Nhận bảng giá miễn phí</button>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <!-- Preview Block -->
-        <!-- V3: Interactive Preview Section -->
+      <!-- V5: Interactive Preview Section (pulled up directly under search bar) -->
         <div class="preview-block" id="previewBlock">
           <div class="preview-header">
             <div class="icon">👁️</div>
@@ -1987,7 +1839,6 @@ footer {
             <span class="arrow">→</span>
           </a>
         </div>
-      </div>
     </div>
   </div>
 </section>
@@ -2542,13 +2393,6 @@ function updateGnhaMapButtons() {
     // Do NOT change text - keep it as «Xem & Tải miễn phí trên Bản đồ Gnhà →»
   }
   
-  // Results panel
-  const resultsBtn = document.getElementById('resultsMapBtn');
-  if (resultsBtn) {
-    resultsBtn.href = url;
-    resultsBtn.textContent = shortLabel;
-  }
-  
   // Preview block main button
   const previewBtn = document.getElementById('previewMapBtn');
   if (previewBtn) {
@@ -2684,7 +2528,8 @@ document.getElementById('modeToggle').addEventListener('click', (e) => {
   
   // Reset selections
   selectedLocation = { mode, provinceCode: '', provinceName: '', districtCode: '', districtName: '', wardCode: '', wardName: '', street: '' };
-  document.getElementById('resultsPanel').classList.remove('show');
+  // V5: Preview block always visible, just reset location text
+  document.getElementById('previewLocation').textContent = 'khu vực đã chọn';
 });
 
 // ========================================
@@ -2862,15 +2707,10 @@ document.getElementById('formDistrict').addEventListener('change', function() {
 // The onclick="showResults()" on the heroMapBtn handles showing the preview panel
 
 function showResults() {
-  // V3: Show results panel even without selection (link opens anyway)
-  // If no province selected, show general message
+  // V5: Preview block is always visible, just update location text
   const locationText = selectedLocation.provinceCode 
     ? buildLocationText() 
     : '63 tỉnh thành Việt Nam';
-  
-  // Update results panel
-  document.getElementById('resultsLocation').textContent = locationText;
-  document.querySelectorAll('.loc-text').forEach(el => el.textContent = locationText);
   
   // Update preview location
   document.getElementById('previewLocation').textContent = locationText;
@@ -2880,11 +2720,9 @@ function showResults() {
     updatePreviewTabLocations();
   }
   
-  document.getElementById('resultsPanel').classList.add('show');
-  
-  // Scroll to results (slight delay to let link open first)
+  // V5: Scroll to preview block (slight delay to let link open first)
   setTimeout(() => {
-    document.getElementById('resultsPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    document.getElementById('previewBlock').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, 100);
 }
 
@@ -2908,36 +2746,8 @@ function buildLocationText() {
 }
 
 // ========================================
-// Results Panel Download Buttons
+// Location Summary (for form)
 // ========================================
-document.querySelectorAll('.result-item .btn[data-doc]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const docType = btn.dataset.doc;
-    
-    // Pre-select the corresponding checkbox
-    const checkboxMap = {
-      'map': 0,
-      'decision': 1,
-      'price': 2
-    };
-    
-    const checkboxIndex = checkboxMap[docType];
-    const checkboxes = document.querySelectorAll('.data-check input[type="checkbox"]');
-    
-    // Uncheck all, then check the selected one
-    checkboxes.forEach((cb, i) => {
-      cb.checked = i === checkboxIndex;
-      cb.closest('.data-check').classList.toggle('active', i === checkboxIndex);
-    });
-    
-    // Update location summary
-    updateLocationSummary();
-    
-    // Scroll to form
-    document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' });
-  });
-});
-
 function updateLocationSummary() {
   const locationText = buildLocationText();
   const summary = document.getElementById('locationSummary');
@@ -3161,38 +2971,6 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       e.preventDefault();
       target.scrollIntoView({ behavior: 'smooth' });
     }
-  });
-});
-
-// ========================================
-// Hover Highlighting: Result Items ↔ Preview Rows
-// ========================================
-const resultItems = document.querySelectorAll('.result-item[data-preview]');
-const previewRows = document.querySelectorAll('.preview-row[data-type]');
-
-resultItems.forEach(item => {
-  const previewType = item.dataset.preview;
-  const matchingRow = document.querySelector(`.preview-row[data-type="${previewType}"]`);
-  
-  item.addEventListener('mouseenter', () => {
-    if (matchingRow) matchingRow.classList.add('highlight');
-  });
-  
-  item.addEventListener('mouseleave', () => {
-    if (matchingRow) matchingRow.classList.remove('highlight');
-  });
-});
-
-previewRows.forEach(row => {
-  const previewType = row.dataset.type;
-  const matchingItem = document.querySelector(`.result-item[data-preview="${previewType}"]`);
-  
-  row.addEventListener('mouseenter', () => {
-    if (matchingItem) matchingItem.classList.add('highlight');
-  });
-  
-  row.addEventListener('mouseleave', () => {
-    if (matchingItem) matchingItem.classList.remove('highlight');
   });
 });
 
