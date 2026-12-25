@@ -86,7 +86,53 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .reveal { opacity: 1 !important; transform: none !important; }
 }
+
+/* V3: Scroll-reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s var(--ease-pop), transform 0.6s var(--ease-pop);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.6s var(--ease-pop), transform 0.6s var(--ease-pop);
+}
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.6s var(--ease-pop), transform 0.6s var(--ease-pop);
+}
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.5s var(--ease-pop), transform 0.5s var(--ease-pop);
+}
+.reveal-scale.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+/* Staggered delays for children */
+.reveal-stagger > *:nth-child(1) { transition-delay: 0ms; }
+.reveal-stagger > *:nth-child(2) { transition-delay: 80ms; }
+.reveal-stagger > *:nth-child(3) { transition-delay: 160ms; }
+.reveal-stagger > *:nth-child(4) { transition-delay: 240ms; }
+.reveal-stagger > *:nth-child(5) { transition-delay: 320ms; }
+.reveal-stagger > *:nth-child(6) { transition-delay: 400ms; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
@@ -413,10 +459,14 @@ h1, h2, h3 { margin: 0; }
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--duration-pop) var(--ease-pop);
 }
 .btn-search:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(253,109,65,.45);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(253,109,65,.5);
+  color: #fff;
 }
 
 /* V2: Results Panel */
@@ -562,6 +612,217 @@ h1, h2, h3 { margin: 0; }
 .preview-row .row-icon.map { background: linear-gradient(135deg, #DCFCE7, #BBF7D0); }
 .preview-row .row-icon.doc { background: linear-gradient(135deg, #DBEAFE, #BFDBFE); }
 .preview-row .row-icon.price { background: linear-gradient(135deg, #FEF3C7, #FDE68A); }
+.preview-row .row-icon.legal { background: linear-gradient(135deg, var(--brand-100), var(--brand-50)); }
+.preview-row-cta {
+  text-decoration: none;
+  border-color: var(--brand);
+  background: linear-gradient(135deg, var(--brand-50), #fff);
+}
+.preview-row-cta:hover {
+  border-color: var(--brand-dark);
+  background: var(--brand-50);
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 12px 32px rgba(253,109,65,.2), 0 0 0 3px rgba(253,109,65,.12);
+}
+.preview-row-cta .row-content b { color: var(--brand-dark); }
+.preview-row-cta .row-arrow {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--brand);
+  transition: transform var(--duration-pop) var(--ease-pop);
+}
+.preview-row-cta:hover .row-arrow { transform: translateX(4px); }
+
+/* V3: Interactive Preview Grid (LEFT cards + RIGHT preview) */
+.preview-grid-v3 {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+@media (max-width: 900px) {
+  .preview-grid-v3 { grid-template-columns: 1fr; }
+}
+
+/* Left: 4 Clickable Result Cards */
+.preview-cards-left {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.preview-card {
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  cursor: pointer;
+  transition: all var(--duration-pop) var(--ease-pop);
+  will-change: transform, box-shadow;
+}
+.preview-card:hover {
+  transform: translateY(-5px) scale(1.015);
+  border-color: var(--brand);
+  box-shadow: 0 10px 28px rgba(253,109,65,.18), 0 0 0 3px rgba(253,109,65,.1);
+}
+.preview-card.active {
+  border-color: var(--navy);
+  background: var(--navy-50);
+  box-shadow: 0 8px 24px rgba(30,58,138,.15), 0 0 0 3px rgba(30,58,138,.12);
+  transform: translateY(-2px);
+}
+.preview-card .card-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--duration-pop) var(--ease-pop);
+}
+.preview-card.active .card-num {
+  background: linear-gradient(135deg, var(--navy), #1e3a7a);
+}
+.preview-card:hover .card-num { transform: scale(1.1); }
+.preview-card .card-body b {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 3px;
+  line-height: 1.35;
+}
+.preview-card .card-body small {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.preview-card.active .card-body b { color: var(--navy); }
+
+/* Right: Interactive Sample Preview Panel */
+.preview-panel-right {
+  background: linear-gradient(135deg, #FAFAFA, #fff);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  min-height: 360px;
+  position: relative;
+  overflow: hidden;
+}
+.preview-panel-right::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--brand), var(--navy));
+}
+.preview-tab {
+  display: none;
+  animation: fadeSlide 0.4s var(--ease-pop);
+}
+.preview-tab.active { display: block; }
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.preview-tab-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.preview-tab-header .tab-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+.preview-tab-header .tab-icon.map { background: linear-gradient(135deg, #DCFCE7, #BBF7D0); }
+.preview-tab-header .tab-icon.doc { background: linear-gradient(135deg, #DBEAFE, #BFDBFE); }
+.preview-tab-header .tab-icon.price { background: linear-gradient(135deg, #FEF3C7, #FDE68A); }
+.preview-tab-header .tab-icon.legal { background: linear-gradient(135deg, var(--brand-100), var(--brand-50)); }
+.preview-tab-header h5 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 0;
+}
+.preview-tab-header h5 span { color: var(--brand); }
+.preview-sample-content {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.preview-sample-content h6 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.preview-sample-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13px;
+}
+.preview-sample-row:last-child { border-bottom: none; }
+.preview-sample-row .label { color: var(--muted); }
+.preview-sample-row .value { font-weight: 600; color: var(--ink); }
+.preview-sample-row .value.highlight { color: var(--brand-dark); }
+.preview-cta-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.preview-cta-row .btn { flex: 1; min-width: 180px; text-align: center; }
+@media (max-width: 600px) {
+  .preview-cta-row { flex-direction: column; }
+  .preview-cta-row .btn { min-width: 100%; }
+}
+
+/* Showcase link below */
+.showcase-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 14px;
+  background: var(--navy-50);
+  border: 1px solid #C7D2FE;
+  border-radius: 12px;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--duration-pop) var(--ease-pop);
+}
+.showcase-link:hover {
+  background: #DBEAFE;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(30,58,138,.12);
+}
+.showcase-link .arrow { transition: transform var(--duration-pop) var(--ease-pop); }
+.showcase-link:hover .arrow { transform: translateX(4px); }
+
 .preview-row .row-content {
   flex: 1;
   min-width: 0;
@@ -845,12 +1106,20 @@ h1, h2, h3 { margin: 0; }
 }
 .benefit-card {
   background: #fff;
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--line);
   border-radius: 14px;
   padding: 16px;
   display: flex;
   gap: 14px;
   align-items: flex-start;
+  transition: all var(--duration-pop) var(--ease-pop);
+  will-change: transform, box-shadow;
+  cursor: default;
+}
+.benefit-card:hover {
+  transform: translateY(-5px) scale(1.015);
+  border-color: var(--brand);
+  box-shadow: 0 12px 32px rgba(253,109,65,.18), 0 0 0 3px rgba(253,109,65,.1);
 }
 .benefit-card .ico {
   width: 44px;
@@ -863,7 +1132,9 @@ h1, h2, h3 { margin: 0; }
   justify-content: center;
   font-size: 20px;
   flex: none;
+  transition: transform var(--duration-pop) var(--ease-pop);
 }
+.benefit-card:hover .ico { transform: scale(1.1) rotate(-5deg); }
 .benefit-card b { display: block; font-size: 15px; margin-bottom: 3px; }
 .benefit-card small { color: var(--muted); font-size: 13px; line-height: 1.4; }
 .organized-note {
@@ -965,14 +1236,21 @@ h1, h2, h3 { margin: 0; }
   font-weight: 600;
   padding: 8px 14px;
   border-radius: 999px;
-  transition: .15s;
+  transition: all var(--duration-pop) var(--ease-pop);
   cursor: pointer;
+  will-change: transform, box-shadow;
 }
-.role-pill:hover { border-color: var(--brand); }
+.role-pill:hover {
+  border-color: var(--brand);
+  transform: translateY(-5px) scale(1.015);
+  box-shadow: 0 8px 20px rgba(253,109,65,.2), 0 0 0 2px rgba(253,109,65,.1);
+}
 .role-pill.active, .role-pill:has(input:checked) {
   background: var(--brand);
   border-color: var(--brand);
   color: #fff;
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(253,109,65,.25);
 }
 .role-pill input { display: none; }
 .data-checks {
@@ -988,8 +1266,15 @@ h1, h2, h3 { margin: 0; }
   border-radius: 10px;
   padding: 12px 14px;
   cursor: pointer;
-  transition: .15s;
+  transition: all var(--duration-pop) var(--ease-pop);
+  will-change: transform, box-shadow;
 }
+.data-check:hover {
+  transform: translateY(-5px) scale(1.015);
+  border-color: var(--brand);
+  box-shadow: 0 10px 28px rgba(253,109,65,.15), 0 0 0 2px rgba(253,109,65,.08);
+}
+.data-check:hover .check-icon { transform: scale(1.15); }
 .data-check:hover { border-color: var(--brand); }
 .data-check.active, .data-check:has(input:checked) {
   background: var(--brand-50);
@@ -1250,12 +1535,12 @@ footer {
 <!-- Header -->
 <header class="hdr">
   <div class="wrap">
-    <a href="https://gnha.vn" aria-label="Gnhà">
+    <a href="https://gnha.vn" aria-label="Gnhà" target="_blank" rel="noopener">
       <img src="./assets/cu/logo.webp" alt="Gnhà" class="logo">
     </a>
     <div class="hdr-right">
-      <a href="./index.html" class="hdr-link">Trang chủ</a>
-      <a href="https://gnha.vn" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Mở Bản đồ Gnhà →</a>
+      <a href="https://gnha.vn" class="hdr-link" target="_blank" rel="noopener">Trang chủ</a>
+      <a href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach" class="btn btn-primary btn-sm" target="_blank" rel="noopener" id="navMapBtn">Mở Bản đồ Gnhà →</a>
     </div>
   </div>
 </header>
@@ -1346,8 +1631,8 @@ footer {
       </div>
       
       <div class="search-cta">
-        <button type="button" class="btn-search" id="searchBtn">🔍 Tìm dữ liệu ngay</button>
-        <a href="https://gnha.vn" target="_blank" rel="noopener" class="btn btn-outline btn-lg">Xem trực tiếp trên Bản đồ Gnhà →</a>
+        <a href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach" target="_blank" rel="noopener" class="btn-search" id="heroMapBtn" onclick="showResults()">🗺️ Tìm & Mở ngay trên Bản đồ Gnhà →</a>
+        <button type="button" class="btn btn-zalo btn-lg" onclick="document.getElementById('registerForm').scrollIntoView({behavior:'smooth'})">📥 Tải miễn phí về Zalo</button>
       </div>
       
       <!-- V2: Results Panel -->
@@ -1363,7 +1648,7 @@ footer {
               <b>Bản đồ quy hoạch tại <span class="loc-text">khu vực đã chọn</span></b>
               <small>Mở xem dùng ngay, biết rõ thửa đất có dính quy hoạch giao thông, công viên, giáo dục... hay không</small>
               <div class="actions">
-                <a href="https://gnha.vn" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Xem trực tiếp trên Bản đồ Gnhà →</a>
+                <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="btn btn-primary btn-sm" id="resultsMapBtn">Xem trực tiếp trên Bản đồ Gnhà →</a>
                 <button type="button" class="btn btn-green btn-sm" data-doc="map">Tải miễn phí</button>
               </div>
             </div>
@@ -1391,39 +1676,196 @@ footer {
         </div>
         
         <!-- Preview Block -->
+        <!-- V3: Interactive Preview Section -->
         <div class="preview-block" id="previewBlock">
           <div class="preview-header">
             <div class="icon">👁️</div>
-            <h4>Xem trước kết quả mẫu bạn sẽ nhận được tại <span id="previewLocation">khu vực đã chọn</span></h4>
+            <h4>Xem trước kết quả mẫu tại <span id="previewLocation">khu vực đã chọn</span></h4>
           </div>
-          <div class="preview-rows">
-            <div class="preview-row" data-type="map">
-              <div class="row-icon map">🗺️</div>
-              <div class="row-content">
-                <b>Trích đoạn khung Bản đồ quy hoạch & trạng thái phân khu</b>
-                <small>Thửa đất có dính quy hoạch giao thông / công viên / giáo dục... hay không</small>
+          
+          <div class="preview-grid-v3">
+            <!-- LEFT: 4 Clickable Result Cards -->
+            <div class="preview-cards-left">
+              <div class="preview-card active" data-tab="1">
+                <span class="card-num">1</span>
+                <div class="card-body">
+                  <b>Bản đồ quy hoạch & cảnh báo dính quy hoạch</b>
+                  <small>Xem ngay thửa đất có dính quy hoạch không</small>
+                </div>
+              </div>
+              <div class="preview-card" data-tab="2">
+                <span class="card-num">2</span>
+                <div class="card-body">
+                  <b>Quyết định đồ án quy hoạch trích dẫn được ngay</b>
+                  <small>Số QĐ, ngày ban hành, cơ quan phê duyệt</small>
+                </div>
+              </div>
+              <div class="preview-card" data-tab="3">
+                <span class="card-num">3</span>
+                <div class="card-body">
+                  <b>Bảng giá đất hằng năm Nhà nước tại đúng thửa đất</b>
+                  <small>Giá đất VND/m² theo vị trí VT1–VT4</small>
+                </div>
+              </div>
+              <div class="preview-card" data-tab="4">
+                <span class="card-num">4</span>
+                <div class="card-body">
+                  <b>Kiểm tra rủi ro pháp lý & Luật sư Gnhà đồng hành</b>
+                  <small>Ngăn chặn, tranh chấp, kiểm soát đặt cọc</small>
+                </div>
               </div>
             </div>
-            <div class="preview-row" data-type="doc">
-              <div class="row-icon doc">📜</div>
-              <div class="row-content">
-                <b>Mẫu trích dẫn Quyết định đồ án quy hoạch</b>
-                <small>Số QĐ, ngày ban hành, cơ quan phê duyệt – sẵn sàng trích vào hồ sơ</small>
+            
+            <!-- RIGHT: Interactive Sample Result Preview -->
+            <div class="preview-panel-right">
+              <!-- Tab 1: Planning Map -->
+              <div class="preview-tab active" data-tab="1">
+                <div class="preview-tab-header">
+                  <div class="tab-icon map">🗺️</div>
+                  <h5>Bản đồ quy hoạch tại <span id="previewTab1Loc">khu vực</span></h5>
+                </div>
+                <div class="preview-sample-content">
+                  <h6>📊 Trạng thái phân khu mẫu</h6>
+                  <div class="preview-sample-row">
+                    <span class="label">Loại quy hoạch:</span>
+                    <span class="value">Quy hoạch chi tiết 1/500</span>
+                  </div>
+                  <div class="preview-sample-row">
+                    <span class="label">Phân khu chức năng:</span>
+                    <span class="value highlight">Đất ở đô thị (ODT)</span>
+                  </div>
+                  <div class="preview-sample-row">
+                    <span class="label">Dính quy hoạch:</span>
+                    <span class="value" style="color:var(--green)">✓ Không dính quy hoạch giao thông</span>
+                  </div>
+                  <div class="preview-sample-row">
+                    <span class="label">Mật độ xây dựng:</span>
+                    <span class="value">70%</span>
+                  </div>
+                  <div class="preview-sample-row">
+                    <span class="label">Tầng cao tối đa:</span>
+                    <span class="value">5 tầng</span>
+                  </div>
+                </div>
+                <div class="preview-cta-row">
+                  <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="btn btn-primary" id="previewMapBtn">Tra cứu ngay trên Bản đồ Gnhà →</a>
+                  <a href="https://gnha.vn/mau-ket-qua-tra-cuu" target="_blank" rel="noopener" class="btn btn-outline">Xem kết quả mẫu đầy đủ</a>
+                </div>
               </div>
-            </div>
-            <div class="preview-row" data-type="price">
-              <div class="row-icon price">💰</div>
-              <div class="row-content">
-                <b>Mẫu dòng đối chiếu Bảng giá đất hằng năm Nhà nước</b>
-                <small>Giá đất tại vị trí, loại đất, hệ số K – đối chiếu tính thuế phí chính xác</small>
+              
+              <!-- Tab 2: Decision Document -->
+              <div class="preview-tab" data-tab="2">
+                <div class="preview-tab-header">
+                  <div class="tab-icon doc">📜</div>
+                  <h5>Quyết định đồ án quy hoạch tại <span class="previewTabLoc">khu vực</span></h5>
+                </div>
+                <div class="preview-sample-content">
+                  <h6>📋 Trích dẫn QĐ mẫu (sẵn sàng copy vào hồ sơ)</h6>
+                  <div class="preview-sample-row">
+                    <span class="label">Số Quyết định:</span>
+                    <span class="value highlight">QĐ 2042/QĐ-UBND</span>
+                  </div>
+                  <div class="preview-sample-row">
+                    <span class="label">Ngày ban hành:</span>
+                    <span class="value">15/06/2020</span>
+                  </div>
+                  <div class="preview-sample-row">
+                    <span class="label">Cơ quan phê duyệt:</span>
+                    <span class="value">UBND TP. Hồ Chí Minh</span>
+                  </div>
+                  <div class="preview-sample-row">
+                    <span class="label">Tên đồ án:</span>
+                    <span class="value">QH chi tiết tỷ lệ 1/500 Khu dân cư...</span>
+                  </div>
+                  <div class="preview-sample-row">
+                    <span class="label">Tầm nhìn:</span>
+                    <span class="value">2030, định hướng 2045</span>
+                  </div>
+                </div>
+                <div class="preview-cta-row">
+                  <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="btn btn-primary previewMapBtnAlt">Tra cứu ngay trên Bản đồ Gnhà →</a>
+                  <a href="https://gnha.vn/mau-ket-qua-tra-cuu" target="_blank" rel="noopener" class="btn btn-outline">Xem kết quả mẫu đầy đủ</a>
+                </div>
+              </div>
+              
+              <!-- Tab 3: Land Price Table -->
+              <div class="preview-tab" data-tab="3">
+                <div class="preview-tab-header">
+                  <div class="tab-icon price">💰</div>
+                  <h5>Bảng giá đất Nhà nước tại <span class="previewTabLoc">khu vực</span></h5>
+                </div>
+                <div class="preview-sample-content">
+                  <h6>💵 Giá đất mẫu theo vị trí (VND/m²)</h6>
+                  <div class="preview-sample-row">
+                    <span class="label">Loại đất:</span>
+                    <span class="value">Đất ở đô thị</span>
+                  </div>
+                  <div class="preview-sample-row">
+                    <span class="label">Vị trí 1 (VT1):</span>
+                    <span class="value highlight">81.000.000 đ/m²</span>
+                  </div>
+                  <div class="preview-sample-row">
+                    <span class="label">Vị trí 2 (VT2):</span>
+                    <span class="value">64.800.000 đ/m²</span>
+                  </div>
+                  <div class="preview-sample-row">
+                    <span class="label">Vị trí 3 (VT3):</span>
+                    <span class="value">48.600.000 đ/m²</span>
+                  </div>
+                  <div class="preview-sample-row">
+                    <span class="label">Hệ số K điều chỉnh:</span>
+                    <span class="value">1.0 – 1.2</span>
+                  </div>
+                </div>
+                <div class="preview-cta-row">
+                  <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="btn btn-primary previewMapBtnAlt">Tra cứu ngay trên Bản đồ Gnhà →</a>
+                  <a href="https://gnha.vn/mau-ket-qua-tra-cuu" target="_blank" rel="noopener" class="btn btn-outline">Xem kết quả mẫu đầy đủ</a>
+                </div>
+              </div>
+              
+              <!-- Tab 4: Legal Risk Check -->
+              <div class="preview-tab" data-tab="4">
+                <div class="preview-tab-header">
+                  <div class="tab-icon legal">⚖️</div>
+                  <h5>Kiểm tra rủi ro pháp lý & Luật sư đồng hành</h5>
+                </div>
+                <div class="preview-sample-content">
+                  <h6>🛡️ Dịch vụ kiểm tra rủi ro pháp lý thửa đất</h6>
+                  <div class="preview-sample-row">
+                    <span class="label">Vướng quy hoạch:</span>
+                    <span class="value">✓ Kiểm tra chi tiết từng m²</span>
+                  </div>
+                  <div class="preview-sample-row">
+                    <span class="label">Ngăn chặn:</span>
+                    <span class="value">✓ Tra cứu tình trạng pháp lý sổ</span>
+                  </div>
+                  <div class="preview-sample-row">
+                    <span class="label">Tranh chấp:</span>
+                    <span class="value">✓ Rà soát lịch sử giao dịch</span>
+                  </div>
+                  <div class="preview-sample-row">
+                    <span class="label">Kiểm soát đặt cọc:</span>
+                    <span class="value highlight">✓ Luật sư Gnhà đồng hành 1:1</span>
+                  </div>
+                  <div class="preview-sample-row">
+                    <span class="label">Hotline Luật sư:</span>
+                    <span class="value" style="color:var(--brand)">1900.58.88.57</span>
+                  </div>
+                </div>
+                <div class="preview-cta-row">
+                  <a href="https://gnha.vn/kiem-tra-phap-ly-bat-dong-san-tron-goi" target="_blank" rel="noopener" class="btn btn-primary">Đăng ký kiểm tra pháp lý →</a>
+                  <a href="tel:1900588857" class="btn btn-outline">☎ Gọi Hotline 1900.58.88.57</a>
+                </div>
               </div>
             </div>
           </div>
-          <div class="preview-actions">
-            <a href="https://gnha.vn" target="_blank" rel="noopener" class="btn btn-primary">Xem trực tiếp trên Bản đồ Gnhà →</a>
-            <button type="button" class="btn btn-green" onclick="document.getElementById('registerForm').scrollIntoView({behavior:'smooth'})">Nhận trọn bộ file gốc miễn phí</button>
-            <a href="https://gnha.vn/mau-ket-qua-tra-cuu" target="_blank" rel="noopener" class="btn btn-outline">Xem bản kết quả tra cứu mẫu đầy đủ</a>
-          </div>
+          
+          <!-- Showcase link to full tool -->
+          <a href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach" target="_blank" rel="noopener" class="showcase-link">
+            <span>🔍</span>
+            <span>Khám phá trọn bộ công cụ tra cứu thửa đất Gnhà</span>
+            <span class="arrow">→</span>
+          </a>
         </div>
       </div>
     </div>
@@ -1433,13 +1875,13 @@ footer {
 <!-- Value Cards Section -->
 <section class="section alt" id="value-cards">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <span class="sec-kicker">KHƠI GỢI ĐÚNG NỖI ĐAU</span>
       <h2>Gnhà giải quyết điều gì cho anh/chị?</h2>
       <p>4 nhóm khách hàng đang thiếu dữ liệu quy hoạch & pháp lý – Gnhà cung cấp đủ 3 thứ cần thiết</p>
     </div>
-    <div class="cards-grid">
-      <div class="value-card">
+    <div class="cards-grid reveal-stagger">
+      <div class="value-card reveal">
         <div class="card-icon">📊</div>
         <h3>Công ty Thẩm định giá</h3>
         <div class="card-pain">
@@ -1454,7 +1896,7 @@ footer {
           </ul>
         </div>
       </div>
-      <div class="value-card">
+      <div class="value-card reveal">
         <div class="card-icon">🏦</div>
         <h3>Ngân hàng (Tín dụng & Thẩm định TSBĐ)</h3>
         <div class="card-pain">
@@ -1469,7 +1911,7 @@ footer {
           </ul>
         </div>
       </div>
-      <div class="value-card">
+      <div class="value-card reveal">
         <div class="card-icon">🏠</div>
         <h3>Môi giới BĐS</h3>
         <div class="card-pain">
@@ -1484,7 +1926,7 @@ footer {
           </ul>
         </div>
       </div>
-      <div class="value-card">
+      <div class="value-card reveal">
         <div class="card-icon">🤖</div>
         <h3>Cộng đồng AI & Nhà đầu tư</h3>
         <div class="card-pain">
@@ -1539,7 +1981,7 @@ footer {
         </div>
         <div class="cta-row">
           <a href="./ket-qua-tra-cuu-mau.html" class="btn btn-outline">Xem trang kết quả mẫu</a>
-          <a href="https://gnha.vn" target="_blank" rel="noopener" class="btn btn-primary">Tra cứu trên Bản đồ Gnhà →</a>
+          <a href="https://gnha.vn/tra-cuu/thong-tin-quy-hoach" target="_blank" rel="noopener" class="btn btn-primary" id="faqMapBtn">Tra cứu trên Bản đồ Gnhà →</a>
         </div>
       </div>
     </div>
@@ -1550,27 +1992,27 @@ footer {
 <section class="section form-section" id="form-section">
   <div class="wrap">
     <div class="form-grid">
-      <div class="form-benefits">
+      <div class="form-benefits reveal-left">
         <span class="sec-kicker">ĐĂNG KÝ NHẬN DỮ LIỆU MIỄN PHÍ</span>
         <h2>Nhận ngay bộ dữ liệu tại Phường/Xã anh/chị cần</h2>
         <p>Điền form bên cạnh, Gnhà gửi đúng bộ dữ liệu tới Quận/Huyện – Phường/Xã anh/chị yêu cầu.</p>
         
-        <div class="benefit-cards">
-          <div class="benefit-card">
+        <div class="benefit-cards reveal-stagger">
+          <div class="benefit-card reveal">
             <div class="ico">🗺️</div>
             <div>
               <b>Bản đồ quy hoạch tại Phường/Xã</b>
               <small>Mở xem dùng ngay, không cần phần mềm chuyên dụng</small>
             </div>
           </div>
-          <div class="benefit-card">
+          <div class="benefit-card reveal">
             <div class="ico">📜</div>
             <div>
               <b>Quyết định đồ án quy hoạch</b>
               <small>Trích dẫn thẳng vào chứng thư / hồ sơ vay</small>
             </div>
           </div>
-          <div class="benefit-card">
+          <div class="benefit-card reveal">
             <div class="ico">💰</div>
             <div>
               <b>Bảng giá đất hằng năm Nhà nước</b>
@@ -1585,7 +2027,7 @@ footer {
         </div>
       </div>
 
-      <div id="formContainer">
+      <div id="formContainer" class="reveal-right">
         <form class="reg-form" id="regForm">
           <h3>Đăng ký nhận dữ liệu <span>Miễn phí</span></h3>
           
@@ -1673,7 +2115,7 @@ footer {
           <p>Gnhà đã ghi nhận yêu cầu. Để nhận dữ liệu nhanh hơn, hãy vào Nhóm Zalo và gửi thông tin:</p>
           
           <div class="success-actions">
-            <a href="https://gnha.vn" target="_blank" rel="noopener" class="btn btn-primary">Mở Bản đồ Gnhà xem ngay →</a>
+            <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="btn btn-primary" id="successMapBtn">Mở Bản đồ Gnhà xem ngay →</a>
             <a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener noreferrer" class="btn btn-zalo" id="zaloBtn">Vào Nhóm Zalo «Chăm sóc KH pháp lý-GNHA»</a>
             <button type="button" class="copy-btn" id="copyBtn">
               <b>📋 Sao chép thông tin gửi vào Nhóm Zalo</b>
@@ -1696,38 +2138,38 @@ footer {
       <p style="color:#D6D3D1;">Từ bản đồ quy hoạch miễn phí đến dịch vụ pháp lý chuyên sâu có Luật sư đồng hành</p>
     </div>
 
-    <div class="services-grid">
-      <a href="./dich-vu-kiem-tra-bds-tron-goi.html" class="service-card">
+    <div class="services-grid reveal-stagger">
+      <a href="./dich-vu-kiem-tra-bds-tron-goi.html" class="service-card reveal">
         <div class="ico">🔍</div>
         <h3>Kiểm tra pháp lý BĐS trọn gói</h3>
         <p>Rà soát sổ đỏ, quy hoạch từng m², ngăn chặn & tranh chấp trước khi xuống tiền.</p>
         <span>Xem chi tiết →</span>
       </a>
-      <a href="./dich-vu-mua-ban-an-toan.html" class="service-card">
+      <a href="./dich-vu-mua-ban-an-toan.html" class="service-card reveal">
         <div class="ico">🤝</div>
         <h3>Mua bán an toàn cùng Luật sư</h3>
         <p>LS Thắng & đội ngũ pháp lý đồng hành từ đặt cọc, công chứng đến sang tên ra sổ.</p>
         <span>Xem chi tiết →</span>
       </a>
-      <a href="./dich-vu-nhan-di-san-thua-ke.html" class="service-card">
+      <a href="./dich-vu-nhan-di-san-thua-ke.html" class="service-card reveal">
         <div class="ico">📜</div>
         <h3>Nhận di sản Thừa kế</h3>
         <p>Khai nhận di sản, lập di chúc, phân chia & sang tên thừa kế nhà đất.</p>
         <span>Xem chi tiết →</span>
       </a>
-      <a href="./dich-vu-xin-phep-xay-dung.html" class="service-card">
+      <a href="./dich-vu-xin-phep-xay-dung.html" class="service-card reveal">
         <div class="ico">🏗️</div>
         <h3>Xin phép xây dựng</h3>
         <p>Xin giấy phép xây dựng nhà ở đúng quy hoạch, lộ giới.</p>
         <span>Xem chi tiết →</span>
       </a>
-      <a href="./dich-vu-hoan-cong-sau-xay-dung.html" class="service-card">
+      <a href="./dich-vu-hoan-cong-sau-xay-dung.html" class="service-card reveal">
         <div class="ico">✅</div>
         <h3>Hoàn công sau xây dựng</h3>
         <p>Hoàn công nhà ở, cập nhật nhà vào sổ.</p>
         <span>Xem chi tiết →</span>
       </a>
-      <a href="./dich-vu-khai-thue-dang-bo-sang-ten.html" class="service-card">
+      <a href="./dich-vu-khai-thue-dang-bo-sang-ten.html" class="service-card reveal">
         <div class="ico">💳</div>
         <h3>Khai thuế đăng bộ sang tên</h3>
         <p>Tính thuế, khai hồ sơ, đăng bộ sang tên trọn gói.</p>
@@ -1764,19 +2206,19 @@ footer {
       </div>
       <div class="footer-col">
         <b>Công cụ tra cứu</b>
-        <a href="https://gnha.vn">Bản đồ quy hoạch</a>
-        <a href="https://gnha.vn">Kiểm tra pháp lý BĐS</a>
+        <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener">Bản đồ quy hoạch</a>
+        <a href="https://gnha.vn/kiem-tra-phap-ly-bat-dong-san-tron-goi" target="_blank" rel="noopener">Kiểm tra pháp lý BĐS</a>
         <a href="./kho-ban-do-quy-hoach-63-tinh.html">Kho bản đồ 63 tỉnh</a>
       </div>
       <div class="footer-col">
         <b>Dịch vụ pháp lý</b>
-        <a href="./dich-vu-kiem-tra-bds-tron-goi.html">Kiểm tra BĐS trọn gói</a>
-        <a href="./dich-vu-mua-ban-an-toan.html">Mua bán an toàn</a>
-        <a href="./dich-vu-nhan-di-san-thua-ke.html">Thừa kế nhà đất</a>
+        <a href="https://gnha.vn/dich-vu/kiem-tra-phap-ly-bat-dong-san-tron-goi" target="_blank" rel="noopener">Kiểm tra BĐS trọn gói</a>
+        <a href="https://gnha.vn/dich-vu/mua-ban-an-toan" target="_blank" rel="noopener">Mua bán an toàn</a>
+        <a href="https://gnha.vn/dich-vu/nhan-di-san-thua-ke" target="_blank" rel="noopener">Thừa kế nhà đất</a>
       </div>
       <div class="footer-col">
         <b>Liên kết</b>
-        <a href="./index.html">Trang chủ</a>
+        <a href="https://gnha.vn" target="_blank" rel="noopener">Trang chủ</a>
         <a href="https://gnha.vn" target="_blank" rel="noopener">gnha.vn</a>
         <a href="https://zalo.me/0901627939" target="_blank" rel="noopener">Zalo Gnhà</a>
       </div>
@@ -1793,6 +2235,282 @@ footer {
 // Configurable Constants
 // ========================================
 const ZALO_GROUP_URL = 'https://zalo.me/g/unnppt225';
+
+// ========================================
+// V3: Gnha.vn Deep Link Slug Mappings
+// ========================================
+const GNHA_PROVINCE_SLUGS = {
+  'TP. Hồ Chí Minh': 'ho-chi-minh',
+  'Thành phố Hồ Chí Minh': 'ho-chi-minh',
+  'Hà Nội': 'ha-noi',
+  'Thành phố Hà Nội': 'ha-noi',
+  'Đà Nẵng': 'da-nang',
+  'Thành phố Đà Nẵng': 'da-nang',
+  'Cần Thơ': 'can-tho',
+  'Thành phố Cần Thơ': 'can-tho',
+  'Hải Phòng': 'hai-phong',
+  'Thành phố Hải Phòng': 'hai-phong',
+  'Đồng Nai': 'dong-nai',
+  'Tỉnh Đồng Nai': 'dong-nai',
+  'Bình Dương': 'binh-duong',
+  'Tỉnh Bình Dương': 'binh-duong',
+  'An Giang': 'an-giang',
+  'Tỉnh An Giang': 'an-giang',
+  'Bắc Ninh': 'bac-ninh',
+  'Tỉnh Bắc Ninh': 'bac-ninh',
+  'Cà Mau': 'ca-mau',
+  'Tỉnh Cà Mau': 'ca-mau',
+  'Cao Bằng': 'cao-bang',
+  'Tỉnh Cao Bằng': 'cao-bang',
+  'Đắk Lắk': 'dak-lak',
+  'Tỉnh Đắk Lắk': 'dak-lak',
+  'Điện Biên': 'dien-bien',
+  'Tỉnh Điện Biên': 'dien-bien',
+  'Đồng Tháp': 'dong-thap',
+  'Tỉnh Đồng Tháp': 'dong-thap',
+  'Gia Lai': 'gia-lai',
+  'Tỉnh Gia Lai': 'gia-lai',
+  'Hà Tĩnh': 'ha-tinh',
+  'Tỉnh Hà Tĩnh': 'ha-tinh',
+  'Thừa Thiên Huế': 'hue',
+  'Tỉnh Thừa Thiên Huế': 'hue',
+  'Hưng Yên': 'hung-yen',
+  'Tỉnh Hưng Yên': 'hung-yen',
+  'Khánh Hòa': 'khanh-hoa',
+  'Tỉnh Khánh Hòa': 'khanh-hoa',
+  'Lai Châu': 'lai-chau',
+  'Tỉnh Lai Châu': 'lai-chau',
+  'Lâm Đồng': 'lam-dong',
+  'Tỉnh Lâm Đồng': 'lam-dong',
+  'Lạng Sơn': 'lang-son',
+  'Tỉnh Lạng Sơn': 'lang-son',
+  'Lào Cai': 'lao-cai',
+  'Tỉnh Lào Cai': 'lao-cai',
+  'Nghệ An': 'nghe-an',
+  'Tỉnh Nghệ An': 'nghe-an',
+  'Ninh Bình': 'ninh-binh',
+  'Tỉnh Ninh Bình': 'ninh-binh',
+  'Phú Thọ': 'phu-tho',
+  'Tỉnh Phú Thọ': 'phu-tho',
+  'Quảng Ngãi': 'quang-ngai',
+  'Tỉnh Quảng Ngãi': 'quang-ngai',
+  'Quảng Ninh': 'quang-ninh',
+  'Tỉnh Quảng Ninh': 'quang-ninh',
+  'Quảng Trị': 'quang-tri',
+  'Tỉnh Quảng Trị': 'quang-tri',
+  'Sơn La': 'son-la',
+  'Tỉnh Sơn La': 'son-la',
+  'Tây Ninh': 'tay-ninh',
+  'Tỉnh Tây Ninh': 'tay-ninh',
+  'Thái Nguyên': 'thai-nguyen',
+  'Tỉnh Thái Nguyên': 'thai-nguyen',
+  'Thanh Hóa': 'thanh-hoa',
+  'Tỉnh Thanh Hóa': 'thanh-hoa',
+  'Tuyên Quang': 'tuyen-quang',
+  'Tỉnh Tuyên Quang': 'tuyen-quang',
+  'Vĩnh Long': 'vinh-long',
+  'Tỉnh Vĩnh Long': 'vinh-long'
+};
+
+// Ward slugs for HCM (2-tier merged wards that exist on gnha.vn)
+const GNHA_HCM_WARD_SLUGS = {
+  'An Đông': 'an-dong', 'An Hội Đông': 'an-hoi-dong', 'An Hội Tây': 'an-hoi-tay',
+  'An Khánh': 'an-khanh', 'An Lạc': 'an-lac', 'An Long': 'an-long',
+  'An Nhơn': 'an-nhon', 'An Nhơn Tây': 'an-nhon-tay', 'An Phú': 'an-phu',
+  'An Phú Đông': 'an-phu-dong', 'An Thới Đông': 'an-thoi-dong',
+  'Ba Điểm': 'ba-diem', 'Bàn Cờ': 'ban-co', 'Bảy Hiền': 'bay-hien',
+  'Bến Thành': 'ben-thanh', 'Bình Chánh': 'binh-chanh', 'Bình Đông': 'binh-dong',
+  'Bình Hòa': 'binh-hoa', 'Bình Hưng': 'binh-hung', 'Bình Hưng Hòa': 'binh-hung-hoa',
+  'Bình Khánh': 'binh-khanh', 'Bình Lợi': 'binh-loi', 'Bình Mỹ': 'binh-my',
+  'Bình Phú': 'binh-phu', 'Bình Quới': 'binh-quoi', 'Bình Tân': 'binh-tan',
+  'Bình Tây': 'binh-tay', 'Bình Thạnh': 'binh-thanh', 'Bình Thới': 'binh-thoi',
+  'Bình Tiên': 'binh-tien', 'Bình Trị Đông': 'binh-tri-dong', 'Bình Trưng': 'binh-trung',
+  'Cần Giờ': 'can-gio', 'Cát Lái': 'cat-lai', 'Cầu Kho': 'cau-kho',
+  'Cầu Ông Lãnh': 'cau-ong-lanh', 'Chánh Hưng': 'chanh-hung',
+  'Chợ Lớn': 'cho-lon', 'Chợ Quán': 'cho-quan', 'Củ Chi': 'cu-chi',
+  'Đông Hòa': 'dong-hoa', 'Đông Hưng Thuận': 'dong-hung-thuan', 'Đông Thạnh': 'dong-thanh',
+  'Gia Định': 'gia-dinh', 'Gò Vấp': 'go-vap', 'Hạnh Thông': 'hanh-thong',
+  'Hiệp Bình': 'hiep-binh', 'Hiệp Phước': 'hiep-phuoc', 'Hòa Bình': 'hoa-binh',
+  'Hòa Hiệp': 'hoa-hiep', 'Hòa Hưng': 'hoa-hung', 'Học Môn': 'hoc-mon',
+  'Khánh Hội': 'khanh-hoi', 'Linh Xuân': 'linh-xuan', 'Long Bình': 'long-binh',
+  'Long Hòa': 'long-hoa', 'Long Phước': 'long-phuoc', 'Long Trường': 'long-truong',
+  'Nhà Bè': 'nha-be', 'Nhiêu Lộc': 'nhieu-loc', 'Nhuận Đức': 'nhuan-duc',
+  'Phú An': 'phu-an', 'Phú Định': 'phu-dinh', 'Phú Hòa Đông': 'phu-hoa-dong',
+  'Phú Lâm': 'phu-lam', 'Phú Mỹ': 'phu-my', 'Phú Nhuận': 'phu-nhuan',
+  'Phước Long': 'phuoc-long', 'Phú Thạnh': 'phu-thanh', 'Phú Thọ': 'phu-tho',
+  'Phú Thọ Hòa': 'phu-tho-hoa', 'Phú Thuận': 'phu-thuan',
+  'Sài Gòn': 'sai-gon', 'Tân Bình': 'tam-binh', 'Tân Định': 'tan-dinh',
+  'Tăng Nhơn Phú': 'tang-nhon-phu', 'Tân Hưng': 'tan-hung', 'Tân Mỹ': 'tan-my',
+  'Tân Phú': 'tan-phu', 'Tân Phước': 'tan-phuoc', 'Tân Sơn': 'tan-son',
+  'Tân Sơn Hòa': 'tan-son-hoa', 'Tân Sơn Nhất': 'tan-son-nhat', 'Tân Sơn Nhì': 'tan-son-nhi',
+  'Tân Tạo': 'tan-tao', 'Tân Thạnh': 'tan-thanh', 'Tân Thới Hiệp': 'tan-thoi-hiep',
+  'Tân Thuận': 'tan-thuan', 'Tây Thạnh': 'tay-thanh', 'Thái Mỹ': 'thai-my',
+  'Thạnh An': 'thanh-an', 'Thạnh Mỹ Tây': 'thanh-my-tay', 'Thới An': 'thoi-an',
+  'Thông Tây Hội': 'thong-tay-hoi', 'Thủ Đức': 'thu-duc', 'Trung Mỹ Tây': 'trung-my-tay',
+  'Vĩnh Hội': 'vinh-hoi', 'Vĩnh Lộc': 'vinh-loc', 'Vườn Lài': 'vuon-lai', 'Xóm Chiếu': 'xom-chieu',
+  // Phường with numbers (legacy 3-tier) - will fall back to province
+  'Thảo Điền': 'thao-dien', 'Trảng Dài': 'trang-dai'
+};
+
+// Ward slugs for Ha Noi (2-tier merged wards that exist on gnha.vn)
+const GNHA_HANOI_WARD_SLUGS = {
+  'An Khánh': 'an-khanh', 'Bạch Mai': 'bach-mai', 'Ba Đình': 'ba-dinh',
+  'Bát Tràng': 'bat-trang', 'Ba Vì': 'ba-vi', 'Cầu Giấy': 'cau-giay',
+  'Chương Dương': 'chuong-duong', 'Chương Mỹ': 'chuong-my', 'Cổ Đô': 'co-do',
+  'Cửa Nam': 'cua-nam', 'Đại Mỗ': 'dai-mo', 'Đan Phượng': 'dan-phuong',
+  'Định Công': 'dinh-cong', 'Đông Anh': 'dong-anh', 'Đống Đa': 'dong-da',
+  'Đông Ngạc': 'dong-ngac', 'Gia Lâm': 'gia-lam', 'Giảng Võ': 'giang-vo'
+};
+
+// Helper to convert Vietnamese to slug
+function toSlug(str) {
+  if (!str) return '';
+  return str
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+// Helper to strip ward/district prefixes
+function stripPrefix(name) {
+  if (!name) return '';
+  return name
+    .replace(/^(Phường|Xã|Thị trấn|Quận|Huyện|Thành phố|Thị xã|TP\.|TX\.)\s*/i, '')
+    .trim();
+}
+
+// V3: Build smart Gnha.vn deep link URL
+function buildGnhaMapUrl() {
+  const { mode, provinceName, districtName, wardName, street } = selectedLocation;
+  
+  // Get province slug
+  let provinceSlug = GNHA_PROVINCE_SLUGS[provinceName];
+  if (!provinceSlug && provinceName) {
+    provinceSlug = toSlug(stripPrefix(provinceName));
+  }
+  
+  // If no province selected, return general map page
+  if (!provinceSlug) {
+    return {
+      url: 'https://gnha.vn/kho-ban-do-quy-hoach',
+      label: 'Xem trực tiếp trên Bản đồ Gnhà →',
+      shortLabel: 'Mở Bản đồ Gnhà →'
+    };
+  }
+  
+  // Check if we have a valid ward slug for 2-tier mode or specific wards
+  let wardSlug = null;
+  if (wardName) {
+    const cleanWard = stripPrefix(wardName);
+    
+    // Check HCM ward slugs
+    if (provinceSlug === 'ho-chi-minh') {
+      wardSlug = GNHA_HCM_WARD_SLUGS[cleanWard];
+    }
+    // Check Ha Noi ward slugs
+    else if (provinceSlug === 'ha-noi') {
+      wardSlug = GNHA_HANOI_WARD_SLUGS[cleanWard];
+    }
+    
+    // If not in mapping, try to generate slug (but may 404)
+    if (!wardSlug) {
+      // Check if ward name contains numbers (legacy 3-tier like Phường 1, Phường 12)
+      if (/\d/.test(wardName)) {
+        // Legacy numbered ward - fall back to search
+        wardSlug = null;
+      }
+    }
+  }
+  
+  // Determine the best URL strategy
+  let url, label, shortLabel;
+  
+  // If user entered a specific street, use search
+  if (street && street.trim()) {
+    const fullLocation = buildLocationText();
+    const searchQuery = encodeURIComponent(fullLocation);
+    url = `https://gnha.vn/tim-kiem?q=${searchQuery}`;
+    label = `Tìm «${street}» trên Bản đồ Gnhà →`;
+    shortLabel = `Tìm ${street} trên Gnhà →`;
+  }
+  // If we have a valid ward slug, deep link to ward
+  else if (wardSlug) {
+    url = `https://gnha.vn/kho-ban-do-quy-hoach/${provinceSlug}/${wardSlug}`;
+    const shortWard = stripPrefix(wardName);
+    label = `Mở bản đồ Gnhà tại ${shortWard} →`;
+    shortLabel = `Mở tại ${shortWard} →`;
+  }
+  // If legacy 3-tier ward (numbered) or no ward slug found, use search for precision
+  else if (wardName && /\d/.test(wardName)) {
+    const fullLocation = [wardName, districtName, provinceName].filter(Boolean).join(', ');
+    const searchQuery = encodeURIComponent(fullLocation);
+    url = `https://gnha.vn/tim-kiem?q=${searchQuery}`;
+    const shortWard = stripPrefix(wardName);
+    label = `Tìm ${shortWard} trên Bản đồ Gnhà →`;
+    shortLabel = `Tìm ${shortWard} →`;
+  }
+  // Fall back to province page
+  else {
+    url = `https://gnha.vn/kho-ban-do-quy-hoach/${provinceSlug}`;
+    const shortProvince = stripPrefix(provinceName);
+    label = `Mở bản đồ Gnhà tại ${shortProvince} →`;
+    shortLabel = `Mở tại ${shortProvince} →`;
+  }
+  
+  return { url, label, shortLabel };
+}
+
+// V3: Update all Gnha map buttons with deep links
+function updateGnhaMapButtons() {
+  const { url, label, shortLabel } = buildGnhaMapUrl();
+  
+  // Navbar CTA
+  const navBtn = document.getElementById('navMapBtn');
+  if (navBtn) {
+    navBtn.href = url;
+  }
+  
+  // Hero CTA
+  const heroBtn = document.getElementById('heroMapBtn');
+  if (heroBtn) {
+    heroBtn.href = url;
+    heroBtn.textContent = label;
+  }
+  
+  // Results panel
+  const resultsBtn = document.getElementById('resultsMapBtn');
+  if (resultsBtn) {
+    resultsBtn.href = url;
+    resultsBtn.textContent = shortLabel;
+  }
+  
+  // Preview block main button
+  const previewBtn = document.getElementById('previewMapBtn');
+  if (previewBtn) {
+    previewBtn.href = url;
+  }
+  
+  // Preview block alternative buttons (tabs 2, 3)
+  document.querySelectorAll('.previewMapBtnAlt').forEach(btn => {
+    btn.href = url;
+  });
+  
+  // Success panel
+  const successBtn = document.getElementById('successMapBtn');
+  if (successBtn) {
+    successBtn.href = url;
+    successBtn.textContent = shortLabel;
+  }
+  
+  // FAQ section
+  const faqBtn = document.getElementById('faqMapBtn');
+  if (faqBtn) {
+    faqBtn.href = url;
+  }
+}
 
 // ========================================
 // Global State
@@ -1930,6 +2648,9 @@ document.getElementById('provinceSelect').addEventListener('change', function() 
   document.getElementById('wardSelect').innerHTML = '<option value="">-- Chọn Phường/Xã --</option>';
   document.getElementById('wardSelect').disabled = true;
   
+  // V3: Update deep links
+  updateGnhaMapButtons();
+  
   // Sync to form
   document.getElementById('formProvince').value = code;
   populateDistricts(code, 'formDistrict');
@@ -1949,6 +2670,9 @@ document.getElementById('districtSelect').addEventListener('change', function() 
   
   populateWards(code, 'wardSelect');
   
+  // V3: Update deep links
+  updateGnhaMapButtons();
+  
   // Sync to form
   document.getElementById('formDistrict').value = code;
   populateWards(code, 'formWard');
@@ -1961,6 +2685,9 @@ document.getElementById('wardSelect').addEventListener('change', function() {
   selectedLocation.wardCode = code;
   selectedLocation.wardName = name;
   
+  // V3: Update deep links
+  updateGnhaMapButtons();
+  
   // Sync to form
   document.getElementById('formWard').value = code;
 });
@@ -1968,6 +2695,10 @@ document.getElementById('wardSelect').addEventListener('change', function() {
 document.getElementById('streetInput').addEventListener('input', function() {
   selectedLocation.street = this.value;
   document.getElementById('formStreet').value = this.value;
+  
+  // V3: Update deep links (debounced)
+  clearTimeout(this._debounce);
+  this._debounce = setTimeout(updateGnhaMapButtons, 300);
 });
 
 // ========================================
@@ -1985,6 +2716,9 @@ document.getElementById('provinceSelect2').addEventListener('change', function()
   selectedLocation.wardName = '';
   
   populateWardsByProvince(code, 'wardSelect2');
+  
+  // V3: Update deep links
+  updateGnhaMapButtons();
   
   // Sync to form
   document.getElementById('formProvince').value = code;
@@ -2004,6 +2738,9 @@ document.getElementById('wardSelect2').addEventListener('change', function() {
   selectedLocation.districtCode = districtCode;
   selectedLocation.districtName = districtName;
   
+  // V3: Update deep links
+  updateGnhaMapButtons();
+  
   // Sync to form (populate district then ward)
   populateDistricts(selectedLocation.provinceCode, 'formDistrict');
   setTimeout(() => {
@@ -2018,6 +2755,10 @@ document.getElementById('wardSelect2').addEventListener('change', function() {
 document.getElementById('streetInput2').addEventListener('input', function() {
   selectedLocation.street = this.value;
   document.getElementById('formStreet').value = this.value;
+  
+  // V3: Update deep links (debounced)
+  clearTimeout(this._debounce);
+  this._debounce = setTimeout(updateGnhaMapButtons, 300);
 });
 
 // ========================================
@@ -2060,15 +2801,15 @@ document.getElementById('formDistrict').addEventListener('change', function() {
 // ========================================
 // Search Button & Results Panel
 // ========================================
-document.getElementById('searchBtn').addEventListener('click', showResults);
+// V3: Primary CTA is now a link that opens gnha.vn AND shows results
+// The onclick="showResults()" on the heroMapBtn handles showing the preview panel
 
 function showResults() {
-  if (!selectedLocation.provinceCode) {
-    alert('Vui lòng chọn Tỉnh/Thành phố');
-    return;
-  }
-  
-  const locationText = buildLocationText();
+  // V3: Show results panel even without selection (link opens anyway)
+  // If no province selected, show general message
+  const locationText = selectedLocation.provinceCode 
+    ? buildLocationText() 
+    : '63 tỉnh thành Việt Nam';
   
   // Update results panel
   document.getElementById('resultsLocation').textContent = locationText;
@@ -2077,10 +2818,17 @@ function showResults() {
   // Update preview location
   document.getElementById('previewLocation').textContent = locationText;
   
+  // V3: Update preview tab locations
+  if (typeof updatePreviewTabLocations === 'function') {
+    updatePreviewTabLocations();
+  }
+  
   document.getElementById('resultsPanel').classList.add('show');
   
-  // Scroll to results
-  document.getElementById('resultsPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  // Scroll to results (slight delay to let link open first)
+  setTimeout(() => {
+    document.getElementById('resultsPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 100);
 }
 
 function buildLocationText() {
@@ -2311,6 +3059,78 @@ previewRows.forEach(row => {
   row.addEventListener('mouseleave', () => {
     if (matchingItem) matchingItem.classList.remove('highlight');
   });
+});
+
+// ========================================
+// V3: Interactive Preview Cards (LEFT → RIGHT tab switching)
+// ========================================
+document.querySelectorAll('.preview-card[data-tab]').forEach(card => {
+  card.addEventListener('click', () => {
+    const tabNum = card.dataset.tab;
+    
+    // Update active card
+    document.querySelectorAll('.preview-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+    
+    // Update active tab
+    document.querySelectorAll('.preview-tab').forEach(t => t.classList.remove('active'));
+    const targetTab = document.querySelector(`.preview-tab[data-tab="${tabNum}"]`);
+    if (targetTab) targetTab.classList.add('active');
+  });
+  
+  // Also trigger on hover for smooth preview
+  card.addEventListener('mouseenter', () => {
+    const tabNum = card.dataset.tab;
+    
+    // Update active card
+    document.querySelectorAll('.preview-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+    
+    // Update active tab
+    document.querySelectorAll('.preview-tab').forEach(t => t.classList.remove('active'));
+    const targetTab = document.querySelector(`.preview-tab[data-tab="${tabNum}"]`);
+    if (targetTab) targetTab.classList.add('active');
+  });
+});
+
+// Update preview tab locations when location changes
+function updatePreviewTabLocations() {
+  const locationText = buildLocationText() || 'khu vực đã chọn';
+  const shortLocation = selectedLocation.wardName 
+    ? stripPrefix(selectedLocation.wardName)
+    : selectedLocation.provinceName 
+      ? stripPrefix(selectedLocation.provinceName) 
+      : 'khu vực';
+  
+  document.getElementById('previewTab1Loc').textContent = shortLocation;
+  document.querySelectorAll('.previewTabLoc').forEach(el => {
+    el.textContent = shortLocation;
+  });
+}
+
+// ========================================
+// V3: Scroll-Reveal Animations
+// ========================================
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Also reveal children in stagger containers
+      if (entry.target.classList.contains('reveal-stagger')) {
+        entry.target.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(child => {
+          child.classList.add('visible');
+        });
+      }
+    }
+  });
+}, {
+  threshold: 0.1,
+  rootMargin: '0px 0px -50px 0px'
+});
+
+// Observe all reveal elements
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-stagger').forEach(el => {
+  revealObserver.observe(el);
 });
 
 // ========================================
