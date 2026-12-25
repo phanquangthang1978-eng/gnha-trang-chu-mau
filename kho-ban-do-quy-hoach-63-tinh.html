@@ -29,7 +29,7 @@
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <!-- JSON-LD Structured Data -->
 <script type="application/ld+json">
@@ -75,6 +75,17 @@
   --green-50: #F0FDF4;
   --gold: #B7791F;
   --font: "Be Vietnam Pro", "Inter", "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ease-pop: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-pop: 220ms;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -130,22 +141,25 @@ h1, h2, h3 { margin: 0; }
   font-weight: 700;
   border: 1.5px solid transparent;
   padding: 10px 18px;
+  will-change: transform, box-shadow;
   font-size: 14.5px;
   transition: .15s;
   white-space: nowrap;
 }
-.btn-primary { background: var(--brand); color: #fff; box-shadow: 0 4px 14px rgba(253,109,65,.25); }
-.btn-primary:hover { background: var(--brand-dark); transform: translateY(-1px); }
-.btn-outline { background: #fff; color: var(--brand-dark); border-color: var(--brand); }
-.btn-outline:hover { background: var(--brand-50); }
-.btn-navy { background: var(--navy); color: #fff; }
-.btn-navy:hover { background: #1e3a7a; }
-.btn-zalo { background: var(--zalo); color: #fff; }
-.btn-zalo:hover { background: #0055cc; }
-.btn-dark { background: var(--ink); color: #fff; }
+.btn-primary { background: var(--brand); color: #fff; box-shadow: 0 4px 14px rgba(253,109,65,.25); transition: all var(--duration-pop) var(--ease-pop); }
+.btn-primary:hover { background: var(--brand-dark); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(253,109,65,.35); }
+.btn-outline { background: #fff; color: var(--brand-dark); border-color: var(--brand); transition: all var(--duration-pop) var(--ease-pop); }
+.btn-outline:hover { background: var(--brand-50); transform: translateY(-2px); }
+.btn-navy { background: var(--navy); color: #fff; transition: all var(--duration-pop) var(--ease-pop); }
+.btn-navy:hover { background: #1e3a7a; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(30,58,138,.25); }
+.btn-zalo { background: var(--zalo); color: #fff; transition: all var(--duration-pop) var(--ease-pop); }
+.btn-zalo:hover { background: #0055cc; transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,104,255,.3); }
+.btn-dark { background: var(--ink); color: #fff; transition: all var(--duration-pop) var(--ease-pop); }
 .btn-dark:hover { background: #3a3333; }
 .btn-sm { padding: 8px 14px; font-size: 13.5px; }
 .btn-lg { padding: 14px 28px; font-size: 16px; }
+.btn-green { background: var(--green); color: #fff; transition: all var(--duration-pop) var(--ease-pop); }
+.btn-green:hover { background: #0f6b32; transform: translateY(-3px); box-shadow: 0 8px 24px rgba(21,128,61,.3); }
 
 /* Hero Section */
 .hero {
@@ -169,38 +183,47 @@ h1, h2, h3 { margin: 0; }
   pointer-events: none;
 }
 .hero .wrap { position: relative; z-index: 1; }
-.hero-badge {
+
+/* V2: GIANT FREE BADGE */
+.free-mega-badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+  gap: 12px;
+  background: linear-gradient(135deg, var(--brand), #E53E3E);
   color: #fff;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .5px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  margin-bottom: 16px;
-  box-shadow: 0 4px 12px rgba(253,109,65,.3);
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  padding: 14px 28px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 30px rgba(253,109,65,.4), 0 0 0 4px rgba(253,109,65,.15);
+  animation: pulse-badge 2s infinite;
+  text-transform: uppercase;
 }
-.hero-badge i {
-  width: 8px;
-  height: 8px;
+.free-mega-badge i {
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   background: #fff;
   animation: pulse 1.5s infinite;
+}
+@keyframes pulse-badge {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
 }
 @keyframes pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: .4; }
 }
 .hero h1 {
-  font-size: 42px;
-  line-height: 1.18;
+  font-size: 38px;
+  line-height: 1.2;
   font-weight: 800;
   letter-spacing: -.5px;
   color: var(--ink);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+  max-width: 1000px;
 }
 .hero h1 em {
   font-style: normal;
@@ -210,10 +233,10 @@ h1, h2, h3 { margin: 0; }
   background-clip: text;
 }
 .hero-sub {
-  font-size: 18px;
+  font-size: 17px;
   color: #4B4543;
-  max-width: 760px;
-  margin-bottom: 8px;
+  max-width: 800px;
+  margin-bottom: 10px;
   line-height: 1.5;
 }
 .hero-sub b { color: var(--ink); }
@@ -250,11 +273,49 @@ h1, h2, h3 { margin: 0; }
   gap: 8px;
 }
 .selector-title svg { width: 20px; height: 20px; color: var(--brand); }
-.selector-row {
+
+/* V2: Mode Toggle Pills */
+.mode-toggle {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  background: var(--soft);
+  padding: 4px;
+  border-radius: 12px;
+  width: fit-content;
+}
+.mode-pill {
+  background: transparent;
+  border: none;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  border-radius: 10px;
+  transition: all var(--duration-pop) var(--ease-pop);
+  cursor: pointer;
+}
+.mode-pill.active {
+  background: #fff;
+  color: var(--brand-dark);
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  transform: scale(1.02);
+}
+.mode-pill:hover:not(.active) { 
+  color: var(--ink);
+  background: rgba(255,255,255,.5);
+  transform: scale(1.02);
+}
+
+/* V2: Cascading Selects */
+.selector-grid {
   display: grid;
-  grid-template-columns: 1fr 1.5fr;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
   gap: 12px;
   margin-bottom: 16px;
+}
+.selector-grid.mode-2tier {
+  grid-template-columns: 1fr 1.5fr 1fr;
 }
 .select-wrap {
   position: relative;
@@ -262,6 +323,7 @@ h1, h2, h3 { margin: 0; }
 .select-wrap select, .select-wrap input {
   width: 100%;
   padding: 14px 16px;
+  padding-right: 40px;
   border: 1.5px solid var(--line);
   border-radius: 12px;
   font-size: 15px;
@@ -287,6 +349,21 @@ h1, h2, h3 { margin: 0; }
   pointer-events: none;
 }
 .select-wrap.input-wrap::after { display: none; }
+.select-wrap select:disabled {
+  background: var(--soft);
+  color: var(--muted);
+}
+.select-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+/* Quick Chips */
 .quick-chips {
   display: flex;
   flex-wrap: wrap;
@@ -301,18 +378,255 @@ h1, h2, h3 { margin: 0; }
   font-weight: 600;
   padding: 8px 14px;
   border-radius: 999px;
-  transition: .15s;
+  transition: all var(--duration-pop) var(--ease-pop);
+  will-change: transform, box-shadow;
 }
-.quick-chip:hover, .quick-chip.active {
+.quick-chip:hover {
+  transform: translateY(-6px) scale(1.015);
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(253,109,65,.3), 0 0 0 3px rgba(253,109,65,.15);
+}
+.quick-chip.active {
   background: var(--brand);
   border-color: var(--brand);
   color: #fff;
 }
-.cta-row {
+
+/* V2: Search Button */
+.search-cta {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
+  align-items: center;
 }
+.btn-search {
+  background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  padding: 16px 32px;
+  border-radius: 14px;
+  border: none;
+  box-shadow: 0 6px 20px rgba(253,109,65,.35);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.btn-search:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(253,109,65,.45);
+}
+
+/* V2: Results Panel */
+.results-panel {
+  display: none;
+  background: linear-gradient(135deg, #FAFAFA, #fff);
+  border: 2px solid var(--brand);
+  border-radius: 20px;
+  padding: 24px;
+  margin-top: 20px;
+  animation: slideIn .3s ease;
+}
+.results-panel.show { display: block; }
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.results-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.results-header .icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+.results-header h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.results-header h3 span {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand-dark);
+  margin-top: 2px;
+}
+.results-items {
+  display: grid;
+  gap: 14px;
+}
+.result-item {
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: all var(--duration-pop) var(--ease-pop);
+  will-change: transform, box-shadow;
+}
+.result-item:hover {
+  border-color: var(--brand);
+  box-shadow: 0 12px 32px rgba(253,109,65,.18), 0 0 0 3px rgba(253,109,65,.1);
+  transform: translateY(-6px) scale(1.015);
+}
+.result-item.highlight {
+  border-color: var(--navy);
+  background: var(--navy-50);
+  box-shadow: 0 8px 24px rgba(30,58,138,.15), 0 0 0 3px rgba(30,58,138,.1);
+  transform: translateY(-4px) scale(1.01);
+}
+
+/* Preview Block */
+.preview-block {
+  margin-top: 24px;
+  padding: 20px;
+  background: linear-gradient(135deg, var(--brand-50), #fff);
+  border: 2px dashed var(--brand);
+  border-radius: 16px;
+}
+.preview-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.preview-header .icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+.preview-header h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+.preview-header h4 span {
+  color: var(--brand);
+  font-weight: 800;
+}
+.preview-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.preview-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  transition: all var(--duration-pop) var(--ease-pop);
+  will-change: transform, box-shadow;
+}
+.preview-row:hover, .preview-row.highlight {
+  border-color: var(--navy);
+  background: var(--navy-50);
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 8px 20px rgba(30,58,138,.12), 0 0 0 2px rgba(30,58,138,.08);
+}
+.preview-row .row-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.preview-row .row-icon.map { background: linear-gradient(135deg, #DCFCE7, #BBF7D0); }
+.preview-row .row-icon.doc { background: linear-gradient(135deg, #DBEAFE, #BFDBFE); }
+.preview-row .row-icon.price { background: linear-gradient(135deg, #FEF3C7, #FDE68A); }
+.preview-row .row-content {
+  flex: 1;
+  min-width: 0;
+}
+.preview-row .row-content b {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.preview-row .row-content small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+}
+.preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.preview-actions .btn {
+  flex: 1;
+  min-width: 200px;
+  text-align: center;
+  font-size: 13px;
+  padding: 12px 16px;
+}
+@media (max-width: 600px) {
+  .preview-actions { flex-direction: column; }
+  .preview-actions .btn { min-width: 100%; }
+}
+.result-item .num {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.result-item .content { flex: 1; }
+.result-item .content b {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.result-item .content small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.result-item .actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.result-item .btn { font-size: 13px; padding: 8px 14px; }
 
 /* Value Cards */
 .section { padding: 56px 0; }
@@ -358,9 +672,10 @@ h1, h2, h3 { margin: 0; }
   border: 1.5px solid var(--line);
   border-radius: 18px;
   padding: 24px;
-  transition: .2s;
+  transition: all var(--duration-pop) var(--ease-pop);
   position: relative;
   overflow: hidden;
+  will-change: transform, box-shadow;
 }
 .value-card::before {
   content: "";
@@ -371,12 +686,12 @@ h1, h2, h3 { margin: 0; }
   height: 4px;
   background: linear-gradient(90deg, var(--brand), var(--brand-dark));
   opacity: 0;
-  transition: .2s;
+  transition: opacity var(--duration-pop) var(--ease-pop);
 }
 .value-card:hover {
   border-color: var(--brand);
-  box-shadow: 0 12px 32px rgba(253,109,65,.12);
-  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(253,109,65,.18), 0 0 0 3px rgba(253,109,65,.1);
+  transform: translateY(-6px) scale(1.015);
 }
 .value-card:hover::before { opacity: 1; }
 .card-icon {
@@ -497,6 +812,11 @@ h1, h2, h3 { margin: 0; }
 }
 .preview-item b { display: block; font-size: 14.5px; margin-bottom: 2px; }
 .preview-item small { color: var(--muted); font-size: 13px; }
+.cta-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
 
 /* Form Section */
 .form-section {
@@ -627,6 +947,11 @@ h1, h2, h3 { margin: 0; }
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
+.form-row-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
 .role-pills {
   display: flex;
   flex-wrap: wrap;
@@ -641,6 +966,7 @@ h1, h2, h3 { margin: 0; }
   padding: 8px 14px;
   border-radius: 999px;
   transition: .15s;
+  cursor: pointer;
 }
 .role-pill:hover { border-color: var(--brand); }
 .role-pill.active, .role-pill:has(input:checked) {
@@ -687,6 +1013,15 @@ h1, h2, h3 { margin: 0; }
   color: var(--muted);
   text-align: center;
 }
+.location-summary {
+  background: var(--brand-50);
+  border: 1px solid var(--brand-100);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.location-summary b { color: var(--brand-dark); }
 
 /* Success Panel */
 .success-panel {
@@ -761,12 +1096,14 @@ h1, h2, h3 { margin: 0; }
   border-radius: 16px;
   padding: 22px;
   backdrop-filter: blur(8px);
-  transition: .2s;
+  transition: all var(--duration-pop) var(--ease-pop);
+  will-change: transform, box-shadow;
 }
 .service-card:hover {
-  background: rgba(255,255,255,.1);
-  border-color: rgba(255,255,255,.2);
-  transform: translateY(-2px);
+  background: rgba(255,255,255,.12);
+  border-color: rgba(253,109,65,.5);
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 16px 40px rgba(253,109,65,.25), 0 0 0 3px rgba(253,109,65,.2);
 }
 .service-card .ico {
   width: 48px;
@@ -804,6 +1141,13 @@ h1, h2, h3 { margin: 0; }
   display: flex;
   align-items: center;
   gap: 20px;
+  transition: all var(--duration-pop) var(--ease-pop);
+  will-change: transform, box-shadow;
+}
+.lawyer-banner:hover {
+  transform: translateY(-6px) scale(1.015);
+  border-color: var(--brand);
+  box-shadow: 0 16px 40px rgba(253,109,65,.25), 0 0 0 3px rgba(253,109,65,.15);
 }
 .lawyer-avatar {
   width: 80px;
@@ -863,9 +1207,15 @@ footer {
 }
 
 /* Mobile Responsive */
+@media (max-width: 1000px) {
+  .selector-grid { grid-template-columns: 1fr 1fr; }
+  .selector-grid.mode-2tier { grid-template-columns: 1fr 1fr; }
+}
 @media (max-width: 900px) {
-  .hero h1 { font-size: 32px; }
-  .selector-row { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 30px; }
+  .free-mega-badge { font-size: 18px; padding: 12px 22px; }
+  .selector-grid { grid-template-columns: 1fr; }
+  .selector-grid.mode-2tier { grid-template-columns: 1fr; }
   .cards-grid { grid-template-columns: 1fr; }
   .preview-grid { grid-template-columns: 1fr; gap: 24px; }
   .form-grid { grid-template-columns: 1fr; }
@@ -878,17 +1228,20 @@ footer {
   .logo { height: 32px; }
   .hdr-link { display: none; }
   .hero { padding: 32px 0 40px; }
-  .hero h1 { font-size: 26px; }
+  .hero h1 { font-size: 24px; }
   .hero-sub { font-size: 15px; }
+  .free-mega-badge { font-size: 16px; padding: 10px 18px; }
   .selector-box { padding: 18px; }
-  .cta-row { flex-direction: column; }
-  .cta-row .btn { width: 100%; }
+  .search-cta { flex-direction: column; }
+  .search-cta .btn-search { width: 100%; justify-content: center; }
   .section { padding: 40px 0; }
   .sec-head h2 { font-size: 24px; }
-  .form-row { grid-template-columns: 1fr; }
+  .form-row, .form-row-3 { grid-template-columns: 1fr; }
   .lawyer-banner { flex-direction: column; text-align: center; }
   .footer-top { grid-template-columns: 1fr; }
   .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  .mode-toggle { width: 100%; }
+  .mode-pill { flex: 1; text-align: center; font-size: 13px; padding: 10px 12px; }
 }
 </style>
 </head>
@@ -910,7 +1263,9 @@ footer {
 <!-- Hero Section -->
 <section class="hero" id="hero">
   <div class="wrap">
-    <div class="hero-badge"><i></i> Tải miễn phí · 63 tỉnh thành cả nước</div>
+    <!-- V2: Giant Free Badge -->
+    <div class="free-mega-badge"><i></i> KHO MIỄN PHÍ · 63 TỈNH THÀNH CẢ NƯỚC</div>
+    
     <h1>Kho bản đồ quy hoạch – <em>Quyết định đồ án</em> quy hoạch tầm nhìn 2030, 2045, 2060, tầm nhìn 100 năm – <em>Bảng giá đất</em> hằng năm Nhà nước</h1>
     <p class="hero-sub">Dữ liệu <b>được sắp xếp khoa học sẵn tới từng Tỉnh – Quận/Huyện – Phường/Xã</b>, nhận về mở ra dùng ngay. Không gửi một đống file rối mắt.</p>
     <div class="hero-highlight">
@@ -922,96 +1277,154 @@ footer {
     <div class="selector-box" id="selectorBox">
       <div class="selector-title">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        Chọn Tỉnh/Thành phố cần xem dữ liệu
+        Chọn khu vực cần xem dữ liệu quy hoạch
       </div>
-      <div class="selector-row">
+      
+      <!-- V2: Mode Toggle -->
+      <div class="mode-toggle" id="modeToggle">
+        <button type="button" class="mode-pill active" data-mode="3tier">Chính quyền 3 cấp</button>
+        <button type="button" class="mode-pill" data-mode="2tier">Chính quyền 2 cấp</button>
+      </div>
+      
+      <!-- V2: Cascading Selects (3-tier mode) -->
+      <div class="selector-grid" id="selectorGrid3">
         <div class="select-wrap">
+          <label class="select-label">Tỉnh/Thành phố</label>
           <select id="provinceSelect" aria-label="Chọn Tỉnh/Thành phố">
-            <option value="">-- Chọn Tỉnh/Thành phố --</option>
-            <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
-            <option value="Hà Nội">Hà Nội</option>
-            <option value="Bình Dương">Bình Dương</option>
-            <option value="Đồng Nai">Đồng Nai</option>
-            <option value="Long An">Long An</option>
-            <option value="Đà Nẵng">Đà Nẵng</option>
-            <option value="Khánh Hòa">Khánh Hòa</option>
-            <option value="Cà Mau">Cà Mau</option>
-            <option value="Cần Thơ">Cần Thơ</option>
-            <option value="Hải Phòng">Hải Phòng</option>
-            <option value="An Giang">An Giang</option>
-            <option value="Bà Rịa - Vũng Tàu">Bà Rịa - Vũng Tàu</option>
-            <option value="Bắc Giang">Bắc Giang</option>
-            <option value="Bắc Kạn">Bắc Kạn</option>
-            <option value="Bạc Liêu">Bạc Liêu</option>
-            <option value="Bắc Ninh">Bắc Ninh</option>
-            <option value="Bến Tre">Bến Tre</option>
-            <option value="Bình Định">Bình Định</option>
-            <option value="Bình Phước">Bình Phước</option>
-            <option value="Bình Thuận">Bình Thuận</option>
-            <option value="Cao Bằng">Cao Bằng</option>
-            <option value="Đắk Lắk">Đắk Lắk</option>
-            <option value="Đắk Nông">Đắk Nông</option>
-            <option value="Điện Biên">Điện Biên</option>
-            <option value="Đồng Tháp">Đồng Tháp</option>
-            <option value="Gia Lai">Gia Lai</option>
-            <option value="Hà Giang">Hà Giang</option>
-            <option value="Hà Nam">Hà Nam</option>
-            <option value="Hà Tĩnh">Hà Tĩnh</option>
-            <option value="Hải Dương">Hải Dương</option>
-            <option value="Hậu Giang">Hậu Giang</option>
-            <option value="Hòa Bình">Hòa Bình</option>
-            <option value="Hưng Yên">Hưng Yên</option>
-            <option value="Kiên Giang">Kiên Giang</option>
-            <option value="Kon Tum">Kon Tum</option>
-            <option value="Lai Châu">Lai Châu</option>
-            <option value="Lâm Đồng">Lâm Đồng</option>
-            <option value="Lạng Sơn">Lạng Sơn</option>
-            <option value="Lào Cai">Lào Cai</option>
-            <option value="Nam Định">Nam Định</option>
-            <option value="Nghệ An">Nghệ An</option>
-            <option value="Ninh Bình">Ninh Bình</option>
-            <option value="Ninh Thuận">Ninh Thuận</option>
-            <option value="Phú Thọ">Phú Thọ</option>
-            <option value="Phú Yên">Phú Yên</option>
-            <option value="Quảng Bình">Quảng Bình</option>
-            <option value="Quảng Nam">Quảng Nam</option>
-            <option value="Quảng Ngãi">Quảng Ngãi</option>
-            <option value="Quảng Ninh">Quảng Ninh</option>
-            <option value="Quảng Trị">Quảng Trị</option>
-            <option value="Sóc Trăng">Sóc Trăng</option>
-            <option value="Sơn La">Sơn La</option>
-            <option value="Tây Ninh">Tây Ninh</option>
-            <option value="Thái Bình">Thái Bình</option>
-            <option value="Thái Nguyên">Thái Nguyên</option>
-            <option value="Thanh Hóa">Thanh Hóa</option>
-            <option value="Thừa Thiên Huế">Thừa Thiên Huế</option>
-            <option value="Tiền Giang">Tiền Giang</option>
-            <option value="Trà Vinh">Trà Vinh</option>
-            <option value="Tuyên Quang">Tuyên Quang</option>
-            <option value="Vĩnh Long">Vĩnh Long</option>
-            <option value="Vĩnh Phúc">Vĩnh Phúc</option>
-            <option value="Yên Bái">Yên Bái</option>
+            <option value="">-- Chọn Tỉnh/TP --</option>
+          </select>
+        </div>
+        <div class="select-wrap">
+          <label class="select-label">Quận/Huyện</label>
+          <select id="districtSelect" aria-label="Chọn Quận/Huyện" disabled>
+            <option value="">-- Chọn Quận/Huyện --</option>
+          </select>
+        </div>
+        <div class="select-wrap">
+          <label class="select-label">Phường/Xã</label>
+          <select id="wardSelect" aria-label="Chọn Phường/Xã" disabled>
+            <option value="">-- Chọn Phường/Xã --</option>
           </select>
         </div>
         <div class="select-wrap input-wrap">
-          <input type="text" id="districtInput" placeholder="VD: Quận 1 – Phường Bến Nghé hoặc TP. Thủ Đức – Phường Thảo Điền" aria-label="Quận/Huyện – Phường/Xã">
+          <label class="select-label">Tên đường (tuỳ chọn)</label>
+          <input type="text" id="streetInput" placeholder="VD: Đường Điện Biên Phủ, Nguyễn Huệ..." aria-label="Tên đường">
         </div>
       </div>
-      <div class="quick-chips">
-        <button class="quick-chip" data-province="TP. Hồ Chí Minh">TP.HCM</button>
-        <button class="quick-chip" data-province="Hà Nội">Hà Nội</button>
-        <button class="quick-chip" data-province="Bình Dương">Bình Dương</button>
-        <button class="quick-chip" data-province="Đồng Nai">Đồng Nai</button>
-        <button class="quick-chip" data-province="Long An">Long An</button>
-        <button class="quick-chip" data-province="Đà Nẵng">Đà Nẵng</button>
-        <button class="quick-chip" data-province="Khánh Hòa">Khánh Hòa</button>
-        <button class="quick-chip" data-province="Cà Mau">Cà Mau</button>
-        <button class="quick-chip" data-province="Cần Thơ">Cần Thơ</button>
-        <button class="quick-chip" data-province="Hải Phòng">Hải Phòng</button>
+      
+      <!-- V2: Cascading Selects (2-tier mode) - hidden by default -->
+      <div class="selector-grid mode-2tier" id="selectorGrid2" style="display:none;">
+        <div class="select-wrap">
+          <label class="select-label">Tỉnh/Thành phố</label>
+          <select id="provinceSelect2" aria-label="Chọn Tỉnh/Thành phố">
+            <option value="">-- Chọn Tỉnh/TP --</option>
+          </select>
+        </div>
+        <div class="select-wrap">
+          <label class="select-label">Phường/Xã (tất cả trong Tỉnh)</label>
+          <select id="wardSelect2" aria-label="Chọn Phường/Xã" disabled>
+            <option value="">-- Chọn Phường/Xã --</option>
+          </select>
+        </div>
+        <div class="select-wrap input-wrap">
+          <label class="select-label">Tên đường (tuỳ chọn)</label>
+          <input type="text" id="streetInput2" placeholder="VD: Đường Điện Biên Phủ, Nguyễn Huệ..." aria-label="Tên đường">
+        </div>
       </div>
-      <div class="cta-row">
-        <a href="https://gnha.vn" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Xem trực tiếp trên Bản đồ Gnhà →</a>
-        <a href="#form-section" class="btn btn-outline btn-lg">Đăng ký tải miễn phí bộ dữ liệu ↓</a>
+      
+      <div class="quick-chips">
+        <button class="quick-chip" data-province="79">TP.HCM</button>
+        <button class="quick-chip" data-province="01">Hà Nội</button>
+        <button class="quick-chip" data-province="74">Bình Dương</button>
+        <button class="quick-chip" data-province="75">Đồng Nai</button>
+        <button class="quick-chip" data-province="80">Long An</button>
+        <button class="quick-chip" data-province="48">Đà Nẵng</button>
+        <button class="quick-chip" data-province="56">Khánh Hòa</button>
+        <button class="quick-chip" data-province="96">Cà Mau</button>
+        <button class="quick-chip" data-province="92">Cần Thơ</button>
+        <button class="quick-chip" data-province="31">Hải Phòng</button>
+      </div>
+      
+      <div class="search-cta">
+        <button type="button" class="btn-search" id="searchBtn">🔍 Tìm dữ liệu ngay</button>
+        <a href="https://gnha.vn" target="_blank" rel="noopener" class="btn btn-outline btn-lg">Xem trực tiếp trên Bản đồ Gnhà →</a>
+      </div>
+      
+      <!-- V2: Results Panel -->
+      <div class="results-panel" id="resultsPanel">
+        <div class="results-header">
+          <div class="icon">📍</div>
+          <h3>Dữ liệu có sẵn tại<span id="resultsLocation">--</span></h3>
+        </div>
+        <div class="results-items">
+          <div class="result-item" data-preview="map">
+            <span class="num">1</span>
+            <div class="content">
+              <b>Bản đồ quy hoạch tại <span class="loc-text">khu vực đã chọn</span></b>
+              <small>Mở xem dùng ngay, biết rõ thửa đất có dính quy hoạch giao thông, công viên, giáo dục... hay không</small>
+              <div class="actions">
+                <a href="https://gnha.vn" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Xem trực tiếp trên Bản đồ Gnhà →</a>
+                <button type="button" class="btn btn-green btn-sm" data-doc="map">Tải miễn phí</button>
+              </div>
+            </div>
+          </div>
+          <div class="result-item" data-preview="doc">
+            <span class="num">2</span>
+            <div class="content">
+              <b>Quyết định đồ án quy hoạch tầm nhìn 2030, 2045, 2060, tầm nhìn 100 năm tại <span class="loc-text">khu vực đã chọn</span></b>
+              <small>Số QĐ, ngày ban hành, cơ quan phê duyệt – trích dẫn thẳng vào chứng thư thẩm định & hồ sơ vay</small>
+              <div class="actions">
+                <button type="button" class="btn btn-green btn-sm" data-doc="decision">Nhận file miễn phí</button>
+              </div>
+            </div>
+          </div>
+          <div class="result-item" data-preview="price">
+            <span class="num">3</span>
+            <div class="content">
+              <b>Bảng giá đất hằng năm Nhà nước tại <span class="loc-text">khu vực đã chọn</span></b>
+              <small>Tới từng thửa đất, đối chiếu giá thị trường, tính thuế phí sang tên chính xác</small>
+              <div class="actions">
+                <button type="button" class="btn btn-green btn-sm" data-doc="price">Nhận bảng giá miễn phí</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Preview Block -->
+        <div class="preview-block" id="previewBlock">
+          <div class="preview-header">
+            <div class="icon">👁️</div>
+            <h4>Xem trước kết quả mẫu bạn sẽ nhận được tại <span id="previewLocation">khu vực đã chọn</span></h4>
+          </div>
+          <div class="preview-rows">
+            <div class="preview-row" data-type="map">
+              <div class="row-icon map">🗺️</div>
+              <div class="row-content">
+                <b>Trích đoạn khung Bản đồ quy hoạch & trạng thái phân khu</b>
+                <small>Thửa đất có dính quy hoạch giao thông / công viên / giáo dục... hay không</small>
+              </div>
+            </div>
+            <div class="preview-row" data-type="doc">
+              <div class="row-icon doc">📜</div>
+              <div class="row-content">
+                <b>Mẫu trích dẫn Quyết định đồ án quy hoạch</b>
+                <small>Số QĐ, ngày ban hành, cơ quan phê duyệt – sẵn sàng trích vào hồ sơ</small>
+              </div>
+            </div>
+            <div class="preview-row" data-type="price">
+              <div class="row-icon price">💰</div>
+              <div class="row-content">
+                <b>Mẫu dòng đối chiếu Bảng giá đất hằng năm Nhà nước</b>
+                <small>Giá đất tại vị trí, loại đất, hệ số K – đối chiếu tính thuế phí chính xác</small>
+              </div>
+            </div>
+          </div>
+          <div class="preview-actions">
+            <a href="https://gnha.vn" target="_blank" rel="noopener" class="btn btn-primary">Xem trực tiếp trên Bản đồ Gnhà →</a>
+            <button type="button" class="btn btn-green" onclick="document.getElementById('registerForm').scrollIntoView({behavior:'smooth'})">Nhận trọn bộ file gốc miễn phí</button>
+            <a href="https://gnha.vn/mau-ket-qua-tra-cuu" target="_blank" rel="noopener" class="btn btn-outline">Xem bản kết quả tra cứu mẫu đầy đủ</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1026,7 +1439,6 @@ footer {
       <p>4 nhóm khách hàng đang thiếu dữ liệu quy hoạch & pháp lý – Gnhà cung cấp đủ 3 thứ cần thiết</p>
     </div>
     <div class="cards-grid">
-      <!-- Card 1: Công ty thẩm định giá -->
       <div class="value-card">
         <div class="card-icon">📊</div>
         <h3>Công ty Thẩm định giá</h3>
@@ -1042,8 +1454,6 @@ footer {
           </ul>
         </div>
       </div>
-
-      <!-- Card 2: Ngân hàng -->
       <div class="value-card">
         <div class="card-icon">🏦</div>
         <h3>Ngân hàng (Tín dụng & Thẩm định TSBĐ)</h3>
@@ -1059,8 +1469,6 @@ footer {
           </ul>
         </div>
       </div>
-
-      <!-- Card 3: Môi giới BĐS -->
       <div class="value-card">
         <div class="card-icon">🏠</div>
         <h3>Môi giới BĐS</h3>
@@ -1076,8 +1484,6 @@ footer {
           </ul>
         </div>
       </div>
-
-      <!-- Card 4: AI & Nhà đầu tư -->
       <div class="value-card">
         <div class="card-icon">🤖</div>
         <h3>Cộng đồng AI & Nhà đầu tư</h3>
@@ -1144,7 +1550,6 @@ footer {
 <section class="section form-section" id="form-section">
   <div class="wrap">
     <div class="form-grid">
-      <!-- Left: Benefits -->
       <div class="form-benefits">
         <span class="sec-kicker">ĐĂNG KÝ NHẬN DỮ LIỆU MIỄN PHÍ</span>
         <h2>Nhận ngay bộ dữ liệu tại Phường/Xã anh/chị cần</h2>
@@ -1180,10 +1585,14 @@ footer {
         </div>
       </div>
 
-      <!-- Right: Form -->
       <div id="formContainer">
         <form class="reg-form" id="regForm">
           <h3>Đăng ký nhận dữ liệu <span>Miễn phí</span></h3>
+          
+          <!-- V2: Location Summary (shown when pre-filled) -->
+          <div class="location-summary" id="locationSummary" style="display:none;">
+            📍 Khu vực đã chọn: <b id="locationSummaryText">--</b>
+          </div>
           
           <div class="form-group">
             <label for="fullName">Họ và tên</label>
@@ -1206,17 +1615,31 @@ footer {
             </div>
           </div>
 
-          <div class="form-row">
+          <!-- V2: 3-tier location in form -->
+          <div class="form-row-3" id="formLocationRow">
             <div class="form-group">
-              <label for="formProvince">Tỉnh/Thành phố cần dữ liệu</label>
+              <label for="formProvince">Tỉnh/Thành phố</label>
               <select id="formProvince" name="province" required>
                 <option value="">-- Chọn Tỉnh/TP --</option>
               </select>
             </div>
             <div class="form-group">
-              <label for="formDistrict">Quận/Huyện – Phường/Xã</label>
-              <input type="text" id="formDistrict" name="district" placeholder="VD: Quận 1 – Phường Bến Nghé">
+              <label for="formDistrict">Quận/Huyện</label>
+              <select id="formDistrict" name="district">
+                <option value="">-- Chọn Quận/Huyện --</option>
+              </select>
             </div>
+            <div class="form-group">
+              <label for="formWard">Phường/Xã</label>
+              <select id="formWard" name="ward">
+                <option value="">-- Chọn Phường/Xã --</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="formStreet">Tên đường / Tuyến đường (tuỳ chọn)</label>
+            <input type="text" id="formStreet" name="street" placeholder="VD: Đường Điện Biên Phủ, Nguyễn Huệ...">
           </div>
 
           <div class="form-group">
@@ -1251,7 +1674,7 @@ footer {
           
           <div class="success-actions">
             <a href="https://gnha.vn" target="_blank" rel="noopener" class="btn btn-primary">Mở Bản đồ Gnhà xem ngay →</a>
-            <a href="https://zalo.me/0901627939" target="_blank" rel="noopener" class="btn btn-zalo" id="zaloBtn">Vào Nhóm Zalo «Chăm sóc KH pháp lý-GNHA»</a>
+            <a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener noreferrer" class="btn btn-zalo" id="zaloBtn">Vào Nhóm Zalo «Chăm sóc KH pháp lý-GNHA»</a>
             <button type="button" class="copy-btn" id="copyBtn">
               <b>📋 Sao chép thông tin gửi vào Nhóm Zalo</b>
               <small>Gnhà gửi đúng bộ dữ liệu anh/chị cần</small>
@@ -1312,7 +1735,6 @@ footer {
       </a>
     </div>
 
-    <!-- Lawyer Banner -->
     <div class="lawyer-banner">
       <div class="lawyer-avatar">
         <img src="./assets/landing-cu/phan-quang-thang.webp" alt="ThS. LS Phan Quang Thắng">
@@ -1370,71 +1792,366 @@ footer {
 // ========================================
 // Configurable Constants
 // ========================================
-const ZALO_GROUP_URL = 'https://zalo.me/0901627939'; // Zalo CSKH Gnhà
+const ZALO_GROUP_URL = 'https://zalo.me/g/unnppt225';
 
 // ========================================
-// Province Data (All 63 provinces)
+// Global State
 // ========================================
-const provinces = [
-  'TP. Hồ Chí Minh', 'Hà Nội', 'Bình Dương', 'Đồng Nai', 'Long An', 'Đà Nẵng',
-  'Khánh Hòa', 'Cà Mau', 'Cần Thơ', 'Hải Phòng', 'An Giang', 'Bà Rịa - Vũng Tàu',
-  'Bắc Giang', 'Bắc Kạn', 'Bạc Liêu', 'Bắc Ninh', 'Bến Tre', 'Bình Định',
-  'Bình Phước', 'Bình Thuận', 'Cao Bằng', 'Đắk Lắk', 'Đắk Nông', 'Điện Biên',
-  'Đồng Tháp', 'Gia Lai', 'Hà Giang', 'Hà Nam', 'Hà Tĩnh', 'Hải Dương',
-  'Hậu Giang', 'Hòa Bình', 'Hưng Yên', 'Kiên Giang', 'Kon Tum', 'Lai Châu',
-  'Lâm Đồng', 'Lạng Sơn', 'Lào Cai', 'Nam Định', 'Nghệ An', 'Ninh Bình',
-  'Ninh Thuận', 'Phú Thọ', 'Phú Yên', 'Quảng Bình', 'Quảng Nam', 'Quảng Ngãi',
-  'Quảng Ninh', 'Quảng Trị', 'Sóc Trăng', 'Sơn La', 'Tây Ninh', 'Thái Bình',
-  'Thái Nguyên', 'Thanh Hóa', 'Thừa Thiên Huế', 'Tiền Giang', 'Trà Vinh',
-  'Tuyên Quang', 'Vĩnh Long', 'Vĩnh Phúc', 'Yên Bái'
-];
+let vnData = null;
+let currentMode = '3tier';
+let selectedLocation = {
+  mode: '3tier',
+  provinceCode: '',
+  provinceName: '',
+  districtCode: '',
+  districtName: '',
+  wardCode: '',
+  wardName: '',
+  street: ''
+};
 
-// Populate form province select
-const formProvinceSelect = document.getElementById('formProvince');
-provinces.forEach(p => {
-  const opt = document.createElement('option');
-  opt.value = p;
-  opt.textContent = p;
-  formProvinceSelect.appendChild(opt);
+// ========================================
+// Load Vietnam Admin Data
+// ========================================
+async function loadVnData() {
+  try {
+    const response = await fetch('./assets/vn-admin-63-tinh.json');
+    vnData = await response.json();
+    populateProvinces();
+  } catch (err) {
+    console.error('Failed to load VN data:', err);
+  }
+}
+
+function populateProvinces() {
+  if (!vnData) return;
+  
+  const selects = ['provinceSelect', 'provinceSelect2', 'formProvince'];
+  selects.forEach(id => {
+    const select = document.getElementById(id);
+    if (!select) return;
+    select.innerHTML = '<option value="">-- Chọn Tỉnh/TP --</option>';
+    vnData.provinces.forEach(p => {
+      const opt = document.createElement('option');
+      opt.value = p.code;
+      opt.textContent = p.name;
+      opt.dataset.name = p.name;
+      select.appendChild(opt);
+    });
+  });
+}
+
+function populateDistricts(provinceCode, selectId) {
+  const select = document.getElementById(selectId);
+  if (!select || !vnData) return;
+  
+  select.innerHTML = '<option value="">-- Chọn Quận/Huyện --</option>';
+  const districts = vnData.districts[provinceCode] || [];
+  districts.forEach(d => {
+    const opt = document.createElement('option');
+    opt.value = d.code;
+    opt.textContent = d.name;
+    opt.dataset.name = d.name;
+    select.appendChild(opt);
+  });
+  select.disabled = districts.length === 0;
+}
+
+function populateWards(districtCode, selectId) {
+  const select = document.getElementById(selectId);
+  if (!select || !vnData) return;
+  
+  select.innerHTML = '<option value="">-- Chọn Phường/Xã --</option>';
+  const wards = vnData.wards[districtCode] || [];
+  wards.forEach(w => {
+    const opt = document.createElement('option');
+    opt.value = w.code;
+    opt.textContent = w.name;
+    opt.dataset.name = w.name;
+    select.appendChild(opt);
+  });
+  select.disabled = wards.length === 0;
+}
+
+function populateWardsByProvince(provinceCode, selectId) {
+  const select = document.getElementById(selectId);
+  if (!select || !vnData) return;
+  
+  select.innerHTML = '<option value="">-- Chọn Phường/Xã --</option>';
+  const wards = vnData.wardsByProvince[provinceCode] || [];
+  wards.forEach(w => {
+    const opt = document.createElement('option');
+    opt.value = w.code;
+    opt.textContent = `${w.name} (${w.districtName})`;
+    opt.dataset.name = w.name;
+    opt.dataset.districtCode = w.districtCode;
+    opt.dataset.districtName = w.districtName;
+    select.appendChild(opt);
+  });
+  select.disabled = wards.length === 0;
+}
+
+// ========================================
+// Mode Toggle
+// ========================================
+document.getElementById('modeToggle').addEventListener('click', (e) => {
+  if (!e.target.classList.contains('mode-pill')) return;
+  
+  const mode = e.target.dataset.mode;
+  if (mode === currentMode) return;
+  
+  currentMode = mode;
+  document.querySelectorAll('.mode-pill').forEach(p => p.classList.remove('active'));
+  e.target.classList.add('active');
+  
+  document.getElementById('selectorGrid3').style.display = mode === '3tier' ? 'grid' : 'none';
+  document.getElementById('selectorGrid2').style.display = mode === '2tier' ? 'grid' : 'none';
+  
+  // Reset selections
+  selectedLocation = { mode, provinceCode: '', provinceName: '', districtCode: '', districtName: '', wardCode: '', wardName: '', street: '' };
+  document.getElementById('resultsPanel').classList.remove('show');
 });
 
 // ========================================
-// Quick Chips Interaction
+// 3-Tier Cascading Selects
 // ========================================
-const quickChips = document.querySelectorAll('.quick-chip');
-const provinceSelect = document.getElementById('provinceSelect');
-const districtInput = document.getElementById('districtInput');
+document.getElementById('provinceSelect').addEventListener('change', function() {
+  const code = this.value;
+  const name = this.options[this.selectedIndex]?.dataset?.name || '';
+  
+  selectedLocation.provinceCode = code;
+  selectedLocation.provinceName = name;
+  selectedLocation.districtCode = '';
+  selectedLocation.districtName = '';
+  selectedLocation.wardCode = '';
+  selectedLocation.wardName = '';
+  
+  populateDistricts(code, 'districtSelect');
+  document.getElementById('wardSelect').innerHTML = '<option value="">-- Chọn Phường/Xã --</option>';
+  document.getElementById('wardSelect').disabled = true;
+  
+  // Sync to form
+  document.getElementById('formProvince').value = code;
+  populateDistricts(code, 'formDistrict');
+  document.getElementById('formWard').innerHTML = '<option value="">-- Chọn Phường/Xã --</option>';
+  
+  updateQuickChips(code);
+});
 
-quickChips.forEach(chip => {
+document.getElementById('districtSelect').addEventListener('change', function() {
+  const code = this.value;
+  const name = this.options[this.selectedIndex]?.dataset?.name || '';
+  
+  selectedLocation.districtCode = code;
+  selectedLocation.districtName = name;
+  selectedLocation.wardCode = '';
+  selectedLocation.wardName = '';
+  
+  populateWards(code, 'wardSelect');
+  
+  // Sync to form
+  document.getElementById('formDistrict').value = code;
+  populateWards(code, 'formWard');
+});
+
+document.getElementById('wardSelect').addEventListener('change', function() {
+  const code = this.value;
+  const name = this.options[this.selectedIndex]?.dataset?.name || '';
+  
+  selectedLocation.wardCode = code;
+  selectedLocation.wardName = name;
+  
+  // Sync to form
+  document.getElementById('formWard').value = code;
+});
+
+document.getElementById('streetInput').addEventListener('input', function() {
+  selectedLocation.street = this.value;
+  document.getElementById('formStreet').value = this.value;
+});
+
+// ========================================
+// 2-Tier Cascading Selects
+// ========================================
+document.getElementById('provinceSelect2').addEventListener('change', function() {
+  const code = this.value;
+  const name = this.options[this.selectedIndex]?.dataset?.name || '';
+  
+  selectedLocation.provinceCode = code;
+  selectedLocation.provinceName = name;
+  selectedLocation.districtCode = '';
+  selectedLocation.districtName = '';
+  selectedLocation.wardCode = '';
+  selectedLocation.wardName = '';
+  
+  populateWardsByProvince(code, 'wardSelect2');
+  
+  // Sync to form
+  document.getElementById('formProvince').value = code;
+  
+  updateQuickChips(code);
+});
+
+document.getElementById('wardSelect2').addEventListener('change', function() {
+  const opt = this.options[this.selectedIndex];
+  const code = this.value;
+  const name = opt?.dataset?.name || '';
+  const districtCode = opt?.dataset?.districtCode || '';
+  const districtName = opt?.dataset?.districtName || '';
+  
+  selectedLocation.wardCode = code;
+  selectedLocation.wardName = name;
+  selectedLocation.districtCode = districtCode;
+  selectedLocation.districtName = districtName;
+  
+  // Sync to form (populate district then ward)
+  populateDistricts(selectedLocation.provinceCode, 'formDistrict');
+  setTimeout(() => {
+    document.getElementById('formDistrict').value = districtCode;
+    populateWards(districtCode, 'formWard');
+    setTimeout(() => {
+      document.getElementById('formWard').value = code;
+    }, 50);
+  }, 50);
+});
+
+document.getElementById('streetInput2').addEventListener('input', function() {
+  selectedLocation.street = this.value;
+  document.getElementById('formStreet').value = this.value;
+});
+
+// ========================================
+// Quick Chips
+// ========================================
+function updateQuickChips(activeCode) {
+  document.querySelectorAll('.quick-chip').forEach(chip => {
+    chip.classList.toggle('active', chip.dataset.province === activeCode);
+  });
+}
+
+document.querySelectorAll('.quick-chip').forEach(chip => {
   chip.addEventListener('click', () => {
-    const province = chip.dataset.province;
-    provinceSelect.value = province;
+    const code = chip.dataset.province;
     
-    // Update form province too
-    formProvinceSelect.value = province;
-    
-    // Update active state
-    quickChips.forEach(c => c.classList.remove('active'));
-    chip.classList.add('active');
+    if (currentMode === '3tier') {
+      document.getElementById('provinceSelect').value = code;
+      document.getElementById('provinceSelect').dispatchEvent(new Event('change'));
+    } else {
+      document.getElementById('provinceSelect2').value = code;
+      document.getElementById('provinceSelect2').dispatchEvent(new Event('change'));
+    }
   });
 });
 
-// Sync hero selector to form
-provinceSelect.addEventListener('change', () => {
-  formProvinceSelect.value = provinceSelect.value;
+// ========================================
+// Form Province/District/Ward Sync
+// ========================================
+document.getElementById('formProvince').addEventListener('change', function() {
+  const code = this.value;
+  populateDistricts(code, 'formDistrict');
+  document.getElementById('formWard').innerHTML = '<option value="">-- Chọn Phường/Xã --</option>';
 });
 
-districtInput.addEventListener('input', () => {
-  document.getElementById('formDistrict').value = districtInput.value;
+document.getElementById('formDistrict').addEventListener('change', function() {
+  const code = this.value;
+  populateWards(code, 'formWard');
 });
+
+// ========================================
+// Search Button & Results Panel
+// ========================================
+document.getElementById('searchBtn').addEventListener('click', showResults);
+
+function showResults() {
+  if (!selectedLocation.provinceCode) {
+    alert('Vui lòng chọn Tỉnh/Thành phố');
+    return;
+  }
+  
+  const locationText = buildLocationText();
+  
+  // Update results panel
+  document.getElementById('resultsLocation').textContent = locationText;
+  document.querySelectorAll('.loc-text').forEach(el => el.textContent = locationText);
+  
+  // Update preview location
+  document.getElementById('previewLocation').textContent = locationText;
+  
+  document.getElementById('resultsPanel').classList.add('show');
+  
+  // Scroll to results
+  document.getElementById('resultsPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function buildLocationText() {
+  let parts = [];
+  
+  if (selectedLocation.street) {
+    parts.push(selectedLocation.street);
+  }
+  if (selectedLocation.wardName) {
+    parts.push(selectedLocation.wardName);
+  }
+  if (selectedLocation.districtName) {
+    parts.push(selectedLocation.districtName);
+  }
+  if (selectedLocation.provinceName) {
+    parts.push(selectedLocation.provinceName);
+  }
+  
+  return parts.join(', ') || 'Khu vực đã chọn';
+}
+
+// ========================================
+// Results Panel Download Buttons
+// ========================================
+document.querySelectorAll('.result-item .btn[data-doc]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const docType = btn.dataset.doc;
+    
+    // Pre-select the corresponding checkbox
+    const checkboxMap = {
+      'map': 0,
+      'decision': 1,
+      'price': 2
+    };
+    
+    const checkboxIndex = checkboxMap[docType];
+    const checkboxes = document.querySelectorAll('.data-check input[type="checkbox"]');
+    
+    // Uncheck all, then check the selected one
+    checkboxes.forEach((cb, i) => {
+      cb.checked = i === checkboxIndex;
+      cb.closest('.data-check').classList.toggle('active', i === checkboxIndex);
+    });
+    
+    // Update location summary
+    updateLocationSummary();
+    
+    // Scroll to form
+    document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+function updateLocationSummary() {
+  const locationText = buildLocationText();
+  const summary = document.getElementById('locationSummary');
+  const summaryText = document.getElementById('locationSummaryText');
+  
+  if (selectedLocation.provinceCode) {
+    summaryText.textContent = locationText;
+    summary.style.display = 'block';
+  } else {
+    summary.style.display = 'none';
+  }
+}
 
 // ========================================
 // Role Pills Interaction
 // ========================================
-const rolePills = document.querySelectorAll('.role-pill');
-rolePills.forEach(pill => {
+document.querySelectorAll('.role-pill').forEach(pill => {
   pill.addEventListener('click', () => {
-    rolePills.forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.role-pill').forEach(p => p.classList.remove('active'));
     pill.classList.add('active');
   });
 });
@@ -1442,8 +2159,7 @@ rolePills.forEach(pill => {
 // ========================================
 // Data Checks Interaction
 // ========================================
-const dataChecks = document.querySelectorAll('.data-check');
-dataChecks.forEach(check => {
+document.querySelectorAll('.data-check').forEach(check => {
   check.addEventListener('click', (e) => {
     if (e.target.tagName !== 'INPUT') {
       const checkbox = check.querySelector('input[type="checkbox"]');
@@ -1461,24 +2177,32 @@ let formData = {};
 document.getElementById('regForm').addEventListener('submit', (e) => {
   e.preventDefault();
   
-  // Collect form data
   const form = e.target;
+  const provinceOpt = form.province.options[form.province.selectedIndex];
+  const districtOpt = form.district.options[form.district.selectedIndex];
+  const wardOpt = form.ward.options[form.ward.selectedIndex];
+  
   formData = {
     fullName: form.fullName.value.trim(),
     phone: form.phone.value.trim(),
     role: form.querySelector('input[name="role"]:checked')?.value || '',
-    province: form.province.value,
-    district: form.district.value.trim(),
+    provinceCode: form.province.value,
+    provinceName: provinceOpt?.dataset?.name || provinceOpt?.text || '',
+    districtCode: form.district.value,
+    districtName: districtOpt?.dataset?.name || districtOpt?.text || '',
+    wardCode: form.ward.value,
+    wardName: wardOpt?.dataset?.name || wardOpt?.text || '',
+    street: form.street.value.trim(),
+    mode: currentMode,
     dataNeeded: Array.from(form.querySelectorAll('input[name="data[]"]:checked')).map(c => c.value)
   };
 
-  // Validate
-  if (!formData.fullName || !formData.phone || !formData.role || !formData.province) {
+  if (!formData.fullName || !formData.phone || !formData.role || !formData.provinceCode) {
     alert('Vui lòng điền đầy đủ thông tin bắt buộc.');
     return;
   }
 
-  // Save to localStorage (for demo/tracking)
+  // Save to localStorage
   const registrations = JSON.parse(localStorage.getItem('gnha_registrations') || '[]');
   registrations.push({
     ...formData,
@@ -1489,8 +2213,6 @@ document.getElementById('regForm').addEventListener('submit', (e) => {
   // Show success panel
   document.getElementById('regForm').style.display = 'none';
   document.getElementById('successPanel').classList.add('show');
-
-  // Update Zalo button URL
   document.getElementById('zaloBtn').href = ZALO_GROUP_URL;
 });
 
@@ -1498,9 +2220,14 @@ document.getElementById('regForm').addEventListener('submit', (e) => {
 // Copy to Clipboard
 // ========================================
 document.getElementById('copyBtn').addEventListener('click', () => {
-  const locationText = formData.district 
-    ? `${formData.province} – ${formData.district}` 
-    : formData.province;
+  let locationParts = [];
+  if (formData.street) locationParts.push(formData.street);
+  if (formData.wardName && formData.wardName !== '-- Chọn Phường/Xã --') locationParts.push(formData.wardName);
+  if (formData.districtName && formData.districtName !== '-- Chọn Quận/Huyện --') locationParts.push(formData.districtName);
+  if (formData.provinceName && formData.provinceName !== '-- Chọn Tỉnh/TP --') locationParts.push(formData.provinceName);
+  
+  const locationText = locationParts.join(', ') || formData.provinceName;
+  const modeText = formData.mode === '3tier' ? 'Chính quyền 3 cấp' : 'Chính quyền 2 cấp';
   
   const dataList = formData.dataNeeded.length > 0 
     ? formData.dataNeeded.join(', ') 
@@ -1513,6 +2240,7 @@ SĐT/Zalo: ${formData.phone}
 Vai trò: ${formData.role}
 
 Em cần nhận bộ dữ liệu quy hoạch tại: ${locationText}
+(Chế độ: ${modeText})
 
 Tài liệu cần nhận:
 ${dataList}
@@ -1524,7 +2252,6 @@ Cảm ơn Gnhà!`;
     toast.classList.add('show');
     setTimeout(() => toast.classList.remove('show'), 3000);
   }).catch(() => {
-    // Fallback for older browsers
     const textarea = document.createElement('textarea');
     textarea.value = message;
     document.body.appendChild(textarea);
@@ -1553,6 +2280,43 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     }
   });
 });
+
+// ========================================
+// Hover Highlighting: Result Items ↔ Preview Rows
+// ========================================
+const resultItems = document.querySelectorAll('.result-item[data-preview]');
+const previewRows = document.querySelectorAll('.preview-row[data-type]');
+
+resultItems.forEach(item => {
+  const previewType = item.dataset.preview;
+  const matchingRow = document.querySelector(`.preview-row[data-type="${previewType}"]`);
+  
+  item.addEventListener('mouseenter', () => {
+    if (matchingRow) matchingRow.classList.add('highlight');
+  });
+  
+  item.addEventListener('mouseleave', () => {
+    if (matchingRow) matchingRow.classList.remove('highlight');
+  });
+});
+
+previewRows.forEach(row => {
+  const previewType = row.dataset.type;
+  const matchingItem = document.querySelector(`.result-item[data-preview="${previewType}"]`);
+  
+  row.addEventListener('mouseenter', () => {
+    if (matchingItem) matchingItem.classList.add('highlight');
+  });
+  
+  row.addEventListener('mouseleave', () => {
+    if (matchingItem) matchingItem.classList.remove('highlight');
+  });
+});
+
+// ========================================
+// Initialize
+// ========================================
+loadVnData();
 </script>
 
 </body>
