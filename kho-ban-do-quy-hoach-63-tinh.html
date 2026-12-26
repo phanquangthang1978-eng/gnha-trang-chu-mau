@@ -407,7 +407,7 @@ h1, h2, h3 { margin: 0; }
 .combobox-wrap .combobox-input {
   width: 100%;
   padding: 14px 16px;
-  padding-right: 40px;
+  padding-right: 70px; /* V12: More space for clear button + arrow */
   border: 1.5px solid var(--line);
   border-radius: 12px;
   font-size: 15px;
@@ -429,6 +429,33 @@ h1, h2, h3 { margin: 0; }
 }
 .combobox-wrap .combobox-input::placeholder {
   color: var(--muted);
+}
+/* V12: Clear button */
+.combobox-clear {
+  position: absolute;
+  right: 36px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: var(--muted);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transition: background .15s;
+  z-index: 2;
+}
+.combobox-clear:hover {
+  background: var(--brand);
+}
+.combobox-wrap.has-value .combobox-clear {
+  display: flex;
 }
 .combobox-wrap::after {
   content: "▼";
@@ -894,6 +921,89 @@ h1, h2, h3 { margin: 0; }
   flex-wrap: wrap;
 }
 
+/* V12: Sample Preview Section */
+.samples-section {
+  background: linear-gradient(180deg, #fff 0%, #f8faff 100%);
+}
+.samples-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.sample-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px 24px;
+  text-align: center;
+  border: 2px solid var(--line);
+  transition: all var(--duration-pop) var(--ease-pop);
+  position: relative;
+  overflow: hidden;
+}
+.sample-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--brand), var(--navy));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.sample-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(253,93,50,.15);
+  border-color: var(--brand);
+}
+.sample-card:hover::before {
+  opacity: 1;
+}
+.sample-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+.sample-card h3 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.sample-card p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+.sample-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sample-actions .btn {
+  justify-content: center;
+  font-size: 13px;
+}
+.samples-cta {
+  text-align: center;
+  padding-top: 16px;
+}
+.samples-cta .btn {
+  font-size: 16px;
+  padding: 16px 32px;
+}
+@media (max-width: 900px) {
+  .samples-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .sample-card {
+    padding: 24px 20px;
+  }
+}
+
 /* Form Section */
 .form-section {
   background: linear-gradient(165deg, #FFF9F6, #FFF3ED);
@@ -1033,10 +1143,36 @@ h1, h2, h3 { margin: 0; }
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
 .form-row-3 {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 12px;
+}
+.form-hint {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: -8px 0 16px;
+  padding: 8px 12px;
+  background: var(--soft);
+  border-radius: 8px;
+  line-height: 1.5;
+}
+.form-zalo-shortcut {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+  font-size: 13px;
+  color: var(--muted);
+  flex-wrap: wrap;
 }
 .role-pills {
   display: flex;
@@ -1183,6 +1319,35 @@ h1, h2, h3 { margin: 0; }
   margin-top: 12px;
 }
 .copied-toast.show { display: inline-block; }
+
+/* V12: Zalo QR Code Block */
+.zalo-qr-block {
+  margin: 20px auto;
+  padding: 16px;
+  background: linear-gradient(135deg, #f8faff 0%, #e8f4ff 100%);
+  border-radius: 16px;
+  border: 2px solid var(--zalo);
+  max-width: 280px;
+}
+.zalo-qr-svg, .zalo-qr-canvas, #zaloQrCode {
+  width: 160px;
+  height: 160px;
+  display: block;
+  margin: 0 auto 12px;
+  border-radius: 8px;
+  background: #fff;
+  padding: 10px;
+  box-shadow: 0 4px 12px rgba(0,104,255,.15);
+}
+.zalo-qr-caption {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.4;
+  margin: 0;
+}
+.zalo-qr-caption b {
+  color: var(--zalo);
+}
 
 /* Services Section */
 .services-grid {
@@ -1336,7 +1501,7 @@ footer {
   .search-cta .btn-search { width: 100%; justify-content: center; }
   .section { padding: 40px 0; }
   .sec-head h2 { font-size: 24px; }
-  .form-row, .form-row-3 { grid-template-columns: 1fr; }
+  .form-row, .form-row-2, .form-row-3 { grid-template-columns: 1fr; }
   .lawyer-banner { flex-direction: column; text-align: center; }
   .footer-top { grid-template-columns: 1fr; }
   .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
@@ -1426,6 +1591,7 @@ footer {
         <div class="combobox-wrap" id="wardCombobox">
           <label class="select-label">Phường/Xã</label>
           <input type="text" class="combobox-input" id="wardInput" placeholder="-- Chọn hoặc gõ tìm Phường/Xã --" aria-label="Chọn Phường/Xã" disabled autocomplete="off">
+          <button type="button" class="combobox-clear" id="wardClear" aria-label="Xóa chọn">✕</button>
           <div class="combobox-dropdown" id="wardDropdown"></div>
           <input type="hidden" id="wardSelect" value="">
         </div>
@@ -1446,6 +1612,7 @@ footer {
         <div class="combobox-wrap" id="wardCombobox2">
           <label class="select-label">Phường/Xã (gõ tìm kiếm)</label>
           <input type="text" class="combobox-input" id="wardInput2" placeholder="-- Gõ tên Phường/Xã (vd: an kh, xuan) --" aria-label="Chọn Phường/Xã" disabled autocomplete="off">
+          <button type="button" class="combobox-clear" id="wardClear2" aria-label="Xóa chọn">✕</button>
           <div class="combobox-dropdown" id="wardDropdown2"></div>
           <input type="hidden" id="wardSelect2" value="">
         </div>
@@ -1561,6 +1728,58 @@ footer {
 </section>
 
 
+<!-- V12: Sample Preview Section -->
+<section class="section samples-section" id="samples-section">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker" style="background:var(--brand-50);color:var(--brand);">XEM MẪU MIỄN PHÍ</span>
+      <h2>3 bộ dữ liệu Gnhà cung cấp tại mỗi Phường/Xã</h2>
+      <p>Bấm «Xem trên bản đồ thật» để trải nghiệm ngay, hoặc «Đăng ký tải về» để nhận file qua Zalo.</p>
+    </div>
+    
+    <div class="samples-grid">
+      <!-- Sample 1: Map Repository -->
+      <div class="sample-card reveal">
+        <div class="sample-icon">🗺️</div>
+        <h3>Kho bản đồ quy hoạch<br>bo gọn ranh Phường/Xã</h3>
+        <p>Bản đồ sử dụng đất, quy hoạch chi tiết 1/500, 1/2000 tại từng Phường/Xã – <b>bo sẵn ranh giới</b> để tra cứu nhanh.</p>
+        <div class="sample-actions">
+          <a href="#map-section" class="btn btn-outline btn-sm">Xem trên bản đồ thật</a>
+          <a href="#form-section" class="btn btn-primary btn-sm">Đăng ký tải về</a>
+        </div>
+      </div>
+      
+      <!-- Sample 2: Planning Decisions -->
+      <div class="sample-card reveal">
+        <div class="sample-icon">📜</div>
+        <h3>Quyết định đồ án quy hoạch<br>tầm nhìn 2030 · 2045 · 2060 · 100 năm</h3>
+        <p>Trích lục văn bản pháp lý chính thức, hỗ trợ yêu cầu <b>tới từng số thửa</b> cho Ngân hàng & Thẩm định giá.</p>
+        <div class="sample-actions">
+          <a href="#map-section" class="btn btn-outline btn-sm">Xem trên bản đồ thật</a>
+          <a href="#form-section" class="btn btn-primary btn-sm">Đăng ký tải về</a>
+        </div>
+      </div>
+      
+      <!-- Sample 3: Land Price Table -->
+      <div class="sample-card reveal">
+        <div class="sample-icon">💰</div>
+        <h3>Bảng giá đất hằng năm<br>Nhà nước ban hành</h3>
+        <p>Giá đất từng vị trí, từng tuyến đường theo Quyết định UBND tỉnh – cập nhật hằng năm.</p>
+        <div class="sample-actions">
+          <a href="#map-section" class="btn btn-outline btn-sm">Xem trên bản đồ thật</a>
+          <a href="#form-section" class="btn btn-primary btn-sm">Đăng ký tải về</a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- CTA to Zalo Form -->
+    <div class="samples-cta reveal">
+      <a href="#form-section" class="btn btn-zalo btn-lg">📲 Đăng ký nhận dữ liệu qua Zalo</a>
+    </div>
+  </div>
+</section>
+
+
 <!-- Form Section -->
 <section class="section form-section" id="form-section">
   <div class="wrap">
@@ -1652,6 +1871,19 @@ footer {
             <label for="formStreet">Tên đường / Tuyến đường (tuỳ chọn)</label>
             <input type="text" id="formStreet" name="street" placeholder="VD: Đường Điện Biên Phủ, Nguyễn Huệ...">
           </div>
+          
+          <!-- V12: Optional parcel info for Bank/Valuation -->
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="formSheetNo">Số tờ bản đồ (tuỳ chọn)</label>
+              <input type="text" id="formSheetNo" name="sheetNo" placeholder="VD: 15, 27...">
+            </div>
+            <div class="form-group">
+              <label for="formParcelNo">Số thửa đất (tuỳ chọn)</label>
+              <input type="text" id="formParcelNo" name="parcelNo" placeholder="VD: 123, 456...">
+            </div>
+          </div>
+          <p class="form-hint">💡 Nhập Số tờ/Số thửa để Gnhà gửi đúng dữ liệu quy hoạch tới từng thửa đất (dành cho Ngân hàng, Thẩm định giá).</p>
 
           <div class="form-group">
             <label>Bạn cần nhận đúng tài liệu nào?</label>
@@ -1675,6 +1907,12 @@ footer {
             <button type="submit" class="btn btn-primary btn-lg">Gửi yêu cầu nhận dữ liệu miễn phí</button>
           </div>
           <p class="form-note">Gnhà sẽ gửi dữ liệu qua Zalo/Email trong vòng 24 giờ làm việc.</p>
+          
+          <!-- V12: Quick Zalo shortcut -->
+          <div class="form-zalo-shortcut">
+            <span>Hoặc vào thẳng Nhóm Zalo để nhắn trực tiếp:</span>
+            <a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener noreferrer" class="btn btn-zalo btn-sm">📲 Nhóm Zalo Gnhà</a>
+          </div>
         </form>
 
         <!-- Success Panel -->
@@ -1683,9 +1921,16 @@ footer {
           <h3>Đăng ký thành công!</h3>
           <p>Gnhà đã ghi nhận yêu cầu. Để nhận dữ liệu nhanh hơn, hãy vào Nhóm Zalo và gửi thông tin:</p>
           
+          <!-- V12: QR Code for Zalo Group https://zalo.me/g/unnppt225 -->
+          <div class="zalo-qr-block">
+            <img id="zaloQrCode" class="zalo-qr-canvas" alt="QR Code vào nhóm Zalo Gnhà" width="180" height="180" 
+                 src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https%3A%2F%2Fzalo.me%2Fg%2Funnppt225&format=svg">
+            <p class="zalo-qr-caption">Quét mã QR hoặc bấm nút để vào thẳng nhóm Zalo<br><b>Chăm sóc KH pháp lý – Gnhà</b></p>
+          </div>
+          
           <div class="success-actions">
+            <a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener noreferrer" class="btn btn-zalo btn-lg" id="zaloBtn">📲 Vào Nhóm Zalo ngay</a>
             <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="btn btn-primary" id="successMapBtn">Mở Bản đồ Gnhà xem ngay →</a>
-            <a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener noreferrer" class="btn btn-zalo" id="zaloBtn">Vào Nhóm Zalo «Chăm sóc KH pháp lý-GNHA»</a>
             <button type="button" class="copy-btn" id="copyBtn">
               <b>📋 Sao chép thông tin gửi vào Nhóm Zalo</b>
               <small>Gnhà gửi đúng bộ dữ liệu anh/chị cần</small>
@@ -2325,25 +2570,86 @@ function initWardCombobox(comboboxId) {
   const inputId = comboboxId.replace('Select', 'Input');
   const dropdownId = comboboxId.replace('Select', 'Dropdown');
   const wrapId = comboboxId.replace('Select', 'Combobox');
+  const clearId = comboboxId.replace('Select', 'Clear');
   
   const input = document.getElementById(inputId);
   const dropdown = document.getElementById(dropdownId);
   const wrap = document.getElementById(wrapId);
+  const clearBtn = document.getElementById(clearId);
   
   if (!input || !dropdown || !wrap || !hiddenSelect) return;
   
-  // Open dropdown on focus/click
+  // V12: Track if user is typing (filter) vs clicking (show all)
+  let isUserTyping = false;
+  
+  // V12: Update has-value state
+  function updateHasValue() {
+    if (input.value.trim()) {
+      wrap.classList.add('has-value');
+    } else {
+      wrap.classList.remove('has-value');
+    }
+  }
+  
+  // V12: Clear selection function
+  function clearSelection() {
+    input.value = '';
+    hiddenSelect.value = '';
+    wrap.classList.remove('has-value');
+    
+    // Dispatch event to clear ward selection
+    const event = new CustomEvent('wardSelected', {
+      detail: { code: '', name: '', districtCode: '', districtName: '' }
+    });
+    hiddenSelect.dispatchEvent(event);
+  }
+  
+  // V12: Open dropdown showing ALL options (not filtered)
+  function openDropdownShowAll() {
+    wrap.classList.add('open');
+    renderWardDropdown(comboboxId, ''); // Empty query = show all
+    isUserTyping = false;
+  }
+  
+  // V12: Clear button click - prevent bubbling, clear and show all
+  if (clearBtn) {
+    clearBtn.addEventListener('mousedown', (e) => {
+      e.preventDefault(); // Prevent blur on input
+      e.stopPropagation();
+    });
+    
+    clearBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      clearSelection();
+      openDropdownShowAll();
+      input.focus();
+    });
+  }
+  
+  // V12: On focus - ALWAYS show all options (not filtered by current value)
   input.addEventListener('focus', () => {
-    wrap.classList.add('open');
-    renderWardDropdown(comboboxId, input.value);
+    openDropdownShowAll();
   });
   
-  input.addEventListener('click', () => {
-    wrap.classList.add('open');
+  // V12: On click - if already open, keep open and show all
+  input.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openDropdownShowAll();
   });
   
-  // Filter on input
+  // V12: On mousedown - prevent default blur behavior that closes dropdown
+  input.addEventListener('mousedown', (e) => {
+    if (wrap.classList.contains('open')) {
+      // Already open, let click handle it
+    }
+  });
+  
+  // Filter on input (user is typing)
   input.addEventListener('input', () => {
+    isUserTyping = true;
+    updateHasValue();
+    
     // V9: If user clears input, also clear the hidden value
     if (!input.value.trim()) {
       hiddenSelect.value = '';
@@ -2357,6 +2663,11 @@ function initWardCombobox(comboboxId) {
   });
   
   // Handle option click
+  dropdown.addEventListener('mousedown', (e) => {
+    // V12: Prevent blur on input when clicking option
+    e.preventDefault();
+  });
+  
   dropdown.addEventListener('click', (e) => {
     const option = e.target.closest('.combobox-option');
     if (option) {
@@ -2368,14 +2679,12 @@ function initWardCombobox(comboboxId) {
       input.value = name;
       hiddenSelect.value = value;
       wrap.classList.remove('open');
+      wrap.classList.add('has-value'); // V12: Update has-value
       
       // V9: Clear any highlighted state
       dropdown.querySelectorAll('.combobox-option.highlighted').forEach(opt => {
         opt.classList.remove('highlighted');
       });
-      
-      // V9: Blur input to prevent stuck state
-      input.blur();
       
       // Dispatch change event with data
       const event = new CustomEvent('wardSelected', {
@@ -2927,6 +3236,8 @@ document.getElementById('regForm').addEventListener('submit', (e) => {
     wardCode: form.ward.value,
     wardName: wardOpt?.dataset?.name || wardOpt?.text || '',
     street: form.street.value.trim(),
+    sheetNo: form.sheetNo?.value?.trim() || '',  // V12: Optional sheet number
+    parcelNo: form.parcelNo?.value?.trim() || '', // V12: Optional parcel number
     mode: currentMode,
     dataNeeded: Array.from(form.querySelectorAll('input[name="data[]"]:checked')).map(c => c.value)
   };
@@ -2967,13 +3278,18 @@ document.getElementById('copyBtn').addEventListener('click', () => {
     ? formData.dataNeeded.join(', ') 
     : 'Bản đồ quy hoạch, Quyết định đồ án, Bảng giá đất';
   
+  // V12: Include sheet/parcel info if provided
+  const parcelInfo = (formData.sheetNo || formData.parcelNo) 
+    ? `\nSố tờ: ${formData.sheetNo || '—'} / Số thửa: ${formData.parcelNo || '—'}` 
+    : '';
+  
   const message = `Xin chào Gnhà,
 
 Em là ${formData.fullName}
 SĐT/Zalo: ${formData.phone}
 Vai trò: ${formData.role}
 
-Em cần nhận bộ dữ liệu quy hoạch tại: ${locationText}
+Em cần nhận bộ dữ liệu quy hoạch tại: ${locationText}${parcelInfo}
 (Chế độ: ${modeText})
 
 Tài liệu cần nhận:
