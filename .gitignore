@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Package manager files
+package.json
+package-lock.json
+yarn.lock
+
+# Test files and results
+*.spec.js
+test-results/
+playwright-report/
+.last-run.json
+
+# Temporary and generated files
+*.log
+*.tmp
+.DS_Store
+
+# Local development
+*.local
+.env
