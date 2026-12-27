@@ -195,6 +195,7 @@
         <span>|</span><span id="stVn">Sổ đỏ X — · Y —</span>
         <span>|</span><span id="stWgs">Tọa độ bản đồ —, —</span>
         <span>|</span><span id="stDem">Độ cao nền —</span>
+        <button type="button" class="discbtn" id="btnDisclaimer">Miễn trừ trách nhiệm</button>
       </div>
       <div class="panel-pop pan-nen" id="panNen">
         <div class="pophd"><h3>Bản đồ Gnhà</h3><button type="button" class="x" id="closeNen" aria-label="Thu gọn">×</button></div>
@@ -325,6 +326,27 @@
   </div>
 </div>
 
+
+<div class="mask" id="discMask">
+  <div class="modal disc-modal" role="dialog" aria-modal="true" aria-labelledby="discTitle">
+    <div class="mhd"><h2 id="discTitle">Miễn trừ trách nhiệm</h2><button type="button" class="x" id="closeDisc" aria-label="Đóng miễn trừ trách nhiệm">×</button></div>
+    <div class="mbd" id="discBody">
+      <p class="discintro">Gnhà nêu rõ phạm vi dùng bản đồ, số liệu và tài liệu trên trang này. Đây là bản miễn trừ do Gnhà soạn cho công cụ tra cứu, không thay điều khoản sử dụng đầy đủ.</p>
+      <ol class="discclauses">
+        <li><b>Dữ liệu bản đồ và địa giới tham khảo.</b> Lớp quy hoạch, ranh tỉnh, phường/xã và địa chỉ sáp nhập trên Gnhà chỉ phục vụ tra cứu, tham khảo ban đầu. Các lớp này không thay thế văn bản cung cấp thông tin chính thức của cơ quan Nhà nước có thẩm quyền.</li>
+        <li><b>Kết quả tính toán và nhận diện tự động.</b> Định vị đất từ Sổ đỏ, đo diện tích và cạnh thửa, cùng việc đọc ảnh Sổ đỏ chỉ hỗ trợ chuyên môn khi xem trước hồ sơ. Các kết quả này không thay thế đo đạc, thẩm định hay xác nhận pháp lý chính thức.</li>
+        <li><b>Tài liệu và dữ liệu người dùng tự tải lên.</b> Anh/chị chịu trách nhiệm về quyền sở hữu, tính hợp pháp và độ chính xác của hình ảnh, tọa độ và tin đăng do mình cung cấp.</li>
+        <li><b>Liên kết bên ngoài.</b> Gnhà không vận hành và không chịu trách nhiệm đối với nội dung, dữ liệu hay chính sách bảo mật của website bên thứ ba ngoài hệ thống gnha.vn.</li>
+      </ol>
+      <p class="discnote">Trước khi đặt cọc, ký công chứng hoặc lập chứng thư, anh/chị đối chiếu hồ sơ gốc hoặc đặt dịch vụ kiểm tra do Luật sư Gnhà xác minh.</p>
+      <div class="discacts">
+        <a class="cta n" href="https://gnha.vn/dieu-khoan-su-dung" target="_blank" rel="noopener">Điều khoản sử dụng</a>
+        <a class="cta o" href="./dich-vu-kiem-tra-bds-tron-goi.html">Kiểm tra BĐS Trọn gói · 3.000.000 đ</a>
+      </div>
+      <p class="discnote">Gói Kiểm tra BĐS Trọn gói: nếu kết quả sai hoặc không kiểm tra được, Gnhà hoàn lại tiền đã nhận.</p>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 

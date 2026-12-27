@@ -152,6 +152,14 @@ body.nen-dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(
 .dpill.core .dx{display:none!important}
 .status{position:absolute;left:0;right:0;bottom:0;height:var(--status);z-index:530;background:var(--navy);color:#E2E8F0;display:flex;align-items:center;gap:10px;padding:0 10px;font-size:11px;font-weight:650;overflow-x:auto;white-space:nowrap}
 .status b{color:#FDBA74}
+.discbtn{margin-left:auto;flex:none;position:sticky;right:0;border:1px solid #FDBA74;background:var(--navy);color:#FDBA74;border-radius:999px;padding:3px 10px;font:inherit;font-weight:800;cursor:pointer}
+.disc-modal{width:min(560px,100%)}
+.discintro,.discnote{margin:0 0 10px;font-size:13px;line-height:1.45;color:#334155}
+.discclauses{margin:0 0 12px;padding-left:18px}
+.discclauses li{margin:0 0 10px;font-size:13px;line-height:1.45;color:#142646}
+.discacts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.discacts .cta{flex:1;min-width:180px;text-align:center;text-decoration:none}
+.disclaimer .discopen{border:0;background:transparent;color:#C2410C;font-weight:800;padding:0;margin-left:4px;cursor:pointer}
 .zbtn{border:0;background:transparent;color:#E2E8F0;font:inherit;padding:0}
 .zbtn.on{color:#FDBA74}
 

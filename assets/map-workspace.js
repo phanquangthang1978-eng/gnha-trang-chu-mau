@@ -1519,7 +1519,13 @@ function citeHtml(kind){
   return '<p class="cite">'+citeText(kind)+'</p>';
 }
 function disclaimerHtml(){
-  return '<p class="disclaimer">'+DISCLAIMER+'</p>';
+  return '<p class="disclaimer">'+DISCLAIMER+' <button type="button" class="discopen" data-disc="1">Miễn trừ trách nhiệm</button></p>';
+}
+function openDisclaimer(){
+  if ($("discMask")) $("discMask").classList.add("on");
+}
+function closeDisclaimer(){
+  if ($("discMask")) $("discMask").classList.remove("on");
 }
 function legalViewHtml(kind){
   var copy={
@@ -3800,6 +3806,12 @@ if ($("btnShareQr")) $("btnShareQr").onclick=function(){
   if (p) openShareCard(p.lat, p.lng, state.tab);
   else openShareCard(map.getCenter().lat, map.getCenter().lng, state.tab);
 };
+if ($("btnDisclaimer")) $("btnDisclaimer").onclick=openDisclaimer;
+if ($("closeDisc")) $("closeDisc").onclick=closeDisclaimer;
+if ($("discMask")) $("discMask").addEventListener("click", function(e){ if (e.target===$("discMask")) closeDisclaimer(); });
+document.addEventListener("click", function(e){
+  if (e.target && e.target.closest && e.target.closest("[data-disc]")) openDisclaimer();
+});
 if ($("closeShare")) $("closeShare").onclick=function(){ closeShareCard(); syncFeatBar(); };
 if ($("shareMask")) $("shareMask").addEventListener("click", function(e){ if (e.target===$("shareMask")) { closeShareCard(); syncFeatBar(); } });
 bindSwipeHandle();
