@@ -1520,7 +1520,7 @@ footer {
     </a>
     <div class="hdr-right">
       <a href="https://gnha.vn" class="hdr-link" target="_blank" rel="noopener">Trang chủ</a>
-      <a href="https://gnha.vn/kho-ban-do-quy-hoach" class="btn btn-primary btn-sm" target="_blank" rel="noopener" id="navMapBtn">Mở Bản đồ Gnhà →</a>
+      <a href="./ban-do-tin-dang-bds.html?tab=kho" class="btn btn-primary btn-sm" id="navMapBtn">Mở Bản đồ Gnhà →</a>
     </div>
   </div>
 </header>
@@ -1648,7 +1648,7 @@ footer {
       </div>
       
       <div class="search-cta">
-        <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="btn-search" id="heroMapBtn" onclick="showResults()">🗺️ Xem trực tiếp & Tải miễn phí trên Bản đồ Gnhà →</a>
+        <a href="./ban-do-tin-dang-bds.html?tab=kho" class="btn-search" id="heroMapBtn" onclick="showResults()">🗺️ Xem trực tiếp & Tải miễn phí trên Bản đồ Gnhà →</a>
       </div>
     </div>
   </div>
@@ -1931,7 +1931,7 @@ footer {
           
           <div class="success-actions">
             <a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener noreferrer" class="btn btn-zalo btn-lg" id="zaloBtn">📲 Vào Nhóm Zalo ngay</a>
-            <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="btn btn-primary" id="successMapBtn">Mở Bản đồ Gnhà xem ngay →</a>
+            <a href="./ban-do-tin-dang-bds.html?tab=kho" class="btn btn-primary" id="successMapBtn">Mở Bản đồ Gnhà xem ngay →</a>
             <button type="button" class="copy-btn" id="copyBtn">
               <b>📋 Sao chép thông tin gửi vào Nhóm Zalo</b>
               <small>Gnhà gửi đúng bộ dữ liệu anh/chị cần</small>
@@ -2280,7 +2280,14 @@ const PROVINCE_CODE_TO_2TIER_SLUG = {
   '15': 'lao-cai'      // Yên Bái → Lào Cai
 };
 
-// V3: Build smart Gnha.vn deep link URL
+function workspaceKhoUrl(provinceSlug, wardSlug) {
+  let url = './ban-do-tin-dang-bds.html?tab=kho';
+  if (provinceSlug) url += '&province=' + encodeURIComponent(provinceSlug);
+  if (wardSlug) url += '&ward=' + encodeURIComponent(wardSlug);
+  return url;
+}
+
+// V3: Build smart local map workspace deep link URL
 function buildGnhaMapUrl() {
   const { mode, provinceName, districtName, wardName, street, provinceSlug: storedProvinceSlug, wardSlug: storedWardSlug } = selectedLocation;
   
@@ -2289,12 +2296,12 @@ function buildGnhaMapUrl() {
     let url, label, shortLabel;
     
     if (storedWardSlug) {
-      url = `https://gnha.vn/kho-ban-do-quy-hoach/${storedProvinceSlug}/${storedWardSlug}`;
+      url = workspaceKhoUrl(storedProvinceSlug, storedWardSlug);
       const shortWard = getWardName2Tier(storedProvinceSlug, storedWardSlug);
       label = `Mở bản đồ Gnhà tại ${shortWard} →`;
       shortLabel = `Mở tại ${shortWard} →`;
     } else {
-      url = `https://gnha.vn/kho-ban-do-quy-hoach/${storedProvinceSlug}`;
+      url = workspaceKhoUrl(storedProvinceSlug);
       const shortProvince = provinceName || getProvinceName2Tier(storedProvinceSlug);
       label = `Mở bản đồ Gnhà tại ${shortProvince} →`;
       shortLabel = `Mở tại ${shortProvince} →`;
@@ -2310,7 +2317,7 @@ function buildGnhaMapUrl() {
   // If no province selected, return general map page
   if (!provinceCode || !provinceName) {
     return {
-      url: 'https://gnha.vn/kho-ban-do-quy-hoach',
+      url: workspaceKhoUrl(),
       label: 'Xem trực tiếp trên Bản đồ Gnhà →',
       shortLabel: 'Mở Bản đồ Gnhà →'
     };
@@ -2328,7 +2335,7 @@ function buildGnhaMapUrl() {
     // If still not in 34 provinces, fall back to general page
     if (!province2TierExists(provinceSlug)) {
       return {
-        url: 'https://gnha.vn/kho-ban-do-quy-hoach',
+        url: workspaceKhoUrl(),
         label: `Mở bản đồ Gnhà tại ${stripPrefix(provinceName)} →`,
         shortLabel: `Mở tại ${stripPrefix(provinceName)} →`
       };
@@ -2352,14 +2359,14 @@ function buildGnhaMapUrl() {
   
   // If we have a valid ward slug that exists in 2-tier data, deep link to ward
   if (wardSlug) {
-    url = `https://gnha.vn/kho-ban-do-quy-hoach/${provinceSlug}/${wardSlug}`;
+    url = workspaceKhoUrl(provinceSlug, wardSlug);
     const shortWard = stripPrefix(wardName);
     label = `Mở bản đồ Gnhà tại ${shortWard} →`;
     shortLabel = `Mở tại ${shortWard} →`;
   }
   // V10: Ward not found in 2-tier data - fall back to province page (never 404)
   else {
-    url = `https://gnha.vn/kho-ban-do-quy-hoach/${provinceSlug}`;
+    url = workspaceKhoUrl(provinceSlug);
     const shortProvince = stripPrefix(provinceName);
     label = `Mở bản đồ Gnhà tại ${shortProvince} →`;
     shortLabel = `Mở tại ${shortProvince} →`;
