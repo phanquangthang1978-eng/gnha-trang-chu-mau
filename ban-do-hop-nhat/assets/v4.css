@@ -1,0 +1,90 @@
+
+/* v4: lớp che khóa trả tiền, Quy hoạch là gốc, thư viện ảnh tin đăng, tương tác 2 chiều */
+.v4-deep{position:relative;transition:filter .35s ease}
+#panelBody.v4-locked .v4-deep{filter:blur(6px);pointer-events:none;user-select:none;max-height:520px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+#panelBody.v4-locked .v4-deep *{pointer-events:none!important}
+.v4-pay{margin:10px 0;border:1px solid #f3c9ad;border-radius:14px;background:linear-gradient(180deg,#fff7f0,#fff);padding:12px;box-shadow:0 8px 24px rgba(234,88,12,.12)}
+.v4-pay h4{margin:0 0 4px;font-size:15px;color:#9a3412;display:flex;align-items:center;gap:6px}
+.v4-pay p{margin:0 0 10px;font-size:12.5px;color:#475569;line-height:1.45}
+.v4-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.v4-card{border:1.5px solid #e2e8f0;border-radius:10px;background:#fff;padding:8px 6px;text-align:center;position:relative}
+.v4-card.hot{border-color:#ea580c;background:#fff7ed}
+.v4-card small{display:block;font-size:10.5px;color:#64748b;line-height:1.25;min-height:26px}
+.v4-card b{display:block;font-size:14px;color:#c2410c;margin-top:3px}
+.v4-card i{position:absolute;top:-8px;right:4px;font-style:normal;font-size:9.5px;background:#ea580c;color:#fff;border-radius:8px;padding:1px 5px}
+.v4-unlock{display:block;width:100%;border:0;border-radius:10px;background:#ea580c;color:#fff;font-weight:700;font-size:14px;padding:11px 10px;cursor:pointer}
+.v4-unlock:hover{background:#c2410c}
+.v4-pay .v4-links{display:flex;gap:6px;margin-top:8px}
+.v4-pay .v4-links button{flex:1;border:1px solid #fdba74;background:#fff;color:#9a3412;border-radius:8px;font-size:12px;padding:6px;cursor:pointer}
+.v4-paid{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 6px;padding:8px 10px;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;font-size:12.5px;color:#065f46}
+.v4-paid button{border:1px solid #6ee7b7;background:#fff;color:#065f46;border-radius:8px;font-size:12px;padding:5px 8px;cursor:pointer;white-space:nowrap}
+.v4-six{margin:8px 0}
+.v4-six h3{font-size:15px;margin:14px 0 6px;display:flex;gap:8px;align-items:center}
+.v4-six h3 span{display:inline-flex;width:22px;height:22px;border-radius:50%;background:#ea580c;color:#fff;align-items:center;justify-content:center;font-size:12px}
+.v4-root{margin:8px 0;padding:8px 10px;border-left:4px solid #1e3a5f;background:#f1f5fb;border-radius:8px;font-size:12.5px;color:#1e3a5f}
+.v4-sell{margin:10px 0;padding:12px;border-radius:12px;border:1.5px dashed #ea580c;background:#fff7ed}
+.v4-sell b{display:block;font-size:13.5px;color:#9a3412;margin-bottom:8px}
+.v4-sell .row,.v4-q .row{display:flex;gap:6px;flex-wrap:wrap}
+.v4-btn{border:0;border-radius:8px;padding:8px 10px;font-weight:700;font-size:12.5px;cursor:pointer;background:#ea580c;color:#fff}
+.v4-btn.o{background:#fff;color:#9a3412;border:1.5px solid #ea580c}
+.v4-btn.n{background:#1e3a5f;color:#fff}
+.v4-gate{margin:10px 0;padding:14px;border-radius:14px;background:#fff;border:2px solid #1e3a5f;box-shadow:0 10px 30px rgba(30,58,95,.15)}
+.v4-gate .tag{display:inline-block;background:#1e3a5f;color:#fff;border-radius:20px;padding:3px 10px;font-size:11.5px;font-weight:700;margin-bottom:8px}
+.v4-gate h3{margin:0 0 6px;font-size:17px;color:#1e3a5f}
+.v4-gate p{margin:0 0 10px;font-size:13px;line-height:1.5;color:#334155}
+.v4-gate ol{margin:0 0 12px;padding-left:18px;font-size:12.5px;color:#475569;line-height:1.6}
+.v4-gate ol li.done{color:#047857}
+.v4-steps{display:flex;gap:4px;margin:6px 0 8px;font-size:11px}
+.v4-steps span{flex:1;text-align:center;padding:4px 2px;border-radius:6px;background:#f1f5f9;color:#64748b}
+.v4-steps span.on{background:#ffedd5;color:#9a3412;font-weight:700}
+.v4-steps span.ok{background:#dcfce7;color:#166534}
+/* popup 2 chiều */
+#parcelPop.v4-pop{width:270px;padding:12px}
+#parcelPop.v4-pop .v4-q{margin-top:6px;font-size:12.5px;line-height:1.4;color:#1f2937}
+#parcelPop.v4-pop .v4-q b{display:block;margin-bottom:8px;font-size:13px}
+#parcelPop.v4-pop .row button{flex:1 1 100%}
+.v4-tinmode{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:650;background:#1e3a5f;color:#fff;border-radius:22px;padding:7px 12px;font-size:12.5px;display:none;gap:10px;align-items:center;box-shadow:0 6px 18px rgba(0,0,0,.2);margin-top:44px}
+.v4-tinmode.on{display:flex}
+.v4-tinmode button{border:0;border-radius:14px;background:#ea580c;color:#fff;font-size:12px;padding:4px 9px;cursor:pointer}
+.v4-pin span{display:inline-block;transform:translate(-50%,-100%);background:#ea580c;color:#fff;font-weight:700;font-size:11px;padding:3px 7px;border-radius:12px;white-space:nowrap;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.v4-pin.sold span{background:#64748b}
+/* form đăng tin */
+.v4-modal{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:5000;display:none;align-items:center;justify-content:center;padding:16px}
+.v4-modal.on{display:flex}
+.v4-modal .box{background:#fff;border-radius:16px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:18px}
+.v4-modal h3{margin:0 0 4px;color:#1e3a5f}
+.v4-modal .sub{font-size:12.5px;color:#64748b;margin-bottom:10px}
+.v4-modal label{display:block;font-size:12px;color:#475569;margin:8px 0 3px}
+.v4-modal input,.v4-modal select,.v4-modal textarea{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px;padding:8px;font:inherit;font-size:13px}
+.v4-modal .gis{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;font-size:12.5px;margin-top:8px}
+.v4-modal .gis div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed #e2e8f0}
+.v4-modal .gis div:last-child{border:0}
+.v4-modal .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+/* tin đăng: thư viện ảnh + mục */
+.v4-sec-h{max-width:1380px;margin:18px auto 8px;display:flex;align-items:center;gap:10px;font-size:17px;color:#1e3a5f}
+.v4-sec-h i{font-style:normal;display:inline-flex;width:28px;height:28px;border-radius:50%;background:#ea580c;color:#fff;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+.v4-gal{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:150px 150px;gap:8px}
+.v4-gal figure{margin:0;position:relative;border-radius:12px;overflow:hidden;background:#e2e8f0;cursor:pointer}
+.v4-gal figure.big{grid-row:span 2}
+.v4-gal img{width:100%;height:100%;object-fit:cover;display:block}
+.v4-gal figcaption{position:absolute;left:8px;bottom:8px;background:rgba(15,23,42,.7);color:#fff;font-size:11.5px;padding:3px 8px;border-radius:8px}
+.v4-gal .more{position:absolute;inset:0;background:rgba(15,23,42,.45);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.v4-galnote{max-width:1380px;margin:6px auto 0;font-size:11.5px;color:#64748b}
+.v4-overview{max-width:1380px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px}
+.v4-overview h2{margin:0 0 6px;font-size:20px;color:#0f172a}
+.v4-overview .price{font-size:22px;font-weight:800;color:#ea580c}
+.v4-chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.v4-chips span{font-size:12px;border-radius:20px;padding:3px 9px;background:#f1f5f9;color:#334155}
+.v4-chips span.ok{background:#dcfce7;color:#166534}
+.v4-chips span.warn{background:#fee2e2;color:#991b1b}
+.v4-lawyer{margin-top:10px;border:1.5px dashed #ea580c;border-radius:12px;padding:10px 12px;background:#fff7ed}
+.v4-lawyer b{color:#9a3412}
+.v4-lawyer p{margin:4px 0 8px;font-size:12.5px;color:#475569}
+.v4-contact{max-width:1380px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.v4-mapbtn{max-width:1380px;margin:8px auto 0;display:flex;gap:8px;flex-wrap:wrap}
+.v4-lb{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:6000;display:none;align-items:center;justify-content:center}
+.v4-lb.on{display:flex}
+.v4-lb img{max-width:92vw;max-height:86vh;border-radius:8px}
+.v4-lb button{position:absolute;top:16px;right:20px;background:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:22px;cursor:pointer}
+@media (max-width:900px){.v4-gal{grid-template-columns:1fr 1fr;grid-template-rows:200px 110px 110px}.v4-gal figure.big{grid-column:span 2;grid-row:span 1}.v4-cards{grid-template-columns:1fr 1fr 1fr}}

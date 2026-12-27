@@ -1,0 +1,42 @@
+
+#panelBody:has(> .pa-wrap){padding:10px 10px 18px}
+.pa-wrap{display:flex;flex-direction:column;border:1px solid #E5E9F0;border-radius:12px;overflow:hidden;background:#fff}
+.pa{border-bottom:1px solid #E5E9F0}
+.pa:last-child{border-bottom:0}
+.pa-h{width:100%;display:flex;align-items:center;gap:9px;padding:10px 12px;border:0;background:#F8FAFC;color:#0F2744;font-size:13.5px;font-weight:800;text-align:left;cursor:pointer;line-height:1.3}
+.pa-h:hover{background:#FFF7ED}
+.pa.open>.pa-h{background:#FFF7ED;color:#C2410C;border-bottom:1px solid #F1F5F9}
+.pa-n{flex:none;width:20px;height:20px;border-radius:50%;background:#0F2744;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+.pa.open .pa-n{background:#EA580C}
+.pa-t{flex:1;min-width:0}
+.pa-arr{flex:none;width:18px;text-align:center;font-size:15px;font-weight:800;color:#64748B;line-height:1;font-family:Arial,sans-serif}
+.pa.open .pa-arr{color:#EA580C}
+.pa-b{padding:10px 12px 12px}
+.pa-b h1.ptitle{font-size:16px;margin:0 0 6px}
+.pa-b .plead{font-size:12.5px;margin:0 0 8px}
+.pa-b .guide{padding:10px;margin:8px 0}
+.pa-b .guide h3{font-size:13px}
+.pa-b .guide p{font-size:12px}
+.pa-b .fld{margin-bottom:8px}
+.pa-b .fld label{font-size:12px;margin-bottom:3px}
+.pa-b .fld select,.pa-b .fld input,.pa-b .inp{height:34px;font-size:13px;border-radius:8px;padding:0 10px}
+.pa-b .cta{padding:9px 12px;font-size:14px}
+.pa-b .tabs{margin:8px 0}
+.pa-b .hint{font-size:12px;padding:8px 10px}
+.pa-b .sec{margin-top:10px}
+#segAddr button{font-size:12px;padding:5px 10px}
+.pa-up small{display:block;font-size:11.5px;color:#64748B;line-height:1.4;margin-top:5px}
+.pa-file{display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px dashed #FDBA74;border-radius:9px;background:#FFF7ED;color:#C2410C;font-weight:700;font-size:13px;padding:9px;cursor:pointer}
+.pa-file input{display:none}
+.pa-or{text-align:center;font-size:11.5px;color:#94A3B8;margin:8px 0 6px}
+.pa-ocr{width:100%}
+.pa-b #logicBox{margin:0;border:0;padding:0;box-shadow:none;background:transparent}
+.pa-empty{margin:0;font-size:12.5px;color:#64748B;line-height:1.45}
+.pa-hist{list-style:none;margin:0;padding:0}
+.pa-hist li+li{border-top:1px solid #F1F5F9}
+.pa-hist button{width:100%;display:block;text-align:left;border:0;background:transparent;padding:7px 2px;cursor:pointer}
+.pa-hist button:hover b{color:#C2410C}
+.pa-hist b{display:block;font-size:13px;color:#0F2744}
+.pa-hist small{display:block;font-size:11.5px;color:#64748B;margin-top:1px}
+.pa-clear{margin-top:6px;border:1px solid #E5E9F0;background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;color:#475569;cursor:pointer}
+#panelBody > .sample-bar{margin-bottom:8px}

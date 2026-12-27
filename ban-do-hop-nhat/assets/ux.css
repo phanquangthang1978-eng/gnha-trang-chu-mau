@@ -1,0 +1,19 @@
+
+.rail .rail-grp{flex:none;padding:10px 6px 5px;font-size:9.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#FDBA74;text-align:center;line-height:1.25;border-top:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.18)}
+.rail .rail-grp:first-child{border-top:0}
+.rail button{min-height:62px!important}
+.p2head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 10px 16px;background:linear-gradient(90deg,#0F2744,#1E3A5F);color:#fff;border-bottom:3px solid #F97316}
+.p2head small{display:block;font-size:10.5px;color:#FDBA74;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.p2head b{font-size:16px;line-height:1.25}
+.p2x{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid #F97316;background:#fff;color:#0F2744;font-size:22px;line-height:1;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.p2x:hover{background:#F97316;color:#fff}
+#collapse{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:46px;border-radius:10px;border:2px solid #F97316;background:#fff;color:#EA580C;font-size:24px;font-weight:800;box-shadow:0 4px 14px rgba(15,39,68,.25);z-index:960;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:1}
+#collapse svg{display:none}
+#collapse:hover{background:#F97316;color:#fff}
+.tools{overflow:visible!important}
+.tools button{position:relative}
+.tools button:first-child{border-radius:10px 10px 0 0}
+.tools button:last-child{border-radius:0 0 10px 10px}
+.tools button[data-tip]:hover::after,.tools button[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);background:#0F2744;color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap;padding:6px 10px;border-radius:8px;border:1px solid #F97316;box-shadow:0 6px 16px rgba(0,0,0,.25);z-index:1200;pointer-events:none}
+.tools button[data-tip]:hover::before,.tools button[data-tip]:focus-visible::before{content:"";position:absolute;right:calc(100% + 4px);top:50%;transform:translateY(-50%);border:6px solid transparent;border-left-color:#F97316;z-index:1200;pointer-events:none}
+.fp-featured .fp-item{display:grid!important;grid-template-columns:32px 1fr auto;align-items:start}.fp-featured .fp-item .tx,.fp-featured .fp-item b,.fp-featured .fp-item span{position:static!important;display:block!important;height:auto!important;white-space:normal!important;overflow:visible!important}.fp-featured .fp-item button{align-self:center}
