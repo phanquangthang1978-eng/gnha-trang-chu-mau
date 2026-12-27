@@ -41,6 +41,7 @@
         <button type="button" id="mode34" class="on">34 tỉnh mới (2 cấp)</button>
         <button type="button" id="mode63">63 tỉnh cũ (3 cấp)</button>
       </div>
+      <button type="button" class="btn-dvhc" id="btnDvhc">Bảng ĐVHC 34↔63</button>
       <div class="modes" role="tablist" aria-label="Chế độ bản đồ">
         <button type="button" data-tab="quy-hoach">Tra cứu Quy hoạch</button>
         <button type="button" data-tab="tin-dang">Tin đăng BĐS</button>
@@ -94,9 +95,9 @@
       <div class="guidepop" id="guidePop" hidden>
         <div class="guidehd"><b>Bản đồ 34 ↔ 63 tỉnh</b><button type="button" class="x" id="closeGuide" aria-label="Đóng hướng dẫn">×</button></div>
         <ol>
-          <li><b>34 tỉnh mới (2 cấp):</b> gom vùng theo địa giới sau sáp nhập, rê chuột hiện tên tỉnh mới.</li>
+          <li><b>34 tỉnh mới (2 cấp):</b> gom vùng theo địa giới sau sáp nhập. Rê chuột hiện diện tích, dân số, mật độ và thông tin sáp nhập.</li>
           <li><b>63 tỉnh cũ (3 cấp):</b> hiện đủ ranh tỉnh cũ kèm <b>viền gom chung</b> tỉnh sáp nhập (vd: TP.HCM – Bình Dương, TP.HCM – Vũng Tàu).</li>
-          <li><b>Bấm vào tỉnh/vùng</b> trên bản đồ để phóng tới phường/xã và xem chi tiết thửa đất.</li>
+          <li><b>Bấm vào tỉnh/vùng</b> để mở bảng Hành chính Cũ → Mới. Dùng nút phóng tới tỉnh khi cần xem phường/xã và thửa đất.</li>
         </ol>
       </div>
       <div class="cmpbar" id="cmpBar" hidden></div>
@@ -271,11 +272,22 @@
   <div class="profile"><small>Mặt cắt cao độ Tây → Đông</small><canvas id="pcan"></canvas></div>
 </div>
 
+<div class="mask" id="dvhcMask">
+  <div class="modal dvhc-modal" role="dialog" aria-modal="true" aria-labelledby="dvhcTitle">
+    <div class="mhd">
+      <h2 id="dvhcTitle">Bảng thông tin Đơn vị Hành chính Sáp nhập</h2>
+      <button type="button" class="x" id="closeDvhc" aria-label="Đóng bảng ĐVHC">×</button>
+    </div>
+    <div class="mbd" id="dvhcBody"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script src="./assets/vendor/leaflet/leaflet.js"></script>
 <script src="./assets/map-geo-63.js"></script>
 <script src="./assets/gnha-2tier-data.js"></script>
+<script src="./assets/dvhc-34-63-summary.js"></script>
 <script src="./assets/map-workspace.js"></script>
 </body>
 </html>

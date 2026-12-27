@@ -199,6 +199,11 @@ var recent = [];
 var skipHist = false;
 var panelOpen = true;
 
+if (!map.getPane("provOutline")) {
+  map.createPane("provOutline");
+  map.getPane("provOutline").style.zIndex = 350;
+  map.getPane("provOutline").style.pointerEvents = "none";
+}
 var gProv=L.layerGroup().addTo(map), gLab=L.layerGroup().addTo(map), gWard=L.layerGroup().addTo(map);
 var gQh=L.layerGroup().addTo(map), gParcel=L.layerGroup().addTo(map), gLo=L.layerGroup().addTo(map);
 var gTin=L.layerGroup().addTo(map), gContour=L.layerGroup().addTo(map), gDraw=L.layerGroup().addTo(map), gIsle=L.layerGroup().addTo(map), gHeat=L.layerGroup().addTo(map), gUser=L.layerGroup().addTo(map), gWardHi=L.layerGroup().addTo(map);
@@ -242,15 +247,105 @@ function shortOldName(name){
   if (name==="Bà Rịa - Vũng Tàu") return "Bà Rịa – Vũng Tàu";
   return name;
 }
-function provinceTipHtml(old){
-  var neu=newProvName(old);
-  if (state.mode34) {
-    if (isUnchangedProv(neu)) return "<b>"+esc(shortNewName(neu))+" (giữ nguyên)</b>";
-    var parts=groupOldNames(neu).filter(function(x){ return x!=="Côn Đảo"; }).map(shortOldName);
-    return "<b>"+esc(shortNewName(neu))+" (mới)</b><span>Gồm: "+esc(parts.join(" · "))+" (cũ)</span>";
+function dvhcFold(name){
+  return fold(String(name||"").replace(/–/g,"-").replace(/—/g,"-"))
+    .replace(/^(thanh pho|tp\.?|tinh)\s+/,"")
+    .replace(/\s+/g," ")
+    .trim();
+}
+function dvhcList34(){ return window.GNHA_DVHC_34 || []; }
+function dvhcList63(){ return window.GNHA_DVHC_63 || []; }
+function findDvhc34ByName(name){
+  var key=dvhcFold(name);
+  if (!key) return null;
+  if (key==="con dao") key="ho chi minh";
+  return dvhcList34().filter(function(p){ return dvhcFold(p.ten)===key; })[0] || null;
+}
+function findDvhc63ByName(name){
+  var key=dvhcFold(name);
+  if (!key || key==="con dao") return null;
+  return dvhcList63().filter(function(p){ return dvhcFold(p.ten)===key; })[0] || null;
+}
+function findDvhc34ByMa(ma){
+  return dvhcList34().filter(function(p){ return String(p.ma)===String(ma); })[0] || null;
+}
+function dvhc34FromGeo(old){
+  if (dvhcFold(old)==="con dao") return findDvhc34ByMa("79");
+  var oldRec=findDvhc63ByName(old);
+  if (oldRec) return findDvhc34ByMa(oldRec.maTinhMoi);
+  return findDvhc34ByName(newProvName(old)) || findDvhc34ByName(old);
+}
+function dvhcDisplayNew(p){
+  if (!p) return "";
+  if (p.loai==="Thành phố") {
+    if (/^TP\./.test(p.ten)) return p.ten;
+    if (p.ten==="Huế") return "TP. Huế";
+    return "TP. "+p.ten;
   }
-  if (isUnchangedProv(neu) && old!=="Côn Đảo") return "<b>"+esc(shortNewName(neu))+" (giữ nguyên)</b>";
-  return "<b>"+esc(shortNewName(neu))+" – "+esc(shortOldName(old))+" (cũ)</b>";
+  return p.ten;
+}
+function dvhcDisplayOld(p, geoName){
+  if (geoName && dvhcFold(geoName)==="con dao") return "Côn Đảo";
+  if (!p) return geoName || "";
+  if (p.loai==="Thành phố") {
+    if (/^TP\./.test(p.ten)) return p.ten;
+    return "TP. "+p.ten;
+  }
+  return p.ten;
+}
+function dvhcFullTitle(p){
+  if (!p) return "";
+  if (p.loai==="Thành phố") {
+    if (/^TP\./.test(p.ten)) return "Thành phố "+p.ten;
+    return "Thành phố "+p.ten;
+  }
+  return "Tỉnh "+p.ten;
+}
+function dvhcUnchanged(p){
+  return p && fold(p.truocSapNhap)==="khong sap nhap";
+}
+function fmtArea(n){ return Number(n).toLocaleString("vi-VN",{minimumFractionDigits:2, maximumFractionDigits:2})+" km²"; }
+function fmtPop(n){ return Math.round(Number(n)).toLocaleString("vi-VN")+" người"; }
+function fmtDen(n){ return Number(n).toLocaleString("vi-VN",{minimumFractionDigits:1, maximumFractionDigits:2})+" người/km²"; }
+function fmtKm(n){ return Number(n).toLocaleString("vi-VN",{minimumFractionDigits:0, maximumFractionDigits:2}); }
+function fmtInt(n){ return Math.round(Number(n)).toLocaleString("vi-VN"); }
+function mergerLine(p){
+  if (!p) return "Sáp nhập: —";
+  if (dvhcUnchanged(p)) return "Không sáp nhập";
+  return "Sáp nhập: "+p.truocSapNhap;
+}
+function provinceTipHtml(old){
+  var p34=dvhc34FromGeo(old);
+  var p63=findDvhc63ByName(old);
+  var isConDao=dvhcFold(old)==="con dao";
+  if (!p34) {
+    return '<span class="pth">'+esc(old)+'</span><span class="ptm">Chưa khớp dữ liệu ĐVHC</span>';
+  }
+  var header;
+  if (state.mode34) {
+    header = dvhcDisplayNew(p34)+(dvhcUnchanged(p34)?" (giữ nguyên)":" (mới)");
+  } else if (isConDao) {
+    header = dvhcDisplayNew(p34)+" – Côn Đảo (cũ)";
+  } else if (dvhcUnchanged(p34)) {
+    header = dvhcDisplayNew(p34)+" (giữ nguyên)";
+  } else {
+    header = dvhcDisplayNew(p34)+" – "+dvhcDisplayOld(p63, old)+" (cũ)";
+  }
+  var html='<span class="pth">'+esc(header)+'</span>'+
+    '<span class="ptm">'+esc(mergerLine(p34))+'</span>'+
+    '<div class="ptg">'+
+      '<div><small>Diện tích</small><b>'+esc(fmtArea(p34.dienTichKm2))+'</b></div>'+
+      '<div><small>Dân số</small><b>'+esc(fmtPop(p34.danSo))+'</b></div>'+
+      '<div><small>Mật độ</small><b>'+esc(fmtDen(p34.matDo))+'</b></div>'+
+      '<div><small>Quy mô</small><b>'+esc(fmtInt(p34.soXa))+' phường/xã/đặc khu</b></div>'+
+    '</div>';
+  if (!state.mode34 && p63) {
+    html+='<span class="pto">'+esc(fmtInt(p63.soHuyenCu))+' huyện/quận · '+esc(fmtInt(p63.soXaCu))+' xã/phường cũ · KTT VN2000 '+esc(p63.kinhTuyenTruc)+'</span>';
+  } else if (!state.mode34 && isConDao) {
+    html+='<span class="pto">Côn Đảo nay là đặc khu thuộc '+esc(dvhcDisplayNew(p34))+'</span>';
+  }
+  html+='<span class="pthint">Bấm vào tỉnh để xem bảng Hành chính Cũ → Mới đầy đủ</span>';
+  return html;
 }
 function colorOf(name,i){ var h=0; for(var k=0;k<name.length;k++) h=(h*31+name.charCodeAt(k))>>>0; return PAL[(h+(i||0))%PAL.length]; }
 function displayName(old){ if(!state.mode34) return old==="Côn Đảo"?"Côn Đảo":old; return newProvName(old); }
@@ -269,11 +364,21 @@ function hideProvTip(){
 }
 function showProvTip(old, latlng){
   var tip=$("provTip"); if(!tip) return;
+  if ($("dvhcMask") && $("dvhcMask").classList.contains("on")) { tip.hidden=true; return; }
   tip.hidden=false;
   tip.innerHTML=provinceTipHtml(old);
   var pt=map.latLngToContainerPoint(latlng);
-  tip.style.left=Math.max(8, pt.x+14)+"px";
-  tip.style.top=Math.max(8, pt.y+14)+"px";
+  var wrap=tip.parentNode;
+  var maxW=wrap?wrap.clientWidth:window.innerWidth;
+  var maxH=(wrap?wrap.clientHeight:window.innerHeight)-120;
+  var tw=tip.offsetWidth||320, th=tip.offsetHeight||210;
+  var left=pt.x+16, top=pt.y+16;
+  if (left+tw>maxW-8) left=Math.max(8, pt.x-tw-12);
+  if (pt.y>maxH*0.52 || top+th>maxH-8) top=pt.y-th-12;
+  if (top<8) top=8;
+  if (top+th>maxH) top=Math.max(8, maxH-th-8);
+  tip.style.left=Math.max(8, left)+"px";
+  tip.style.top=Math.max(8, top)+"px";
 }
 function styleProvFill(old, hover){
   var layer=provFill[old]; if(!layer) return;
@@ -313,23 +418,50 @@ function setProvHover(old, latlng){
   }
   if (latlng) showProvTip(old, latlng);
 }
-function selectProvinceRegion(old){
+var selectedProvOld=null;
+function provinceBoundsGroup(old){
   var neu=newProvName(old);
-  var label=state.mode34?neu:old;
-  state.lookup.prov = state.mode34 ? (neu==="TP. Hồ Chí Minh"?"TP. Hồ Chí Minh":neu) : old;
-  var slug=slugOfProv(state.mode34?neu:old) || slugOfProv(neu);
-  if (slug){ state.province=slug; state.khoProv=slug; }
   var group=L.featureGroup();
   GEO.features.forEach(function(ff){
     var hit = state.mode34 ? newProvName(ff.properties.name)===neu : ff.properties.name===old;
     if (hit) L.geoJSON(ff).addTo(group);
   });
-  if (group.getLayers().length) map.flyToBounds(group.getBounds().pad(0.14), {duration:0.85});
+  return group;
+}
+function applyProvinceSelection(old){
+  var neu=newProvName(old);
+  var p34=dvhc34FromGeo(old);
+  selectedProvOld=old;
+  state.lookup.prov = p34 ? dvhcDisplayNew(p34) : (state.mode34 ? neu : old);
+  var slug=slugOfProv(state.lookup.prov) || slugOfProv(neu) || slugOfProv(old);
+  if (slug){ state.province=slug; state.khoProv=slug; }
+}
+function panToProvince(old){
+  applyProvinceSelection(old);
+  var group=provinceBoundsGroup(old);
   hideProvTip();
+  if (group.getLayers().length) {
+    tierLock=Date.now()+1400;
+    if (state.tier!==1) { state.tier=1; refresh(); }
+    map.flyToBounds(group.getBounds().pad(0.18), {duration:0.85, maxZoom:8});
+  }
+  setProvHover(old, null);
+}
+function zoomIntoProvince(old){
+  applyProvinceSelection(old);
+  var neu=newProvName(old);
+  var label=state.mode34?neu:old;
+  var group=provinceBoundsGroup(old);
+  hideProvTip();
+  if (group.getLayers().length) map.flyToBounds(group.getBounds().pad(0.14), {duration:0.85});
   setTimeout(function(){
     state.tier=2; tierLock=Date.now()+1400; refresh();
     toast("Đã chọn "+label+". Tiếp theo xem phường/xã và thửa đất.");
   }, 520);
+}
+function selectProvinceRegion(old){
+  panToProvince(old);
+  openDvhcForGeo(old);
 }
 function renderProvinces(){
   gProv.clearLayers(); gLab.clearLayers(); provFill={};
@@ -343,11 +475,16 @@ function renderProvinces(){
     var merged=groups[neu].length>1;
     if (!state.mode34 && !merged) return;
     groups[neu].forEach(function(f){
-      L.geoJSON(f,{interactive:false, style:{
+      var outline=L.geoJSON(f,{pane:"provOutline", interactive:false, style:{
         color: state.mode34?"#0F2744":"#EA580C",
         weight: state.mode34?4.5:5.5,
         fill:false, opacity:0.95
       }}).addTo(gProv);
+      outline.eachLayer(function(path){
+        if (!path._path) return;
+        path._path.setAttribute("pointer-events","none");
+        if (path._path.parentNode) path._path.parentNode.setAttribute("pointer-events","none");
+      });
     });
   });
   GEO.features.forEach(function(f,i){
@@ -365,6 +502,7 @@ function renderProvinces(){
       if (state.mode34) groupOldNames(neu).forEach(function(n){ styleProvFill(n,false); });
       else groupOldNames(neu).forEach(function(n){ styleProvFill(n,false); });
       hideProvTip();
+      if (selectedProvOld) setProvHover(selectedProvOld, null);
     });
     layer.on("click", function(e){
       L.DomEvent.stopPropagation(e);
@@ -389,6 +527,7 @@ function renderProvinces(){
     var text=state.mode34?shortNewName(neu):shortOldName(old);
     L.marker(c, {interactive:false, icon:L.divIcon({className:"map-ico", html:'<div class="lbl">'+esc(text)+"</div>"})}).addTo(gLab);
   });
+  if (selectedProvOld && provFill[selectedProvOld]) setProvHover(selectedProvOld, null);
 }
 function showGuide(force){
   var pop=$("guidePop"); if(!pop) return;
@@ -398,6 +537,239 @@ function showGuide(force){
 function hideGuide(){
   var pop=$("guidePop"); if(pop) pop.hidden=true;
   try { sessionStorage.setItem("gnha_map_guide_seen","1"); } catch(e){}
+}
+
+var dvhcXaCache=null, dvhcXaWait=null;
+var dvhcView={mode:"detail", ma:"", q:"", loai:"", geoOld:""};
+function loadDvhcXa(){
+  if (dvhcXaCache) return Promise.resolve(dvhcXaCache);
+  if (dvhcXaWait) return dvhcXaWait;
+  dvhcXaWait=fetch("./assets/dvhc-xa-3321.json").then(function(r){
+    if (!r.ok) throw new Error("Không tải được bảng phường/xã");
+    return r.json();
+  }).then(function(data){
+    dvhcXaCache=data||{};
+    dvhcXaWait=null;
+    return dvhcXaCache;
+  }).catch(function(err){
+    dvhcXaWait=null;
+    throw err;
+  });
+  return dvhcXaWait;
+}
+function oldsOfNew(ma){
+  return dvhcList63().filter(function(p){ return String(p.maTinhMoi)===String(ma); });
+}
+function pointInRing(lat, lng, ring){
+  var inside=false;
+  for (var i=0, j=ring.length-1; i<ring.length; j=i++) {
+    var xi=ring[i][0], yi=ring[i][1], xj=ring[j][0], yj=ring[j][1];
+    var intersect=((yi>lat)!==(yj>lat)) && (lng < (xj-xi)*(lat-yi)/((yj-yi)||1e-12)+xi);
+    if (intersect) inside=!inside;
+  }
+  return inside;
+}
+function pointInGeom(lat, lng, geom){
+  if (!geom) return false;
+  if (geom.type==="Polygon") {
+    if (!pointInRing(lat, lng, geom.coordinates[0])) return false;
+    for (var h=1; h<geom.coordinates.length; h++) if (pointInRing(lat, lng, geom.coordinates[h])) return false;
+    return true;
+  }
+  if (geom.type==="MultiPolygon") {
+    for (var p=0; p<geom.coordinates.length; p++) {
+      if (pointInGeom(lat, lng, {type:"Polygon", coordinates:geom.coordinates[p]})) return true;
+    }
+  }
+  return false;
+}
+function geoFeatureAt(latlng){
+  if (!GEO || !latlng) return null;
+  var hits=[];
+  GEO.features.forEach(function(f){
+    if (pointInGeom(latlng.lat, latlng.lng, f.geometry)) hits.push(f);
+  });
+  if (!hits.length) return null;
+  hits.sort(function(a,b){
+    var aa=L.geoJSON(a).getBounds(), bb=L.geoJSON(b).getBounds();
+    var as=(aa.getNorth()-aa.getSouth())*(aa.getEast()-aa.getWest());
+    var bs=(bb.getNorth()-bb.getSouth())*(bb.getEast()-bb.getWest());
+    return as-bs;
+  });
+  return hits[0];
+}
+function geoNameForMa(ma){
+  var p34=findDvhc34ByMa(ma);
+  if (!p34 || !GEO) return "";
+  var hit=GEO.features.filter(function(f){
+    var rec=dvhc34FromGeo(f.properties.name);
+    return rec && String(rec.ma)===String(ma) && dvhcFold(f.properties.name)!=="con dao";
+  })[0];
+  return hit?hit.properties.name:"";
+}
+function closeDvhc(){
+  var mask=$("dvhcMask"); if(mask) mask.classList.remove("on");
+}
+function openDvhcOverview(){
+  dvhcView={mode:"overview", ma:"", q:"", loai:"", geoOld:selectedProvOld||""};
+  renderDvhcModal();
+  if ($("dvhcMask")) $("dvhcMask").classList.add("on");
+}
+function openDvhcProvince(ma, geoOld){
+  dvhcView={mode:"detail", ma:String(ma), q:"", loai:"", geoOld:geoOld||geoNameForMa(ma)};
+  renderDvhcModal();
+  if ($("dvhcMask")) $("dvhcMask").classList.add("on");
+  loadDvhcXa().then(function(){ if (dvhcView.mode==="detail" && dvhcView.ma===String(ma)) renderDvhcWardTable(); }).catch(function(){
+    var box=$("dvhcWardBox");
+    if (box) box.innerHTML='<div class="dvhc-empty">Không tải được bảng phường/xã. Thử lại sau.</div>';
+  });
+}
+function openDvhcForGeo(old){
+  var p34=dvhc34FromGeo(old);
+  if (!p34) { toast("Chưa khớp dữ liệu ĐVHC cho tỉnh này."); return; }
+  openDvhcProvince(p34.ma, old);
+}
+function dvhcWardRows(ma){
+  var rows=(dvhcXaCache && dvhcXaCache[ma]) || [];
+  var q=fold(dvhcView.q||"");
+  var loai=dvhcView.loai||"";
+  return rows.filter(function(r){
+    if (loai && r[1]!==loai) return false;
+    if (!q) return true;
+    return fold(r[0]).indexOf(q)>=0 || fold(r[4]).indexOf(q)>=0 || fold(r[1]).indexOf(q)>=0;
+  });
+}
+function renderDvhcWardTable(){
+  var box=$("dvhcWardBox"); if(!box) return;
+  if (!dvhcXaCache) {
+    box.innerHTML='<div class="dvhc-empty">Đang tải bảng chuyển đổi phường/xã...</div>';
+    return;
+  }
+  var all=(dvhcXaCache[dvhcView.ma]||[]);
+  var rows=dvhcWardRows(dvhcView.ma);
+  var html='<p class="dvhc-count" id="dvhcWardCount">Hiển thị '+fmtInt(rows.length)+' / '+fmtInt(all.length)+' đơn vị hành chính cấp xã</p>';
+  if (!rows.length) {
+    html+='<div class="dvhc-empty">Không thấy phường/xã khớp từ khóa.</div>';
+    box.innerHTML=html;
+    return;
+  }
+  html+='<div class="dvhc-tablewrap"><table class="dvhc-table"><thead><tr>'+
+    '<th>#</th><th>ĐVHC mới</th><th>Loại</th><th>Chuyển từ ĐVHC cũ (Trước sáp nhập)</th><th class="num">Diện tích (km²)</th><th class="num">Dân số</th>'+
+    '</tr></thead><tbody>'+
+    rows.map(function(r,i){
+      return '<tr><td>'+(i+1)+'</td><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[4])+'</td><td class="num">'+esc(fmtKm(r[2]))+'</td><td class="num">'+esc(fmtInt(r[3]))+'</td></tr>';
+    }).join("")+
+    '</tbody></table></div>';
+  box.innerHTML=html;
+}
+function renderDvhcOverview(){
+  var q=fold(dvhcView.q||"");
+  var rows=dvhcList34().filter(function(p){
+    if (!q) return true;
+    return fold(p.ten).indexOf(q)>=0 || fold(p.truocSapNhap).indexOf(q)>=0 || fold(dvhcDisplayNew(p)).indexOf(q)>=0 || String(p.ma).indexOf(q)>=0;
+  });
+  $("dvhcTitle").textContent="Bảng tổng hợp 34 tỉnh sau sáp nhập";
+  $("dvhcBody").innerHTML=
+    '<div class="dvhc-tools">'+
+      '<input id="dvhcSearch34" type="search" placeholder="Tìm tỉnh mới hoặc tỉnh cũ..." value="'+esc(dvhcView.q||"")+'">'+
+    '</div>'+
+    '<p class="dvhc-count">Hiển thị '+fmtInt(rows.length)+' / 34 tỉnh, thành phố</p>'+
+    '<div class="dvhc-tablewrap"><table class="dvhc-table" id="dvhcTable34"><thead><tr>'+
+      '<th>Mã</th><th>Tỉnh / Thành phố mới</th><th>Sáp nhập từ</th><th class="num">Diện tích (km²)</th><th class="num">Dân số</th><th class="num">Mật độ</th><th class="num">Quy mô</th>'+
+    '</tr></thead><tbody>'+
+    rows.map(function(p){
+      return '<tr data-ma="'+esc(p.ma)+'"><td>'+esc(p.ma)+'</td><td>'+esc(dvhcFullTitle(p))+'</td><td>'+esc(dvhcUnchanged(p)?"Không sáp nhập":p.truocSapNhap)+'</td><td class="num">'+esc(fmtKm(p.dienTichKm2))+'</td><td class="num">'+esc(fmtInt(p.danSo))+'</td><td class="num">'+esc(fmtKm(p.matDo))+'</td><td class="num">'+esc(fmtInt(p.soXa))+'</td></tr>';
+    }).join("")+
+    '</tbody></table></div>'+
+    '<div class="dvhc-foot"><button type="button" id="dvhcClose2">Đóng</button></div>';
+  var inp=$("dvhcSearch34");
+  if (inp) {
+    inp.oninput=function(){ dvhcView.q=this.value; renderDvhcOverview(); var again=$("dvhcSearch34"); if(again){ again.focus(); again.setSelectionRange(again.value.length, again.value.length); } };
+  }
+  document.querySelectorAll("#dvhcTable34 tbody tr").forEach(function(tr){
+    tr.onclick=function(){
+      var ma=tr.dataset.ma;
+      var geo=geoNameForMa(ma);
+      if (geo) panToProvince(geo);
+      openDvhcProvince(ma, geo);
+    };
+  });
+  if ($("dvhcClose2")) $("dvhcClose2").onclick=closeDvhc;
+}
+function renderDvhcDetail(){
+  var p=findDvhc34ByMa(dvhcView.ma);
+  if (!p) {
+    $("dvhcTitle").textContent="Bảng thông tin Đơn vị Hành chính Sáp nhập";
+    $("dvhcBody").innerHTML='<div class="dvhc-empty">Không thấy dữ liệu tỉnh này.</div>';
+    return;
+  }
+  $("dvhcTitle").textContent="Bảng thông tin Đơn vị Hành chính Sáp nhập";
+  var olds=oldsOfNew(p.ma);
+  $("dvhcBody").innerHTML=
+    '<div class="dvhc-kicker"><h3>'+esc(dvhcFullTitle(p))+'</h3><span class="dvhc-badge">Mã số: '+esc(p.ma)+'</span></div>'+
+    '<div class="dvhc-kpis">'+
+      '<div class="dvhc-kpi"><small>Diện tích</small><b>'+esc(fmtArea(p.dienTichKm2))+'</b></div>'+
+      '<div class="dvhc-kpi"><small>Dân số</small><b>'+esc(fmtPop(p.danSo))+'</b></div>'+
+      '<div class="dvhc-kpi"><small>Mật độ</small><b>'+esc(fmtDen(p.matDo))+'</b></div>'+
+      '<div class="dvhc-kpi"><small>Quy mô mới</small><b>'+esc(fmtInt(p.soXa))+' ĐVHC cấp xã</b></div>'+
+    '</div>'+
+    '<div class="dvhc-meta">'+
+      '<div><b>Sáp nhập từ:</b> '+esc(dvhcUnchanged(p)?"Không sáp nhập":p.truocSapNhap)+'</div>'+
+      '<div><b>Chi tiết quy mô:</b> '+esc(p.quyMo)+'</div>'+
+      '<div><b>Trụ sở UBND:</b> '+esc(p.truSo)+'</div>'+
+      '<div><b>Mã bưu chính:</b> '+esc(p.maBuuDien)+'</div>'+
+      '<div><b>Mã vùng ĐT:</b> '+esc(p.maDienThoai)+'</div>'+
+      '<div><b>Biển số xe:</b> '+esc(p.bienSoXe)+'</div>'+
+    '</div>'+
+    '<h4 class="dvhc-sec">Bảng tỉnh cũ hợp thành</h4>'+
+    '<div class="dvhc-chips">'+
+      olds.map(function(o){
+        return '<div class="dvhc-chip"><b>'+esc(dvhcDisplayOld(o))+'</b><span>'+esc(fmtInt(o.soHuyenCu))+' quận/huyện cũ · '+esc(fmtInt(o.soXaCu))+' xã/phường cũ · KTT VN2000 '+esc(o.kinhTuyenTruc)+'</span></div>';
+      }).join("")+
+    '</div>'+
+    '<h4 class="dvhc-sec">Bảng chuyển đổi Phường/Xã Cũ → Mới</h4>'+
+    '<div class="dvhc-tools">'+
+      '<input id="dvhcSearchXa" type="search" placeholder="Tìm phường/xã cũ hoặc mới trong tỉnh..." value="'+esc(dvhcView.q||"")+'">'+
+      '<div class="dvhc-pills" id="dvhcLoaiPills">'+
+        ['','Phường','Xã','Đặc khu'].map(function(t){
+          var label=t||"Tất cả";
+          return '<button type="button" data-loai="'+esc(t)+'" class="'+(dvhcView.loai===t?"on":"")+'">'+label+'</button>';
+        }).join("")+
+      '</div>'+
+    '</div>'+
+    '<div id="dvhcWardBox"></div>'+
+    '<div class="dvhc-foot">'+
+      '<button type="button" class="pri" id="dvhcZoom">Phóng tới tỉnh trên bản đồ</button>'+
+      '<button type="button" id="dvhcKho">Tải Kho bản đồ QH tỉnh này</button>'+
+      '<button type="button" id="dvhcAll34">Xem bảng tổng hợp 34 tỉnh</button>'+
+    '</div>';
+  renderDvhcWardTable();
+  var inp=$("dvhcSearchXa");
+  if (inp) inp.oninput=function(){ dvhcView.q=this.value; renderDvhcWardTable(); };
+  document.querySelectorAll("#dvhcLoaiPills button").forEach(function(b){
+    b.onclick=function(){
+      dvhcView.loai=b.dataset.loai||"";
+      document.querySelectorAll("#dvhcLoaiPills button").forEach(function(x){ x.classList.toggle("on", x===b); });
+      renderDvhcWardTable();
+    };
+  });
+  if ($("dvhcZoom")) $("dvhcZoom").onclick=function(){
+    var geo=dvhcView.geoOld || geoNameForMa(p.ma);
+    closeDvhc();
+    if (geo) zoomIntoProvince(geo);
+  };
+  if ($("dvhcKho")) $("dvhcKho").onclick=function(){
+    var slug=slugOfProv(dvhcDisplayNew(p)) || slugOfProv(p.ten);
+    if (slug) { state.province=slug; state.khoProv=slug; }
+    state.lookup.prov=dvhcDisplayNew(p);
+    closeDvhc();
+    setTab("kho");
+  };
+  if ($("dvhcAll34")) $("dvhcAll34").onclick=function(){ openDvhcOverview(); };
+}
+function renderDvhcModal(){
+  if (dvhcView.mode==="overview") renderDvhcOverview();
+  else renderDvhcDetail();
 }
 function renderIsles(){
   gIsle.clearLayers();
@@ -1587,6 +1959,12 @@ $("mode34").onclick=function(){ state.mode34=true; $("mode34").classList.add("on
 $("mode63").onclick=function(){ state.mode34=false; $("mode63").classList.add("on"); $("mode34").classList.remove("on"); refresh(); };
 if ($("btnGuide")) $("btnGuide").onclick=function(){ showGuide(true); };
 if ($("closeGuide")) $("closeGuide").onclick=function(){ hideGuide(); };
+if ($("btnDvhc")) $("btnDvhc").onclick=function(){ openDvhcOverview(); };
+if ($("closeDvhc")) $("closeDvhc").onclick=closeDvhc;
+if ($("dvhcMask")) $("dvhcMask").addEventListener("click", function(e){ if (e.target===$("dvhcMask")) closeDvhc(); });
+document.addEventListener("keydown", function(e){
+  if (e.key==="Escape" && $("dvhcMask") && $("dvhcMask").classList.contains("on")) closeDvhc();
+});
 document.querySelectorAll("[data-tab]").forEach(function(b){ b.onclick=function(){ setTab(b.dataset.tab); }; });
 document.querySelectorAll("[data-tier]").forEach(function(b){ b.onclick=function(){ goTier(+b.dataset.tier); }; });
 $("fDeal").onchange=function(){ state.deal=this.value; if(state.tab==="tin-dang") listingCards(); refresh(); };
@@ -1683,6 +2061,19 @@ tcan.addEventListener("pointerdown", function(e){ tstate.drag=ptr(e); tcan.setPo
 tcan.addEventListener("pointermove", function(e){ if(!tstate.drag) return; var p=ptr(e); tstate.yaw+=(p.x-tstate.drag.x)*0.008; tstate.pitch=Math.max(0.25, Math.min(1.25, tstate.pitch+(p.y-tstate.drag.y)*0.006)); tstate.drag=p; draw3d(); });
 tcan.addEventListener("pointerup", function(){ tstate.drag=null; });
 
+var provPtrDown=null;
+map.on("mousedown", function(e){ provPtrDown=e.containerPoint; });
+map.on("mouseup", function(e){
+  if (!provPtrDown) return;
+  var dx=e.containerPoint.x-provPtrDown.x, dy=e.containerPoint.y-provPtrDown.y;
+  provPtrDown=null;
+  if (dx*dx+dy*dy>25) return;
+  if (state.measuring || state.zoning || state.drawing || state.vnPick) return;
+  if (state.tier!==1 || !state.layers.prov) return;
+  if ($("dvhcMask") && $("dvhcMask").classList.contains("on")) return;
+  var hit=geoFeatureAt(e.latlng);
+  if (hit) selectProvinceRegion(hit.properties.name);
+});
 map.on("click", function(e){
   if (state.measuring){ state.measure.push(e.latlng); gDraw.clearLayers(); L.polyline(state.measure,{color:"#EA580C", weight:3}).addTo(gDraw); return; }
   if (state.zoning){ state.zonePts.push(e.latlng); drawZone(); filterListingsByZone(); return; }
@@ -1762,5 +2153,5 @@ window.addEventListener("resize", function(){ map.invalidateSize(); if($("terrai
   showGuide(false);
 })();
 
-window.__gnhaWorkspace = { map:map, state:state, setTab:setTab, openParcel:openParcel, openListing:openListing, goBack:goBack, collapsePanel:collapsePanel, expandPanel:expandPanel, hist:hist, recent:recent, showGuide:showGuide, hideGuide:hideGuide, provinceTipHtml:provinceTipHtml };
+window.__gnhaWorkspace = { map:map, state:state, setTab:setTab, openParcel:openParcel, openListing:openListing, goBack:goBack, collapsePanel:collapsePanel, expandPanel:expandPanel, hist:hist, recent:recent, showGuide:showGuide, hideGuide:hideGuide, provinceTipHtml:provinceTipHtml, dvhc34FromGeo:dvhc34FromGeo, findDvhc63ByName:findDvhc63ByName, openDvhcForGeo:openDvhcForGeo, openDvhcOverview:openDvhcOverview, goTier:goTier, GEO:GEO };
 })();
