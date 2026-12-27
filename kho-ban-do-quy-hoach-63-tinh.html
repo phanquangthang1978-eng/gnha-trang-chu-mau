@@ -2001,7 +2001,7 @@ footer {
         <h4>ThS. LS Phan Quang Thắng</h4>
         <p>Thạc sĩ, Luật sư – Chủ tịch HĐQT Gnhà</p>
         <a href="tel:1900588857" class="btn btn-primary btn-sm">☎ Gọi Hotline 1900 58 88 57</a>
-        <a href="https://zalo.me/0901627939" target="_blank" rel="noopener" class="btn btn-zalo btn-sm" style="margin-left:8px;">Nhắn Zalo 090 162 7939</a>
+        <a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener" class="btn btn-zalo btn-sm" style="margin-left:8px;">Nhắn Zalo Gnhà</a>
       </div>
     </div>
   </div>
@@ -2017,7 +2017,7 @@ footer {
         <div class="footer-contact">
           <a href="tel:1900588857">☎ Hotline: 1900 58 88 57</a>
           <a href="mailto:cskh@gnha.vn">✉ Email: cskh@gnha.vn</a>
-          <a href="https://zalo.me/0901627939" target="_blank" rel="noopener">💬 Zalo: 090 162 7939</a>
+          <a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener">💬 Nhóm Zalo Gnhà</a>
         </div>
       </div>
       <div class="footer-col">
@@ -2034,9 +2034,9 @@ footer {
       </div>
       <div class="footer-col">
         <b>Liên kết</b>
-        <a href="https://gnha.vn" target="_blank" rel="noopener">Trang chủ</a>
+        <a href="./trang-chu-cu-nang-cap.html">Trang chủ</a>
         <a href="https://gnha.vn" target="_blank" rel="noopener">gnha.vn</a>
-        <a href="https://zalo.me/0901627939" target="_blank" rel="noopener">Zalo Gnhà</a>
+        <a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener">Zalo Gnhà</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -3297,6 +3297,46 @@ document.querySelectorAll('.kho-map-link').forEach(function(a){
     } catch (e) {}
   });
 });
+</script>
+<script>
+(function bootKhoQuery(){
+  var params = new URLSearchParams(location.search);
+  var tinh = (params.get('tinh') || params.get('province') || '').toLowerCase();
+  var ward = (params.get('ward') || '').toLowerCase();
+  if (!tinh && !ward) return;
+  var alias = {'binh-duong':'ho-chi-minh','ba-ria-vung-tau':'ho-chi-minh','long-an':'tay-ninh','hcm':'ho-chi-minh'};
+  tinh = alias[tinh] || tinh;
+  function apply(){
+    var has2 = typeof province2TierExists === 'function' && province2TierExists(tinh);
+    if (has2) {
+      var pill = document.querySelector('.mode-pill[data-mode="2tier"]');
+      if (pill && currentMode !== '2tier') pill.click();
+      var sel2 = document.getElementById('provinceSelect2');
+      if (sel2) {
+        sel2.value = tinh;
+        sel2.dispatchEvent(new Event('change'));
+      }
+      if (ward) {
+        var input = document.getElementById('wardInput2');
+        var hidden = document.getElementById('wardSelect2');
+        if (input) input.value = ward.replace(/-/g, ' ');
+        if (hidden) hidden.value = ward;
+      }
+    } else if (tinh) {
+      var sel = document.getElementById('provinceSelect');
+      if (!sel) return;
+      var hit = [].filter.call(sel.options, function(o){
+        return o.value === tinh || (o.dataset && toSlug(stripPrefix(o.dataset.name || o.textContent)) === tinh);
+      })[0];
+      if (hit) {
+        sel.value = hit.value;
+        sel.dispatchEvent(new Event('change'));
+      }
+    }
+    if (typeof updateGnhaMapButtons === 'function') updateGnhaMapButtons();
+  }
+  setTimeout(apply, 250);
+})();
 </script>
 <script src="./assets/gnha-shared-data.js"></script>
 <script src="./assets/gnha-nav.js"></script>

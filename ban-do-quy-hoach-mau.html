@@ -1032,7 +1032,7 @@ body.nen-dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(
           <a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener">Bảng giá đất hằng năm Nhà nước</a>
         </div>
         <button type="button" class="cta o" id="btnPdf">📄 Xuất Báo cáo TTQH (PDF)</button>
-        <a class="cta n" href="./index.html#tru-3">⚖️ Luật sư Gnhà kiểm tra pháp lý</a>
+        <a class="cta n" href="./trang-chu-cu-nang-cap.html#dich-vu-phap-ly">⚖️ Luật sư Gnhà kiểm tra pháp lý</a>
         <a class="cta o" id="btnPostParcel" href="./ban-do-tin-dang-bds.html?action=post&parcel=${encodeURIComponent(p.id)}">➕ Đăng bán thửa này (Tự dựng 3D)</a>
       `;
       $("dbody").scrollTop = 0;
@@ -1469,6 +1469,8 @@ body.nen-dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(
       if (layer === "tin") { state.layers.tin = true; if ($("lyTin")) $("lyTin").checked = true; }
       if (layer === "qh") { state.layers.qh = true; if ($("lyQh")) $("lyQh").checked = true; }
       if (layer === "contour") { state.layers.contour = true; $("btnContour").classList.add("on"); if ($("lyContour")) $("lyContour").checked = true; }
+      const qv = (params.get("q") || "").trim();
+      if (qv && $("q")) $("q").value = qv;
       const focus = window.GNHA_SHARED ? window.GNHA_SHARED.focusFromQuery(params) : null;
       const parcelId = params.get("parcel") || (focus && focus.parcel);
       if (focus) {
@@ -1478,8 +1480,16 @@ body.nen-dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(
       if (parcelId) {
         const p = PARCELS.find(x => x.id === parcelId);
         if (p) setTimeout(() => { state.tier = 3; refresh(); map.flyTo([p.lat, p.lng], 18, {duration:.8}); openParcel(p); }, 700);
-      } else if (params.get("province") || params.get("ward")) {
+      } else if (params.get("province") || params.get("tinh") || params.get("ward") || qv) {
         refresh();
+        if (qv) {
+          const hit = SEARCH.filter(s => s.q.toLowerCase().includes(qv.toLowerCase()) || s.keys.some(k => k.includes(qv.toLowerCase()) || qv.toLowerCase().includes(k)))[0];
+          if (hit) {
+            state.tier = hit.tier;
+            map.flyTo([hit.lat, hit.lng], hit.zoom, {duration:.9});
+            if (hit.parcel) { const p = PARCELS.find(x => x.id === hit.parcel); if (p) setTimeout(() => openParcel(p), 1000); }
+          }
+        }
       }
       if (params.get("ocr") === "1") setTimeout(() => $("btnOcr").click(), 400);
     })();

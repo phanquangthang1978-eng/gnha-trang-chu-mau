@@ -127,7 +127,7 @@
       var p = parcelById(parcel);
       return {lat:p.lat, lng:p.lng, zoom:18, parcel:p.id, mode: params.get("mode") || "2cap"};
     }
-    var province = (params.get("province") || "").toLowerCase();
+    var province = (params.get("province") || params.get("tinh") || "").toLowerCase();
     var ward = (params.get("ward") || "").toLowerCase();
     var key = ward || province;
     if (FOCUS[key]) return FOCUS[key];
