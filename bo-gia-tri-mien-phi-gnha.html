@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bộ giá trị miễn phí Gnhà · 10 kho dữ liệu &amp; công cụ kiểm tra nhanh</title>
+<meta name="description" content="Bộ giá trị miễn phí Gnhà: 10 kho dữ liệu và công cụ kiểm tra nhanh nhà đất, mỗi giá trị ghi rõ Dành cho ai, Được gì, Sử dụng thế nào.">
+<link rel="icon" href="./favicon.ico">
+<style>
+:root{
+  --o:#EA580C; --od:#C2410C; --ot:#FFF3EB; --ob:#FED7AA;
+  --navy:#0F2744; --navy2:#1B3A63; --blue:#1D4ED8; --bt:#EFF4FF;
+  --ink:#0F172A; --tx:#334155; --mu:#64748B; --ln:#E5E9F0; --sf:#F7F9FC;
+  --green:#15803D; --gt:#ECFDF3; --r:16px;
+  --shadow:0 1px 2px rgba(15,39,68,.06),0 8px 24px rgba(15,39,68,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;font-family:"Be Vietnam Pro","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--tx);background:var(--sf);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--od)}
+button,input{font:inherit}
+button{cursor:pointer}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.lift{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.lift:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,39,68,.14),0 0 0 2px rgba(234,88,12,.30);border-color:var(--o)}
+
+/* thanh đầu trang */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-weight:800;white-space:nowrap}
+.brand img{height:40px;width:auto;display:block}
+.brand .logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--o),#FB923C);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
+.brand small{display:block;font-weight:600;color:var(--mu);font-size:12px}
+.nav{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.nav a{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1px solid var(--ln);background:#fff;color:var(--navy);text-decoration:none;font-weight:600;font-size:14px;transition:.2s}
+.nav a:hover{background:var(--navy);color:#fff;border-color:var(--navy);transform:translateY(-2px)}
+.nav a.zalo{background:var(--o);border-color:var(--o);color:#fff}
+.nav a.zalo:hover{background:var(--od);border-color:var(--od)}
+
+/* mở đầu */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#16365f 60%,#1f4778 100%);color:#fff;padding:40px 0 34px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(234,88,12,.45),transparent 65%)}
+.hero .wrap{position:relative;z-index:1}
+.pill{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(234,88,12,.18);border:1px solid rgba(253,186,116,.6);color:#FED7AA;font-weight:700;font-size:13px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.2;margin:14px 0 10px;color:#fff}
+.hero p{max-width:860px;color:#DCE6F3;margin:0 0 8px;font-size:17px}
+.hero p b{color:#fff}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.hero-chips span{padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:14px;font-weight:600}
+
+section.part{padding:34px 0 6px}
+.sec-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+.sec-no{flex:none;width:46px;height:46px;border-radius:14px;background:var(--o);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;box-shadow:0 6px 14px rgba(234,88,12,.28)}
+.sec-no.navy{background:var(--navy)}
+.sec-head h2{margin:0;color:var(--navy);font-size:clamp(20px,2.6vw,27px);line-height:1.25}
+.sec-head p{margin:6px 0 0;color:var(--mu)}
+
+/* bộ lọc */
+.filters{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.filters .lbl{font-size:13px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px}
+.aud{display:flex;gap:10px;flex-wrap:wrap}
+.aud button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ln);background:#fff;color:var(--navy);border-radius:14px;padding:9px 14px;font-weight:700;font-size:14.5px;transition:.2s}
+.aud button .ic{width:30px;height:30px;border-radius:9px;background:var(--ot);display:grid;place-items:center;font-size:16px}
+.aud button:hover{transform:translateY(-3px);border-color:var(--o);box-shadow:0 8px 16px rgba(234,88,12,.16)}
+.aud button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.aud button[aria-pressed="true"] .ic{background:var(--o)}
+.aud button.all[aria-pressed="true"]{background:var(--o);border-color:var(--o)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px dashed var(--ln)}
+.search{flex:1 1 280px;display:flex;align-items:center;gap:8px;border:1px solid var(--ln);border-radius:12px;padding:0 12px;background:var(--sf)}
+.search:focus-within{border-color:var(--o);box-shadow:0 0 0 3px rgba(234,88,12,.15)}
+.search input{flex:1;border:0;background:transparent;padding:11px 0;outline:none;color:var(--ink);min-width:0}
+.tbtn{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;transition:.2s}
+.tbtn:hover{background:var(--navy);color:#fff;transform:translateY(-2px)}
+.status{margin:12px 2px 0;font-size:14px;color:var(--mu)}
+.status b{color:var(--od)}
+
+/* nhóm + accordion */
+.group{margin-top:26px}
+.group h3{display:flex;align-items:center;gap:10px;color:var(--navy);font-size:19px;margin:0 0 12px}
+.group h3 .g{width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900}
+.group h3 small{font-weight:600;color:var(--mu);font-size:13.5px}
+.acc{background:#fff;border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+.acc.open{border-color:var(--ob);box-shadow:0 10px 26px rgba(15,39,68,.10)}
+.acc-head{display:flex;align-items:stretch}
+.acc-toggle{flex:1;display:flex;align-items:center;gap:14px;border:0;background:transparent;text-align:left;padding:14px 16px;color:var(--navy);min-width:0}
+.acc-toggle:hover{background:var(--ot)}
+.num{flex:none;width:40px;height:40px;border-radius:12px;background:var(--ot);border:1px solid var(--ob);color:var(--od);display:grid;place-items:center;font-weight:900;font-size:16px}
+.acc.open .num{background:var(--o);border-color:var(--o);color:#fff}
+.ttl{flex:1;min-width:0}
+.ttl b{display:block;font-size:16.5px;line-height:1.35}
+.ttl .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:12px;font-weight:700;color:var(--navy2);background:var(--bt);border:1px solid #DBE6FF;border-radius:999px;padding:2px 9px}
+.tag.free{color:var(--green);background:var(--gt);border-color:#BBF7D0}
+.chev{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;color:var(--navy);font-weight:900;transition:transform .25s}
+.acc.open .chev{transform:rotate(180deg);background:var(--navy);color:#fff;border-color:var(--navy)}
+.acc-x{flex:none;width:52px;border:0;border-left:1px solid var(--ln);background:#fff;color:var(--mu);font-size:24px;font-weight:700;display:none}
+.acc.open .acc-x{display:grid;place-items:center}
+.acc-x:hover{background:#FEE2E2;color:#B91C1C}
+.acc-body{display:none;padding:4px 16px 16px;border-top:1px solid var(--ln)}
+.acc.open .acc-body{display:block;animation:fade .28s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.col{border:1px solid var(--ln);border-radius:14px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.col h4{margin:0;padding:10px 14px;font-size:15px;color:#fff;display:flex;align-items:center;gap:8px}
+.col.c1 h4{background:var(--navy)}
+.col.c2 h4{background:var(--o)}
+.col.c3 h4{background:var(--blue)}
+.col .in{padding:12px 14px;font-size:14.5px;flex:1;display:flex;flex-direction:column}
+.col ul,.col ol{margin:0;padding-left:20px}
+.col li{margin:0 0 6px}
+.goc{margin-top:auto;padding:10px 12px;border-radius:10px;background:var(--ot);border-left:4px solid var(--o);font-size:13.5px;color:var(--navy)}
+.goc b{color:var(--od)}
+.steps{list-style:none;padding:0!important;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start}
+.steps li:before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--bt);color:var(--blue);font-weight:900;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.cta{display:inline-flex;justify-content:center;align-items:center;gap:6px;margin-top:12px;padding:11px 16px;border-radius:12px;background:var(--o);color:#fff!important;text-decoration:none;font-weight:800;font-size:14.5px;transition:.2s}
+.cta:hover{background:var(--od);transform:translateY(-2px);box-shadow:0 8px 16px rgba(234,88,12,.25)}
+.cta.z{background:#0068FF}
+.cta.z:hover{background:#0052cc}
+.foot{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;margin-top:12px}
+.foot div{border-radius:12px;padding:10px 14px;font-size:13.5px}
+.foot .cc{background:var(--sf);border:1px dashed #CBD5E1;color:var(--tx)}
+.foot .up{background:var(--gt);border:1px solid #BBF7D0;color:#14532D}
+.foot b{color:var(--navy)}
+.foot .up b{color:var(--green)}
+.empty{display:none;background:#fff;border:1px dashed var(--ob);border-radius:16px;padding:26px;text-align:center;color:var(--mu);margin-top:20px}
+.empty.on{display:block}
+
+/* giá */
+.money-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:16px}
+.mcard{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.mcard.free{border-top:5px solid var(--green)}
+.mcard.paid{border-top:5px solid var(--o)}
+.mcard .k{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+.mcard.free .k{color:var(--green);background:var(--gt)}
+.mcard.paid .k{color:var(--od);background:var(--ot)}
+.mcard h3{margin:10px 0 8px;color:var(--navy);font-size:19px}
+.prices{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.prices li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--sf);border:1px solid var(--ln);font-size:14.5px}
+.prices li span small{display:block;color:var(--mu);font-size:12.5px}
+.prices li b{color:var(--od);white-space:nowrap;font-size:16px}
+.prices li.hot{background:var(--ot);border-color:var(--ob)}
+.arrowline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-weight:700;color:var(--navy);font-size:14px}
+.arrowline i{font-style:normal;color:var(--o);font-weight:900}
+
+/* pháp lý */
+.legal{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:40px}
+.legal h3{margin:0 0 10px;color:var(--navy);font-size:19px}
+.legal ol{margin:0;padding-left:22px}
+.legal li{margin:0 0 6px}
+.disc{margin-top:16px;padding:14px 16px;border-radius:12px;background:#FFFBEB;border:1px solid #FDE68A;color:#713F12;font-size:14.5px}
+footer.end{background:var(--navy);color:#DCE6F3;padding:22px 0;font-size:14px}
+footer.end .wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+footer.end a{color:#FED7AA}
+
+@media (max-width:900px){
+  .cols{grid-template-columns:1fr}
+  .money-grid{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  .top .wrap{gap:8px}
+  .brand small{display:none}
+  .nav{width:100%;margin-left:0;gap:6px}
+  .nav a{font-size:12.5px;padding:7px 10px}
+  .hero{padding:28px 0 24px}
+  .hero p{font-size:15.5px}
+  .aud button{font-size:13.5px;padding:8px 10px}
+  .acc-toggle{padding:12px;gap:10px}
+  .ttl b{font-size:15.5px}
+  .num{width:34px;height:34px}
+  .acc-x{width:44px}
+  .acc-body{padding:4px 12px 12px}
+  .tools .tbtn{flex:1 1 40%}
+  .prices li{flex-direction:column;align-items:flex-start;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#dau-trang" aria-label="Gnhà — Bộ giá trị miễn phí">
+      <img src="./assets/cu/logo.webp" alt="Gnhà" onerror="this.outerHTML='<span class=&quot;logo&quot;>G</span>'">
+      <span>Gnhà<small>Bộ giá trị miễn phí</small></span>
+    </a>
+    <nav class="nav" aria-label="Điều hướng nhanh">
+      <a href="./phac-thao-luong-thong-nhat-gnha.html?v=20261228-01">← Bản Phác thảo Bước 1</a>
+      <a href="./index.html?v=20261227-24">Trang chủ mẫu</a>
+      <a href="./ban-do-tin-dang-bds.html?tab=kho&amp;v=20261227-24">Mở bản đồ mẫu</a>
+      <a class="zalo" href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener">Vào Zalo cộng đồng nhận tải</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="dau-trang">
+  <div class="wrap">
+    <span class="pill">Miễn phí · Dùng ngay không cần chờ</span>
+    <h1>Bộ giá trị miễn phí Gnhà</h1>
+    <p>Gnhà tặng miễn phí trọn bộ kho dữ liệu và công cụ kiểm tra nhanh nhà đất, giúp anh/chị <b>lượm giá trị ngay trong vài giây đầu</b>: biết đất ở đâu, quy hoạch ra sao, địa chỉ mới sau sáp nhập, nền đất cao hay trũng.</p>
+    <p>Phần miễn phí dùng để xem nhanh và tham khảo ban đầu; khi cần kết luận chắc chắn để đặt cọc, công chứng hay vay vốn, anh/chị dùng tiếp các <b>dịch vụ chuyên sâu trả phí</b> có Luật sư Gnhà kiểm chứng.</p>
+    <div class="hero-chips">
+      <span>10 giá trị miễn phí</span>
+      <span>5 nhóm khách</span>
+      <span>Mỗi giá trị: Dành cho ai · Được gì · Sử dụng thế nào</span>
+    </div>
+  </div>
+</div>
+
+<section class="part" id="bo-loc">
+  <div class="wrap">
+    <div class="filters">
+      <p class="lbl">Chọn nhóm của anh/chị để xem đúng giá trị cần dùng</p>
+      <div class="aud" role="group" aria-label="Lọc theo nhóm đối tượng">
+        <button type="button" class="all" data-aud="all" aria-pressed="true"><span class="ic">★</span>Xem tất cả</button>
+        <button type="button" data-aud="mg" aria-pressed="false"><span class="ic">🤝</span>Môi giới BĐS</button>
+        <button type="button" data-aud="nh" aria-pressed="false"><span class="ic">🏦</span>Ngân hàng &amp; Tín dụng</button>
+        <button type="button" data-aud="td" aria-pressed="false"><span class="ic">📊</span>Thẩm định giá</button>
+        <button type="button" data-aud="ks" aria-pressed="false"><span class="ic">📐</span>Kỹ sư đo vẽ &amp; Xây dựng</button>
+        <button type="button" data-aud="cb" aria-pressed="false"><span class="ic">🏛️</span>Cán bộ Nhà nước &amp; Nhà đầu tư / Chủ nhà</button>
+      </div>
+      <div class="tools">
+        <label class="search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Tìm nhanh: quy hoạch, bảng giá đất, sổ đỏ, ngập, địa chỉ…" autocomplete="off" aria-label="Tìm nhanh theo từ khóa"></label>
+        <button type="button" class="tbtn" id="openAll">Mở hết</button>
+        <button type="button" class="tbtn" id="closeAll">Thu gọn hết</button>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
+
+    <div class="empty" id="empty">Không tìm thấy giá trị nào khớp từ khóa. <button type="button" class="tbtn" id="resetQ" style="margin-left:8px">Xóa từ khóa · Xem tất cả</button></div>
+
+    <div id="list"></div>
+  </div>
+</section>
+
+<section class="part" id="phan-biet">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no navy">₫</div>
+      <div><h2>Miễn phí kéo khách → Dịch vụ chuyên sâu kiếm tiền</h2><p>Miễn phí để xem nhanh, tham khảo ban đầu. Trả phí khi cần kết luận chắc chắn cho giao dịch.</p></div>
+    </div>
+    <div class="money-grid">
+      <div class="mcard free lift">
+        <span class="k">MIỄN PHÍ</span>
+        <h3>10 giá trị trong trang này</h3>
+        <p>Xem trực tiếp trên bản đồ, tự định vị đất từ Sổ đỏ, đổi địa chỉ sau sáp nhập, xem độ cao nền, đối chiếu hiện trạng với quy hoạch và nhận tải tài liệu qua cộng đồng Zalo.</p>
+        <div class="arrowline"><span>Xem nhanh</span><i>→</i><span>Thấy rủi ro</span><i>→</i><span>Cần kết luận chắc</span></div>
+        <a class="cta z" href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener">Nhận tải miễn phí qua Zalo cộng đồng</a>
+      </div>
+      <div class="mcard paid lift">
+        <span class="k">DỊCH VỤ CHUYÊN SÂU TRẢ PHÍ</span>
+        <h3>Khi cần kết luận để đặt cọc, công chứng, vay vốn</h3>
+        <ul class="prices">
+          <li><span>Tra lẻ 1 thông tin<small>Chọn đúng 1 trong 6 thông tin cần biết</small></span><b>99.000 đ/lượt</b></li>
+          <li><span>Gói Hội viên Môi giới &amp; Nhà đầu tư<small>Tra nhiều lượt, bản đồ 3 tầng, web tên miền riêng</small></span><b>1.990.000 đ/năm</b></li>
+          <li><span>Chuyên gia 1 thông tin<small>Chuyên viên Gnhà kiểm tra và trả lời 1 thông tin</small></span><b>1.000.000 đ</b></li>
+          <li class="hot"><span>Kiểm tra BĐS Trọn gói 6 thông tin có Luật sư Gnhà<small>Quy hoạch · Định giá · Giá khai thuế · Bảng giá đất Nhà nước · Xây dựng · Ngăn chặn</small></span><b>3.000.000 đ</b></li>
+        </ul>
+        <a class="cta" href="./ban-do-quy-hoach-mau.html?tab=quy-hoach&amp;v=20261227-24">Mở Bộ công cụ tra cứu pháp lý</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="can-cu">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no navy">§</div>
+      <div><h2>Căn cứ pháp lý &amp; Miễn trừ trách nhiệm</h2></div>
+    </div>
+    <div class="legal">
+      <h3>Căn cứ pháp lý chuẩn</h3>
+      <ol>
+        <li><b>Quyết định 05/2007/QĐ-BTNMT</b> — hệ quy chiếu và hệ tọa độ quốc gia VN-2000, dùng khi định vị đất từ tọa độ ghi trên Sổ đỏ.</li>
+        <li><b>Nghị quyết sắp xếp đơn vị hành chính năm 2025</b> — mô hình 34 tỉnh/thành theo 2 cấp mới, hiển thị song song với 63 tỉnh theo 3 cấp cũ.</li>
+        <li><b>Luật Đất đai số 31/2024/QH15</b> — căn cứ về quy hoạch, kế hoạch sử dụng đất, giá đất, quyền và nghĩa vụ của người sử dụng đất.</li>
+        <li><b>Thông tư 16/2025/TT-BXD</b> — chuẩn hóa dữ liệu quy hoạch, ký hiệu và phân lớp quy hoạch phân khu.</li>
+        <li><b>Nghị định 10/2022/NĐ-CP</b> — lệ phí trước bạ, liên quan đến giá khai thuế khi sang tên nhà đất.</li>
+      </ol>
+      <div class="disc">
+        <b>Miễn trừ trách nhiệm:</b> Toàn bộ bản đồ, ranh thửa, thông tin quy hoạch, quyết định, địa chỉ hành chính, độ cao nền đất và giá đất trong Bộ giá trị miễn phí Gnhà chỉ mang tính tham khảo ban đầu, nhằm giúp khách tìm hiểu nhanh trước khi đi sâu hơn. Các thông tin này không thay thế văn bản xác nhận, trích lục hay kết quả thẩm định của cơ quan Nhà nước có thẩm quyền, và có thể thay đổi khi quy hoạch, bảng giá đất hoặc địa giới được điều chỉnh. Trước khi đặt cọc, công chứng, thế chấp vay vốn hay lập chứng thư, anh/chị nên xác minh chính thức bằng dịch vụ <b>Kiểm tra BĐS Trọn gói 6 thông tin có Luật sư Gnhà</b> (ThS. LS Phan Quang Thắng — Công ty Cổ phần Gnhà).
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="end">
+  <div class="wrap">
+    <span>© Công ty Cổ phần Gnhà · gnha.vn · ThS. LS Phan Quang Thắng</span>
+    <a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener">Cộng đồng Zalo Chăm sóc KH Pháp lý Gnhà</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var ZALO = "https://zalo.me/g/unnppt225";
+var MAP_KHO = "./ban-do-tin-dang-bds.html?tab=kho&v=20261227-24";
+var MAP_TOOL = "./ban-do-quy-hoach-mau.html?tab=quy-hoach&v=20261227-24";
+var KHO_LP = "./kho-ban-do-quy-hoach-63-tinh.html?v=20261227-24";
+var AUD = {mg:"Môi giới BĐS", nh:"Ngân hàng & Tín dụng", td:"Thẩm định giá", ks:"Kỹ sư đo vẽ & Xây dựng", cb:"Cán bộ Nhà nước & Nhà đầu tư / Chủ nhà"};
+
+var V = [
+{g:"A", n:1, t:"Kho Bản đồ Quy hoạch 63 tỉnh / 34 tỉnh mới", aud:["mg","nh","td","ks","cb"],
+ who:["Môi giới cần trả lời nhanh khách hỏi «đất này quy hoạch gì?» trước khi dẫn đi xem.","Ngân hàng và thẩm định giá cần khoanh vùng quy hoạch của tài sản trước khi thẩm định.","Kỹ sư đo vẽ, cán bộ, nhà đầu tư và chủ nhà muốn xem ranh phường/xã và lớp quy hoạch trên một bản đồ."],
+ get:["Xem trực tiếp ranh phường/xã và lớp quy hoạch trên bản đồ, theo cả 63 tỉnh cũ lẫn 34 tỉnh mới.","Nhận diện sớm đất có khả năng vướng quy hoạch, mở đường, kẹt lộ giới.","Ưng thì tải miễn phí qua cộng đồng Zalo, không mất phí xem."],
+ goc:"Bản đồ giúp khoanh vùng rủi ro quy hoạch ngay từ đầu, tránh đặt cọc vào đất có thể bị giải tỏa hoặc hạn chế xây dựng.",
+ steps:["Mở bản đồ mẫu, chọn mục Kho miễn phí.","Chọn tỉnh/thành (34 tỉnh mới hoặc 63 tỉnh cũ) và phường/xã, gõ để lọc nhanh.","Xem trực tiếp trên bản đồ; ưng thì vào Zalo cộng đồng nhận tải miễn phí."],
+ cta:{h:MAP_KHO, t:"Dùng ngay 1 chạm · Mở Kho bản đồ"},
+ cc:"Luật Đất đai số 31/2024/QH15 (quy hoạch, kế hoạch sử dụng đất); Thông tư 16/2025/TT-BXD (chuẩn hóa dữ liệu, phân lớp quy hoạch phân khu).",
+ up:"Cần biết chính xác thửa có dính quy hoạch, lộ giới bao nhiêu mét: Tra lẻ thông tin Quy hoạch 99.000 đ/lượt hoặc Kiểm tra BĐS Trọn gói 3.000.000 đ."},
+
+{g:"A", n:2, t:"Kho Quyết định phê duyệt đồ án quy hoạch", aud:["mg","nh","td","cb"],
+ who:["Môi giới và chủ nhà cần dẫn được số Quyết định khi khách hỏi căn cứ quy hoạch.","Ngân hàng, thẩm định giá cần đối chiếu đồ án đã phê duyệt gắn với vị trí tài sản.","Cán bộ Nhà nước và nhà đầu tư cần tra nhanh đồ án nào áp dụng cho phường/xã."],
+ get:["Xem số Quyết định và năm ban hành gắn đúng phường/xã.","Biết quy hoạch nào còn hiệu lực, tránh dựa vào bản đồ cũ hoặc thông tin truyền miệng.","Có đầu mối để xin trích lục, xác nhận quy hoạch tại cơ quan có thẩm quyền."],
+ goc:"Nêu được số Quyết định và năm ban hành giúp cuộc tư vấn có căn cứ, hạn chế tranh chấp về việc quy hoạch nào đang áp dụng.",
+ steps:["Mở Kho miễn phí trên bản đồ mẫu, chọn tỉnh/thành.","Chọn phường/xã cần xem.","Mở Quyết định gắn với khu vực đó để xem số và năm ban hành; cần file thì nhận qua Zalo cộng đồng."],
+ cta:{h:MAP_KHO, t:"Dùng ngay 1 chạm · Xem Quyết định"},
+ cc:"Luật Đất đai số 31/2024/QH15; Thông tư 16/2025/TT-BXD.",
+ up:"Cần Luật sư Gnhà đọc và kết luận hiệu lực đồ án cho đúng thửa: Chuyên gia 1 thông tin 1.000.000 đ."},
+
+{g:"A", n:3, t:"Kho Bảng giá đất hằng năm của Nhà nước (63 tỉnh)", aud:["mg","nh","td","cb"],
+ who:["Ngân hàng và tổ chức tín dụng cần mốc giá chính thức khi xem xét tài sản bảo đảm.","Thẩm định giá cần đối chiếu đơn giá đất theo vị trí, tuyến đường.","Môi giới, chủ nhà, nhà đầu tư muốn ước tính thuế, lệ phí trước bạ khi sang tên."],
+ get:["Tra khung giá đất chính thức của Nhà nước làm mốc tính thuế, lệ phí trước bạ, tiền chuyển mục đích sử dụng đất.","Đối chiếu đơn giá theo vị trí, đoạn đường.","Nhận diện sớm chênh lệch «hai giá» giữa giá khai và giá thực tế."],
+ goc:"Bảng giá đất Nhà nước là mốc tính nghĩa vụ tài chính, không phải giá thị trường; phân biệt rõ hai loại giá giúp tránh khai sai và bị ấn định lại thuế.",
+ steps:["Mở Kho miễn phí, chọn Bảng giá đất Nhà nước.","Chọn tỉnh/thành và phường/xã hoặc tuyến đường.","Xem đơn giá theo vị trí; cần file bảng giá thì nhận qua Zalo cộng đồng."],
+ cta:{h:MAP_KHO, t:"Dùng ngay 1 chạm · Tra Bảng giá đất"},
+ cc:"Luật Đất đai số 31/2024/QH15 (giá đất); Nghị định 10/2022/NĐ-CP (lệ phí trước bạ).",
+ up:"Cần định giá sát thị trường hoặc tính thuế sang tên: Tra lẻ Định giá / Giá khai thuế 99.000 đ/lượt, hoặc dịch vụ Thẩm định giá của Gnhà."},
+
+{g:"B", n:4, t:"Tra cứu & Đổi địa chỉ hành chính 34 tỉnh mới ↔ 63 tỉnh cũ (2 cấp ↔ 3 cấp)", aud:["mg","nh","td","ks","cb"],
+ who:["Người làm hồ sơ công chứng, sang tên, vay vốn sau sáp nhập năm 2025.","Môi giới, ngân hàng, thẩm định giá cần ghi đúng địa chỉ mới và cũ trên hợp đồng, báo cáo.","Kỹ sư đo vẽ và cán bộ cần đối chiếu địa giới phường/xã mới với xã cũ."],
+ get:["Tra khớp song song 3.321 phường/xã mới với 10.611 xã cũ sau sáp nhập 2025.","Biết địa chỉ 2 cấp mới tương ứng với địa chỉ 3 cấp cũ ghi trên Sổ đỏ.","Tránh bị trả hồ sơ công chứng, hồ sơ vay vì ghi sai địa chỉ sau sáp nhập."],
+ goc:"Ghi song song địa chỉ mới và cũ, đúng với Sổ đỏ và giấy tờ tùy thân, giúp hồ sơ không bị trả lại vì lệch địa chỉ.",
+ steps:["Mở bản đồ mẫu, bấm nút «Đổi địa chỉ sáp nhập 34↔63».","Nhập tên phường/xã cũ hoặc mới.","Xem kết quả khớp song song 2 cấp mới ↔ 3 cấp cũ và dùng khi lập hồ sơ."],
+ cta:{h:MAP_TOOL, t:"Dùng ngay 1 chạm · Đổi địa chỉ 34↔63"},
+ cc:"Nghị quyết sắp xếp đơn vị hành chính năm 2025.",
+ up:"Cần kiểm tra địa chỉ trên hồ sơ có khớp Sổ đỏ và quy hoạch: Kiểm tra BĐS Trọn gói 6 thông tin 3.000.000 đ."},
+
+{g:"B", n:5, t:"Quét ảnh Sổ đỏ định vị vị trí đất (4 bước miễn phí)", aud:["mg","nh","td","cb"],
+ who:["Chủ nhà, môi giới có ảnh Sổ đỏ nhưng chưa biết lô đất nằm chính xác ở đâu ngoài thực địa.","Ngân hàng và thẩm định giá cần định vị nhanh tài sản từ hồ sơ Sổ đỏ khách gửi.","Người mua muốn kiểm tra vị trí trước khi đi xem đất."],
+ get:["Chụp trang tọa độ Sổ đỏ là thấy ngay ranh đất được vẽ lên bản đồ.","Biết đất nằm ở phường/xã nào, địa chỉ mới và cũ song song.","Tiết kiệm thời gian dò tìm thủ công, tránh nhầm lô, nhầm vị trí."],
+ goc:"Định vị đúng thửa từ Sổ đỏ là bước đầu để phát hiện nhầm lô, lệch ranh trước khi đặt cọc.",
+ steps:["Chụp hoặc tải ảnh trang tọa độ trên Sổ đỏ.","Gnhà tự đọc các điểm tọa độ trên ảnh.","Ranh đất được vẽ lên bản đồ; xem vị trí, địa chỉ mới/cũ, rồi chọn mở khóa thông tin chuyên sâu nếu cần."],
+ cta:{h:MAP_TOOL, t:"Dùng ngay 1 chạm · Quét ảnh Sổ đỏ"},
+ cc:"Quyết định 05/2007/QĐ-BTNMT (hệ tọa độ quốc gia dùng trên Sổ đỏ).",
+ up:"Định vị là miễn phí; xem đủ quy hoạch, lộ giới, số Quyết định của thửa: mở khóa gói tra cứu từ 99.000 đ/lượt."},
+
+{g:"B", n:6, t:"Định vị & Đổi hệ tọa độ Sổ đỏ lên bản đồ vệ tinh", aud:["ks","mg","td","nh"],
+ who:["Kỹ sư đo vẽ có bảng tọa độ góc ranh trên Sổ đỏ cần đưa lên bản đồ vệ tinh.","Môi giới và thẩm định giá cần chỉ đường cho khách tới tận lô đất.","Ngân hàng cần xác minh vị trí tài sản bảo đảm theo tọa độ."],
+ get:["Chuyển tọa độ ghi trên Sổ đỏ sang vị trí trực quan trên bản đồ vệ tinh.","Đặt đúng vị trí theo kinh tuyến trục của từng tỉnh, tránh lệch vị trí khi đối chiếu.","Mở chỉ đường tới tận lô đất."],
+ goc:"Tọa độ nhập sai hệ hoặc sai kinh tuyến trục của tỉnh sẽ làm thửa bị lệch vị trí, dẫn tới kết luận sai về ranh và quy hoạch.",
+ steps:["Mở công cụ định vị tọa độ trên bản đồ mẫu.","Nhập các điểm tọa độ góc ranh ghi trên Sổ đỏ và chọn tỉnh.","Xem ranh hiện lên bản đồ vệ tinh và bấm chỉ đường tới lô đất."],
+ cta:{h:MAP_TOOL, t:"Dùng ngay 1 chạm · Định vị tọa độ"},
+ cc:"Quyết định 05/2007/QĐ-BTNMT (hệ quy chiếu và hệ tọa độ quốc gia, kinh tuyến trục theo tỉnh).",
+ up:"Cần đo đạc, áp ranh chính xác phục vụ hồ sơ: dịch vụ đo vẽ và Kiểm tra BĐS Trọn gói của Gnhà."},
+
+{g:"B", n:7, t:"Áp ranh Sổ đỏ kiểm tra đất & đo nhanh kích thước", aud:["ks","mg","nh","td"],
+ who:["Kỹ sư đo vẽ cần đo nhanh diện tích, cạnh, mặt tiền của thửa.","Môi giới cần kiểm tra kích thước thực tế có khớp Sổ đỏ khi dẫn khách xem.","Ngân hàng, thẩm định giá cần nhận diện sớm dấu hiệu lệch ranh, chồng lấn."],
+ get:["Vẽ hoặc áp ranh thửa lên bản đồ để đo nhanh diện tích, mặt tiền, chiều sâu, khoảng cách.","So kích thước đo được với số ghi trên Sổ đỏ.","Sớm phát hiện dấu hiệu lệch ranh hoặc chồng lấn với thửa bên cạnh."],
+ goc:"Lệch ranh, chồng lấn là nguyên nhân phổ biến của tranh chấp và khiến hồ sơ tách thửa, chuyển nhượng bị kéo dài.",
+ steps:["Mở công cụ vẽ ranh trên bản đồ mẫu.","Vẽ theo các góc ranh hoặc áp ranh từ Sổ đỏ lên bản đồ.","Đọc diện tích, mặt tiền, khoảng cách và đối chiếu với Sổ đỏ."],
+ cta:{h:MAP_TOOL, t:"Dùng ngay 1 chạm · Áp ranh & đo nhanh"},
+ cc:"Luật Đất đai số 31/2024/QH15; Quyết định 05/2007/QĐ-BTNMT.",
+ up:"Nghi ngờ chồng lấn, tranh chấp ranh: nhờ Luật sư Gnhà kiểm tra trong gói Kiểm tra BĐS Trọn gói 3.000.000 đ."},
+
+{g:"B", n:8, t:"Kiểm tra Độ cao nền đất & cảnh báo ngập úng / độ dốc", aud:["mg","td","ks","cb"],
+ who:["Người mua, chủ nhà muốn biết đất nền cao ráo hay trũng thấp dễ ngập.","Thẩm định giá cần xét yếu tố nền đất, độ dốc khi đánh giá giá trị.","Môi giới và kỹ sư xây dựng cần tư vấn san nền, thoát nước."],
+ get:["Xem nhanh cao độ nền đất theo vị trí thửa.","Nhận diện sớm vùng trũng dễ ngập úng hoặc đồi dốc cao.","Tránh mua nhầm đất trũng ngập hoặc đất dốc tốn chi phí san lấp."],
+ goc:"Nền đất trũng, hay ngập làm giảm giá trị sử dụng và giá trị tài sản; biết trước giúp thương lượng giá và dự trù chi phí tôn nền.",
+ steps:["Mở bản đồ mẫu và định vị thửa đất.","Bật lớp độ cao nền đất.","Xem cao độ và cảnh báo dễ ngập hoặc dốc tại vị trí thửa."],
+ cta:{h:MAP_TOOL, t:"Dùng ngay 1 chạm · Xem độ cao nền"},
+ cc:"Dữ liệu độ cao nền tham khảo theo vị trí thửa; đối chiếu hiện trạng thực tế khi giao dịch.",
+ up:"Cần đánh giá đầy đủ giá trị tài sản có xét nền đất: Tra lẻ Định giá 99.000 đ/lượt hoặc dịch vụ Thẩm định giá Gnhà."},
+
+{g:"B", n:9, t:"So sánh Hiện trạng thực tế & Lớp bản đồ quy hoạch", aud:["mg","nh","ks","cb"],
+ who:["Môi giới và người mua muốn nhìn rõ nhà, đất hiện hữu có nằm trên phần quy hoạch mở đường không.","Ngân hàng cần xem hiện trạng tài sản so với quy hoạch trước khi nhận thế chấp.","Kỹ sư xây dựng, nhà đầu tư cần đối chiếu hiện trạng với lớp quy hoạch."],
+ get:["Kéo thanh đối chiếu giữa ảnh vệ tinh hiện trạng và lớp bản đồ quy hoạch.","Nhìn rõ nhà/đất có vướng mở đường, hành lang an toàn hay không.","Giảm rủi ro mua phải nhà đã xây trên phần đất quy hoạch."],
+ goc:"Nhà xây trên phần đất quy hoạch mở đường, hành lang an toàn có thể không được công nhận khi xin phép xây dựng, hoàn công hoặc chuyển nhượng.",
+ steps:["Định vị thửa trên bản đồ mẫu.","Bật chế độ so sánh hiện trạng và quy hoạch.","Kéo thanh trượt qua lại để đối chiếu ảnh vệ tinh với lớp quy hoạch."],
+ cta:{h:MAP_TOOL, t:"Dùng ngay 1 chạm · So sánh hiện trạng"},
+ cc:"Luật Đất đai số 31/2024/QH15; Thông tư 16/2025/TT-BXD.",
+ up:"Cần kết luận về xây dựng, lộ giới, hành lang an toàn: Tra lẻ thông tin Xây dựng 99.000 đ/lượt hoặc Kiểm tra BĐS Trọn gói 3.000.000 đ."},
+
+{g:"B", n:10, t:"Cộng đồng Zalo Chăm sóc KH Pháp lý Gnhà & Kho tài liệu thực chiến", aud:["mg","nh","td","ks","cb"],
+ who:["Mọi nhóm khách muốn nhận file bản đồ, quyết định, bảng giá đất để lưu và dùng lại.","Môi giới muốn hỏi nhanh tình huống pháp lý cơ bản gặp khi dẫn khách.","Chủ nhà, nhà đầu tư cần được hướng dẫn bước tiếp theo."],
+ get:["Nhận file bản đồ quy hoạch, Quyết định đồ án, Bảng giá đất Nhà nước miễn phí.","Hỏi nhanh tình huống pháp lý cơ bản và được hướng dẫn.","Cập nhật tài liệu thực chiến và quy định mới về đất đai."],
+ goc:"Có sẵn tài liệu gốc và người hướng dẫn giúp khách chuẩn bị hồ sơ đúng ngay từ đầu, tránh mất thời gian đi lại.",
+ steps:["Bấm nút vào cộng đồng Zalo bên dưới.","Tham gia nhóm «Chăm sóc KH pháp lý-GNHA».","Nhắn tỉnh/thành và phường/xã cần nhận tài liệu, hoặc gửi câu hỏi pháp lý cơ bản."],
+ cta:{h:ZALO, t:"Dùng ngay 1 chạm · Vào Zalo cộng đồng", z:true},
+ cc:"Tài liệu chia sẻ trong cộng đồng là bản tham khảo; văn bản chính thức do cơ quan Nhà nước có thẩm quyền cung cấp.",
+ up:"Tình huống phức tạp cần Luật sư Gnhà xử lý: Kiểm tra BĐS Trọn gói 6 thông tin 3.000.000 đ hoặc dịch vụ Pháp lý Gnhà."}
+];
+
+var GROUPS = {A:{t:"A. Kho dữ liệu Quy hoạch & Giá đất miễn phí", s:"Xem trực tiếp trên bản đồ, ưng thì tải miễn phí qua Zalo"}, B:{t:"B. Bộ công cụ Bản đồ & Pháp lý miễn phí", s:"Tự thao tác để định vị, đo, đối chiếu và đổi địa chỉ"}};
+
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+function norm(s){ return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d"); }
+function li(a){ return "<ul>" + a.map(function(x){ return "<li>" + x + "</li>"; }).join("") + "</ul>"; }
+
+var list = document.getElementById("list");
+var html = "";
+["A","B"].forEach(function(g){
+  html += '<div class="group" data-group="' + g + '"><h3><span class="g">' + g + '</span><span>' + GROUPS[g].t + ' <small>· ' + GROUPS[g].s + '</small></span></h3>';
+  V.filter(function(v){ return v.g === g; }).forEach(function(v){
+    var id = "gt-" + v.n;
+    html += '<article class="acc lift" id="' + id + '" data-n="' + v.n + '" data-aud="' + v.aud.join(" ") + '">' +
+      '<div class="acc-head">' +
+        '<button type="button" class="acc-toggle" aria-expanded="false" aria-controls="' + id + '-body" id="' + id + '-btn">' +
+          '<span class="num">' + v.n + '</span>' +
+          '<span class="ttl"><b>' + v.t + '</b><span class="tags"><span class="tag free">Miễn phí</span>' + v.aud.map(function(a){ return '<span class="tag">' + AUD[a] + '</span>'; }).join("") + '</span></span>' +
+          '<span class="chev" aria-hidden="true">⌄</span>' +
+        '</button>' +
+        '<button type="button" class="acc-x" aria-label="Đóng mục ' + v.n + '" title="Đóng">×</button>' +
+      '</div>' +
+      '<div class="acc-body" id="' + id + '-body" role="region" aria-labelledby="' + id + '-btn">' +
+        '<div class="cols">' +
+          '<div class="col c1 lift"><h4>👤 Dành cho ai?</h4><div class="in">' + li(v.who) + '</div></div>' +
+          '<div class="col c2 lift"><h4>🎁 Được gì?</h4><div class="in">' + li(v.get) + '<div class="goc"><b>Góc nhìn Pháp lý Gnhà:</b> ' + v.goc + '</div></div></div>' +
+          '<div class="col c3 lift"><h4>👆 Sử dụng thế nào?</h4><div class="in"><ol class="steps">' + v.steps.map(function(s){ return "<li><span>" + s + "</span></li>"; }).join("") + '</ol>' +
+            '<a class="cta' + (v.cta.z ? " z" : "") + '" href="' + v.cta.h + '"' + (v.cta.z ? ' target="_blank" rel="noopener"' : "") + '>' + v.cta.t + ' →</a></div></div>' +
+        '</div>' +
+        '<div class="foot"><div class="cc"><b>Căn cứ pháp lý:</b> ' + v.cc + '</div><div class="up"><b>Miễn phí đến đây · Nâng cấp khi cần chắc chắn:</b> ' + v.up + '</div></div>' +
+      '</div>' +
+    '</article>';
+  });
+  html += '</div>';
+});
+list.innerHTML = html;
+
+var state = {aud:"all", q:""};
+var accs = Array.prototype.slice.call(document.querySelectorAll(".acc"));
+accs.forEach(function(a){ a.dataset.text = norm(a.textContent); });
+
+function setOpen(a, open){
+  a.classList.toggle("open", open);
+  a.querySelector(".acc-toggle").setAttribute("aria-expanded", open ? "true" : "false");
+}
+accs.forEach(function(a){
+  a.querySelector(".acc-toggle").addEventListener("click", function(){ setOpen(a, !a.classList.contains("open")); });
+  a.querySelector(".acc-x").addEventListener("click", function(){ setOpen(a, false); a.querySelector(".acc-toggle").focus({preventScroll:true}); });
+});
+
+function apply(){
+  var q = norm(state.q.trim());
+  var shown = 0;
+  accs.forEach(function(a){
+    var okA = state.aud === "all" || a.dataset.aud.split(" ").indexOf(state.aud) >= 0;
+    var okQ = !q || a.dataset.text.indexOf(q) >= 0;
+    var vis = okA && okQ;
+    a.hidden = !vis;
+    if (vis) shown++;
+  });
+  ["A","B"].forEach(function(g){
+    var sec = document.querySelector('.group[data-group="' + g + '"]');
+    sec.hidden = !sec.querySelector(".acc:not([hidden])");
+  });
+  document.getElementById("empty").classList.toggle("on", shown === 0);
+  var who = state.aud === "all" ? "tất cả nhóm" : "nhóm <b>" + AUD[state.aud] + "</b>";
+  document.getElementById("status").innerHTML = "Đang hiện <b>" + shown + "/10</b> giá trị miễn phí cho " + who + (state.q.trim() ? " · từ khóa «" + esc(state.q.trim()) + "»" : "") + ". Bấm vào từng giá trị để xem Dành cho ai · Được gì · Sử dụng thế nào.";
+}
+document.querySelectorAll(".aud button").forEach(function(b){
+  b.addEventListener("click", function(){
+    state.aud = b.dataset.aud;
+    document.querySelectorAll(".aud button").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    apply();
+  });
+});
+var qEl = document.getElementById("q");
+qEl.addEventListener("input", function(){ state.q = qEl.value; apply(); });
+document.getElementById("resetQ").addEventListener("click", function(){
+  qEl.value = ""; state.q = ""; state.aud = "all";
+  document.querySelectorAll(".aud button").forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.aud === "all" ? "true" : "false"); });
+  apply();
+});
+document.getElementById("openAll").addEventListener("click", function(){ accs.forEach(function(a){ if (!a.hidden) setOpen(a, true); }); });
+document.getElementById("closeAll").addEventListener("click", function(){ accs.forEach(function(a){ setOpen(a, false); }); });
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape") { var o = accs.filter(function(a){ return a.classList.contains("open"); }); if (o.length) { o.forEach(function(a){ setOpen(a, false); }); } }
+});
+apply();
+
+if (location.hash && /^#gt-\d+$/.test(location.hash)) {
+  var t = document.querySelector(location.hash);
+  if (t) { setOpen(t, true); setTimeout(function(){ t.scrollIntoView(); }, 50); }
+}
+})();
+</script>
+</body>
+</html>
