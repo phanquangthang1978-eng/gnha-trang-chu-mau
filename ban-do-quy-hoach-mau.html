@@ -37,47 +37,68 @@
         </label>
         <div class="sugg" id="sugg"></div>
       </div>
+      <div class="modes" role="tablist" aria-label="Chế độ bản đồ" hidden>
+        <button type="button" data-tab="quy-hoach">Tra cứu 6 thông tin</button>
+        <button type="button" data-tab="tin-dang">Tin đăng BĐS</button>
+        <button type="button" data-tab="kho">Kho miễn phí</button>
+      </div>
       <div class="pillsw" role="group" aria-label="Cấp hành chính">
         <button type="button" id="mode34" class="on">34 tỉnh mới (2 cấp)</button>
         <button type="button" id="mode63">63 tỉnh cũ (3 cấp)</button>
       </div>
       <button type="button" class="btn-dvhc" id="btnDvhc">Bảng ĐVHC 34↔63</button>
       <button type="button" class="btn-guide" id="btnGuide">? Hướng dẫn</button>
-      <div class="modes" role="tablist" aria-label="Chế độ bản đồ">
-        <button type="button" data-tab="quy-hoach">Tra cứu Quy hoạch</button>
-        <button type="button" data-tab="tin-dang">Tin đăng BĐS</button>
-        <button type="button" data-tab="kho">Kho tải miễn phí</button>
-      </div>
     </div>
-    <div class="fb-row chips" id="chipsQh">
-      <button type="button" class="chip on" data-tier="1">Tầng 1 Toàn quốc</button>
-      <button type="button" class="chip" data-tier="2">Tầng 2 Phường/Xã</button>
-      <button type="button" class="chip" data-tier="3">Tầng 3 Thửa đất</button>
+    <div class="fb-row journey" id="chipsQh" role="tablist" aria-label="6 công cụ theo luồng khách hàng" hidden>
+      <button type="button" class="jstep on" data-tool="qh" role="tab" aria-selected="true">Thông tin QH</button>
+      <button type="button" class="jstep" data-tool="gia" role="tab" aria-selected="false">Định giá BĐS</button>
+      <button type="button" class="jstep" data-tool="thue" role="tab" aria-selected="false">Thuế mua bán</button>
+      <button type="button" class="jstep" data-tool="nn" role="tab" aria-selected="false">Giá Nhà nước</button>
+      <button type="button" class="jstep" data-tool="xd" role="tab" aria-selected="false">Xây dựng</button>
+      <button type="button" class="jstep" data-tool="nc" role="tab" aria-selected="false">Ngăn chặn</button>
+      <button type="button" class="jall" data-tool="all">Xem cả 6</button>
     </div>
     <div class="fb-row chips" id="chipsTin" style="display:none">
       <label class="sel"><select id="fDeal" aria-label="Mua bán"><option value="ban">Mua bán</option></select></label>
       <label class="sel"><select id="fPrice" aria-label="Khoảng giá"><option value="">Khoảng giá</option><option value="0-5">Dưới 5 tỷ</option><option value="5-10">5 – 10 tỷ</option><option value="10-20">10 – 20 tỷ</option><option value="20-999">Trên 20 tỷ</option></select></label>
       <label class="sel"><select id="fType" aria-label="Loại BĐS"><option value="">Loại BĐS</option><option value="nhapho">Nhà phố</option><option value="bietthu">Biệt thự</option><option value="datnen">Đất nền</option><option value="canho">Căn hộ</option></select></label>
       <label class="sel"><select id="fLegal" aria-label="Pháp lý"><option value="">Pháp lý</option><option value="sohong">Sổ hồng riêng</option><option value="khongqh">Không dính quy hoạch</option><option value="gpxd">Có GPXD</option></select></label>
+      <label class="sel"><select id="fSort" aria-label="Sắp xếp"><option value="">Sắp xếp</option><option value="price-asc">Giá thấp → cao</option><option value="price-desc">Giá cao → thấp</option><option value="area-desc">Diện tích lớn</option></select></label>
     </div>
     <div class="fb-row chips" id="chipsKho" style="display:none">
-      <span class="chip on">Kho bản đồ quy hoạch</span>
-      <span class="chip">Quyết định đồ án</span>
-      <span class="chip">Bảng giá đất hằng năm Nhà nước</span>
+      <button type="button" class="chip on" data-kho="bd">1. Kho bản đồ QH</button>
+      <button type="button" class="chip" data-kho="qd">2. Quyết định đồ án</button>
+      <button type="button" class="chip" data-kho="bg">3. Bảng giá đất Nhà nước</button>
+      <button type="button" class="chip chip-zalo" id="chipKhoZalo">Nhận qua Zalo</button>
     </div>
   </div>
 
   <div class="body">
-    <aside class="rail" aria-label="Công cụ Gnhà">
-      <button type="button" data-tab="quy-hoach"><span class="icn">🗺️</span>Tra cứu QH</button>
-      <button type="button" data-tab="tin-dang"><span class="icn">🏠</span>Tin đăng</button>
-      <button type="button" data-tab="kho"><span class="icn">📦</span>Kho miễn phí</button>
-      <button type="button" id="railOcr"><span class="icn">📸</span>Quét Sổ đỏ</button>
-      <button type="button" id="railWiz"><span class="icn">➕</span>Đăng tin 3D</button>
-      <button type="button" id="railHv"><span class="icn">👑</span>Hội viên</button>
-      <button type="button" id="railSaved"><span class="icn">❤️</span>Đã lưu</button>
+    <aside class="rail" id="rail" aria-label="Thanh công cụ Gnhà">
+      <div class="rail-l1" id="railL1"></div>
+      <div class="rail-div" aria-hidden="true"></div>
+      <button type="button" class="rail-more" id="railMore" aria-expanded="false" aria-controls="railL2"><span class="icn">≡</span><span>Dịch vụ khác</span></button>
+      <div class="rail-l2" id="railL2" hidden></div>
     </aside>
-
+    <aside class="sidep on" id="sidep" aria-label="Bảng kết quả">
+      <div class="phd">
+        <div class="phd-tools">
+          <button type="button" class="backbtn" id="btnBack" disabled>← Quay lại</button>
+          <span class="sp"></span>
+          <button type="button" class="btn-dl" id="btnTaiBaoCao">⬇ Tải báo cáo</button>
+          <button type="button" class="iconbtn" id="collapsePanel" hidden aria-label="Thu gọn bảng">«</button>
+          <button type="button" class="x" id="closePanel" hidden aria-label="Đóng bảng">×</button>
+        </div>
+        <h1 id="pTitle">Thông tin QH</h1>
+        <p id="pSub">Chọn thửa trên bản đồ hoặc nhập số tờ / số thửa</p>
+        <div class="recent" id="recentStrip" hidden>
+          <span>Vừa xem</span>
+          <div id="recentList"></div>
+        </div>
+      </div>
+      <div class="pbody" id="pBody"></div>
+      <button type="button" class="panel-handle" id="panelHandle" aria-label="Thu gọn bảng kết quả">&lt;</button>
+    </aside>
     <section class="mapwrap" aria-label="Bản đồ Gnhà">
       <div id="map"></div>
       <div class="swipebox" id="swipeBox" hidden>
@@ -95,11 +116,6 @@
         </div>
         <div class="demsvg" id="demSvg"></div>
         <div class="demstat" id="demStat"></div>
-      </div>
-      <div class="modesw" role="tablist" aria-label="Chế độ bản đồ">
-        <button type="button" data-tab="quy-hoach">Bản đồ kiểm tra quy hoạch</button>
-        <button type="button" data-tab="tin-dang">Bản đồ tin đăng BĐS</button>
-        <button type="button" data-tab="kho">Kho dữ liệu Tải miễn phí</button>
       </div>
       <div class="featbar" id="featBar" hidden aria-label="Thanh tính năng đang bật">
         <span class="flabel">Đang bật</span>
@@ -204,37 +220,11 @@
       </div>
       <div class="hintbar" id="hint"></div>
       <button type="button" class="backfloat" id="backFloat" hidden>← Quay lại</button>
-      <button type="button" class="reopen" id="reopenPanel" hidden>Mở lại bảng</button>
+      <button type="button" class="reopen" id="reopenPanel" hidden>&gt;</button>
+      <div class="pcard" id="parcelCard" hidden></div>
     </section>
-
-    <aside class="sidep on" id="sidep" aria-label="Bảng kết quả">
-      <div class="phd">
-        <div class="phd-tools">
-          <button type="button" class="backbtn" id="btnBack" disabled>← Quay lại</button>
-          <span class="sp"></span>
-          <button type="button" class="iconbtn" id="collapsePanel" title="Thu gọn · Mở rộng toàn bản đồ" aria-label="Thu gọn bảng">»</button>
-          <button type="button" class="x" id="closePanel" title="Mở rộng toàn bản đồ" aria-label="Đóng bảng">×</button>
-        </div>
-        <h1 id="pTitle">Tra cứu Quy hoạch</h1>
-        <p id="pSub">Nhập tờ/thửa hoặc chọn mẫu để xem kết quả</p>
-        <div class="recent" id="recentStrip" hidden>
-          <span>Vừa xem</span>
-          <div id="recentList"></div>
-        </div>
-      </div>
-      <div class="pbody" id="pBody"></div>
-    </aside>
   </div>
 
-  <nav class="mrail" aria-label="Công cụ Gnhà trên điện thoại">
-    <button type="button" data-tab="quy-hoach"><span class="icn">🗺️</span>QH</button>
-    <button type="button" data-tab="tin-dang"><span class="icn">🏠</span>Tin</button>
-    <button type="button" data-tab="kho"><span class="icn">📦</span>Kho</button>
-    <button type="button" id="mOcr"><span class="icn">📸</span>Sổ đỏ</button>
-    <button type="button" id="mWiz"><span class="icn">➕</span>3D</button>
-    <button type="button" id="mHv"><span class="icn">👑</span>HV</button>
-    <button type="button" id="mSaved"><span class="icn">❤️</span>Lưu</button>
-  </nav>
 </div>
 
 <div class="mask" id="ocrMask">
@@ -299,7 +289,11 @@
     <button type="button" class="dpill on" id="tContour">Đường đồng mức</button>
     <button type="button" class="dpill on" id="tParcel">Ranh thửa</button>
     <button type="button" class="dpill on" id="tHouse">Khối nhà 3D</button>
+    <button type="button" class="dpill" id="tHeight">Bảng Khống Chế Chiều Cao</button>
+    <button type="button" class="dpill" id="tFeng">Phong thủy</button>
   </div>
+  <div class="heightcap" id="heightCap">Khống chế chiều cao minh họa · tối đa 20 m trên lớp mẫu</div>
+  <div class="fengshui" id="fengPan">Phong thủy<br>Đông Nam · minh họa</div>
   <div class="profile"><small>Mặt cắt cao độ Tây → Đông</small><canvas id="pcan"></canvas></div>
 </div>
 
@@ -327,6 +321,7 @@
     <div class="mbd" id="shareBody"></div>
   </div>
 </div>
+
 
 <div class="toast" id="toast"></div>
 
