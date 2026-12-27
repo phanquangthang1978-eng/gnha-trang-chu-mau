@@ -30,6 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/gnha-nav.css">
 
 <!-- JSON-LD Structured Data -->
 <script type="application/ld+json">
@@ -1520,7 +1521,7 @@ footer {
     </a>
     <div class="hdr-right">
       <a href="https://gnha.vn" class="hdr-link" target="_blank" rel="noopener">Trang chủ</a>
-      <a href="https://gnha.vn/kho-ban-do-quy-hoach" class="btn btn-primary btn-sm" target="_blank" rel="noopener" id="navMapBtn">Mở Bản đồ Gnhà →</a>
+      <a href="./ban-do-quy-hoach-mau.html" class="btn btn-primary btn-sm" id="navMapBtn">Mở Bản đồ Gnhà →</a>
     </div>
   </div>
 </header>
@@ -1648,7 +1649,7 @@ footer {
       </div>
       
       <div class="search-cta">
-        <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="btn-search" id="heroMapBtn" onclick="showResults()">🗺️ Xem trực tiếp & Tải miễn phí trên Bản đồ Gnhà →</a>
+        <a href="./ban-do-quy-hoach-mau.html" class="btn-search" id="heroMapBtn" onclick="showResults()">🗺️ Xem trực tiếp & Tải miễn phí trên Bản đồ Gnhà →</a>
       </div>
     </div>
   </div>
@@ -1744,7 +1745,7 @@ footer {
         <h3>Kho bản đồ quy hoạch<br>bo gọn ranh Phường/Xã</h3>
         <p>Bản đồ sử dụng đất, quy hoạch chi tiết 1/500, 1/2000 tại từng Phường/Xã – <b>bo sẵn ranh giới</b> để tra cứu nhanh.</p>
         <div class="sample-actions">
-          <a href="#map-section" class="btn btn-outline btn-sm">Xem trên bản đồ thật</a>
+          <a href="./ban-do-quy-hoach-mau.html?layer=qh" class="btn btn-outline btn-sm kho-map-link">Xem trên bản đồ thật</a>
           <a href="#form-section" class="btn btn-primary btn-sm">Đăng ký tải về</a>
         </div>
       </div>
@@ -1755,7 +1756,7 @@ footer {
         <h3>Quyết định đồ án quy hoạch<br>tầm nhìn 2030 · 2045 · 2060 · 100 năm</h3>
         <p>Trích lục văn bản pháp lý chính thức, hỗ trợ yêu cầu <b>tới từng số thửa</b> cho Ngân hàng & Thẩm định giá.</p>
         <div class="sample-actions">
-          <a href="#map-section" class="btn btn-outline btn-sm">Xem trên bản đồ thật</a>
+          <a href="./ban-do-quy-hoach-mau.html?layer=qh" class="btn btn-outline btn-sm kho-map-link">Xem trên bản đồ thật</a>
           <a href="#form-section" class="btn btn-primary btn-sm">Đăng ký tải về</a>
         </div>
       </div>
@@ -1766,7 +1767,7 @@ footer {
         <h3>Bảng giá đất hằng năm<br>Nhà nước ban hành</h3>
         <p>Giá đất từng vị trí, từng tuyến đường theo Quyết định UBND tỉnh – cập nhật hằng năm.</p>
         <div class="sample-actions">
-          <a href="#map-section" class="btn btn-outline btn-sm">Xem trên bản đồ thật</a>
+          <a href="./ban-do-quy-hoach-mau.html" class="btn btn-outline btn-sm kho-map-link">Xem trên bản đồ thật</a>
           <a href="#form-section" class="btn btn-primary btn-sm">Đăng ký tải về</a>
         </div>
       </div>
@@ -1931,7 +1932,7 @@ footer {
           
           <div class="success-actions">
             <a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener noreferrer" class="btn btn-zalo btn-lg" id="zaloBtn">📲 Vào Nhóm Zalo ngay</a>
-            <a href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener" class="btn btn-primary" id="successMapBtn">Mở Bản đồ Gnhà xem ngay →</a>
+            <a href="./ban-do-quy-hoach-mau.html" class="btn btn-primary" id="successMapBtn">Mở Bản đồ Gnhà xem ngay →</a>
             <button type="button" class="copy-btn" id="copyBtn">
               <b>📋 Sao chép thông tin gửi vào Nhóm Zalo</b>
               <small>Gnhà gửi đúng bộ dữ liệu anh/chị cần</small>
@@ -2280,92 +2281,18 @@ const PROVINCE_CODE_TO_2TIER_SLUG = {
   '15': 'lao-cai'      // Yên Bái → Lào Cai
 };
 
-// V3: Build smart Gnha.vn deep link URL
+// Deep link vào bản đồ quy hoạch mẫu trong bộ giao diện thống nhất
 function buildGnhaMapUrl() {
   const { mode, provinceName, districtName, wardName, street, provinceSlug: storedProvinceSlug, wardSlug: storedWardSlug } = selectedLocation;
-  
-  // V10: For 2-tier mode, use stored slugs and get ward name from data
-  if (mode === '2tier' && storedProvinceSlug) {
-    let url, label, shortLabel;
-    
-    if (storedWardSlug) {
-      url = `https://gnha.vn/kho-ban-do-quy-hoach/${storedProvinceSlug}/${storedWardSlug}`;
-      const shortWard = getWardName2Tier(storedProvinceSlug, storedWardSlug);
-      label = `Mở bản đồ Gnhà tại ${shortWard} →`;
-      shortLabel = `Mở tại ${shortWard} →`;
-    } else {
-      url = `https://gnha.vn/kho-ban-do-quy-hoach/${storedProvinceSlug}`;
-      const shortProvince = provinceName || getProvinceName2Tier(storedProvinceSlug);
-      label = `Mở bản đồ Gnhà tại ${shortProvince} →`;
-      shortLabel = `Mở tại ${shortProvince} →`;
-    }
-    
-    return { url, label, shortLabel };
-  }
-  
-  // V11: 3-tier mode: Use province CODE to map to valid 34-province slug
-  // This ensures 0% 404 errors for all 63 old provinces
-  const { provinceCode } = selectedLocation;
-  
-  // If no province selected, return general map page
-  if (!provinceCode || !provinceName) {
-    return {
-      url: 'https://gnha.vn/kho-ban-do-quy-hoach',
-      label: 'Xem trực tiếp trên Bản đồ Gnhà →',
-      shortLabel: 'Mở Bản đồ Gnhà →'
-    };
-  }
-  
-  // V11: Get the 2-tier province slug using the complete 63→34 mapping
-  let provinceSlug = PROVINCE_CODE_TO_2TIER_SLUG[provinceCode];
-  
-  // Fallback: if code not in mapping, try name-based lookup
-  if (!provinceSlug) {
-    provinceSlug = GNHA_PROVINCE_SLUGS[provinceName];
-    if (!provinceSlug) {
-      provinceSlug = toSlug(stripPrefix(provinceName));
-    }
-    // If still not in 34 provinces, fall back to general page
-    if (!province2TierExists(provinceSlug)) {
-      return {
-        url: 'https://gnha.vn/kho-ban-do-quy-hoach',
-        label: `Mở bản đồ Gnhà tại ${stripPrefix(provinceName)} →`,
-        shortLabel: `Mở tại ${stripPrefix(provinceName)} →`
-      };
-    }
-  }
-  
-  // V10: For 3-tier mode, check if the ward slug exists in 2-tier data
-  let wardSlug = null;
-  if (wardName) {
-    const cleanWard = stripPrefix(wardName);
-    const candidateSlug = toSlug(cleanWard);
-    
-    // Check if this ward slug exists in the 2-tier data for this province
-    if (ward2TierExists(provinceSlug, candidateSlug)) {
-      wardSlug = candidateSlug;
-    }
-  }
-  
-  // Determine the best URL strategy - NEVER 404
-  let url, label, shortLabel;
-  
-  // If we have a valid ward slug that exists in 2-tier data, deep link to ward
-  if (wardSlug) {
-    url = `https://gnha.vn/kho-ban-do-quy-hoach/${provinceSlug}/${wardSlug}`;
-    const shortWard = stripPrefix(wardName);
-    label = `Mở bản đồ Gnhà tại ${shortWard} →`;
-    shortLabel = `Mở tại ${shortWard} →`;
-  }
-  // V10: Ward not found in 2-tier data - fall back to province page (never 404)
-  else {
-    url = `https://gnha.vn/kho-ban-do-quy-hoach/${provinceSlug}`;
-    const shortProvince = stripPrefix(provinceName);
-    label = `Mở bản đồ Gnhà tại ${shortProvince} →`;
-    shortLabel = `Mở tại ${shortProvince} →`;
-  }
-  
-  return { url, label, shortLabel };
+  const modeQ = mode === '2tier' ? '2cap' : '3cap';
+  const provinceQ = storedProvinceSlug || (provinceName ? toSlug(stripPrefix(provinceName)) : '');
+  const wardQ = storedWardSlug || (wardName ? toSlug(stripPrefix(wardName)) : '');
+  const local = './ban-do-quy-hoach-mau.html?mode=' + modeQ +
+    (provinceQ ? '&province=' + encodeURIComponent(provinceQ) : '') +
+    (wardQ ? '&ward=' + encodeURIComponent(wardQ) : '');
+  const label = wardName ? ('Mở bản đồ Gnhà tại ' + stripPrefix(wardName) + ' →')
+    : (provinceName ? ('Mở bản đồ Gnhà tại ' + stripPrefix(provinceName) + ' →') : 'Xem trực tiếp trên Bản đồ Gnhà →');
+  return { url: local, label: label, shortLabel: label };
 }
 
 // V3: Update all Gnha map buttons with deep links
@@ -3362,7 +3289,16 @@ document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, 
 // Initialize
 // ========================================
 loadVnData();
+document.querySelectorAll('.kho-map-link').forEach(function(a){
+  a.addEventListener('click', function(){
+    try {
+      var built = buildGnhaMapUrl();
+      if (built && built.url) a.href = built.url;
+    } catch (e) {}
+  });
+});
 </script>
-
+<script src="./assets/gnha-shared-data.js"></script>
+<script src="./assets/gnha-nav.js"></script>
 </body>
 </html>
