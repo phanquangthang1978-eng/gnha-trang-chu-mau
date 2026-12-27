@@ -52,7 +52,7 @@ var OLD_ALIAS = {
   "Huế":"Thừa Thiên Huế","TP. Huế":"Thừa Thiên Huế","Thừa Thiên Huế":"Thừa Thiên Huế",
   "Bà Rịa – Vũng Tàu":"Bà Rịa - Vũng Tàu","Bà Rịa-Vũng Tàu":"Bà Rịa - Vũng Tàu","BR-VT":"Bà Rịa - Vũng Tàu"
 };
-var PAL = ["#F97316","#22C55E","#3B82F6","#EAB308","#A855F7","#EF4444","#14B8A6","#F43F5E","#84CC16","#0EA5E9"];
+var PAL = ["#FDBA9B","#93B5E1","#FDE6B8","#99D5C9","#F8A992","#B8C5E6"]; /* Gnhà brand pastel palette */
 var SEARCH = [
   {q:"Cà Mau mới", keys:["ca mau","cà mau"], lat:9.1768, lng:105.1518, zoom:16, tier:2, note:"Cà Mau mới = Cà Mau + Bạc Liêu", province:"ca-mau"},
   {q:"Bạc Liêu cũ", keys:["bac lieu","bạc liêu"], lat:9.2942, lng:105.7241, zoom:16, tier:2, note:"Nay thuộc Cà Mau mới", province:"ca-mau"},
@@ -584,7 +584,7 @@ function provinceTipHtml(old){
   var p63=findDvhc63ByName(old);
   var isConDao=dvhcFold(old)==="con dao";
   if (!p34) {
-    return '<div class="pthd"><span class="pth">'+esc(old)+'</span><button type="button" class="x" id="provCardClose" aria-label="Đóng thẻ tỉnh">×</button></div><span class="ptm">Chưa khớp dữ liệu địa chỉ sáp nhập</span>';
+    return '<div class="ptbar"><span class="ptbadge">Hồ sơ ĐVHC Gnhà</span><button type="button" class="x" id="provCardClose" aria-label="Đóng thẻ tỉnh">×</button></div><div class="pthd"><span class="pth">'+esc(old)+'</span></div><span class="ptm">Chưa khớp dữ liệu địa chỉ sáp nhập</span>';
   }
   var oldName=cardOldLabel(old, p63);
   var newName=cardNewLabel(p34);
@@ -592,9 +592,9 @@ function provinceTipHtml(old){
   if (isConDao) header="Côn Đảo (cũ) → "+newName+" (mới)";
   else if (dvhcUnchanged(p34)) header=newName+" (giữ nguyên)";
   else header=oldName+" (cũ) → "+newName+" (mới)";
-  var html='<div class="pthd"><div><span class="pth">'+esc(header)+'</span>'+
-    '<span class="ptm">'+mergerSubtitle(old, p34, p63)+'</span></div>'+
-    '<button type="button" class="x" id="provCardClose" aria-label="Đóng thẻ tỉnh">×</button></div>'+
+  var html='<div class="ptbar"><span class="ptbadge">Hồ sơ ĐVHC Gnhà</span><button type="button" class="x" id="provCardClose" aria-label="Đóng thẻ tỉnh">×</button></div>'+
+    '<div class="pthd"><div><span class="pth">'+esc(header)+'</span>'+
+    '<span class="ptm">'+mergerSubtitle(old, p34, p63)+'</span></div></div>'+
     '<div class="ptg">'+
       '<div><small>Diện tích</small><b>'+esc(fmtArea(p34.dienTichKm2))+'</b></div>'+
       '<div><small>Dân số</small><b>'+esc(fmtPop(p34.danSo))+'</b></div>'+
@@ -607,9 +607,10 @@ function provinceTipHtml(old){
     html+='<span class="pto">Côn Đảo nay là đặc khu thuộc '+esc(newName)+'</span>';
   }
   html+='<div class="ptacts">'+
-    '<button type="button" class="pri" id="provCardDvhc">Xem bảng Hành chính Cũ → Mới đầy đủ →</button>'+
-    '<button type="button" id="provCardZoom">Phóng tới tỉnh</button>'+
+    '<button type="button" class="pri" id="provCardDvhc">Xem bảng đối chiếu xã/phường</button>'+
+    '<button type="button" id="provCardKho">Mở Kho quy hoạch tỉnh này</button>'+
     '</div>'+
+    '<p class="ptlegal"><b>Góc nhìn Pháp lý Gnhà:</b> Chuẩn hóa địa chỉ công chứng, sang tên &amp; vay ngân hàng theo Nghị quyết 2025.</p>'+
     '<p class="ptsrc">Nguồn tham chiếu: Nghị quyết sáp nhập địa chỉ 2025 · TT16/2025/TT-BXD · Hệ tọa độ Sổ đỏ theo chuẩn Bộ TN&amp;MT</p>';
   return html;
 }
@@ -645,10 +646,14 @@ function bindProvCardActs(){
     e.preventDefault(); e.stopPropagation();
     if (cardOld) openDvhcForGeo(cardOld);
   };
-  var zoomBtn=$("provCardZoom");
-  if (zoomBtn) zoomBtn.onclick=function(e){
+  var khoBtn=$("provCardKho");
+  if (khoBtn) khoBtn.onclick=function(e){
     e.preventDefault(); e.stopPropagation();
-    if (cardOld) zoomIntoProvince(cardOld);
+    if (!cardOld) return;
+    var slug=slugOfProv(newProvName(cardOld)) || slugOfProv(cardOld);
+    if (slug) { state.province=slug; state.khoProv=slug; }
+    state.lookup.prov=newProvName(cardOld);
+    openKhoLive();
   };
 }
 function showProvTip(old){
@@ -678,17 +683,17 @@ function styleProvFill(old, hover){
   layer.eachLayer(function(path){
     if (state.mode34) {
       path.setStyle({
-        color: hover?"#fff":colorOf(neu),
-        weight: hover?2.4:0.4,
+        color: hover?"#FD6D41":"#142646",
+        weight: hover?2.4:0.9,
         fillColor: colorOf(neu),
-        fillOpacity: hover?0.82:0.52
+        fillOpacity: hover?0.48:0.28
       });
     } else {
       var inGroup = hoverOld && newProvName(hoverOld)===neu;
       path.setStyle({
-        color: hover?"#EA580C":(inGroup?"#FDBA74":"#fff"),
-        weight: hover?3: (inGroup?2:1.15),
-        fillOpacity: hover?0.78:0.5
+        color: hover?"#FD6D41":(inGroup?"#FD6D41":"#142646"),
+        weight: hover?3: (inGroup?1.8:0.9),
+        fillOpacity: hover?0.48:0.28
       });
     }
     if (hover && path.bringToFront) path.bringToFront();
@@ -768,7 +773,7 @@ function renderProvinces(){
     if (!state.mode34 && !merged) return;
     groups[neu].forEach(function(f){
       var outline=L.geoJSON(f,{pane:"provOutline", interactive:false, style:{
-        color: state.mode34?"#0F2744":"#EA580C",
+        color: state.mode34?"#142646":"#FD6D41",
         weight: state.mode34?4.5:5.5,
         fill:false, opacity:0.95
       }}).addTo(gProv);
@@ -783,10 +788,10 @@ function renderProvinces(){
     var old=f.properties.name, neu=newProvName(old);
     var col=state.mode34?colorOf(neu):colorOf(old,i);
     var layer=L.geoJSON(f,{style:{
-      color: state.mode34?col:"#fff",
-      weight: state.mode34?0.35:1.15,
+      color: "#142646",
+      weight: state.mode34?0.9:1,
       fillColor: col,
-      fillOpacity: 0.52
+      fillOpacity: 0.28
     }});
     layer.on("mouseover", function(e){ setProvHover(old, e.latlng); });
     layer.on("mousemove", function(){ if (hoverOld!==old) setProvHover(old); else showProvTip(old); });
@@ -1071,7 +1076,7 @@ function renderIsles(){
   gIsle.clearLayers();
   [{ll:[16.83,112.33], t:"Hoàng Sa (Việt Nam)"},{ll:[8.64,111.92], t:"Trường Sa (Việt Nam)"}].forEach(function(it){
     L.circleMarker(it.ll,{radius:5,color:"#fff",weight:1,fillColor:"#DC2626",fillOpacity:.9}).addTo(gIsle);
-    L.marker(it.ll,{interactive:false, icon:L.divIcon({className:"map-ico", html:'<div class="lbl isle">'+it.t+"</div>"})}).addTo(gIsle);
+    L.marker(it.ll,{interactive:false, icon:L.divIcon({className:"map-ico", html:'<div class="lbl isle"><span class="istar" aria-hidden="true">★</span>'+it.t+"</div>"})}).addTo(gIsle);
   });
 }
 function renderWards(){
@@ -1280,7 +1285,7 @@ function fitNationalVietnam(){
 }
 function goTier(n, name){
   state.tier=n; tierLock=Date.now()+1400;
-  if (n===1) fitNationalVietnam();
+  if (n===1) { hideParcelCard(); fitNationalVietnam(); }
   if (n===2) {
     if (name && /Cà Mau|Bạc Liêu/.test(name)) map.flyTo([9.1768,105.1518], 16, {duration:.8});
     else if (name && /Hồ Chí Minh|Bình Dương|Vũng Tàu/.test(name)) map.flyTo([10.7826,106.6852], 16, {duration:.8});
@@ -2005,13 +2010,20 @@ function openParcel(p){
   renderSubNav();
   syncChrome();
 }
+var parcelCardDismissed=null;
 function hideParcelCard(){
   var card=$("parcelCard"); if(card) card.hidden=true;
 }
+function dismissParcelCard(){
+  parcelCardDismissed=state.selected||true;
+  hideParcelCard();
+}
 function showParcelCard(p){
   var card=$("parcelCard"); if(!card || !p) return;
+  if (map.getZoom()<12) { card.hidden=true; return; }
   card.hidden=false;
-  card.innerHTML='<b>'+esc(p.addr2)+'</b>'+
+  card.innerHTML='<button type="button" class="pcx" id="pcClose" aria-label="Đóng thẻ thửa đất" title="Đóng">×</button>'+
+    '<b>'+esc(p.addr2)+'</b>'+
     '<small>Thửa '+p.thua+', Tờ '+p.to+' | Diện tích: '+fmt(p.m2,0)+' m²</small>'+
     '<p class="pclegal">Đối chiếu diện tích và ranh với Giấy chứng nhận trước khi đặt cọc.</p>'+
     '<div class="pacts"><button type="button" class="sell" id="pcSell">Đăng bán</button>'+
@@ -2019,6 +2031,8 @@ function showParcelCard(p){
   placeParcelCard(p);
   if ($("pcSell")) $("pcSell").onclick=function(e){ e.stopPropagation(); openWiz(p); };
   if ($("pcShare")) $("pcShare").onclick=function(e){ e.stopPropagation(); openShareCard(p.lat, p.lng, "quy-hoach"); };
+  if ($("pcClose")) $("pcClose").onclick=function(e){ e.preventDefault(); e.stopPropagation(); dismissParcelCard(); };
+  if (window.L && L.DomEvent) { L.DomEvent.disableClickPropagation(card); L.DomEvent.disableScrollPropagation(card); }
 }
 function placeParcelCard(p){
   var card=$("parcelCard"); if(!card || card.hidden || !p) return;
@@ -2499,8 +2513,11 @@ function renderCompare(){
   bar.hidden=false;
   var items=compareIds.map(listingById).filter(Boolean);
   bar.innerHTML='<div class="ci">So sánh BĐS: '+(items.map(function(d){ return fmtTy(d.price)+" · "+d.area+" m²"; }).join("  |  ") || "Bấm 2 tin trên danh sách")+'</div>'+
-    '<button type="button" class="dpill" id="cmpClose">Xong</button>';
-  if ($("cmpClose")) $("cmpClose").onclick=function(){ state.compare=false; compareIds=[]; renderCompare(); syncFeatBar(); };
+    '<button type="button" class="dpill" id="cmpClose">Xong</button>'+
+    '<button type="button" class="cmpx" id="cmpCloseX" aria-label="Đóng so sánh" title="Đóng">×</button>';
+  function closeCmp(){ state.compare=false; compareIds=[]; renderCompare(); syncFeatBar(); }
+  if ($("cmpClose")) $("cmpClose").onclick=closeCmp;
+  if ($("cmpCloseX")) $("cmpCloseX").onclick=closeCmp;
 }
 var DOCK_CORE={
   "quy-hoach":["btnOcr","btnVnConvert","btnDo","btnSwipe"],
@@ -3919,6 +3936,7 @@ map.on("dblclick", function(e){
 map.on("mousemove", function(e){ updateStatus(e.latlng); });
 map.on("move", function(){ updateStatus(map.getCenter()); if (hoverListing){ var d=listingById(hoverListing); if(d) showPreview(d); } if (state.selected){ var pc=parcelById(state.selected); if(pc) placeParcelCard(pc); } });
 map.on("zoomend", function(){
+  if (map.getZoom()<12 || state.tier===1) hideParcelCard();
   if (Date.now()<tierLock){ refresh(); return; }
   var z=map.getZoom();
   if (z<=7 && state.tier!==1){ state.tier=1; refresh(); }
@@ -3929,6 +3947,88 @@ map.on("zoomend", function(){
 });
 map.on("moveend", function(){ if(state.layers.contour) renderContour(); });
 window.addEventListener("resize", function(){ map.invalidateSize(); if($("terrain").classList.contains("on")) draw3d(); });
+
+/* deep links from Trang chủ: ?ocr=1, ?q= / ?query=, ?goi=, ?tab=kho */
+function applyHomeDeepLinks(qv){
+  var P=qs();
+  if (!qv) {
+    qv=(P.get("query")||"").trim();
+    if (qv && $("q")) {
+      $("q").value=qv;
+      var ql=qv.toLowerCase();
+      var hit=SEARCH.filter(function(s){
+        return s.keys.some(function(k){ return ql.indexOf(k)>=0 || k.indexOf(ql)>=0; }) || s.q.toLowerCase().indexOf(ql)>=0;
+      })[0];
+      if (hit) {
+        map.setView([hit.lat, hit.lng], hit.zoom);
+        if (hit.tier) state.tier=hit.tier;
+        if (hit.province) { state.province=hit.province; state.khoProv=hit.province; }
+        if (hit.ward) { state.ward=hit.ward; state.khoWard=hit.ward; }
+      }
+    }
+  }
+  if (qv && $("q")) {
+    $("q").value=qv;
+    if (state.tab==="quy-hoach" && state.lookupStep===1 && $("lookupBox")) {
+      var isParcelNo=/^(tờ|to|thửa|thua)\b|^\d+(\s*[\/]\s*\d+)?$/i.test(qv);
+      if (!isParcelNo) {
+        state.lookupMode="diachi";
+        state.lookup.addr=qv;
+        showLookupForm();
+      }
+    }
+    if (state.tab==="tin-dang" && $("sugg")) renderSugg(qv);
+  }
+  if (P.get("ocr")==="1") {
+    state.svc="tra-cuu";
+    state.tab="quy-hoach";
+    state.lookupStep=1;
+    state.lookupMode="hinhanh";
+    showLookupForm();
+    var hb=document.querySelector('[data-lkmode="hinhanh"]');
+    if (hb) hb.focus({preventScroll:true});
+  }
+  var goi=(P.get("goi")||"").trim();
+  if (goi) {
+    state.svc="tra-cuu";
+    state.tab="quy-hoach";
+    if (!(state.lookupStep>=2 && state.selected)) {
+      var gp=parcelById("hcm-xh-38") || PARCELS[0];
+      if (gp) { state.tier=3; map.setView([gp.lat, gp.lng], 18); state.lookupStep=2; openParcel(gp); }
+      else showLookupForm();
+    }
+    highlightGoiTier(goi);
+  }
+  if (P.get("tab")==="kho") {
+    var kp=P.get("province") || P.get("tinh");
+    if (kp) {
+      var kpl=kp.toLowerCase();
+      var kpr=PROVS.filter(function(x){ return x.slug===kp || x.name.toLowerCase().indexOf(kpl)>=0; })[0];
+      state.lookup.prov = kpr ? kpr.name : kp.replace(/-/g," ").replace(/\b\w/g, function(c){ return c.toUpperCase(); });
+      if (kpr) { state.khoProv=kpr.slug; state.province=kpr.slug; }
+    }
+    openService("mien-phi");
+    if (P.get("ward")) highlightWardByName(state.khoWard);
+  }
+}
+function highlightGoiTier(goi){
+  var box=$("priceCta");
+  if (!box) return;
+  var tiers=box.querySelectorAll(".tier");
+  if (!tiers.length) return;
+  var g=String(goi).toLowerCase(), idx=-1;
+  if (g==="1" || g==="le" || g==="tra-le") idx=0;
+  else if (g==="hoi-vien" || g==="hv" || g==="1990") idx=1;
+  else if (g==="chuyen-gia" || g==="chuyen_gia") idx=2;
+  else if (g==="tron-goi" || g==="6" || g==="goi6") idx=3;
+  if (idx<0 || !tiers[idx]) return;
+  var t=tiers[idx];
+  t.setAttribute("data-goi-selected", g);
+  t.setAttribute("aria-current", "true");
+  t.style.outline="3px solid #FD6D41";
+  t.style.outlineOffset="2px";
+  setTimeout(function(){ try { t.scrollIntoView({block:"center", behavior:"smooth"}); } catch(e){} }, 250);
+}
 
 /* deep link */
 (function applyQuery(){
@@ -3962,7 +4062,6 @@ window.addEventListener("resize", function(){ map.invalidateSize(); if($("terrai
       if (hit.tier) state.tier = hit.tier;
       if (hit.province) { state.province = hit.province; state.khoProv = hit.province; }
       if (hit.ward) { state.ward = hit.ward; state.khoWard = hit.ward; }
-      if (hit.parcel) { var hp = parcelById(hit.parcel); if (hp) openParcel(hp); }
     }
   }
   if (p) { var pc=parcelById(p); if(pc){ state.tier=3; map.setView([pc.lat,pc.lng], 18); openParcel(pc); } }
@@ -3971,7 +4070,7 @@ window.addEventListener("resize", function(){ map.invalidateSize(); if($("terrai
     if (isFinite(dlat) && isFinite(dlng)) { state.tier=3; map.setView([dlat, dlng], 18); }
   }
   else if (startTab==="quy-hoach" && !qv) { state.tier=3; map.setView([10.7834,106.6886], 17); showLookupForm(); }
-  if (qs().get("ocr")==="1" && $("ocrMask")) { $("ocrMask").classList.add("on"); $("ocrSteps").classList.remove("on"); $("ocrCard").classList.remove("on"); $("ocrPrev").style.display="none"; }
+  applyHomeDeepLinks(qv);
   refresh();
   updateStatus(map.getCenter());
   skipHist = false;
@@ -3980,6 +4079,28 @@ window.addEventListener("resize", function(){ map.invalidateSize(); if($("terrai
   renderRecent();
   setTimeout(function(){ map.invalidateSize(); }, 200);
   hideGuide();
+})();
+
+/* every modal mask: close with × (wired above), backdrop click, or Escape */
+(function wireMaskClose(){
+  ["ocrMask","wizMask","hvMask","pdfMask","dvhcMask","vnMask","shareMask","discMask"].forEach(function(id){
+    var m=$(id); if(!m) return;
+    m.addEventListener("click", function(e){
+      if (e.target!==m) return;
+      m.classList.remove("on");
+      if (id==="dvhcMask") closeDvhc();
+      syncFeatBar();
+    });
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key!=="Escape") return;
+    ["ocrMask","wizMask","hvMask","pdfMask","vnMask","shareMask","discMask"].forEach(function(id){
+      var m=$(id); if (m && m.classList.contains("on")) m.classList.remove("on");
+    });
+    ["advPop","guidePop"].forEach(function(id){ var p=$(id); if (p && !p.hidden) p.hidden=true; });
+    dismissParcelCard();
+    syncFeatBar();
+  });
 })();
 
 window.__gnhaWorkspace = { map:map, state:state, setTab:setTab, setTool:setTool, openParcel:openParcel, openListing:openListing, goBack:goBack, collapsePanel:collapsePanel, expandPanel:expandPanel, hist:hist, recent:recent, showGuide:showGuide, hideGuide:hideGuide, provinceTipHtml:provinceTipHtml, dvhc34FromGeo:dvhc34FromGeo, findDvhc63ByName:findDvhc63ByName, openDvhcForGeo:openDvhcForGeo, openDvhcOverview:openDvhcOverview, goTier:goTier, GEO:GEO, openVnConvert:openVnConvert, startSwipe:startSwipe, startDem:startDem, openShareCard:openShareCard, openSvcDrawer:openSvcDrawer, closeSvcDrawer:closeSvcDrawer, showLookupForm:showLookupForm, openService:openService, renderMapTools:renderMapTools, renderValueHub:renderValueHub, activateHubTool:activateHubTool };
