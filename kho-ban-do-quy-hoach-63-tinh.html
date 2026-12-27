@@ -1521,7 +1521,7 @@ footer {
     </a>
     <div class="hdr-right">
       <a href="https://gnha.vn" class="hdr-link" target="_blank" rel="noopener">Trang chủ</a>
-      <a href="./ban-do-quy-hoach-mau.html" class="btn btn-primary btn-sm" id="navMapBtn">Mở Bản đồ Gnhà →</a>
+      <a href="./ban-do-tin-dang-bds.html?tab=kho" class="btn btn-primary btn-sm" id="navMapBtn">Mở Bản đồ Gnhà →</a>
     </div>
   </div>
 </header>
@@ -1649,7 +1649,7 @@ footer {
       </div>
       
       <div class="search-cta">
-        <a href="./ban-do-quy-hoach-mau.html" class="btn-search" id="heroMapBtn" onclick="showResults()">🗺️ Xem trực tiếp & Tải miễn phí trên Bản đồ Gnhà →</a>
+        <a href="./ban-do-tin-dang-bds.html?tab=kho" class="btn-search" id="heroMapBtn" onclick="showResults()">🗺️ Xem trực tiếp & Tải miễn phí trên Bản đồ Gnhà →</a>
       </div>
     </div>
   </div>
@@ -1745,7 +1745,7 @@ footer {
         <h3>Kho bản đồ quy hoạch<br>bo gọn ranh Phường/Xã</h3>
         <p>Bản đồ sử dụng đất, quy hoạch chi tiết 1/500, 1/2000 tại từng Phường/Xã – <b>bo sẵn ranh giới</b> để tra cứu nhanh.</p>
         <div class="sample-actions">
-          <a href="./ban-do-quy-hoach-mau.html?layer=qh" class="btn btn-outline btn-sm kho-map-link">Xem trên bản đồ thật</a>
+          <a href="./ban-do-tin-dang-bds.html?tab=kho" class="btn btn-outline btn-sm kho-map-link">Xem trên bản đồ thật</a>
           <a href="#form-section" class="btn btn-primary btn-sm">Đăng ký tải về</a>
         </div>
       </div>
@@ -1756,7 +1756,7 @@ footer {
         <h3>Quyết định đồ án quy hoạch<br>tầm nhìn 2030 · 2045 · 2060 · 100 năm</h3>
         <p>Trích lục văn bản pháp lý chính thức, hỗ trợ yêu cầu <b>tới từng số thửa</b> cho Ngân hàng & Thẩm định giá.</p>
         <div class="sample-actions">
-          <a href="./ban-do-quy-hoach-mau.html?layer=qh" class="btn btn-outline btn-sm kho-map-link">Xem trên bản đồ thật</a>
+          <a href="./ban-do-tin-dang-bds.html?tab=kho" class="btn btn-outline btn-sm kho-map-link">Xem trên bản đồ thật</a>
           <a href="#form-section" class="btn btn-primary btn-sm">Đăng ký tải về</a>
         </div>
       </div>
@@ -1767,7 +1767,7 @@ footer {
         <h3>Bảng giá đất hằng năm<br>Nhà nước ban hành</h3>
         <p>Giá đất từng vị trí, từng tuyến đường theo Quyết định UBND tỉnh – cập nhật hằng năm.</p>
         <div class="sample-actions">
-          <a href="./ban-do-quy-hoach-mau.html" class="btn btn-outline btn-sm kho-map-link">Xem trên bản đồ thật</a>
+          <a href="./ban-do-tin-dang-bds.html?tab=kho" class="btn btn-outline btn-sm kho-map-link">Xem trên bản đồ thật</a>
           <a href="#form-section" class="btn btn-primary btn-sm">Đăng ký tải về</a>
         </div>
       </div>
@@ -1932,7 +1932,7 @@ footer {
           
           <div class="success-actions">
             <a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener noreferrer" class="btn btn-zalo btn-lg" id="zaloBtn">📲 Vào Nhóm Zalo ngay</a>
-            <a href="./ban-do-quy-hoach-mau.html" class="btn btn-primary" id="successMapBtn">Mở Bản đồ Gnhà xem ngay →</a>
+            <a href="./ban-do-tin-dang-bds.html?tab=kho" class="btn btn-primary" id="successMapBtn">Mở Bản đồ Gnhà xem ngay →</a>
             <button type="button" class="copy-btn" id="copyBtn">
               <b>📋 Sao chép thông tin gửi vào Nhóm Zalo</b>
               <small>Gnhà gửi đúng bộ dữ liệu anh/chị cần</small>
@@ -2287,7 +2287,7 @@ function buildGnhaMapUrl() {
   const modeQ = mode === '2tier' ? '2cap' : '3cap';
   const provinceQ = storedProvinceSlug || (provinceName ? toSlug(stripPrefix(provinceName)) : '');
   const wardQ = storedWardSlug || (wardName ? toSlug(stripPrefix(wardName)) : '');
-  const local = './ban-do-quy-hoach-mau.html?mode=' + modeQ +
+  const local = './ban-do-tin-dang-bds.html?tab=kho&mode=' + modeQ +
     (provinceQ ? '&province=' + encodeURIComponent(provinceQ) : '') +
     (wardQ ? '&ward=' + encodeURIComponent(wardQ) : '');
   const label = wardName ? ('Mở bản đồ Gnhà tại ' + stripPrefix(wardName) + ' →')
