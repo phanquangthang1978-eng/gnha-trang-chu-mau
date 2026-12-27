@@ -184,6 +184,7 @@ var state = {
   layers:{prov:true, ward:true, qh:true, parcel:true, lo:true, tin:true, contour:false, heat:false},
   qhOp:0.48, selected:null, listing:null, unlocked:false, measure:[], measuring:false, zoning:false, zonePts:[],
   drawing:false, drawPts:[], editing:false, vnPick:false, compare:false, giaOn:false,
+  swipe:false, demOn:false, demPts:[], vnParcel:null,
   savedP: [], savedL: [], deal:"ban", price:"", type:"", legal:"",
   lookup:{prov:"TP. Hồ Chí Minh", dist:"", ward:"Phường Xuân Hòa", to:"12", thua:"45", addr:""},
   khoNeed:["bd","qd","bg"], khoOk:false,
@@ -314,37 +315,66 @@ function mergerLine(p){
   if (dvhcUnchanged(p)) return "Không sáp nhập";
   return "Sáp nhập: "+p.truocSapNhap;
 }
+function cardOldLabel(old, p63){
+  if (dvhcFold(old)==="con dao") return "Côn Đảo";
+  if (p63) return dvhcDisplayOld(p63, old);
+  return shortOldName(old);
+}
+function cardNewLabel(p34){
+  if (!p34) return "";
+  if (p34.ten==="Hà Nội" || p34.ten==="TP. Hà Nội") return "Hà Nội";
+  return dvhcDisplayNew(p34);
+}
+function mergerSubtitle(old, p34, p63){
+  if (!p34) return "Chưa khớp dữ liệu ĐVHC";
+  if (dvhcUnchanged(p34) && dvhcFold(old)!=="con dao") return "Không sáp nhập · giữ nguyên địa giới";
+  var hovered=cardOldLabel(old, p63);
+  var names=[];
+  String(p34.truocSapNhap||"").split(",").forEach(function(part){
+    var n=part.replace(/^\s+|\s+$/g,"");
+    if (!n) return;
+    if (/hồ chí minh/i.test(n)) n="TP. Hồ Chí Minh";
+    names.push(n);
+  });
+  if (!names.length) names=groupOldNames(newProvName(old)).filter(function(x){ return x!=="Côn Đảo"; }).map(shortOldName);
+  names=names.filter(function(n){ return dvhcFold(n)!==dvhcFold(hovered); });
+  names.unshift(hovered);
+  return 'Sáp nhập từ: '+names.map(function(n,i){
+    return i===0 ? "<b>"+esc(n)+"</b>" : esc(n);
+  }).join(" · ");
+}
 function provinceTipHtml(old){
   var p34=dvhc34FromGeo(old);
   var p63=findDvhc63ByName(old);
   var isConDao=dvhcFold(old)==="con dao";
   if (!p34) {
-    return '<span class="pth">'+esc(old)+'</span><span class="ptm">Chưa khớp dữ liệu ĐVHC</span>';
+    return '<div class="pthd"><span class="pth">'+esc(old)+'</span><button type="button" class="x" id="provCardClose" aria-label="Đóng thẻ tỉnh">×</button></div><span class="ptm">Chưa khớp dữ liệu ĐVHC</span>';
   }
+  var oldName=cardOldLabel(old, p63);
+  var newName=cardNewLabel(p34);
   var header;
-  if (state.mode34) {
-    header = dvhcDisplayNew(p34)+(dvhcUnchanged(p34)?" (giữ nguyên)":" (mới)");
-  } else if (isConDao) {
-    header = dvhcDisplayNew(p34)+" – Côn Đảo (cũ)";
-  } else if (dvhcUnchanged(p34)) {
-    header = dvhcDisplayNew(p34)+" (giữ nguyên)";
-  } else {
-    header = dvhcDisplayNew(p34)+" – "+dvhcDisplayOld(p63, old)+" (cũ)";
-  }
-  var html='<span class="pth">'+esc(header)+'</span>'+
-    '<span class="ptm">'+esc(mergerLine(p34))+'</span>'+
+  if (isConDao) header="Côn Đảo (cũ) → "+newName+" (mới)";
+  else if (dvhcUnchanged(p34)) header=newName+" (giữ nguyên)";
+  else header=oldName+" (cũ) → "+newName+" (mới)";
+  var html='<div class="pthd"><div><span class="pth">'+esc(header)+'</span>'+
+    '<span class="ptm">'+mergerSubtitle(old, p34, p63)+'</span></div>'+
+    '<button type="button" class="x" id="provCardClose" aria-label="Đóng thẻ tỉnh">×</button></div>'+
     '<div class="ptg">'+
       '<div><small>Diện tích</small><b>'+esc(fmtArea(p34.dienTichKm2))+'</b></div>'+
       '<div><small>Dân số</small><b>'+esc(fmtPop(p34.danSo))+'</b></div>'+
       '<div><small>Mật độ</small><b>'+esc(fmtDen(p34.matDo))+'</b></div>'+
       '<div><small>Quy mô</small><b>'+esc(fmtInt(p34.soXa))+' phường/xã/đặc khu</b></div>'+
     '</div>';
-  if (!state.mode34 && p63) {
-    html+='<span class="pto">'+esc(fmtInt(p63.soHuyenCu))+' huyện/quận · '+esc(fmtInt(p63.soXaCu))+' xã/phường cũ · KTT VN2000 '+esc(p63.kinhTuyenTruc)+'</span>';
-  } else if (!state.mode34 && isConDao) {
-    html+='<span class="pto">Côn Đảo nay là đặc khu thuộc '+esc(dvhcDisplayNew(p34))+'</span>';
+  if (p63) {
+    html+='<span class="pto">'+esc(fmtInt(p63.soHuyenCu))+' huyện/quận cũ · '+esc(fmtInt(p63.soXaCu))+' xã/phường cũ · KTT VN2000 '+esc(p63.kinhTuyenTruc)+'</span>';
+  } else if (isConDao) {
+    html+='<span class="pto">Côn Đảo nay là đặc khu thuộc '+esc(newName)+'</span>';
   }
-  html+='<span class="pthint">Bấm vào tỉnh để xem bảng Hành chính Cũ → Mới đầy đủ</span>';
+  html+='<div class="ptacts">'+
+    '<button type="button" class="pri" id="provCardDvhc">Xem bảng Hành chính Cũ → Mới đầy đủ →</button>'+
+    '<button type="button" id="provCardZoom">Phóng tới tỉnh</button>'+
+    '</div>'+
+    '<p class="ptsrc">Nguồn tham chiếu: Nghị quyết ĐVHC 2025 · TT16/2025/TT-BXD · Hệ quy chiếu VN-2000 chuẩn Bộ TN&amp;MT</p>';
   return html;
 }
 function colorOf(name,i){ var h=0; for(var k=0;k<name.length;k++) h=(h*31+name.charCodeAt(k))>>>0; return PAL[(h+(i||0))%PAL.length]; }
@@ -358,27 +388,53 @@ function nearestParcel(){
 
 var provFill = {};
 var hoverOld = null;
+var cardOld = null;
+var provCardClosedOld = null;
 function hideProvTip(){
   var tip=$("provTip"); if(tip){ tip.hidden=true; tip.innerHTML=""; }
+  document.body.classList.remove("provcard-on");
   hoverOld=null;
+  cardOld=null;
 }
-function showProvTip(old, latlng){
+function bindProvCardActs(){
+  var close=$("provCardClose");
+  if (close) close.onclick=function(e){
+    e.preventDefault(); e.stopPropagation();
+    provCardClosedOld = cardOld;
+    var tip=$("provTip"); if(tip){ tip.hidden=true; }
+    document.body.classList.remove("provcard-on");
+  };
+  var openBtn=$("provCardDvhc");
+  if (openBtn) openBtn.onclick=function(e){
+    e.preventDefault(); e.stopPropagation();
+    if (cardOld) openDvhcForGeo(cardOld);
+  };
+  var zoomBtn=$("provCardZoom");
+  if (zoomBtn) zoomBtn.onclick=function(e){
+    e.preventDefault(); e.stopPropagation();
+    if (cardOld) zoomIntoProvince(cardOld);
+  };
+}
+function showProvTip(old){
   var tip=$("provTip"); if(!tip) return;
-  if ($("dvhcMask") && $("dvhcMask").classList.contains("on")) { tip.hidden=true; return; }
+  if ($("dvhcMask") && $("dvhcMask").classList.contains("on")) { tip.hidden=true; document.body.classList.remove("provcard-on"); return; }
+  if (provCardClosedOld && provCardClosedOld===old) { tip.hidden=true; cardOld=old; document.body.classList.remove("provcard-on"); return; }
+  if (provCardClosedOld && provCardClosedOld!==old) provCardClosedOld=null;
+  cardOld=old;
   tip.hidden=false;
+  document.body.classList.add("provcard-on");
+  tip.style.left="";
+  tip.style.top="";
   tip.innerHTML=provinceTipHtml(old);
-  var pt=map.latLngToContainerPoint(latlng);
-  var wrap=tip.parentNode;
-  var maxW=wrap?wrap.clientWidth:window.innerWidth;
-  var maxH=(wrap?wrap.clientHeight:window.innerHeight)-120;
-  var tw=tip.offsetWidth||320, th=tip.offsetHeight||210;
-  var left=pt.x+16, top=pt.y+16;
-  if (left+tw>maxW-8) left=Math.max(8, pt.x-tw-12);
-  if (pt.y>maxH*0.52 || top+th>maxH-8) top=pt.y-th-12;
-  if (top<8) top=8;
-  if (top+th>maxH) top=Math.max(8, maxH-th-8);
-  tip.style.left=Math.max(8, left)+"px";
-  tip.style.top=Math.max(8, top)+"px";
+  bindProvCardActs();
+}
+function drawToolCapturing(){
+  return !!(state.measuring || state.zoning || state.drawing || state.vnPick || state.demOn);
+}
+function drawToolToast(){
+  var name = state.zoning ? "Khoanh vùng" : state.measuring ? "Đo đạc" : state.drawing ? "Vẽ thửa" : state.demOn ? "Mặt cắt DEM" : "Tọa độ VN2000";
+  toast("Đang bật "+name+". Tắt công cụ rồi bấm tỉnh để mở bảng ĐVHC.");
+  hint("Công cụ "+name+" đang nhận điểm bấm trên bản đồ.");
 }
 function styleProvFill(old, hover){
   var layer=provFill[old]; if(!layer) return;
@@ -416,7 +472,7 @@ function setProvHover(old, latlng){
     groupOldNames(newProvName(old)).forEach(function(n){ styleProvFill(n,false); });
     styleProvFill(old,true);
   }
-  if (latlng) showProvTip(old, latlng);
+  showProvTip(old);
 }
 var selectedProvOld=null;
 function provinceBoundsGroup(old){
@@ -497,15 +553,16 @@ function renderProvinces(){
       fillOpacity: 0.52
     }});
     layer.on("mouseover", function(e){ setProvHover(old, e.latlng); });
-    layer.on("mousemove", function(e){ showProvTip(old, e.latlng); });
+    layer.on("mousemove", function(){ if (hoverOld!==old) setProvHover(old); else showProvTip(old); });
     layer.on("mouseout", function(){
       if (state.mode34) groupOldNames(neu).forEach(function(n){ styleProvFill(n,false); });
       else groupOldNames(neu).forEach(function(n){ styleProvFill(n,false); });
-      hideProvTip();
+      hoverOld=null;
       if (selectedProvOld) setProvHover(selectedProvOld, null);
     });
     layer.on("click", function(e){
       L.DomEvent.stopPropagation(e);
+      if (drawToolCapturing()) { drawToolToast(); return; }
       selectProvinceRegion(old);
     });
     layer.addTo(gProv);
@@ -1036,30 +1093,84 @@ function parcelCoords(p){
   var k=kttFor(p.lng), xy=vn2000(p.lat,p.lng,k.lon);
   return {k:k, xy:xy};
 }
+function sixCard(n, title, lead, body, open){
+  return '<details class="sixcard"'+(open?" open":"")+'><summary><i>'+n+'</i><span><b>'+title+'</b><small>'+lead+'</small></span></summary><div class="sixbd">'+body+'</div></details>';
+}
 function paidReportHtml(p){
-  var odtM=p.m2*p.odt/100, loM=p.m2*p.lo/100, totalNN=p.giaNN*p.m2, totalTT=p.giaTT*p.m2, c=parcelCoords(p);
+  var odtM=p.m2*p.odt/100, loM=p.m2*p.lo/100, c=parcelCoords(p);
+  var land=p.odt>=70?"Đất ở":"Đất hỗn hợp, cần đối chiếu loại đất trên đồ án";
+  var chuyen=p.odt>=80?"Có cơ sở xem xét nhà ở nếu đúng loại đất ở":"Cần kiểm tra khả năng chuyển mục đích trước khi xây";
   return '<div class="bar"><i style="width:'+p.odt+'%;background:#FACC15"></i><i style="width:'+p.lo+'%;background:#94A3B8"></i></div>'+
     '<table class="tt16"><tr><th>Loại đất TT16/2025/TT-BXD</th><th>Tỷ lệ</th><th>Diện tích</th></tr>'+
     '<tr><td><i class="swatch" style="background:#FACC15"></i>ODT · Đất ở đô thị</td><td>'+p.odt+'%</td><td>'+fmt(odtM,1)+' m²</td></tr>'+
     '<tr><td><i class="swatch" style="background:#94A3B8"></i>DGT / Lộ giới</td><td>'+p.lo+'%</td><td>'+fmt(loM,1)+' m²</td></tr></table>'+
-    '<div class="kv"><div><small>Lộ giới hẻm/đường</small><b>'+esc(p.loHem|| (p.lo? "Có phần lộ giới cần kiểm tra":"Không thấy lộ giới trên lớp minh họa"))+'</b></div>'+
-    '<div><small>Số QĐ đồ án quy hoạch</small><b>'+esc(p.qd)+'</b></div>'+
+    '<div class="kv"><div><small>Loại đất</small><b>'+land+'</b></div>'+
+    '<div><small>Lộ giới hẻm/đường</small><b>'+esc(p.loHem|| (p.lo? "Có phần lộ giới cần kiểm tra":"Không thấy lộ giới trên lớp minh họa"))+'</b></div>'+
+    '<div><small>Số Quyết định đồ án</small><b>'+esc(p.qd)+'</b></div>'+
+    '<div><small>Khả năng chuyển mục đích</small><b>'+chuyen+'</b></div>'+
     '<div><small>Cao độ địa hình DEM</small><b>+'+fmt(p.dem,1)+' m</b></div>'+
     '<div><small>Tọa độ VN2000 / WGS84</small><b>X '+fmt(c.xy.x,1)+' · Y '+fmt(c.xy.y,1)+'<br>'+p.lat.toFixed(5)+', '+p.lng.toFixed(5)+'</b></div></div>'+
-    '<table class="price"><tr><th>Bảng giá đất Nhà nước từng thửa</th><td>'+money(p.giaNN)+'/m² · '+money(totalNN)+'</td></tr>'+
-    '<tr><th>Định giá thị trường Gnhà</th><td>'+money(p.giaTT)+'/m² · '+money(totalTT)+'</td></tr></table>'+
-    '<p style="margin:6px 0 0;font-size:11.5px;color:#64748B">Số liệu minh họa giao diện. Chưa phải kết quả thẩm định.</p>';
+    '<p class="sixnote">QH 1/2000 và lộ giới theo lớp minh họa TT16/2025/TT-BXD. Chưa phải kết quả thẩm định.</p>';
+}
+function sixInfoHtml(p){
+  var totalNN=p.giaNN*p.m2, totalTT=p.giaTT*p.m2;
+  var loan=totalTT*0.7;
+  var tncn=totalTT*0.02, truocba=totalTT*0.005;
+  var floors=p.area==="hcm"?5:p.area==="hanoi"?4:p.area==="dalat"?3:2;
+  var san=p.m2*(p.odt/100)*floors;
+  var locked=!state.unlocked;
+  var qhBody=locked
+    ? '<p>Tỷ lệ đất ở / lộ giới, loại đất, số Quyết định đồ án và khả năng chuyển mục đích mở khi tra cứu online.</p>'
+    : paidReportHtml(p);
+  var giaBody=locked
+    ? '<p>Định giá đất và phần xây dựng tham khảo, hạn mức vay khoảng 70%, mở khi tra cứu online.</p>'
+    : '<div class="kv"><div><small>Định giá đất tham khảo</small><b>'+money(p.giaTT)+'/m² · '+money(totalTT)+'</b></div>'+
+      '<div><small>Phần xây dựng</small><b>Tính riêng theo hiện trạng nhà, chưa gồm trong đơn giá đất</b></div>'+
+      '<div><small>Hạn mức vay tham khảo ~70%</small><b>'+money(loan)+'</b></div></div>'+
+      '<p class="sixnote">Tham khảo theo hướng chứng thư thẩm định giá. Chưa phải chứng thư.</p>';
+  var thueBody=locked
+    ? '<p>Tính sẵn 2% thuế TNCN và 0,5% lệ phí trước bạ trên giá tham khảo. Cảnh báo rủi ro khai hai giá.</p>'
+    : '<div class="kv"><div><small>Thuế TNCN 2%</small><b>'+money(tncn)+'</b></div>'+
+      '<div><small>Lệ phí trước bạ 0,5%</small><b>'+money(truocba)+'</b></div>'+
+      '<div><small>Giá tham khảo để tính</small><b>'+money(totalTT)+'</b></div></div>'+
+      '<p class="warn">Cảnh báo: khai hai giá khi sang tên dễ bị ấn định thuế và truy thu. Nên khai đúng giá giao dịch.</p>';
+  var nnBody=locked
+    ? '<p>Giá đất theo Bảng giá đất hằng năm Nhà nước áp dụng cho đúng thửa này.</p>'
+    : '<div class="kv"><div><small>Bảng giá đất hằng năm Nhà nước</small><b>'+money(p.giaNN)+'/m² · '+money(totalNN)+'</b></div>'+
+      '<div><small>Áp dụng cho thửa</small><b>Tờ '+p.to+' / Thửa '+p.thua+'</b></div></div>'+
+      '<p class="sixnote">Lấy theo bảng giá đất hằng năm Nhà nước đang áp dụng cho thửa. Không gắn cứng một năm.</p>';
+  var xdBody=locked
+    ? '<p>Đối chiếu GPXD thực tế lân cận, số tầng cho phép, mật độ và tổng diện tích sàn xây dựng.</p>'
+    : '<div class="kv"><div><small>GPXD thực tế lân cận</small><b>Cần đối chiếu hồ sơ cấp phép quanh thửa</b></div>'+
+      '<div><small>Số tầng tham khảo</small><b>'+floors+' tầng, theo mật độ khu vực minh họa</b></div>'+
+      '<div><small>Mật độ xây dựng</small><b>'+p.odt+'% phần đất ở</b></div>'+
+      '<div><small>Tổng diện tích sàn tham khảo</small><b>'+fmt(san,1)+' m²</b></div></div>'+
+      '<p class="sixnote">Số tầng và tổng sàn là số liệu minh họa giao diện, chưa thay giấy phép xây dựng.</p>';
+  var ncBody='<ul class="sixlist"><li>Chủ sở hữu / đồng sở hữu</li><li>Thế chấp ngân hàng</li><li>Kê biên thi hành án</li><li>Tranh chấp tại tòa</li></ul>'+
+    '<p class="sixnote">Mục này do chuyên gia và Luật sư Gnhà kiểm tra. Bản đồ không tự kết luận thửa sạch hay đang bị ngăn chặn.</p>';
+  return '<div class="sixbox" id="sixBox"><h3>Trọn 6 thông tin Gnhà</h3>'+
+    '<p class="sixlead">Mỗi thửa cần xem đủ 6 mục trước khi đặt cọc. Bấm từng thẻ để mở chi tiết.</p>'+
+    sixCard(1,"Quy hoạch","QH 1/2000 và lộ giới chuẩn TT16/2025/TT-BXD", qhBody, true)+
+    sixCard(2,"Định giá thị trường","Đất và xây dựng tham khảo, hạn mức vay ~70%", giaBody, false)+
+    sixCard(3,"Giá khai thuế","2% thuế TNCN + 0,5% lệ phí trước bạ", thueBody, false)+
+    sixCard(4,"Bảng giá đất Nhà nước","Giá đất hằng năm Nhà nước cho đúng thửa", nnBody, false)+
+    sixCard(5,"Xây dựng","GPXD lân cận, số tầng, mật độ và tổng sàn", xdBody, false)+
+    sixCard(6,"Ngăn chặn / Tranh chấp","Chuyên gia và Luật sư Gnhà kiểm tra", ncBody, false)+
+    '</div>';
+}
+function priceCtaHtml(){
+  return '<div class="paidbox" id="priceCta"><h3>Chọn mức kiểm tra</h3>'+
+    (state.unlocked
+      ? '<button type="button" class="cta o" id="btnPdf">Mở báo cáo PDF TTQH · 99.000 đ/lượt</button><button type="button" class="relock" id="btnRelock">Khóa lại để xem trạng thái ban đầu</button>'
+      : '<button type="button" class="cta o" id="btnUnlock">Tra cứu online lẻ · 99.000 đ/lượt · 1 thông tin</button>')+
+    '<button type="button" class="cta n" data-open="hv">Gói Hội viên · 1.990.000 đ/năm · không giới hạn lượt online</button>'+
+    '<a class="cta" href="./dich-vu-kiem-tra-bds-tron-goi.html">Chuyên gia kiểm tra 1 thông tin · 1.000.000 đ</a>'+
+    '<a class="cta o best" href="./dich-vu-kiem-tra-bds-tron-goi.html">Kiểm tra BĐS Trọn gói đủ 6 thông tin · 3.000.000 đ<br><small>BEST · Luật sư kiểm chứng · 2h có kết quả</small></a>'+
+    '<p class="sixnote">Gói 99.000 đ không cam kết hoàn tiền. Gói 1.000.000 đ và 3.000.000 đ: nếu kết quả sai hoặc không kiểm tra được, Gnhà hoàn lại tiền đã nhận.</p>'+
+    '</div>';
 }
 function lockMetrics(p){
-  return '<div class="paidbox"><h3>Phần mở khóa · Báo cáo TTQH &amp; Định giá — 99.000đ/lượt</h3>'+
-    '<div class="lockbox'+(state.unlocked?" open":"")+'" id="lockBox">'+
-    '<div class="blur">'+paidReportHtml(p)+'</div>'+
-    '<div class="lockov"><button type="button" class="cta o" id="btnUnlock">Mở khóa Báo cáo TTQH · 99.000đ/lượt</button></div>'+
-    '</div>'+
-    (state.unlocked?'<button type="button" class="cta o" id="btnPdf">Mở khóa Báo cáo PDF TTQH · 99.000đ/lượt</button><button type="button" class="relock" id="btnRelock">Khóa lại để xem trạng thái ban đầu</button>':'')+
-    '<button type="button" class="cta n" data-open="hv">Gói Hội viên không giới hạn · 1.990.000đ/năm</button>'+
-    '<a class="cta" href="./dich-vu-kiem-tra-bds-tron-goi.html">Nhờ Luật sư Gnhà kiểm tra pháp lý trọn gói trước khi đặt cọc</a>'+
-    '</div>';
+  return sixInfoHtml(p)+priceCtaHtml();
 }
 function fold(s){
   return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"d");
@@ -1170,6 +1281,7 @@ function lookupFormHtml(){
     '<label class="addrin">Địa chỉ<input id="qhAddr" value="'+esc(state.lookup.addr)+'" placeholder="Hoặc nhập địa chỉ"></label>'+
     '<div class="lookup-acts"><button type="button" class="cta" id="btnLookupOcr">Quét Sổ đỏ (OCR)</button>'+
     '<button type="button" class="cta o" id="btnLookupGo">Tra cứu ngay</button></div>'+
+    '<button type="button" class="cta" id="btnLookupVn">Đổi tọa độ VN2000 &amp; vẽ thửa từ Sổ đỏ</button>'+
     '<div class="pills">'+SAMPLES.map(function(s){ return '<button type="button" data-sample-parcel="'+s.id+'">'+esc(s.label)+'</button>'; }).join("")+'</div></div>';
 }
 function bindLookupForm(){
@@ -1186,6 +1298,7 @@ function bindLookupForm(){
   bindCombo("qhWard", "qhWardList", wardNames, function(name){ state.lookup.ward=name; highlightWardByName(name); });
   if ($("btnLookupOcr")) $("btnLookupOcr").onclick=function(){ $("ocrMask").classList.add("on"); syncFeatBar(); };
   if ($("btnLookupGo")) $("btnLookupGo").onclick=runLookup;
+  if ($("btnLookupVn")) $("btnLookupVn").onclick=function(){ openVnConvert(); };
   document.querySelectorAll("[data-sample-parcel]").forEach(function(b){
     b.onclick=function(){ var p=parcelById(b.dataset.sampleParcel); if(p){ fillLookupFromParcel(p); flyParcel(p); openParcel(p); } };
   });
@@ -1238,7 +1351,7 @@ function openParcel(p){
   expandPanel();
   fillLookupFromParcel(p);
   $("pTitle").textContent="Thửa đất · Tờ "+p.to+" / Thửa "+p.thua;
-  $("pSub").textContent="Phần xem miễn phí luôn mở · báo cáo TTQH mở khóa khi cần";
+  $("pSub").textContent="Trọn 6 thông tin: quy hoạch, định giá, thuế, giá Nhà nước, xây dựng, ngăn chặn";
   $("pBody").innerHTML = lookupFormHtml()+
     '<div class="freebox"><h3>Phần xem miễn phí</h3>'+
     '<div class="kv"><div><small>Tờ / Thửa</small><b>Tờ '+p.to+' / Thửa '+p.thua+'</b></div><div><small>Diện tích thửa</small><b>'+fmt(p.m2,1)+' m²</b></div></div>'+
@@ -1247,10 +1360,12 @@ function openParcel(p){
     '<p style="margin:0;font-size:12.5px;color:#166534;font-weight:700">Ranh giới thửa đang hiện trên bản đồ.</p></div>'+
     lockMetrics(p)+
     '<button type="button" class="cta n" id="btnParcel3d">⛰️ Xem 3D địa hình thửa này</button>'+
+    '<button type="button" class="cta" id="btnShareParcel">Chia sẻ QR vị trí thửa</button>'+
     '<button type="button" class="cta" id="btnSaveP">'+(state.savedP.indexOf(p.id)>=0?"❤️ Đã lưu thửa này":"🤍 Lưu thửa này")+'</button>';
   setPanelOpen(true);
   bindLookupForm();
   bindParcelActs(p);
+  if ($("btnShareParcel")) $("btnShareParcel").onclick=function(){ openShareCard(p.lat, p.lng, "quy-hoach"); };
 }
 function listingCards(){
   var list=filteredListings();
@@ -1346,11 +1461,13 @@ function openListing(d){
     mortgageHtml(d)+
     '<div class="owneracts"><button type="button" class="cta o" id="btnCallOwner">Gọi chính chủ</button>'+
     '<a class="cta n" id="btnZaloOwner" href="'+ZALO+'" target="_blank" rel="noopener">Nhắn Zalo chính chủ</a></div>'+
+    '<button type="button" class="cta" id="btnShareListing">Chia sẻ QR vị trí thửa</button>'+
     '<a class="cta" href="./dich-vu-kiem-tra-bds-tron-goi.html">Nhờ Luật sư Gnhà kiểm tra sổ trước khi cọc</a>'+
     lockMetrics(p);
   setPanelOpen(true);
   $("btnToQh").onclick=function(){ setTab("quy-hoach"); openParcel(p); };
   $("btnCallOwner").onclick=function(){ toast("Bản mẫu: cuộc gọi tới chính chủ mở khi tin được duyệt."); };
+  if ($("btnShareListing")) $("btnShareListing").onclick=function(){ openShareCard(d.lat, d.lng, "tin-dang"); };
   $("pBody").querySelectorAll("[data-gal]").forEach(function(img){
     img.onclick=function(){ $("heroPic").src=img.dataset.gal; $("pBody").querySelectorAll("[data-gal]").forEach(function(x){ x.classList.toggle("on", x===img); }); };
   });
@@ -1613,6 +1730,10 @@ function activeFeatures(){
   if (state.drawing) list.push({id:"draw", icon:"✏️", label:"Vẽ thửa", focus:function(){ hint("Bấm các điểm để vẽ thửa. Bấm đúp để kết thúc."); }, off:stopDraw});
   if (state.editing) list.push({id:"edit", icon:"✂️", label:"Sửa ranh", focus:function(){ hint("Kéo các đỉnh ranh thửa đang chọn."); }, off:function(){ state.editing=false; }});
   if (state.vnPick) list.push({id:"vn", icon:"📍", label:"Tọa độ VN2000", focus:function(){ hint("Bấm trên bản đồ để đọc VN2000."); }, off:function(){ state.vnPick=false; hint(""); }});
+  if ($("vnMask") && $("vnMask").classList.contains("on")) list.push({id:"vncv", icon:"⌖", label:"Đổi tọa độ VN2000", focus:function(){ openVnConvert(); }, off:closeVnConvert});
+  if (state.swipe) list.push({id:"swipe", icon:"⇔", label:"So sánh rèm", focus:function(){ hint("Kéo vạch cam để so Ảnh vệ tinh với lớp Quy hoạch TT16."); }, off:stopSwipe});
+  if (state.demOn) list.push({id:"dem", icon:"〰", label:"Mặt cắt DEM", focus:function(){ hint("Bấm từ 2 điểm trên bản đồ để vẽ mặt cắt."); }, off:stopDem});
+  if ($("shareMask") && $("shareMask").classList.contains("on")) list.push({id:"qr", icon:"▣", label:"Chia sẻ QR", focus:function(){ $("shareMask").classList.add("on"); }, off:closeShareCard});
   if (state.layers.heat) list.push({id:"heat", icon:"🌡️", label:"Bản đồ nhiệt giá", focus:function(){ setTab("tin-dang"); }, off:function(){ state.layers.heat=false; }});
   if (state.compare) list.push({id:"cmp", icon:"⚖️", label:"So sánh BĐS", focus:function(){ renderCompare(); }, off:function(){ state.compare=false; compareIds=[]; renderCompare(); }});
   if (state.giaOn) list.push({id:"gia", icon:"💰", label:"Định giá Gnhà", focus:function(){ setTab("tin-dang"); }, off:function(){ state.giaOn=false; }});
@@ -1633,19 +1754,65 @@ function renderCompare(){
     '<button type="button" class="dpill" id="cmpClose">Xong</button>';
   if ($("cmpClose")) $("cmpClose").onclick=function(){ state.compare=false; compareIds=[]; renderCompare(); syncFeatBar(); };
 }
+var DOCK_CORE={
+  "quy-hoach":["btnOcr","btnVnConvert","btnDo","btnSwipe"],
+  "tin-dang":["btnZone","btnFilter","btn3dTin","btnGiaGnha"],
+  "kho":["btnKhoMode","btnKhoRanh","btnKhoZalo"]
+};
+var DOCK_LABEL={"quy-hoach":"Tra cứu","tin-dang":"Tin đăng","kho":"Kho bản đồ"};
+var DOCK_HOME={
+  btnOcr:"thua", btnVnConvert:"thua", btnDo:"thua", btnSwipe:"thua",
+  btnZone:"tin", btnFilter:"tin", btn3dTin:"tin", btnGiaGnha:"tin",
+  btnKhoMode:"kho", btnKhoRanh:"kho", btnKhoZalo:"kho"
+};
+var DOCK_SHORT={
+  btnOcr:"Quét Sổ đỏ", btnVnConvert:"Đổi VN2000", btnDo:"Đo đạc", btnSwipe:"So sánh rèm",
+  btnZone:"Khoanh vùng", btnFilter:"Bộ lọc nhanh", btn3dTin:"Xem 3D", btnGiaGnha:"Định giá",
+  btnKhoMode:"Chọn 34/63", btnKhoRanh:"Bo ranh xã", btnKhoZalo:"Nhận Zalo"
+};
+function closeAdvPop(){
+  var pop=$("advPop"), btn=$("btnAdvTools");
+  if (pop) pop.hidden=true;
+  if (btn) btn.setAttribute("aria-expanded","false");
+}
+function toggleAdvPop(){
+  var pop=$("advPop"), btn=$("btnAdvTools");
+  if (!pop) return;
+  pop.hidden=!pop.hidden;
+  if (btn) btn.setAttribute("aria-expanded", pop.hidden?"false":"true");
+}
+function asDockPill(btn){
+  if (!btn) return;
+  btn.classList.add("dpill");
+  btn.classList.remove("advitem");
+  var label=DOCK_SHORT[btn.id];
+  if (label) btn.textContent=label;
+}
+function asAdvItem(btn){
+  if (!btn) return;
+  btn.classList.add("advitem");
+  btn.classList.remove("dpill","on");
+  var x=btn.querySelector(".dx"); if (x) x.remove();
+  if (!btn.querySelector("small")) {
+    var label=DOCK_SHORT[btn.id]||btn.textContent;
+    btn.innerHTML="<b>"+label+"</b><small>Công cụ của dịch vụ khác, mở khi cần</small>";
+  }
+}
 function orderDock(){
-  var dock=$("dock"); if(!dock) return;
-  var core=dock.querySelector('[data-group="core"]');
-  var gis=dock.querySelector('[data-group="gis"]');
-  var zil=dock.querySelector('[data-group="zillow"]');
-  var kho=dock.querySelector('[data-group="kho"]');
-  var reset=$("btnReset");
-  var first = state.tab==="tin-dang"?zil:state.tab==="kho"?kho:gis;
-  var rest = [gis,zil,kho].filter(function(g){ return g && g!==first; });
-  if (core) dock.appendChild(core);
-  if (first) dock.appendChild(first);
-  rest.forEach(function(g){ dock.appendChild(g); });
-  if (reset) dock.appendChild(reset);
+  var svc=$("dockSvc"); if(!svc) return;
+  var core=DOCK_CORE[state.tab]||DOCK_CORE["quy-hoach"];
+  if ($("dockSvcLabel")) $("dockSvcLabel").textContent=DOCK_LABEL[state.tab]||"Tra cứu";
+  Object.keys(DOCK_HOME).forEach(function(id){
+    var btn=$(id); if(!btn) return;
+    if (core.indexOf(id)>=0) {
+      asDockPill(btn);
+      svc.appendChild(btn);
+    } else {
+      var home=document.querySelector('.advsec[data-adv="'+DOCK_HOME[id]+'"]');
+      asAdvItem(btn);
+      if (home) home.appendChild(btn);
+    }
+  });
 }
 function armDockX(btn, on, offFn){
   if (!btn) return;
@@ -1697,6 +1864,7 @@ function syncFeatBar(){
   var bar=$("featBar"), chips=$("featChips"), all=$("featAll");
   if (!bar || !chips) return;
   syncPopupChecks();
+  orderDock();
   var list=activeFeatures();
   var ids=list.map(function(f){return f.id;}).join(",");
   bar.hidden = !list.length;
@@ -1735,11 +1903,14 @@ function syncFeatBar(){
   armDockX($("btnDraw"), !!state.drawing, stopDraw);
   armDockX($("btnEditRanh"), !!state.editing, function(){ state.editing=false; });
   armDockX($("btnVn2000"), !!state.vnPick, function(){ state.vnPick=false; hint(""); });
+  armDockX($("btnVnConvert"), $("vnMask") && $("vnMask").classList.contains("on"), closeVnConvert);
+  armDockX($("btnSwipe"), !!state.swipe, stopSwipe);
+  armDockX($("btnDem"), !!state.demOn, stopDem);
+  armDockX($("btnShareQr"), $("shareMask") && $("shareMask").classList.contains("on"), closeShareCard);
   armDockX($("btnHeat"), !!state.layers.heat, function(){ state.layers.heat=false; });
   armDockX($("btnCompare"), !!state.compare, function(){ state.compare=false; compareIds=[]; renderCompare(); });
   armDockX($("btnGiaGnha"), !!state.giaOn, function(){ state.giaOn=false; });
   armDockX($("btnOcr"), $("ocrMask") && $("ocrMask").classList.contains("on"), function(){ $("ocrMask").classList.remove("on"); });
-  orderDock();
   if ($("railOcr")) $("railOcr").classList.toggle("feat", $("ocrMask") && $("ocrMask").classList.contains("on"));
   if ($("mOcr")) $("mOcr").classList.toggle("feat", $("ocrMask") && $("ocrMask").classList.contains("on"));
   if ($("railWiz")) $("railWiz").classList.toggle("feat", $("wizMask") && $("wizMask").classList.contains("on"));
@@ -1754,6 +1925,7 @@ function turnOffAllFeatures(){
   if ($("lyWard")) $("lyWard").checked=true;
   stopMeasure(); stopZone(); stopDraw(); gDraw.clearLayers();
   state.editing=false; state.vnPick=false; state.compare=false; state.giaOn=false; compareIds=[];
+  stopSwipe(); stopDem(); closeVnConvert(); closeShareCard();
   if (nen!=="street") setNen("street");
   closeTerrain();
   $("ocrMask").classList.remove("on");
@@ -1941,6 +2113,328 @@ function renderSugg(val){
   $("sugg").classList.add("on");
 }
 
+var swipeMap=null, swipeBase=null, swipeQh=null, swipeRatio=0.5, swipeDrag=false;
+var VN_SAMPLE = "1192520.537, 602577.944\n1192520.558, 602584.945\n1192530.495, 602584.915\n1192530.473, 602577.914";
+var vnState = { mode:"vn2wgs", zone:3, prov:"TP. Hồ Chí Minh", ktt:"105°45'", q:"" };
+
+function closeVnConvert(){
+  if ($("vnMask")) $("vnMask").classList.remove("on");
+}
+function vnProvinceOptions(){
+  var olds=(window.GNHA_DVHC_63||[]).map(function(p){
+    return {name:p.ten, ktt:p.kinhTuyenTruc, group:"63 tỉnh cũ"};
+  });
+  var news=(window.GNHA_DVHC_34||[]).map(function(p){
+    var first=String(p.truocSapNhap||"").split(",")[0].replace(/^\s+|\s+$/g,"");
+    if (fold(p.truocSapNhap)==="khong sap nhap") first=p.ten;
+    var rec=(window.GNHA_DVHC_63||[]).filter(function(o){ return dvhcFold(o.ten)===dvhcFold(first) || dvhcFold(o.ten)===dvhcFold(p.ten); })[0];
+    return {name:p.ten+" (mới)", ktt: rec?rec.kinhTuyenTruc:"105°00'", group:"34 tỉnh mới"};
+  });
+  return olds.concat(news);
+}
+function vnCurrentLon0(){
+  if (vnState.zone===6) return window.GnhaVn2000.zone6Lon0(map.getCenter().lng);
+  return window.GnhaVn2000.parseKtt(vnState.ktt);
+}
+function renderVnConvert(){
+  var body=$("vnBody"); if(!body || !window.GnhaVn2000) return;
+  var opts=vnProvinceOptions().filter(function(p){
+    if (!vnState.q) return true;
+    return fold(p.name).indexOf(fold(vnState.q))>=0 || fold(p.ktt).indexOf(fold(vnState.q))>=0;
+  });
+  body.innerHTML=
+    '<p class="vn-note">Chuyển theo phép chiếu Transverse Mercator và 7 tham số Helmert, Quyết định 05/2007/QĐ-BTNMT. X là hướng Bắc, Y là hướng Đông.</p>'+
+    '<div class="vn-grid">'+
+      '<label class="field"><span>Chiều chuyển</span><select id="vnMode"><option value="vn2wgs"'+(vnState.mode==="vn2wgs"?" selected":"")+'>VN-2000 → WGS84</option><option value="wgs2vn"'+(vnState.mode==="wgs2vn"?" selected":"")+'>WGS84 → VN-2000</option></select></label>'+
+      '<label class="field"><span>Múi chiếu</span><select id="vnZone"><option value="3"'+(vnState.zone===3?" selected":"")+'>Múi 3°</option><option value="6"'+(vnState.zone===6?" selected":"")+'>Múi 6°</option></select></label>'+
+    '</div>'+
+    '<label class="field"><span>Tìm tỉnh / kinh tuyến trục</span><input id="vnProvQ" value="'+esc(vnState.q)+'" placeholder="Gõ tên tỉnh, ví dụ Bình Thuận"></label>'+
+    '<label class="field"><span>Tỉnh đang dùng KTT</span><select id="vnProv">'+
+      opts.map(function(p){ return '<option value="'+esc(p.name)+'" data-ktt="'+esc(p.ktt)+'"'+(p.name===vnState.prov?" selected":"")+'>'+esc(p.name)+' · KTT '+esc(p.ktt)+'</option>'; }).join("")+
+    '</select></label>'+
+    '<p class="vn-note" id="vnKttNow">Kinh tuyến trục đang dùng: '+esc(vnState.zone===6?(vnCurrentLon0()===105?"105°00'":"111°00'"):vnState.ktt)+' · múi '+vnState.zone+'°</p>'+
+    '<div class="vn-grid">'+
+      '<label class="field"><span>Một điểm · X hoặc Lat</span><input id="vnA" placeholder="X VN2000 hoặc vĩ độ"></label>'+
+      '<label class="field"><span>Một điểm · Y hoặc Lng</span><input id="vnB" placeholder="Y VN2000 hoặc kinh độ"></label>'+
+    '</div>'+
+    '<button type="button" class="cta" id="vnOne">Chuyển một điểm</button>'+
+    '<button type="button" class="cta n" id="vnPin">Ghim lên bản đồ</button>'+
+    '<div class="vn-out" id="vnOut">Kết quả hiện ở đây.</div>'+
+    '<label class="field"><span>Dán bảng góc ranh Sổ đỏ (mỗi dòng X, Y)</span><textarea id="vnBatch" placeholder="1192520.537, 602577.944"></textarea></label>'+
+    '<button type="button" class="cta" id="vnPasteSample">Dán tọa độ mẫu Sổ đỏ</button>'+
+    '<button type="button" class="cta o" id="vnDrawParcel">Chuyển đổi &amp; Vẽ thửa lên bản đồ Gnhà</button>'+
+    '<div id="vnParcelBox"></div>'+
+    '<p class="ptsrc">Nguồn tham chiếu: Nghị quyết ĐVHC 2025 · TT16/2025/TT-BXD · Hệ quy chiếu VN-2000 chuẩn Bộ TN&amp;MT</p>';
+  $("vnMode").onchange=function(){ vnState.mode=this.value; };
+  $("vnZone").onchange=function(){ vnState.zone=+this.value; renderVnConvert(); };
+  $("vnProvQ").oninput=function(){ vnState.q=this.value; renderVnConvert(); var again=$("vnProvQ"); if(again){ again.focus(); again.setSelectionRange(again.value.length, again.value.length); } };
+  $("vnProv").onchange=function(){
+    vnState.prov=this.value;
+    var opt=this.options[this.selectedIndex];
+    vnState.ktt=opt && opt.getAttribute("data-ktt") || vnState.ktt;
+    if ($("vnKttNow")) $("vnKttNow").textContent="Kinh tuyến trục đang dùng: "+(vnState.zone===6?(vnCurrentLon0()===105?"105°00'":"111°00'"):vnState.ktt)+" · múi "+vnState.zone+"°";
+  };
+  $("vnOne").onclick=convertVnOne;
+  $("vnPin").onclick=pinVnPoint;
+  $("vnPasteSample").onclick=function(){
+    vnState.prov="TP. Hồ Chí Minh"; vnState.ktt="105°45'"; vnState.zone=3; vnState.mode="vn2wgs";
+    renderVnConvert();
+    if ($("vnBatch")) $("vnBatch").value=VN_SAMPLE;
+    toast("Đã dán 4 góc mẫu Sổ đỏ TP.HCM.");
+  };
+  $("vnDrawParcel").onclick=convertAndDrawParcel;
+}
+function openVnConvert(){
+  if (!$("vnMask")) return;
+  $("vnMask").classList.add("on");
+  renderVnConvert();
+  syncFeatBar();
+}
+function convertVnOne(){
+  var a=parseFloat(String(($("vnA")&&$("vnA").value)||"").replace(",", "."));
+  var b=parseFloat(String(($("vnB")&&$("vnB").value)||"").replace(",", "."));
+  if (!isFinite(a) || !isFinite(b)) { toast("Nhập đủ hai số tọa độ."); return null; }
+  var lon0=vnCurrentLon0(), out=$("vnOut");
+  if (vnState.mode==="wgs2vn") {
+    var xy=window.GnhaVn2000.wgs84ToVn2000(a,b,lon0,vnState.zone);
+    if (out) out.innerHTML="VN-2000 X "+fmt(xy.x,3)+" · Y "+fmt(xy.y,3)+"<br>WGS84 "+a.toFixed(6)+", "+b.toFixed(6);
+    return {lat:a, lng:b, x:xy.x, y:xy.y};
+  }
+  var ll=window.GnhaVn2000.vn2000ToWgs84(a,b,lon0,vnState.zone);
+  if (out) out.innerHTML="WGS84 "+ll.lat.toFixed(6)+", "+ll.lng.toFixed(6)+"<br>VN-2000 X "+fmt(a,3)+" · Y "+fmt(b,3);
+  return {lat:ll.lat, lng:ll.lng, x:a, y:b};
+}
+function pinVnPoint(){
+  var p=convertVnOne(); if(!p) return;
+  state.tier=3; map.flyTo([p.lat,p.lng], 18, {duration:.8});
+  L.circleMarker([p.lat,p.lng],{radius:8,color:"#EA580C",weight:2,fillColor:"#FDBA74",fillOpacity:.9}).addTo(gUser);
+  toast("Đã ghim điểm lên bản đồ Gnhà.");
+}
+function downloadText(name, text, mime){
+  var blob=new Blob([text], {type:mime||"text/plain"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+function convertAndDrawParcel(){
+  var rows=window.GnhaVn2000.parseXyLines(($("vnBatch")&&$("vnBatch").value)||"");
+  if (rows.length<3) { toast("Cần ít nhất 3 góc ranh X, Y."); return; }
+  var lon0=vnCurrentLon0();
+  var pts=rows.map(function(r){
+    var ll=window.GnhaVn2000.vn2000ToWgs84(r.x, r.y, lon0, vnState.zone);
+    return {x:r.x, y:r.y, lat:ll.lat, lng:ll.lng};
+  });
+  var area=window.GnhaVn2000.ringAreaM2(pts);
+  var peri=window.GnhaVn2000.ringPerimeterM(pts);
+  state.vnParcel={pts:pts, area:area, peri:peri, lon0:lon0, zone:vnState.zone};
+  gUser.clearLayers();
+  L.polygon(pts.map(function(p){ return [p.lat,p.lng]; }), {color:"#EA580C", weight:3, fillColor:"#FDBA74", fillOpacity:.35}).addTo(gUser);
+  var bounds=L.latLngBounds(pts.map(function(p){ return [p.lat,p.lng]; }));
+  state.tier=3; map.fitBounds(bounds.pad(0.8), {maxZoom:19});
+  var box=$("vnParcelBox");
+  if (box) {
+    box.innerHTML='<div class="vn-out"><b>Thửa đã vẽ trên bản đồ Gnhà</b><br>Diện tích '+fmt(area,1)+' m² · Chu vi '+fmt(peri,1)+' m<br>WGS84 góc 1: '+pts[0].lat.toFixed(5)+', '+pts[0].lng.toFixed(5)+'</div>'+
+      '<table class="vn-table"><thead><tr><th>#</th><th>X</th><th>Y</th><th>Lat</th><th>Lng</th></tr></thead><tbody>'+
+      pts.map(function(p,i){ return '<tr><td>'+(i+1)+'</td><td>'+fmt(p.x,3)+'</td><td>'+fmt(p.y,3)+'</td><td>'+p.lat.toFixed(6)+'</td><td>'+p.lng.toFixed(6)+'</td></tr>'; }).join("")+
+      '</tbody></table>'+
+      '<button type="button" class="cta" id="vnCsv">Tải CSV</button>'+
+      '<button type="button" class="cta" id="vnKml">Tải KML</button>'+
+      '<button type="button" class="cta o" id="vnUnlock">Mở khóa Báo cáo TTQH &amp; Định giá thửa này · 99.000đ/lượt</button>'+
+      '<a class="cta n" href="./dich-vu-kiem-tra-bds-tron-goi.html">Nhờ Luật sư Gnhà kiểm tra sổ</a>';
+    $("vnCsv").onclick=function(){
+      var csv="stt,x_vn2000,y_vn2000,lat_wgs84,lng_wgs84\n"+pts.map(function(p,i){ return (i+1)+","+p.x.toFixed(3)+","+p.y.toFixed(3)+","+p.lat.toFixed(7)+","+p.lng.toFixed(7); }).join("\n");
+      downloadText("gnha-thua-vn2000.csv", csv, "text/csv");
+    };
+    $("vnKml").onclick=function(){
+      var coords=pts.concat([pts[0]]).map(function(p){ return p.lng.toFixed(7)+","+p.lat.toFixed(7)+",0"; }).join(" ");
+      var kml='<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Thửa Gnhà</name><Placemark><name>Ranh thửa VN-2000</name><Polygon><outerBoundaryIs><LinearRing><coordinates>'+coords+'</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark></Document></kml>';
+      downloadText("gnha-thua-vn2000.kml", kml, "application/vnd.google-earth.kml+xml");
+    };
+    $("vnUnlock").onclick=function(){
+      closeVnConvert();
+      setTab("quy-hoach");
+      var near=nearestParcel();
+      if (near) openParcel(near);
+      toast("Mở báo cáo TTQH mẫu cho khu vực thửa vừa vẽ.");
+    };
+  }
+  toast("Đã chuyển tọa độ và vẽ thửa lên bản đồ Gnhà.");
+}
+
+function syncSwipeClip(){
+  var clip=$("swipeClip"), handle=$("swipeHandle");
+  if (!clip || !handle) return;
+  var pct=Math.round(swipeRatio*1000)/10;
+  clip.style.clipPath="inset(0 0 0 "+pct+"%)";
+  handle.style.left=pct+"%";
+}
+function ensureSwipeMap(){
+  if (swipeMap || !$("mapSwipe")) return;
+  swipeMap=L.map("mapSwipe", {zoomControl:false, attributionControl:false, minZoom:5, maxZoom:19, dragging:false, scrollWheelZoom:false, doubleClickZoom:false, boxZoom:false, keyboard:false, tap:false});
+  swipeBase=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19});
+  swipeBase.addTo(swipeMap);
+  swipeQh=L.layerGroup().addTo(swipeMap);
+}
+function paintSwipeQh(){
+  if (!swipeQh) return;
+  swipeQh.clearLayers();
+  QHPK.forEach(function(z){
+    L.polygon(z.poly,{color:z.color, weight:1, fillColor:z.color, fillOpacity:.62}).addTo(swipeQh);
+  });
+  PARCELS.forEach(function(p){
+    L.polygon(p.poly,{color:"#0F2744", weight:1, fillColor:"#EA580C", fillOpacity:.18}).addTo(swipeQh);
+  });
+}
+function syncSwipeView(){
+  if (!swipeMap) return;
+  swipeMap.setView(map.getCenter(), map.getZoom(), {animate:false});
+  swipeMap.invalidateSize();
+}
+function startSwipe(){
+  if (state.demOn) stopDem();
+  state.swipe=true;
+  ensureSwipeMap();
+  paintSwipeQh();
+  if ($("swipeBox")) $("swipeBox").hidden=false;
+  swipeRatio=0.5;
+  syncSwipeClip();
+  setTimeout(syncSwipeView, 40);
+  hint("Kéo vạch cam để so Ảnh vệ tinh với lớp Quy hoạch TT16.");
+  syncFeatBar();
+}
+function stopSwipe(){
+  state.swipe=false;
+  if ($("swipeBox")) $("swipeBox").hidden=true;
+  hint("");
+}
+function bindSwipeHandle(){
+  var handle=$("swipeHandle"), wrap=$("map") && $("map").parentNode;
+  if (!handle || !wrap) return;
+  function moveTo(clientX){
+    var rect=wrap.getBoundingClientRect();
+    swipeRatio=Math.max(0.08, Math.min(0.92, (clientX-rect.left)/rect.width));
+    syncSwipeClip();
+  }
+  handle.addEventListener("pointerdown", function(e){
+    swipeDrag=true; handle.setPointerCapture(e.pointerId); moveTo(e.clientX);
+  });
+  handle.addEventListener("pointermove", function(e){ if (swipeDrag) moveTo(e.clientX); });
+  handle.addEventListener("pointerup", function(){ swipeDrag=false; });
+  handle.addEventListener("pointercancel", function(){ swipeDrag=false; });
+}
+
+function stopDem(){
+  state.demOn=false; state.demPts=[];
+  if ($("demProf")) $("demProf").hidden=true;
+  gDraw.clearLayers();
+  hint("");
+}
+function startDem(){
+  if (state.swipe) stopSwipe();
+  if (state.measuring) stopMeasure();
+  if (state.zoning) stopZone();
+  if (state.drawing) stopDraw();
+  state.demOn=true; state.demPts=[];
+  hint("Bấm từ 2 điểm trên bản đồ để vẽ mặt cắt DEM. Có thể dùng Tuyến mẫu qua thửa.");
+  toast("Mặt cắt DEM đang bật. Bấm các điểm trên bản đồ.");
+  renderDemProfile();
+  syncFeatBar();
+}
+function sampleDemRoute(){
+  var p=state.selected?parcelById(state.selected):parcelById("hcm-xh-45");
+  if (!p) return;
+  state.demPts=[
+    L.latLng(p.poly[0][0], p.poly[0][1]),
+    L.latLng(p.lat, p.lng),
+    L.latLng(p.poly[2][0], p.poly[2][1])
+  ];
+  map.flyTo([p.lat,p.lng], 18, {duration:.7});
+  renderDemProfile();
+}
+function renderDemProfile(){
+  var box=$("demProf"), svgBox=$("demSvg"), stat=$("demStat");
+  if (!box || !svgBox) return;
+  box.hidden=false;
+  gDraw.clearLayers();
+  if (state.demPts.length) {
+    L.polyline(state.demPts,{color:"#EA580C", weight:3}).addTo(gDraw);
+    state.demPts.forEach(function(ll){ L.circleMarker(ll,{radius:5,color:"#0F2744",fillColor:"#fff",fillOpacity:1,weight:2}).addTo(gDraw); });
+  }
+  if (state.demPts.length<2) {
+    svgBox.innerHTML='<p class="vn-note">Bấm ít nhất 2 điểm, hoặc chọn Tuyến mẫu qua thửa.</p><button type="button" class="cta o" id="demSample">Tuyến mẫu qua thửa</button>';
+    if (stat) stat.innerHTML="";
+    if ($("demSample")) $("demSample").onclick=sampleDemRoute;
+    return;
+  }
+  var samples=[], dist=0, i, prev=state.demPts[0];
+  samples.push({d:0, z:demAt(prev.lat, prev.lng)});
+  for (i=1;i<state.demPts.length;i++){
+    var a=state.demPts[i-1], b=state.demPts[i];
+    var seg=window.GnhaVn2000.haversineM(a,b);
+    var steps=Math.max(8, Math.round(seg/4));
+    for (var s=1;s<=steps;s++){
+      var t=s/steps;
+      var lat=a.lat+(b.lat-a.lat)*t, lng=a.lng+(b.lng-a.lng)*t;
+      samples.push({d:dist+seg*t, z:demAt(lat,lng)});
+    }
+    dist+=seg;
+  }
+  var zs=samples.map(function(p){return p.z;});
+  var zmin=Math.min.apply(null,zs), zmax=Math.max.apply(null,zs);
+  var span=Math.max(0.4, zmax-zmin);
+  var w=640, h=132, pad=18;
+  var path=samples.map(function(p,idx){
+    var x=pad+(p.d/(dist||1))*(w-pad*2);
+    var y=h-pad-((p.z-zmin)/span)*(h-pad*2);
+    return (idx?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);
+  }).join(" ");
+  svgBox.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-label="Biểu đồ mặt cắt cao độ">'+
+    '<rect width="'+w+'" height="'+h+'" fill="#FFF7F1"/>'+
+    '<path d="'+path+'" fill="none" stroke="#EA580C" stroke-width="3"/>'+
+    '<text x="'+pad+'" y="14" fill="#0F2744" font-size="11" font-weight="700">0 m</text>'+
+    '<text x="'+(w-pad-48)+'" y="14" fill="#0F2744" font-size="11" font-weight="700">'+fmt(dist,0)+' m</text>'+
+    '</svg><button type="button" class="cta" id="demSample">Tuyến mẫu qua thửa</button>';
+  var slope=dist? ((zmax-zmin)/dist*100) : 0;
+  if (stat) stat.innerHTML='<span>Dài '+fmt(dist,1)+' m</span><span>Thấp '+fmt(zmin,1)+' m</span><span>Cao '+fmt(zmax,1)+' m</span><span>Dốc '+fmt(slope,1)+'%</span>';
+  if ($("demSample")) $("demSample").onclick=sampleDemRoute;
+}
+
+function shareUrl(lat, lng, tab){
+  var url=new URL(location.href);
+  url.searchParams.set("tab", tab || state.tab || "quy-hoach");
+  url.searchParams.set("lat", Number(lat).toFixed(5));
+  url.searchParams.set("lng", Number(lng).toFixed(5));
+  return url.pathname.split("/").pop() + "?" + url.searchParams.toString();
+}
+function closeShareCard(){
+  if ($("shareMask")) $("shareMask").classList.remove("on");
+}
+function openShareCard(lat, lng, tab){
+  if (lat==null || lng==null) {
+    var c=map.getCenter(); lat=c.lat; lng=c.lng;
+  }
+  var rel=shareUrl(lat, lng, tab);
+  var abs=new URL(rel, location.href).href;
+  var body=$("shareBody");
+  if (!body) return;
+  body.innerHTML='<div class="share-card"><div class="qrbox" id="shareQr">'+(window.GnhaQr?window.GnhaQr.toSvg(abs, 180):"")+'</div>'+
+    '<div><p class="vn-note">Gửi vị trí thửa cho người nhà hoặc đồng nghiệp. Mã QR do Gnhà vẽ tại chỗ.</p>'+
+    '<input id="shareUrl" readonly value="'+esc(abs)+'">'+
+    '<div class="share-acts">'+
+      '<button type="button" class="cta o" id="shareCopy">Sao chép link gửi Zalo</button>'+
+      '<a class="cta n" href="'+ZALO+'" target="_blank" rel="noopener">Mở Zalo Gnhà</a>'+
+    '</div>'+
+    '<p class="ptsrc">Nguồn tham chiếu: Nghị quyết ĐVHC 2025 · TT16/2025/TT-BXD · Hệ quy chiếu VN-2000 chuẩn Bộ TN&amp;MT</p>'+
+    '</div></div>';
+  $("shareMask").classList.add("on");
+  $("shareCopy").onclick=function(){
+    var inp=$("shareUrl");
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(inp.value).then(function(){ toast("Đã sao chép link vị trí."); }).catch(function(){ inp.select(); document.execCommand("copy"); toast("Đã sao chép link vị trí."); });
+    else { inp.select(); document.execCommand("copy"); toast("Đã sao chép link vị trí."); }
+  };
+  syncFeatBar();
+}
+
 /* bindings */
 $("q").addEventListener("focus", function(){ renderSugg($("q").value); });
 $("q").addEventListener("input", function(){ renderSugg($("q").value); });
@@ -2001,6 +2495,34 @@ if ($("btnDraw")) $("btnDraw").onclick=function(){ pushHist(); if(state.measurin
 if ($("btnEditRanh")) $("btnEditRanh").onclick=function(){ pushHist(); state.editing=!state.editing; hint(state.editing?"Chế độ sửa ranh: bấm gần đỉnh rồi bấm vị trí mới.":""); syncFeatBar(); toast(state.editing?"Đã bật sửa ranh thửa.":"Đã tắt sửa ranh."); };
 if ($("btnClearDraw")) $("btnClearDraw").onclick=function(){ drawnParcels=[]; state.drawPts=[]; gDraw.clearLayers(); renderUserDraw(); toast("Đã xóa nét vẽ."); };
 if ($("btnVn2000")) $("btnVn2000").onclick=function(){ state.vnPick=!state.vnPick; hint(state.vnPick?"Bấm trên bản đồ để đọc tọa độ VN2000.":""); syncFeatBar(); };
+if ($("btnVnConvert")) $("btnVnConvert").onclick=function(){ openVnConvert(); };
+if ($("closeVn")) $("closeVn").onclick=function(){ closeVnConvert(); syncFeatBar(); };
+if ($("vnMask")) $("vnMask").addEventListener("click", function(e){ if (e.target===$("vnMask")) { closeVnConvert(); syncFeatBar(); } });
+if ($("btnSwipe")) $("btnSwipe").onclick=function(){ if (state.swipe) stopSwipe(); else startSwipe(); syncFeatBar(); };
+if ($("btnDem")) $("btnDem").onclick=function(){ if (state.demOn) stopDem(); else startDem(); syncFeatBar(); };
+if ($("demClose")) $("demClose").onclick=function(){ stopDem(); syncFeatBar(); };
+if ($("btnAdvTools")) $("btnAdvTools").onclick=function(e){ e.stopPropagation(); toggleAdvPop(); };
+if ($("closeAdv")) $("closeAdv").onclick=function(){ closeAdvPop(); };
+if ($("advPop")) $("advPop").addEventListener("click", function(e){
+  var item=e.target.closest(".advitem, .dpill");
+  if (item) setTimeout(closeAdvPop, 0);
+});
+document.addEventListener("click", function(e){
+  var pop=$("advPop");
+  if (!pop || pop.hidden) return;
+  if (e.target.closest("#advPop") || e.target.closest("#btnAdvTools")) return;
+  closeAdvPop();
+});
+if ($("btnShareQr")) $("btnShareQr").onclick=function(){
+  var p=state.selected?parcelById(state.selected):null;
+  if (p) openShareCard(p.lat, p.lng, state.tab);
+  else openShareCard(map.getCenter().lat, map.getCenter().lng, state.tab);
+};
+if ($("closeShare")) $("closeShare").onclick=function(){ closeShareCard(); syncFeatBar(); };
+if ($("shareMask")) $("shareMask").addEventListener("click", function(e){ if (e.target===$("shareMask")) { closeShareCard(); syncFeatBar(); } });
+bindSwipeHandle();
+map.on("move", function(){ if (state.swipe) syncSwipeView(); });
+map.on("zoom", function(){ if (state.swipe) syncSwipeView(); });
 if ($("btnFilter")) $("btnFilter").onclick=function(){ setTab("tin-dang"); $("chipsTin").scrollIntoView({inline:"nearest"}); toast("Dùng bộ lọc Giá / Diện tích / Loại BĐS / Pháp lý phía trên."); };
 if ($("btn3dTin")) $("btn3dTin").onclick=function(){ pushHist(); if ($("terrain").classList.contains("on")) closeTerrain(); else { open3d(map.getCenter().lat>11?"dalat":"camau"); } syncFeatBar(); };
 if ($("btnHeat")) $("btnHeat").onclick=function(){ pushHist(); state.layers.heat=!state.layers.heat; setTab("tin-dang"); refresh(); toast(state.layers.heat?"Đã bật bản đồ nhiệt giá.":"Đã tắt bản đồ nhiệt giá."); };
@@ -2068,7 +2590,7 @@ map.on("mouseup", function(e){
   var dx=e.containerPoint.x-provPtrDown.x, dy=e.containerPoint.y-provPtrDown.y;
   provPtrDown=null;
   if (dx*dx+dy*dy>25) return;
-  if (state.measuring || state.zoning || state.drawing || state.vnPick) return;
+  if (drawToolCapturing()) { if (state.tier===1) drawToolToast(); return; }
   if (state.tier!==1 || !state.layers.prov) return;
   if ($("dvhcMask") && $("dvhcMask").classList.contains("on")) return;
   var hit=geoFeatureAt(e.latlng);
@@ -2078,6 +2600,7 @@ map.on("click", function(e){
   if (state.measuring){ state.measure.push(e.latlng); gDraw.clearLayers(); L.polyline(state.measure,{color:"#EA580C", weight:3}).addTo(gDraw); return; }
   if (state.zoning){ state.zonePts.push(e.latlng); drawZone(); filterListingsByZone(); return; }
   if (state.drawing){ state.drawPts.push(e.latlng); renderUserDraw(); return; }
+  if (state.demOn){ state.demPts.push(e.latlng); renderDemProfile(); return; }
   if (state.vnPick){ updateStatus(e.latlng); toast($("stVn").textContent+" · "+$("stWgs").textContent); return; }
   $("panNen").classList.remove("on"); $("panLop").classList.remove("on");
   if (window.innerWidth<900 && panelOpen && state.tab!=="quy-hoach") collapsePanel();
@@ -2141,6 +2664,10 @@ window.addEventListener("resize", function(){ map.invalidateSize(); if($("terrai
     }
   }
   if (p) { var pc=parcelById(p); if(pc){ state.tier=3; map.setView([pc.lat,pc.lng], 18); openParcel(pc); } }
+  else if (qs().get("lat") && qs().get("lng")) {
+    var dlat=parseFloat(qs().get("lat")), dlng=parseFloat(qs().get("lng"));
+    if (isFinite(dlat) && isFinite(dlng)) { state.tier=3; map.setView([dlat, dlng], 18); }
+  }
   else if (startTab==="quy-hoach" && !qv) { var demo=parcelById("hcm-xh-45"); if(demo){ state.tier=3; map.setView([demo.lat,demo.lng], 18); openParcel(demo); } }
   if (qs().get("ocr")==="1" && $("ocrMask")) { $("ocrMask").classList.add("on"); $("ocrSteps").classList.remove("on"); $("ocrCard").classList.remove("on"); $("ocrPrev").style.display="none"; }
   refresh();
@@ -2153,5 +2680,5 @@ window.addEventListener("resize", function(){ map.invalidateSize(); if($("terrai
   showGuide(false);
 })();
 
-window.__gnhaWorkspace = { map:map, state:state, setTab:setTab, openParcel:openParcel, openListing:openListing, goBack:goBack, collapsePanel:collapsePanel, expandPanel:expandPanel, hist:hist, recent:recent, showGuide:showGuide, hideGuide:hideGuide, provinceTipHtml:provinceTipHtml, dvhc34FromGeo:dvhc34FromGeo, findDvhc63ByName:findDvhc63ByName, openDvhcForGeo:openDvhcForGeo, openDvhcOverview:openDvhcOverview, goTier:goTier, GEO:GEO };
+window.__gnhaWorkspace = { map:map, state:state, setTab:setTab, openParcel:openParcel, openListing:openListing, goBack:goBack, collapsePanel:collapsePanel, expandPanel:expandPanel, hist:hist, recent:recent, showGuide:showGuide, hideGuide:hideGuide, provinceTipHtml:provinceTipHtml, dvhc34FromGeo:dvhc34FromGeo, findDvhc63ByName:findDvhc63ByName, openDvhcForGeo:openDvhcForGeo, openDvhcOverview:openDvhcOverview, goTier:goTier, GEO:GEO, openVnConvert:openVnConvert, startSwipe:startSwipe, startDem:startDem, openShareCard:openShareCard };
 })();
