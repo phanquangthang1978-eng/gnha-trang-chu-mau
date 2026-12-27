@@ -399,6 +399,89 @@ footer b{color:#fff}
 .openpage{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--ot);border:1px solid var(--ob)}
 .btn.big-cta{background:var(--o);border-color:var(--o);color:#fff;font-size:16px;padding:12px 20px;box-shadow:0 8px 18px rgba(234,88,12,.3);text-decoration:none;display:inline-block}
 .btn.big-cta:hover{background:var(--od);transform:translateY(-2px)}
+
+/* ===== v20261228-02: tách phễu Gói Tra cứu / Gói Hội viên Môi giới, video + mẫu kết quả, Lớp Bản Đồ ===== */
+.funnels{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;margin-top:18px}
+.funnel{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.funnel.look{border-top:5px solid var(--o)}
+.funnel.mem{border-top:5px solid var(--navy);background:linear-gradient(180deg,#F5F8FF,#fff)}
+.funnel .fk{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+.funnel.look .fk{color:var(--od);background:var(--ot)}
+.funnel.mem .fk{color:var(--navy);background:var(--bt)}
+.funnel h4{margin:8px 0 6px;color:var(--navy);font-size:17px}
+.funnel ul{margin:6px 0 0;padding-left:18px}
+.terms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.term{border:1px solid var(--ln);border-radius:12px;padding:10px 8px;background:var(--sf);text-align:center;font-size:13px;color:var(--navy)}
+.term.hot{border:2px solid var(--o);background:var(--ot)}
+.term b{display:block;color:var(--od);font-size:16px;margin-top:2px}
+.term small{display:block;color:var(--mu);font-size:11.5px}
+.term .bdg{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 7px;background:var(--o);color:#fff;margin-bottom:3px}
+.term .bdg.b{background:var(--blue)}
+button.term{cursor:pointer;font-family:inherit}
+.tier3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.sepnote{margin-top:12px;border:1px dashed var(--navy2);background:var(--bt);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--navy)}
+.tinhhoa{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.thbox{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.thbox h4{margin:0 0 8px;color:var(--navy);font-size:16px}
+.thbox ul{margin:0;padding-left:18px}
+.thbox.mm{border-top:4px solid var(--navy)}
+.thbox.bt2{border-top:4px solid var(--o)}
+.freeonly{margin-top:14px;border:1px solid #BBF7D0;background:var(--gt);border-radius:14px;padding:12px 14px;color:#14532D}
+.vidsample{display:grid;grid-template-columns:1fr 1.5fr;gap:12px;margin-top:14px}
+.vidbox,.sample{border:1px solid var(--ln);border-radius:16px;background:#fff;padding:14px;box-shadow:var(--shadow)}
+.vidbox h4,.sample h4{margin:0 0 8px;color:var(--navy);font-size:15.5px}
+.vidstage{background:linear-gradient(135deg,#0F2744,#1B3A63);color:#fff;border-radius:12px;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center}
+.vidplay{width:60px;height:60px;border-radius:50%;background:var(--o);color:#fff;border:3px solid #fff;font-size:24px;cursor:pointer}
+.vidsteps{margin:10px 0 0;padding-left:20px;font-size:13.5px}
+.vidsteps li{margin:3px 0}
+.vidsteps li.done{color:var(--green);font-weight:700}
+.stabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.sbody{border:1px solid var(--ln);border-radius:12px;padding:12px;background:var(--sf);font-size:13.5px}
+.sbody h5{margin:0 0 8px;color:var(--navy);font-size:15px}
+.srow{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--ln)}
+.srow:last-child{border:0}
+.srow b{color:var(--navy);text-align:right}
+.pbar{margin:6px 0 8px}
+.pbar .t{display:flex;justify-content:space-between;font-size:13px}
+.pbar .p{height:10px;background:#E5E9F0;border-radius:99px;overflow:hidden;margin-top:3px}
+.pbar .p u{display:block;height:100%;text-decoration:none}
+.expbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.expbtns .btn{font-size:13px;padding:6px 10px}
+.layersim{display:grid;grid-template-columns:1.25fr .9fr;gap:12px;margin-top:12px;align-items:start}
+.lmapwrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--ln);background:#FFF7D6;min-height:250px}
+.lmapwrap .parcels{position:absolute;inset:0;background-image:linear-gradient(75deg,transparent 48%,rgba(120,90,20,.35) 49%,rgba(120,90,20,.35) 50%,transparent 51%),linear-gradient(165deg,transparent 48%,rgba(120,90,20,.35) 49%,rgba(120,90,20,.35) 50%,transparent 51%);background-size:70px 60px}
+.lmapwrap .qh{position:absolute;inset:0;background:linear-gradient(120deg,#FDE68A 0 40%,#FBCFE8 40% 62%,#BBF7D0 62% 80%,#BFDBFE 80%);transition:opacity .15s}
+.lmapwrap .sel{position:absolute;left:38%;top:34%;width:24%;height:30%;border:3px solid #DC2626;background:rgba(220,38,38,.12)}
+.lmapwrap .lbl{position:absolute;font-size:11px;font-weight:800;color:var(--navy);background:rgba(255,255,255,.85);border-radius:6px;padding:1px 5px}
+.lmapwrap .flood{position:absolute;left:6%;bottom:8%;width:30%;height:26%;border-radius:50%;background:rgba(37,99,235,.28);border:2px dashed #1D4ED8}
+.lmapwrap .xa{position:absolute;inset:6%;border:3px dashed var(--navy);border-radius:18px;pointer-events:none}
+.lmapwrap .dem{position:absolute;inset:0;background:linear-gradient(0deg,rgba(147,197,253,.55),rgba(253,186,116,.45));mix-blend-mode:multiply}
+.lmapwrap .tt16 .qh{filter:saturate(1.4)}
+.lstatus{position:absolute;left:0;right:0;bottom:0;background:rgba(15,39,68,.88);color:#fff;font-size:11px;padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lpanel{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:12px;box-shadow:var(--shadow);font-size:13.5px}
+.lpanel .lhd{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--navy);margin-bottom:8px}
+.lpanel .lhd .x{background:var(--navy);width:30px;height:30px;font-size:18px}
+.lpanel .basemap{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.lpanel .basemap button{border:1px solid var(--ln);border-radius:10px;padding:8px 4px;background:var(--sf);font-weight:700;color:var(--navy);cursor:pointer}
+.lpanel .basemap button[aria-pressed="true"]{border:2px solid var(--green);background:var(--gt)}
+.lpanel label.lr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--ln);cursor:pointer}
+.lpanel input[type=range]{width:100%;accent-color:var(--o)}
+.lpanel input[type=checkbox]{width:18px;height:18px;accent-color:var(--o)}
+.rescard{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:12px;margin-top:12px;font-size:13.5px}
+.rescard h5{margin:0 0 8px;color:var(--navy);font-size:15px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.resgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.resgrid .c{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:6px 8px}
+.resgrid .c.full{grid-column:1/-1}
+.resgrid small{display:block;color:var(--mu);font-size:11.5px}
+.resgrid b{color:var(--navy)}
+.d3box{margin-top:12px;border:1px solid var(--ob);background:var(--ot);border-radius:14px;padding:12px;font-size:13.5px}
+.d3box h5{margin:0 0 6px;color:var(--od);font-size:15px}
+.d3scene{height:120px;border-radius:12px;background:linear-gradient(180deg,#BFDBFE,#DBEAFE 55%,#BBF7D0 55%);position:relative;overflow:hidden;margin:8px 0}
+.d3scene .lot{position:absolute;left:30%;top:48%;width:40%;height:34%;background:#FDBA74;transform:perspective(300px) rotateX(55deg);border:2px solid #C2410C}
+.d3scene .house{position:absolute;left:44%;top:40%;width:14%;height:26%;background:#fff;border:2px solid var(--navy);transform:perspective(300px) rotateX(20deg)}
+@media (max-width:980px){.funnels,.tinhhoa,.vidsample,.layersim{grid-template-columns:1fr}.terms{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.terms,.tier3,.resgrid{grid-template-columns:1fr}}
+.term b{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -455,19 +538,22 @@ footer b{color:#fff}
                     <p>Khách tra thửa, thấy quy hoạch phân khu, lộ giới, số Quyết định → nhận Báo cáo TTQH → gặp vướng thì nhờ Luật sư Gnhà kiểm tra trước khi đặt cọc.</p>
           <ul class="prices">
             <li><span>Tra lẻ · 1 thông tin</span><b>99.000 đ/lượt</b></li>
-            <li><span>Chuyên gia · 1 thông tin</span><b>1.000.000 đ</b></li>
+            <li><span>Gói Tra cứu Tháng / Quý / Năm · 10 → 240 lượt</span><b>300.000 → 1.500.000 đ</b></li>
+            <li><span>Chuyên gia 1–1 · 1 thông tin</span><b>1.000.000 đ</b></li>
             <li class="hot"><span>Kiểm tra BĐS Trọn gói · 6 thông tin</span><b>3.000.000 đ</b></li>
           </ul>
+          <p class="note" style="margin-top:6px">Đây là <b>Gói Tra cứu Bộ công cụ</b> — xem chi tiết 4 bậc ở hộp «Hai sản phẩm · hai phễu riêng» bên dưới.</p>
           <p class="note" style="margin-top:8px">6 thông tin: Quy hoạch · Định giá · Giá khai thuế · Bảng giá đất Nhà nước · Xây dựng · Ngăn chặn.</p>
           <div class="chain"><span>Tra thửa</span><i>→</i><span>Báo cáo TTQH</span><i>→</i><span>Luật sư Gnhà</span></div>
         </div>
         </details>
         <details class="acc money" open>
-          <summary><span class="ai">👑</span><span class="at"><span class="tag">Lớp 1 · Mảng 2</span><br>Gói Hội viên Môi giới &amp; Nhà đầu tư · 1.990.000 đ/năm</span><span class="chev">⌄</span></summary>
+          <summary><span class="ai">👑</span><span class="at"><span class="tag">Lớp 1 · Mảng 2</span><br>Gói Hội viên Môi giới · 1.990.000 đ/năm</span><span class="chev">⌄</span></summary>
           <div class="ab">
                     <p style="font-size:22px;font-weight:900;color:var(--od);margin-bottom:6px">1.990.000 đ/năm</p>
-          <p>Bản đồ 3 tầng zoom 34 ↔ 63 tỉnh, Quét Sổ đỏ 4 bước, và <b>một lõi dữ liệu dùng chung</b> cho cả gnha.vn lẫn website tên miền riêng của môi giới tỉnh.</p>
-          <div class="chain"><span>Quét Sổ đỏ (miễn phí định vị)</span><i>→</i><span>Nâng cấp Hội viên</span><i>→</i><span>Xem đủ quy hoạch</span></div>
+          <p>Dành riêng cho <b>môi giới BĐS sở hữu website tên miền riêng</b> (thương hiệu, logo, hotline/Zalo của môi giới), hưởng trọn quyền lợi trong gói Hội viên, nay bổ sung <b>Tin đăng BĐS 3D quay đầy đủ thông tin</b>: tự gắn ranh thửa, quy hoạch, lộ giới, số Quyết định, định giá, thuế, xây dựng, ngăn chặn, địa hình 3D không cần flycam qua <b>một lõi dữ liệu dùng chung</b> <span class="tech">(gnha-tt16-v1)</span>.</p>
+          <p class="note">Gói Hội viên Môi giới là <b>phễu bán riêng</b>, không phải gói mua lượt tra cứu và không giảm giá tra cứu.</p>
+          <div class="chain"><span>Môi giới có web riêng</span><i>→</i><span>Gói Hội viên Môi giới</span><i>→</i><span>Tin đăng 3D đầy đủ thông tin</span></div>
         </div>
         </details>
         <details class="acc money" open>
@@ -501,6 +587,44 @@ footer b{color:#fff}
       <p class="note" style="margin-top:12px">Lớp 2 chưa đưa vào đợt code lúc này để không dàn trải đội code anh Nam. Trên web chỉ đặt nút «Xem trước».</p>
     </div>
 
+
+
+    <h3 class="sub" id="hai-pheu">Hai sản phẩm · hai phễu riêng: Gói Tra cứu Bộ công cụ và Gói Hội viên Môi giới</h3>
+    <div class="funnels">
+      <div class="funnel look" id="pheu-tra-cuu">
+        <span class="fk">SẢN PHẨM 1 · GÓI TRA CỨU BỘ CÔNG CỤ</span>
+        <h4>Xem đầy đủ 6 công cụ tra cứu tự động cho từng thửa đất</h4>
+        <p class="note" style="margin:0">Quy hoạch · Định giá thị trường · Giá khai thuế · Bảng giá đất Nhà nước · Xây dựng · Ngăn chặn. Gồm đúng 4 bậc:</p>
+        <ul class="prices">
+          <li><span>Tra lẻ 1 lượt<small style="display:block;color:var(--mu);font-size:12.5px">Mở 1 thông tin</small></span><b>99.000 đ / lượt</b></li>
+        </ul>
+        <p style="margin:10px 0 0"><b>Gói Tra cứu Tháng / Quý / Năm</b> <span class="note">· Chủ lực – Tiết kiệm nhất cho khách tra thường xuyên</span></p>
+        <div class="terms">
+          <div class="term">1 tháng · 10 lượt<b>300.000 đ</b></div>
+          <div class="term hot"><span class="bdg">Phổ biến</span><br>3 tháng · 36 lượt<b>750.000 đ</b></div>
+          <div class="term">6 tháng · 90 lượt<b>1.200.000 đ</b></div>
+          <div class="term"><span class="bdg b">Tiết kiệm nhất</span><br>12 tháng · 240 lượt<b>1.500.000 đ</b></div>
+        </div>
+        <ul class="prices">
+          <li><span>Gói Chuyên gia 1–1<small style="display:block;color:var(--mu);font-size:12.5px">1 thông tin có chuyên gia</small></span><b>1.000.000 đ</b></li>
+          <li class="hot"><span>Kiểm tra BĐS Trọn gói 6 thông tin có Luật sư Gnhà<small style="display:block;color:var(--mu);font-size:12.5px">Trọn 6 thông tin</small></span><b>3.000.000 đ</b></li>
+        </ul>
+        <div class="chain"><span>Form 4 cách tra</span><i>→</i><span>Tiếp tục</span><i>→</i><span>Chọn Gói Tra cứu</span><i>→</i><span>Đủ 6 thông tin</span></div>
+      </div>
+      <div class="funnel mem" id="pheu-hoi-vien">
+        <span class="fk">SẢN PHẨM 2 · GÓI HỘI VIÊN MÔI GIỚI</span>
+        <h4>1.990.000 đ / năm · Website tên miền riêng + Tin đăng 3D</h4>
+        <ul>
+          <li>Dành riêng cho <b>môi giới BĐS sở hữu website tên miền riêng</b> (thương hiệu, logo, hotline/Zalo của môi giới).</li>
+          <li>Trọn các quyền lợi trong gói Hội viên.</li>
+          <li>Nay bổ sung <b>Tin đăng BĐS 3D quay đầy đủ thông tin</b>: tự gắn ranh thửa, quy hoạch, lộ giới, số Quyết định, định giá, thuế, xây dựng, ngăn chặn, địa hình 3D không cần flycam.</li>
+          <li>Một lõi dữ liệu dùng chung <span class="tech">(gnha-tt16-v1)</span> cho gnha.vn và web riêng của môi giới.</li>
+        </ul>
+        <div class="chain"><span>Tin đăng BĐS 3D</span><i>→</i><span>Web riêng môi giới</span><i>→</i><span>Gói Hội viên Môi giới</span></div>
+        <div class="sepnote">Phễu bán riêng, gắn với Tin đăng BĐS 3D và web riêng của môi giới — <b>tách biệt hoàn toàn</b> với khung mở khóa lượt tra cứu Bộ công cụ. Gói Hội viên không phải gói mua nhiều lượt tra và không giảm giá tra cứu.</div>
+      </div>
+    </div>
+    <div class="freeonly" id="bo-gia-tri-thuan-mien-phi"><b>🎁 Bộ giá trị miễn phí — thuần miễn phí 100% để kéo khách:</b> tạm thời chưa xây dựng gói bán riêng cho Bộ giá trị; sau này khi kho giá trị dày hơn nữa mới tính làm gói riêng. Khi khách cần kết luận chuyên sâu, chỉ dẫn mạch tự nhiên sang <b>Gói Tra cứu</b> (99.000 đ/lượt · Tháng/Quý/Năm · Chuyên gia 1.000.000 đ · Trọn gói 6 thông tin 3.000.000 đ) hoặc <b>Gói Hội viên Môi giới</b> (1.990.000 đ/năm · web riêng + Tin đăng 3D) nếu khách là môi giới cần web riêng.</div>
 
     <h3 class="sub">Tin đăng BĐS có đủ thông tin — nằm ngay trong luồng sản phẩm</h3>
     <div class="flow" id="tin-dang-phan-1">
@@ -582,6 +706,31 @@ footer b{color:#fff}
         <div><b>Tắt bằng ×</b>Tính năng đang bật có nút × để tắt; lớp nền cốt lõi không có ×.</div>
       </div>
     </div>
+    <h3 class="sub" id="tinh-hoa">Bổ sung tinh hoa 2 hướng làm việc</h3>
+    <div class="tinhhoa">
+      <div class="thbox mm">
+        <h4>Giữ điểm mạnh: luồng Trang chủ &amp; đường đi tổng thể (Mai Minh)</h4>
+        <ul>
+          <li>Trang chủ 6 trụ đã chốt → mọi điểm vào đi liền mạch vào không gian bản đồ.</li>
+          <li>Menu 2 cột bên trái: Menu chính có tên tiếng Việt trong icon + Menu tương tác kế bên có nút ×.</li>
+          <li>Tách đúng phễu Gói Tra cứu và Gói Hội viên Môi giới.</li>
+          <li>Trang Bộ giá trị miễn phí riêng, thuần miễn phí kéo khách.</li>
+          <li>Ngôn ngữ Pháp lý Gnhà, đủ căn cứ luật &amp; miễn trừ trách nhiệm.</li>
+        </ul>
+      </div>
+      <div class="thbox bt2">
+        <h4>Gộp điểm mạnh: Bản đồ Quy hoạch nâng cấp (Bot Anh Thắng)</h4>
+        <ul>
+          <li>Bản đồ 3 tầng zoom ① Toàn quốc → ② Xã &amp; QHPK → ③ Thửa đất.</li>
+          <li>Bảng kết quả thửa đất: thanh tỷ lệ % loại đất quy hoạch + số Quyết định phê duyệt (1852/QĐ-UBND) + cao độ nền / độ dốc + nút Xuất Báo cáo TTQH / Excel / KML.</li>
+          <li>Hộp <b>Lớp Bản Đồ</b> nổi bên phải có nút ×: Giao thông / Vệ tinh, thanh trượt độ mờ nền quy hoạch, Ranh thửa, Màu chuẩn TT16, Cao độ theo thửa, Cảnh báo vùng trũng ngập, Ranh xã mới 2 cấp, Nhãn số tờ / số thửa.</li>
+          <li>Thanh thông số chạy theo chuột dưới đáy; công cụ kỹ thuật chuyển tọa độ, đo đạc, xuất file.</li>
+          <li>Tin đăng 3D quay kèm giá trị bản đồ / GIS đầy đủ thông tin.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" style="margin-top:8px">Hai hướng bổ sung cho nhau: đường đi và Trang chủ giữ mạch quen thuộc của Gnhà, phần bản đồ và kết quả quy hoạch lấy cách trình bày nổi bật của Bản đồ Quy hoạch nâng cấp. Xem mô phỏng ở Chặng 3 và Chặng 5.</p>
+
   </div>
 </section>
 
@@ -625,7 +774,7 @@ footer b{color:#fff}
         <a href="./ban-do-tin-dang-bds.html?tab=tin-dang&amp;v=20261227-24" target="_blank" rel="noopener">Tin đăng BĐS 3D<small>Bản đồ tin đăng</small></a>
         <a href="./ban-do-tin-dang-bds.html?tab=kho&amp;v=20261227-24" target="_blank" rel="noopener">Bộ giá trị miễn phí<small>Theo 5 nhóm đối tượng</small></a>
       </div>
-      <div class="warn">Lưu ý khi đối chiếu: hộp «Hội viên Gnhà» trên 2 trang bản đồ mẫu hiện vẫn còn ghi giá sáng lập cũ và mốc thời gian cũ. Hai trang này không thuộc phạm vi Bước 1 nên em chưa sửa; sẽ chỉnh về đúng <b>1.990.000 đ/năm</b> ở Bước 3 sau khi anh duyệt luồng.</div>
+      <div class="warn">Lưu ý khi đối chiếu: hộp «Hội viên Gnhà» trên 2 trang bản đồ mẫu hiện vẫn còn ghi giá sáng lập cũ và mốc thời gian cũ. Hai trang này không thuộc phạm vi Bước 1 nên em chưa sửa; sẽ chỉnh về đúng <b>1.990.000 đ/năm</b> và tách khỏi khung Gói Tra cứu ở Bước 3 sau khi anh duyệt luồng.</div>
     </div>
   </div>
 </section>
@@ -718,7 +867,7 @@ var INTER = {
   tin: {t:"Menu tương tác Tin đăng", items:[["🏷️","Tin Bán/Thuê"],["➕","Đăng tin"],["📦","Gói đăng tin"],["♡","Đã lưu"],["📋","Quản lý tin"]]},
   giatri: {t:"Menu tương tác Bộ giá trị", items:[["👥","5 nhóm đối tượng"],["🗺️","Kho bản đồ"],["📜","Quyết định"],["🏛️","Bảng giá đất"],["🔄","Đổi 34↔63"]]},
   phaply: {t:"Menu tương tác Dịch vụ Pháp lý", items:[["📦","Kiểm tra BĐS Trọn gói"],["⚖️","10 dịch vụ pháp lý 1-1"],["📤","Gửi ảnh sổ để Luật sư xem"]]},
-  hoivien: {t:"Menu tương tác Hội viên", items:[["👑","Quyền lợi Hội viên 1.990.000 đ/năm"],["🌐","Website tên miền riêng"],["📝","Đăng ký Hội viên"]]}
+  hoivien: {t:"Menu tương tác Hội viên", items:[["👑","Quyền lợi Hội viên Môi giới 1.990.000 đ/năm"],["🌐","Website tên miền riêng"],["🎥","Tin đăng 3D đầy đủ thông tin"],["📝","Đăng ký Hội viên"]]}
 };
 function mountMenu(root, initial){
   var state = {sel: initial || null, open: !!initial, item: null};
@@ -800,13 +949,13 @@ var S = [
  demo:"scan"
 },
 {
- t:"Khung Mở khóa Kết quả &amp; Chốt đơn 6 thông tin pháp lý", l:1,
+ t:"Khung Mở khóa Kết quả &amp; Chốt Gói Tra cứu 6 thông tin pháp lý", l:1,
  q:[
   "Khách đã định vị được thửa và muốn biết chắc đất có dính quy hoạch, lộ giới, ngăn chặn hay không trước khi đặt cọc, công chứng hoặc vay vốn.",
   "Xem phần miễn phí (vị trí, địa chỉ mới/cũ, độ cao nền) và chọn gói mở khóa phần thông tin pháp lý cần thiết.",
   "Biết rõ mình trả tiền cho thông tin nào. Kèm <b>Góc nhìn Pháp lý Gnhà</b> giúp tránh chồng ranh, kẹt lộ giới, hồ sơ công chứng/vay bị trả, tranh chấp, hai giá — điều các đơn vị thuần công cụ bản đồ không làm được.",
-  "<ul><li><b>Mở:</b> sau khi bấm Tiếp tục ở Chặng 4, khung chọn gói hiện cạnh thửa.</li><li><b>Tương tác:</b> chọn Tra lẻ 99.000 đ/lượt · 1 thông tin, Gói Hội viên 1.990.000 đ/năm, Chuyên gia 1 thông tin 1.000.000 đ, hoặc Kiểm tra BĐS Trọn gói 6 thông tin 3.000.000 đ.</li><li><b>Đóng:</b> khung chọn gói và thẻ thửa đều có nút ×; đóng xong vẫn ở lại bản đồ để tra thửa khác.</li></ul>",
-  "Điểm chốt tiền chính: Tra lẻ → Gói Hội viên cho người tra nhiều → Kiểm tra BĐS Trọn gói và dịch vụ Luật sư Gnhà cho giao dịch quan trọng."
+  "<ul><li><b>Mở:</b> sau khi bấm Tiếp tục ở Chặng 4, khung chọn gói hiện cạnh thửa.</li><li><b>Tương tác:</b> xem <b>Video hướng dẫn cách tra cứu</b> và <b>Minh họa mẫu kết quả</b>, rồi chọn trong <b>Gói Tra cứu Bộ công cụ</b>: Tra lẻ 99.000 đ/lượt · 1 thông tin; Gói Tra cứu Tháng / Quý / Năm (1 tháng · 10 lượt 300.000 đ, 3 tháng · 36 lượt 750.000 đ, 6 tháng · 90 lượt 1.200.000 đ, 12 tháng · 240 lượt 1.500.000 đ); Chuyên gia 1–1 1.000.000 đ; hoặc Kiểm tra BĐS Trọn gói 6 thông tin 3.000.000 đ.</li><li><b>Đóng:</b> khung chọn gói và thẻ thửa đều có nút ×; đóng xong vẫn ở lại bản đồ để tra thửa khác.</li></ul>",
+  "Điểm chốt tiền của phễu tra cứu: Tra lẻ 99.000 đ/lượt → Gói Tra cứu Tháng / Quý / Năm cho khách tra thường xuyên → Chuyên gia 1–1 → Kiểm tra BĐS Trọn gói 6 thông tin và dịch vụ Luật sư Gnhà cho giao dịch quan trọng. Gói Hội viên Môi giới là phễu riêng ở Chặng 7."
  ],
  demo:"packs"
 },
@@ -817,7 +966,7 @@ var S = [
   "Vào một nơi duy nhất để dùng toàn bộ công cụ và kho dữ liệu miễn phí: Kho quy hoạch, Quyết định đồ án, Bảng giá đất Nhà nước, Định vị đất từ Sổ đỏ, Áp ranh Sổ đỏ kiểm tra đất, Đổi địa chỉ sáp nhập 34↔63, Độ cao nền &amp; ngập úng.",
   "Mỗi nhóm thấy ngay lợi ích đúng nghề của mình, có hướng dẫn riêng để mở dùng chỉ với 1 chạm, và nhận tải miễn phí qua cộng đồng Zalo chính thức.",
   "<ul><li><b>Mở:</b> bấm «Kho miễn phí» hoặc «? Hướng dẫn» trên thanh trái Cấp 2.</li><li><b>Tương tác:</b> bấm lọc theo từng nhóm khách; bấm «Hướng dẫn 1 chạm» trên mỗi thẻ để xem cách dùng.</li><li><b>Đóng:</b> hộp hướng dẫn đóng bằng nút × hoặc phím Esc; bộ lọc «Tất cả» đưa về đủ danh sách.</li></ul>",
-  "Cho miễn phí nhiều hơn, dễ dùng hơn để kéo người dùng đều đặn, rồi dẫn sang Gói Hội viên 1.990.000 đ/năm và dịch vụ thẩm định giá, pháp lý."
+  "Bộ giá trị <b>thuần miễn phí 100% để kéo khách</b>, tạm thời chưa xây dựng gói bán riêng (sau này kho giá trị dày hơn mới tính). Khi khách cần kết luận chuyên sâu, dẫn mạch tự nhiên sang Gói Tra cứu (99.000 đ/lượt · Tháng/Quý/Năm · Chuyên gia 1.000.000 đ · Trọn gói 6 thông tin 3.000.000 đ) hoặc Gói Hội viên Môi giới (1.990.000 đ/năm · web riêng + Tin đăng 3D) nếu là môi giới cần web riêng."
  ],
  demo:"aud"
 },
@@ -826,20 +975,20 @@ var S = [
  q:[
   "Môi giới ở các tỉnh muốn có website mang tên miền, logo, hotline/Zalo riêng nhưng vẫn đủ thông tin pháp lý cho từng tin.",
   "Môi giới đăng tin một lần trên website riêng; cả gnha.vn lẫn website đó cùng lấy dữ liệu từ một lõi dùng chung của Gnhà <span class=\"tech\">(gnha-tt16-v1)</span>.",
-  "Tin trên web riêng của môi giới tự gắn ranh thửa, quy hoạch, số Quyết định, địa chỉ 2 cấp mới ↔ 3 cấp cũ và định giá — tạo uy tín với khách mua mà các trang tin khác không có.",
+  "Tin trên web riêng của môi giới thành <b>Tin đăng 3D quay tự động</b>, tự gắn ranh thửa, tỷ lệ % loại đất quy hoạch, lộ giới, số Quyết định, định giá, thuế, xây dựng, ngăn chặn, địa hình 3D không cần flycam, địa chỉ 2 cấp mới ↔ 3 cấp cũ — giá trị bản đồ / GIS đầy đủ thông tin tạo uy tín với khách mua mà các trang tin khác không có.",
   "<ul><li><b>Mở:</b> môi giới Hội viên chọn thửa hoặc quét Sổ đỏ khi đăng tin trên web riêng.</li><li><b>Tương tác:</b> bấm «Đăng tin» trong khung minh họa để xem lõi Gnhà tự gắn thông tin sang cả hai trang.</li><li><b>Đóng:</b> tin vẫn giữ nguyên tên miền và thông tin liên hệ của môi giới; khách xem tin bấm × để đóng thẻ chi tiết.</li></ul>",
-  "Lý do rõ ràng để môi giới mua Gói Hội viên 1.990.000 đ/năm: có website riêng chuyên nghiệp gắn kho dữ liệu Gnhà."
+  "Lý do rõ ràng để môi giới mua <b>Gói Hội viên Môi giới 1.990.000 đ/năm</b>: có website tên miền riêng chuyên nghiệp gắn kho dữ liệu Gnhà và Tin đăng 3D quay đầy đủ thông tin. Đây là phễu bán riêng, không liên quan lượt tra cứu."
  ],
  demo:"core"
 },
 {
- t:"Tin đăng BĐS đủ thông tin trên thửa thật", l:1,
+ t:"Tin đăng BĐS 3D quay đầy đủ thông tin trên thửa thật", l:1,
  q:[
   "Người mua/thuê nhà đất đang xem tin; chủ nhà chính chủ và môi giới Hội viên muốn đăng tin minh bạch, có đủ thông tin pháp lý.",
   "Xem tin đăng nằm đúng trên thửa thật, bấm từng mục xổ xuống để xem đủ thông tin: vị trí &amp; ranh thửa, quy hoạch, lộ giới, số Quyết định, định giá, giá khai thuế, Bảng giá đất Nhà nước, xây dựng, ngăn chặn, độ cao nền &amp; ngập úng.",
-  "Không phải đi hỏi nhiều nơi: ngay trên tin thấy giá rao so với giá tham khảo Gnhà, đất có dính quy hoạch/lộ giới không, có bị ngăn chặn không, nền đất có dễ ngập không. Kèm <b>Góc nhìn Pháp lý Gnhà</b>.",
+  "Không phải đi hỏi nhiều nơi: tin có <b>khung 3D quay quanh lô đất</b> không cần flycam, ngay trên tin thấy giá rao so với giá tham khảo Gnhà, đất có dính quy hoạch/lộ giới không, có bị ngăn chặn không, nền đất có dễ ngập không. Kèm <b>Góc nhìn Pháp lý Gnhà</b>.",
   "<ul><li><b>Mở:</b> từ Trang chủ bấm «Tin đăng BĐS», hoặc chọn «Tin đăng BĐS» ở thanh trái Cấp 2.</li><li><b>Tương tác:</b> bấm một tin trên bản đồ → thẻ tin mở ra; bấm từng mục thông tin để xổ xuống / thu gọn; bấm «Xổ tất cả» để xem đủ.</li><li><b>Liên hệ:</b> chỉ có nút <b>Liên hệ chính chủ</b> hoặc <b>Liên hệ môi giới Hội viên</b>.</li><li><b>Đóng:</b> thẻ tin có nút ×; đóng xong vẫn ở bản đồ tin đăng để xem tin khác.</li></ul>",
-  "Kéo người xem tin ở lại vì tin minh bạch, dẫn sang mở khóa thông tin (Tra lẻ 99.000 đ/lượt), Kiểm tra BĐS Trọn gói 6 thông tin 3.000.000 đ, và tạo lý do cho môi giới mua Gói Hội viên 1.990.000 đ/năm."
+  "Kéo người xem tin ở lại vì tin minh bạch, dẫn sang mở khóa thông tin (Tra lẻ 99.000 đ/lượt), Kiểm tra BĐS Trọn gói 6 thông tin 3.000.000 đ, và tạo lý do cho môi giới có web riêng mua Gói Hội viên Môi giới 1.990.000 đ/năm để có Tin đăng 3D quay đầy đủ thông tin."
  ],
  demo:"tin"
 },
@@ -899,6 +1048,138 @@ document.querySelectorAll("[data-goto]").forEach(function(el){
   el.addEventListener("click", function(e){ e.preventDefault(); show(parseInt(el.dataset.goto,10), true); });
 });
 
+
+/* ---------- v20261228-02: khối dùng chung ---------- */
+function termsHtml(clickable){
+  var T = [
+    ["1 tháng · 10 lượt","300.000 đ","",""],
+    ["3 tháng · 36 lượt","750.000 đ","Phổ biến","hot"],
+    ["6 tháng · 90 lượt","1.200.000 đ","",""],
+    ["12 tháng · 240 lượt","1.500.000 đ","Tiết kiệm nhất",""]
+  ];
+  return '<div class="terms">' + T.map(function(t,i){
+    var inner = (t[2] ? '<span class="bdg' + (i===3?' b':'') + '">' + t[2] + '</span><br>' : '') + t[0] + '<b>' + t[1] + '</b>';
+    return clickable ? '<button type="button" class="term ' + t[3] + '" data-term="' + i + '">' + inner + '</button>' : '<div class="term ' + t[3] + '">' + inner + '</div>';
+  }).join("") + '</div>';
+}
+function videoHtml(){
+  return '<div class="vidbox" data-video><h4>🎬 Video hướng dẫn cách tra cứu (60 giây)</h4>' +
+    '<div class="vidstage"><button type="button" class="vidplay" data-vidplay aria-label="Xem mô phỏng video hướng dẫn">▶</button><b>Bấm để xem mô phỏng từng bước tra cứu</b><small>Chỗ gắn link YouTube / clip quay thật của Gnhà ở Bước 3</small></div>' +
+    '<ol class="vidsteps" data-vidsteps><li>Chọn 1 trong 4 cách tra: Số thửa · Địa chỉ · Toạ độ · Hình ảnh / Quét Sổ đỏ.</li><li>Nhập thông tin hoặc tải ảnh trang tọa độ Sổ đỏ.</li><li>Bấm <b>Tiếp tục</b> → bản đồ bay tới thửa, hiện phần miễn phí.</li><li>Xem mẫu kết quả, chọn Gói Tra cứu để mở đủ 6 thông tin pháp lý.</li></ol>' +
+    '<p class="note" data-vidout style="margin:6px 0 0">Kịch bản mô phỏng 60 giây · chưa gắn clip thật.</p></div>';
+}
+var SAMPLES = {
+  qh: {t:"🧭 Kết quả Quy hoạch (minh họa)", h:
+    '<div class="srow"><span>Địa chỉ 2 cấp mới</span><b>Xã Khánh Bình, tỉnh Cà Mau</b></div><div class="srow"><span>Địa chỉ 3 cấp cũ</span><b>Xã Khánh Bình, huyện Trần Văn Thời</b></div>' +
+    '<div class="srow"><span>Số Quyết định phê duyệt</span><b>1852/QĐ-UBND</b></div><div class="note">Đồ án điều chỉnh Quy hoạch sử dụng đất đến năm 2030 (minh họa theo xã mẫu)</div>' +
+    '<b style="display:block;margin-top:8px;color:var(--navy)">Tỷ lệ % loại đất quy hoạch trên thửa</b>' +
+    '<div class="pbar"><div class="t"><span>ONT · Đất ở tại nông thôn</span><b>60%</b></div><div class="p"><u style="width:60%;background:#F9A8D4"></u></div></div>' +
+    '<div class="pbar"><div class="t"><span>CLN · Đất trồng cây lâu năm</span><b>38,5%</b></div><div class="p"><u style="width:38.5%;background:#FDE047"></u></div></div>' +
+    '<div class="pbar"><div class="t"><span>SKK · Đất khu công nghiệp</span><b>1,5%</b></div><div class="p"><u style="width:1.5%;background:#C4B5FD"></u></div></div>' +
+    '<div class="srow"><span>Cao độ nền · Độ dốc</span><b>3,75 m · 3,25% · Địa hình bình thường</b></div>' +
+    '<div class="expbtns"><span class="btn pri">📄 Xuất Báo cáo TTQH</span><span class="btn">Excel</span><span class="btn">KML</span></div>'},
+  dg: {t:"💹 Kết quả Định giá thị trường (minh họa)", h:
+    '<div class="srow"><span>Giá trị đất</span><b>Giá đất theo m² × diện tích</b></div><div class="srow"><span>Giá trị xây dựng</span><b>Suất đầu tư × diện tích sàn × chất lượng còn lại</b></div>' +
+    '<div class="srow"><span>Tổng giá trị tài sản</span><b>Giá trị đất + Giá trị xây dựng</b></div><div class="srow"><span>Hạn mức vay ngân hàng 70%</span><b>70% × Tổng giá trị</b></div>' +
+    '<p class="note" style="margin:6px 0 0">Tách rõ giá trị đất và giá trị xây dựng để khách so với giá rao và dự tính khoản vay.</p>'},
+  thue: {t:"🧾 Kết quả Giá khai thuế (minh họa)", h:
+    '<div class="srow"><span>Giá dùng khi kê khai thuế sang tên</span><b>Theo khung giá tính thuế của địa phương</b></div><div class="srow"><span>Lệ phí trước bạ</span><b>Liên quan Nghị định 10/2022/NĐ-CP</b></div><p class="note" style="margin:6px 0 0">Giúp tránh tình trạng hai giá khi công chứng, sang tên.</p>'},
+  bgd: {t:"🏛️ Kết quả Bảng giá đất Nhà nước (minh họa)", h:
+    '<div class="srow"><span>Đơn giá đất Nhà nước</span><b>Theo vị trí, tuyến đường, đoạn đường</b></div><div class="srow"><span>Năm ban hành</span><b>Bảng giá đất hằng năm</b></div><p class="note" style="margin:6px 0 0">Dùng để đối chiếu khi tính tiền sử dụng đất, bồi thường, thẩm định.</p>'},
+  xd: {t:"🏗️ Kết quả Xây dựng (minh họa)", h:
+    '<div class="srow"><span>Chỉ giới xây dựng · lộ giới</span><b>Khoảng lùi, phần dính lộ giới</b></div><div class="srow"><span>Mật độ, tầng cao</span><b>Theo quy hoạch chi tiết / phân khu</b></div><p class="note" style="margin:6px 0 0">Biết được xây gì trước khi mua đất để xây nhà.</p>'},
+  nc: {t:"⛔ Kết quả Ngăn chặn (minh họa)", h:
+    '<div class="srow"><span>Tình trạng ngăn chặn giao dịch</span><b>Có / Không có thông tin ngăn chặn</b></div><div class="srow"><span>Nguồn đối chiếu</span><b>Văn bản ngăn chặn, kê biên, tranh chấp</b></div><p class="note" style="margin:6px 0 0">Tránh mua phải đất không sang tên được.</p>'}
+};
+function sampleHtml(){
+  var tabs = [["qh","Quy hoạch"],["dg","Định giá"],["thue","Giá khai thuế"],["bgd","Bảng giá đất Nhà nước"],["xd","Xây dựng"],["nc","Ngăn chặn"]];
+  return '<div class="sample" data-sample><h4>📄 Minh họa mẫu kết quả khách sẽ nhận được</h4><p class="note" style="margin:0 0 8px">Bấm từng thông tin để xem trước bảng số liệu chi tiết sau khi mở khóa. Số liệu chỉ để minh họa.</p>' +
+    '<div class="stabs">' + tabs.map(function(t,i){ return '<button type="button" class="chip" data-smp="' + t[0] + '" aria-pressed="' + (i===0) + '">' + t[1] + '</button>'; }).join("") + '</div>' +
+    '<div class="sbody" data-smpbody aria-live="polite"></div>' +
+    '<p class="note" style="margin:8px 0 0">Căn cứ: Luật Đất đai số 31/2024/QH15 &amp; Thông tư 16/2025/TT-BXD. Kết quả chỉ tham khảo ban đầu, không thay xác nhận của cơ quan Nhà nước.</p></div>';
+}
+function vidsampleHtml(){ return '<div class="vidsample">' + videoHtml() + sampleHtml() + '</div>'; }
+function layerHtml(){
+  return '<h4 style="margin-top:16px">Lớp Bản Đồ &amp; Kết quả thửa đất chi tiết (gộp từ Bản đồ Quy hoạch nâng cấp)</h4>' +
+    '<div class="layersim" data-layersim>' +
+      '<div class="lmapwrap" data-lmap><div class="parcels"></div><div class="qh" data-lqh></div><div class="dem" data-ldem hidden></div><div class="flood" data-lflood></div><div class="xa" data-lxa hidden></div><div class="sel" data-lranh></div>' +
+        '<span class="lbl" data-lnhan style="left:41%;top:40%">Tờ 45<br>Thửa 123</span><span class="lbl" style="right:6%;top:6%">Hoàng Sa · Trường Sa</span>' +
+        '<div class="lstatus" data-lstatus>WGS84 · VN2000 theo tỉnh · Xã Khánh Bình · Cao độ nền · Thanh thông số chạy theo chuột</div></div>' +
+      '<div><div class="lpanel" data-lpanel><div class="lhd"><span>Lớp Bản Đồ</span><button type="button" class="x" data-lclose aria-label="Đóng Lớp Bản Đồ" title="Đóng">×</button></div>' +
+        '<div class="basemap"><button type="button" data-lbase="gt" aria-pressed="true">Giao thông</button><button type="button" data-lbase="vt" aria-pressed="false">Vệ tinh</button></div>' +
+        '<label class="lr" style="display:block"><span style="display:flex;justify-content:space-between"><span>Nền quy hoạch (QHPK)</span><input type="checkbox" data-l="qh" checked></span><span style="font-size:12px;color:var(--mu)">Độ mờ nền quy hoạch</span><input type="range" min="0" max="100" value="70" data-lop aria-label="Độ mờ nền quy hoạch"></label>' +
+        '<label class="lr"><span>Ranh thửa đất</span><input type="checkbox" data-l="ranh" checked></label>' +
+        '<label class="lr"><span>Màu chuẩn TT16</span><input type="checkbox" data-l="tt16"></label>' +
+        '<label class="lr"><span>Cao độ nền theo thửa</span><input type="checkbox" data-l="dem"></label>' +
+        '<label class="lr"><span>Cảnh báo vùng trũng ngập</span><input type="checkbox" data-l="flood" checked></label>' +
+        '<label class="lr"><span>Ranh xã mới (2 cấp)</span><input type="checkbox" data-l="xa"></label>' +
+        '<label class="lr"><span>Nhãn số tờ / số thửa</span><input type="checkbox" data-l="nhan" checked></label>' +
+      '</div><button type="button" class="btn navy" data-lopen hidden style="width:100%">▱ Mở Lớp Bản Đồ</button></div>' +
+    '</div>' + resultCardHtml();
+}
+function resultCardHtml(){
+  return '<div class="rescard" data-rescard><h5><span>Kết quả thông tin quy hoạch của thửa</span><span class="note">Minh họa</span></h5>' +
+    '<div class="resgrid"><div class="c"><small>2 cấp mới</small><b>Xã Khánh Bình, tỉnh Cà Mau</b></div><div class="c"><small>3 cấp cũ</small><b>Xã Khánh Bình, huyện Trần Văn Thời</b></div>' +
+    '<div class="c"><small>Số tờ / số thửa</small><b>Tờ 45 · Thửa 123</b></div><div class="c"><small>Diện tích thửa</small><b>3.335,6 m²</b></div>' +
+    '<div class="c full"><small>Số Quyết định phê duyệt</small><b>1852/QĐ-UBND</b></div></div>' +
+    '<b style="display:block;margin-top:8px;color:var(--navy)">Tỷ lệ % loại đất quy hoạch trên thửa</b>' +
+    '<div class="pbar"><div class="t"><span>ONT · Đất ở tại nông thôn</span><b>60%</b></div><div class="p"><u style="width:60%;background:#F9A8D4"></u></div></div>' +
+    '<div class="pbar"><div class="t"><span>CLN · Đất trồng cây lâu năm</span><b>38,5%</b></div><div class="p"><u style="width:38.5%;background:#FDE047"></u></div></div>' +
+    '<div class="pbar"><div class="t"><span>SKK · Đất khu công nghiệp</span><b>1,5%</b></div><div class="p"><u style="width:1.5%;background:#C4B5FD"></u></div></div>' +
+    '<div class="resgrid"><div class="c"><small>Cao độ nền tại thửa</small><b>3,75 m</b></div><div class="c"><small>Độ dốc</small><b>3,25%</b></div></div>' +
+    '<div class="expbtns"><button type="button" class="btn pri" data-exp="Báo cáo TTQH">📄 Xuất Báo cáo TTQH</button><button type="button" class="btn" data-exp="Excel">Excel</button><button type="button" class="btn" data-exp="KML">KML</button><button type="button" class="btn navy" data-exp="Luật sư">Nhờ Luật sư Gnhà rà soát</button></div>' +
+    '<p class="note" data-expout style="margin:6px 0 0"></p></div>';
+}
+function d3Html(who){
+  return '<div class="d3box"><h5>🎥 Tin đăng 3D quay tự động + giá trị bản đồ / GIS đầy đủ thông tin</h5>' +
+    '<div class="d3scene" aria-hidden="true"><div class="lot"></div><div class="house"></div></div>' +
+    '<p style="margin:0">' + who + ' Mỗi tin có khung <b>3D quay quanh lô đất</b> dựng từ dữ liệu địa hình của Gnhà, không cần flycam, kèm đủ giá trị GIS: ranh thửa, tỷ lệ % loại đất quy hoạch, lộ giới, số Quyết định, định giá, giá khai thuế, xây dựng, ngăn chặn, cao độ nền &amp; cảnh báo vùng trũng ngập, địa chỉ 2 cấp mới ↔ 3 cấp cũ — qua lõi dùng chung <span class="tech">(gnha-tt16-v1)</span>.</p></div>';
+}
+function bindExtras(d){
+  d.querySelectorAll("[data-vidplay]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var box = b.closest("[data-video]"), lis = box.querySelectorAll("[data-vidsteps] li"), i = 0;
+      lis.forEach(function(l){ l.classList.remove("done"); });
+      box.querySelector("[data-vidout]").textContent = "Đang chạy mô phỏng hướng dẫn…";
+      var t = setInterval(function(){ if (i < lis.length){ lis[i].classList.add("done"); i++; } else { clearInterval(t); box.querySelector("[data-vidout]").innerHTML = "✅ Hết mô phỏng 60 giây. Bước 3 sẽ gắn clip quay thật / YouTube của Gnhà vào khung này."; } }, 600);
+    });
+  });
+  d.querySelectorAll("[data-sample]").forEach(function(s){
+    function paint(k){
+      s.querySelectorAll("[data-smp]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.smp === k ? "true" : "false"); });
+      s.querySelector("[data-smpbody]").innerHTML = '<h5>' + SAMPLES[k].t + '</h5>' + SAMPLES[k].h;
+    }
+    s.querySelectorAll("[data-smp]").forEach(function(b){ b.addEventListener("click", function(){ paint(b.dataset.smp); }); });
+    paint("qh");
+  });
+  d.querySelectorAll("[data-layersim]").forEach(function(L){
+    var map = L.querySelector("[data-lmap]"), panel = L.querySelector("[data-lpanel]"), open = L.querySelector("[data-lopen]");
+    function apply(){
+      var st = {};
+      L.querySelectorAll("[data-l]").forEach(function(c){ st[c.dataset.l] = c.checked; });
+      var op = +L.querySelector("[data-lop]").value / 100;
+      var qh = L.querySelector("[data-lqh]"); qh.style.opacity = st.qh ? op : 0;
+      qh.style.filter = st.tt16 ? "saturate(1.8) contrast(1.1)" : "";
+      L.querySelector("[data-lranh]").hidden = !st.ranh;
+      L.querySelector("[data-ldem]").hidden = !st.dem;
+      L.querySelector("[data-lflood]").hidden = !st.flood;
+      L.querySelector("[data-lxa]").hidden = !st.xa;
+      L.querySelector("[data-lnhan]").hidden = !st.nhan;
+    }
+    L.addEventListener("input", apply); L.addEventListener("change", apply);
+    L.querySelectorAll("[data-lbase]").forEach(function(b){ b.addEventListener("click", function(){
+      L.querySelectorAll("[data-lbase]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      map.style.background = b.dataset.lbase === "vt" ? "#4B6B3A" : "#FFF7D6";
+    }); });
+    L.querySelector("[data-lclose]").addEventListener("click", function(){ panel.hidden = true; open.hidden = false; });
+    open.addEventListener("click", function(){ panel.hidden = false; open.hidden = true; });
+    apply();
+  });
+  d.querySelectorAll("[data-exp]").forEach(function(b){ b.addEventListener("click", function(){
+    b.closest("[data-rescard]").querySelector("[data-expout]").textContent = b.dataset.exp === "Luật sư" ? "Chuyển sang Luật sư Gnhà rà soát hồ sơ (minh họa)." : "Xuất " + b.dataset.exp + " cho thửa đang chọn (minh họa Bước 1).";
+  }); });
+}
+
 /* ---------- Khung minh họa từng chặng ---------- */
 function renderDemo(kind){
   var d = document.getElementById("demo");
@@ -914,7 +1195,7 @@ function renderDemo(kind){
         if (e === "Tải ảnh sổ đỏ") msg = "→ Vào thanh trái 2 cấp, mở sẵn tab <b>Hình ảnh / Quét Sổ đỏ</b> trong Form 4 cách tra. Bấm <b>Tiếp tục</b> mới bay tới thửa.";
         else if (e === "Kho bản đồ 63 tỉnh") msg = "→ Vào thanh trái 2 cấp, mở mục <b>Kho miễn phí</b> với 3 bộ: Kho bản đồ quy hoạch · Quyết định đồ án · Bảng giá đất Nhà nước.";
         else if (e === "Tin đăng BĐS") msg = "→ Vào thanh trái 2 cấp, mở mục <b>Tin đăng BĐS</b>: tin nằm đúng trên thửa thật, gắn đủ ranh thửa, quy hoạch, lộ giới, số Quyết định, định giá, thuế, xây dựng, ngăn chặn, độ cao nền (Chặng 8).";
-        else if (e === "Hội viên") msg = "→ Vào mục Hội viên: quyền lợi bản đồ 3 tầng zoom, Quét Sổ đỏ và website tên miền riêng — <b>1.990.000 đ/năm</b>.";
+        else if (e === "Hội viên") msg = "→ Vào phễu riêng <b>Gói Hội viên Môi giới</b>: dành cho môi giới có website tên miền riêng, trọn quyền lợi gói và Tin đăng BĐS 3D quay đầy đủ thông tin — <b>1.990.000 đ/năm</b> (Chặng 7).";
         else if (e === "Dịch vụ Pháp lý") msg = "→ Vào danh sách dịch vụ pháp lý 1-1 với Luật sư Gnhà, trong đó có <b>Kiểm tra BĐS Trọn gói 6 thông tin 3.000.000 đ</b>.";
         else msg = "→ Vào thanh trái 2 cấp, dừng ở <b>Form 4 cách tra</b> (Số thửa · Địa chỉ · Toạ độ · Hình ảnh). Bấm <b>Tiếp tục</b> mới bay tới thửa và mở khung chọn gói.";
         document.getElementById("entryOut").innerHTML = "<b>" + e + "</b> " + msg;
@@ -975,6 +1256,8 @@ function renderDemo(kind){
       else if (e.target.closest("[data-ward]")) { z = 3; draw(); }
     });
     draw();
+    d.insertAdjacentHTML("beforeend", layerHtml());
+    bindExtras(d);
   } else if (kind === "scan"){
     d.innerHTML = '<h4>Bấm thử Form 4 cách tra</h4><div class="tabs4" role="tablist">' +
       ["Số thửa","Địa chỉ","Toạ độ","Hình ảnh / Quét Sổ đỏ"].map(function(x,i){return '<button role="tab" data-t4="'+i+'" aria-selected="'+(i===3)+'">'+x+'</button>';}).join("") + '</div><div class="form4" id="f4"></div>';
@@ -1008,25 +1291,36 @@ function renderDemo(kind){
     function paint(){ d.querySelectorAll("[data-s]").forEach(function(x){ x.classList.toggle("done", +x.dataset.s <= step); }); }
     d.querySelectorAll("[data-t4]").forEach(function(b){ b.addEventListener("click", function(){ tab = +b.dataset.t4; step = 0; continued = false; f4(); }); });
     f4();
+    d.insertAdjacentHTML("beforeend", '<div class="vidsample">' + videoHtml() + '<div class="sample"><h4>📄 Chưa biết mình sẽ nhận được gì?</h4><p class="note">Xem trước <b>Minh họa mẫu kết quả</b> 6 thông tin (Quy hoạch có thanh % loại đất &amp; số Quyết định, Định giá tách đất + xây dựng + hạn mức vay 70%…) ở Chặng 5 trước khi chọn gói.</p><button type="button" class="btn pri" id="go5b">Xem mẫu kết quả ở Chặng 5 →</button></div></div>');
+    document.getElementById("go5b").addEventListener("click", function(){ show(5, true); });
+    bindExtras(d);
   } else if (kind === "packs"){
-    d.innerHTML = '<h4>Khung chọn gói mở khóa (hiện sau khi bấm Tiếp tục)</h4>' +
+    d.innerHTML = '<h4>Khung chọn Gói Tra cứu Bộ công cụ (hiện sau khi bấm Tiếp tục)</h4>' +
       '<div class="out" style="margin-top:0">Miễn phí: vị trí thửa · địa chỉ 2 cấp mới ↔ 3 cấp cũ · độ cao nền đất. Phần quy hoạch, lộ giới, số Quyết định, định giá và các thông tin pháp lý khác cần mở khóa.</div>' +
-      '<div class="packs">' +
-      '<button class="pack" data-p="0"><small>Cho người tra ít</small>Tra lẻ<b>99.000 đ/lượt</b><small>Mở 1 thông tin</small></button>' +
-      '<button class="pack" data-p="1"><small>Cho môi giới tra nhiều</small>Gói Hội viên<b>1.990.000 đ/năm</b><small>Bản đồ 3 tầng zoom, Quét Sổ đỏ, web tên miền riêng</small></button>' +
-      '<button class="pack" data-p="2"><small>Có chuyên gia xem</small>Chuyên gia 1 thông tin<b>1.000.000 đ</b><small>1 thông tin có chuyên gia</small></button>' +
-      '<button class="pack hot" data-p="3"><small>Khuyên dùng trước khi đặt cọc</small>Kiểm tra BĐS Trọn gói<b>3.000.000 đ</b><small>Đủ 6 thông tin, Luật sư Gnhà kiểm chứng</small></button>' +
-      '</div><div class="locked" id="packOut">Chọn một gói để xem khách nhận được gì.</div>' +
+      '<div class="packs" data-lookuppacks>' +
+      '<button class="pack" data-p="0"><small>Tra lẻ 1 lượt</small>Tra lẻ<b>99.000 đ/lượt</b><small>Mở 1 thông tin</small></button>' +
+      '<button class="pack hot" data-p="1"><small>Chủ lực – Tiết kiệm nhất cho khách tra thường xuyên</small>Gói Tra cứu Tháng / Quý / Năm<b>300.000 – 1.500.000 đ</b><small>10 → 240 lượt</small></button>' +
+      '<button class="pack" data-p="2"><small>Có chuyên gia xem</small>Chuyên gia 1–1<b>1.000.000 đ</b><small>1 thông tin có chuyên gia</small></button>' +
+      '<button class="pack" data-p="3"><small>Khuyên dùng trước khi đặt cọc</small>Kiểm tra BĐS Trọn gói<b>3.000.000 đ</b><small>Trọn 6 thông tin, Luật sư Gnhà kiểm chứng</small></button>' +
+      '</div>' +
+      '<div id="termWrap" style="margin-top:10px"><p style="margin:0"><b>Gói Tra cứu Tháng / Quý / Năm</b> <span class="note">· bấm từng bậc để xem</span></p>' + termsHtml(true) + '</div>' +
+      '<div class="locked" id="packOut">Chọn một gói tra cứu để xem khách nhận được gì.</div>' +
+      '<div class="sepnote">👑 <b>Gói Hội viên Môi giới · 1.990.000 đ/năm</b> không nằm trong khung mở khóa này. Đó là phễu riêng cho môi giới có website tên miền riêng, kèm Tin đăng BĐS 3D quay đầy đủ thông tin. <button type="button" class="btn" id="go7" style="margin-left:6px">Xem Chặng 7 →</button></div>' +
       '<h4 style="margin-top:14px">Xem thông tin quy hoạch &amp; 6 thông tin — 3 hộp song song, bấm từng mục để xổ xuống</h4>' + '<div class="three"><div class="tb3"><div class="pic">🧭</div><div class="cap">Quy hoạch</div><div class="bd"><ul><li>Quy hoạch phân khu</li><li>Lộ giới</li><li>Số Quyết định</li></ul></div></div><div class="tb3"><div class="pic b">💹</div><div class="cap">Giá &amp; Thuế</div><div class="bd"><ul><li>Định giá</li><li>Giá khai thuế</li><li>Bảng giá đất Nhà nước</li></ul></div></div><div class="tb3"><div class="pic c">⚖️</div><div class="cap">Xây dựng &amp; Ngăn chặn</div><div class="bd"><ul><li>Xây dựng</li><li>Ngăn chặn</li><li>Góc nhìn Pháp lý Gnhà</li></ul></div></div></div>' + '<div class="acctools"><button class="btn" data-acc-all="demo" data-open="1">Xổ tất cả</button><button class="btn" data-acc-all="demo" data-open="0">Thu gọn tất cả</button></div>' +
       [["🧭","Quy hoạch","Quy hoạch phân khu, lộ giới, số Quyết định phê duyệt — biết đất có bị quy hoạch hay cắt lộ giới."],["⛔","Ngăn chặn","Thửa có đang bị ngăn chặn giao dịch không, tránh mua đất không sang tên được."],["💹","Định giá","Giá trị tham khảo theo thẩm định giá đất 63 tỉnh."],["🧾","Giá khai thuế","Giá dùng khi kê khai thuế sang tên, tránh tình trạng hai giá."],["🏛️","Bảng giá đất Nhà nước","Đơn giá đất do Nhà nước ban hành theo vị trí, tuyến đường."],["🏗️","Xây dựng","Được xây gì, chỉ giới xây dựng, tầng cao."]].map(function(x,i){ return '<details class="acc" data-info6="' + i + '"><summary><span class="ai">' + x[0] + '</span><span class="at">' + (i+1) + ' · ' + x[1] + '</span><span class="chev">⌄</span></summary><div class="ab">' + x[2] + '</div></details>'; }).join("") +
       '<div class="legal-view"><b>Góc nhìn Pháp lý Gnhà</b><ul><li>Tránh chồng ranh với thửa bên cạnh.</li><li>Tránh kẹt lộ giới, mất phần đất mặt tiền.</li><li>Tránh hồ sơ công chứng hoặc hồ sơ vay bị trả.</li><li>Tránh tranh chấp và tình trạng hai giá khi sang tên.</li></ul></div>';
     var P = [
       "Tra lẻ 99.000 đ/lượt: mở đúng 1 thông tin khách chọn (ví dụ Quy hoạch) cho thửa này.",
-      "Gói Hội viên 1.990.000 đ/năm: dành cho môi giới, nhà đầu tư tra nhiều lượt, kèm website tên miền riêng gắn kho Gnhà.",
-      "Chuyên gia 1 thông tin 1.000.000 đ: 1 thông tin được chuyên gia Gnhà xem và giải thích.",
+      "Gói Tra cứu Tháng / Quý / Năm: dành cho khách tra thường xuyên — 1 tháng · 10 lượt 300.000 đ · 3 tháng · 36 lượt 750.000 đ (Phổ biến) · 6 tháng · 90 lượt 1.200.000 đ · 12 tháng · 240 lượt 1.500.000 đ (Tiết kiệm nhất).",
+      "Chuyên gia 1–1 1.000.000 đ: 1 thông tin được chuyên gia Gnhà xem và giải thích.",
       "Kiểm tra BĐS Trọn gói 6 thông tin 3.000.000 đ: Quy hoạch · Định giá · Giá khai thuế · Bảng giá đất Nhà nước · Xây dựng · Ngăn chặn, có Luật sư Gnhà kiểm chứng."
     ];
+    var TM = ["1 tháng · 10 lượt: 300.000 đ","3 tháng · 36 lượt (Phổ biến): 750.000 đ","6 tháng · 90 lượt: 1.200.000 đ","12 tháng · 240 lượt (Tiết kiệm nhất): 1.500.000 đ"];
     d.querySelectorAll("[data-p]").forEach(function(b){ b.addEventListener("click", function(){ document.getElementById("packOut").innerHTML = "<b>" + P[+b.dataset.p] + "</b>"; }); });
+    d.querySelectorAll("[data-term]").forEach(function(b){ b.addEventListener("click", function(){ document.getElementById("packOut").innerHTML = "<b>Gói Tra cứu " + TM[+b.dataset.term] + "</b> — dùng để mở các thông tin trong Bộ công cụ 6 thông tin pháp lý."; }); });
+    document.getElementById("go7").addEventListener("click", function(){ show(7, true); });
+    d.insertAdjacentHTML("beforeend", vidsampleHtml() + layerHtml());
+    bindExtras(d);
   } else if (kind === "aud"){
     var G = ["Môi giới","Ngân hàng","Thẩm định giá","Kỹ sư đo vẽ","Cán bộ Nhà nước & Nhà đầu tư"];
     var A = [
@@ -1039,7 +1333,7 @@ function renderDemo(kind){
       {g:[1,4], t:"Độ cao nền & ngập úng", v:"Biết nền đất cao hay thấp hơn khu xung quanh, có dễ ngập hay phải tốn tiền san lấp."}
     ];
     d.innerHTML = '<h4>Bộ giá trị miễn phí — 3 hộp song song, lọc theo nhóm khách, bấm từng mục để xổ xuống</h4>' + '<div class="three"><div class="tb3"><div class="pic">👥</div><div class="cap">Theo nhóm khách</div><div class="bd"><ul><li>Môi giới</li><li>Ngân hàng · Thẩm định giá</li><li>Kỹ sư đo vẽ</li><li>Cán bộ Nhà nước &amp; Nhà đầu tư</li></ul></div></div><div class="tb3"><div class="pic b">🗂️</div><div class="cap">Kho dữ liệu miễn phí</div><div class="bd"><ul><li>Kho bản đồ quy hoạch</li><li>Quyết định đồ án</li><li>Bảng giá đất Nhà nước</li></ul></div></div><div class="tb3"><div class="pic c">🛠️</div><div class="cap">Công cụ miễn phí</div><div class="bd"><ul><li>Định vị đất từ Sổ đỏ</li><li>Áp ranh Sổ đỏ kiểm tra đất</li><li>Đổi địa chỉ sáp nhập 34↔63</li><li>Độ cao nền &amp; ngập úng</li></ul></div></div></div>' + '<div class="acctools"><button class="btn" data-acc-all="demo" data-open="1">Xổ tất cả</button><button class="btn" data-acc-all="demo" data-open="0">Thu gọn tất cả</button></div><div class="chips" id="audChips"><button class="chip" data-g="all">Tất cả</button>' + G.map(function(x,i){return '<button class="chip" data-g="'+i+'">'+x+'</button>';}).join("") + '</div><div class="aud" id="audList"></div>' +
-      '<div class="openpage"><a class="btn big-cta" href="./bo-gia-tri-mien-phi-gnha.html?v=20261228-01" target="_blank" rel="noopener">🎁 Mở trang riêng Bộ giá trị miễn phí Gnhà →</a><span class="note">Bấm sang trang riêng để xem từng mục: <b>Dành cho ai · Được gì · Sử dụng thế nào</b>.</span></div>' +
+      '<div class="openpage"><a class="btn big-cta" href="./bo-gia-tri-mien-phi-gnha.html?v=20261228-02" target="_blank" rel="noopener">🎁 Mở trang riêng Bộ giá trị miễn phí Gnhà →</a><span class="note">Bấm sang trang riêng để xem từng mục: <b>Dành cho ai · Được gì · Sử dụng thế nào</b>.</span></div>' +
       '<p class="hint">Nhận tải miễn phí 3 bộ dữ liệu qua cộng đồng Zalo chính thức: <a href="'+ZALO+'" target="_blank" rel="noopener">'+ZALO+'</a></p>';
     function list(){
       d.querySelectorAll("[data-g]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.g === String(audFilter) ? "true" : "false"); });
@@ -1054,9 +1348,9 @@ function renderDemo(kind){
     list();
   } else if (kind === "core"){
     d.innerHTML = '<h4>Môi giới đăng tin 1 lần — hai trang cùng nhận dữ liệu</h4>' +
-      '<div class="core"><div class="site"><div class="bar"><i></i>gnha.vn · Trang chính Gnhà</div><div class="in">Tin đăng / kết quả thửa trên gnha.vn<div class="tags" id="tg1"><span>Ranh thửa</span><span>Quy hoạch</span><span>Số Quyết định</span><span>Địa chỉ 2 ↔ 3 cấp</span><span>Định giá</span></div></div></div>' +
+      '<div class="core"><div class="site"><div class="bar"><i></i>gnha.vn · Trang chính Gnhà</div><div class="in">Tin đăng / kết quả thửa trên gnha.vn<div class="tags" id="tg1"><span>Ranh thửa</span><span>Quy hoạch</span><span>Số Quyết định</span><span>Địa chỉ 2 ↔ 3 cấp</span><span>Định giá</span><span>Tin 3D quay</span></div></div></div>' +
       '<div class="corebox">Lõi dữ liệu<br>dùng chung Gnhà<small>Một nguồn cho mọi trang</small></div>' +
-      '<div class="site own"><div class="bar"><i></i>nhadat-camau.vn · Tên miền riêng của môi giới (minh họa)</div><div class="in">Cùng tin đó, giữ logo &amp; hotline/Zalo của môi giới<div class="tags" id="tg2"><span>Ranh thửa</span><span>Quy hoạch</span><span>Số Quyết định</span><span>Địa chỉ 2 ↔ 3 cấp</span><span>Định giá</span></div></div></div></div>' +
+      '<div class="site own"><div class="bar"><i></i>nhadat-camau.vn · Tên miền riêng của môi giới (minh họa)</div><div class="in">Cùng tin đó, giữ logo &amp; hotline/Zalo của môi giới<div class="tags" id="tg2"><span>Ranh thửa</span><span>Quy hoạch</span><span>Số Quyết định</span><span>Địa chỉ 2 ↔ 3 cấp</span><span>Định giá</span><span>Tin 3D quay</span></div></div></div></div>' +
       '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn pri" id="post">Đăng tin</button><button class="btn" id="resetCore">Làm lại</button><span class="note" id="coreOut">Bấm «Đăng tin» để xem lõi Gnhà tự gắn thông tin.</span></div>';
     document.getElementById("post").addEventListener("click", function(){
       document.getElementById("tg1").classList.add("on"); document.getElementById("tg2").classList.add("on");
@@ -1066,6 +1360,7 @@ function renderDemo(kind){
       document.getElementById("tg1").classList.remove("on"); document.getElementById("tg2").classList.remove("on");
       document.getElementById("coreOut").textContent = "Bấm «Đăng tin» để xem lõi Gnhà tự gắn thông tin.";
     });
+    d.insertAdjacentHTML("beforeend", d3Html("Trên website tên miền riêng của môi giới Hội viên:") + '<div class="sepnote">👑 <b>Gói Hội viên Môi giới · 1.990.000 đ/năm</b>: website tên miền riêng + trọn quyền lợi gói + Tin đăng BĐS 3D quay đầy đủ thông tin. Phễu bán riêng, tách khỏi Gói Tra cứu.</div>');
   } else if (kind === "tin"){
     var TIN = [
       ["🗺️","Vị trí &amp; ranh thửa","Số tờ, số thửa, diện tích, địa chỉ mới/cũ",'<div class="kv"><span>Số tờ / số thửa</span><b>Tờ 45 · Thửa 123 (minh họa)</b></div><div class="kv"><span>Địa chỉ 2 cấp mới</span><b>P. An Xuyên, tỉnh Cà Mau</b></div><div class="kv"><span>Địa chỉ 3 cấp cũ</span><b>P. 1, TP. Cà Mau, tỉnh Cà Mau</b></div>'],
@@ -1082,6 +1377,7 @@ function renderDemo(kind){
       '<div><div class="acctools"><button class="btn" data-acc-all="demo" data-open="1">Xổ tất cả</button><button class="btn" data-acc-all="demo" data-open="0">Thu gọn tất cả</button></div>' +
       TIN.map(function(t,i){ return '<details class="acc" data-tin="' + i + '"' + (i===0?' open':'') + '><summary><span class="ai">' + t[0] + '</span><span class="at">' + t[1] + '<small>' + t[2] + '</small></span><span class="chev">⌄</span></summary><div class="ab">' + t[3] + '</div></details>'; }).join("") + '</div></div><div class="out" id="tinOut" hidden></div>';
     d.querySelectorAll("[data-lh]").forEach(function(b){ b.addEventListener("click", function(){ document.getElementById("lhOut").textContent = "Mở liên hệ " + b.dataset.lh + " của tin này (minh họa)."; }); });
+    d.insertAdjacentHTML("beforeend", d3Html("Trên trang Tin đăng BĐS gnha.vn:") + '<div class="sepnote">Môi giới có website tên miền riêng muốn tin của mình cũng có 3D quay đầy đủ thông tin → phễu riêng <b>Gói Hội viên Môi giới · 1.990.000 đ/năm</b>. Người xem tin cần xác minh chắc chắn → <b>Gói Tra cứu</b> (Tra lẻ 99.000 đ/lượt · Tháng/Quý/Năm · Trọn gói 6 thông tin 3.000.000 đ).</div>');
     document.getElementById("tinClose").addEventListener("click", function(){
       document.getElementById("tinCard").style.display = "none";
       var o = document.getElementById("tinOut"); o.hidden = false; o.innerHTML = 'Đã đóng thẻ tin bằng ×. Vẫn ở bản đồ tin đăng. <button class="btn" id="tinRe">Mở lại thẻ tin</button>';
