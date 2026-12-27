@@ -2,27 +2,55 @@
 "use strict";
 var GEO = window.GNHA_GEO;
 var ZALO = "https://zalo.me/g/unnppt225";
-var MERGE = {
-  "TP. Hà Nội":"TP. Hà Nội","Cao Bằng":"Cao Bằng","Lạng Sơn":"Lạng Sơn","Lai Châu":"Lai Châu",
-  "Điện Biên":"Điện Biên","Sơn La":"Sơn La","Hà Tĩnh":"Hà Tĩnh","Nghệ An":"Nghệ An",
-  "Quảng Ninh":"Quảng Ninh","Thanh Hóa":"Thanh Hóa","Thừa Thiên Huế":"TP. Huế",
-  "Hà Giang":"Tuyên Quang","Tuyên Quang":"Tuyên Quang","Yên Bái":"Lào Cai","Lào Cai":"Lào Cai",
-  "Bắc Kạn":"Thái Nguyên","Thái Nguyên":"Thái Nguyên","Vĩnh Phúc":"Phú Thọ","Hòa Bình":"Phú Thọ","Phú Thọ":"Phú Thọ",
-  "Bắc Giang":"Bắc Ninh","Bắc Ninh":"Bắc Ninh","Hải Dương":"TP. Hải Phòng","TP. Hải Phòng":"TP. Hải Phòng",
-  "Thái Bình":"Hưng Yên","Hưng Yên":"Hưng Yên","Hà Nam":"Ninh Bình","Nam Định":"Ninh Bình","Ninh Bình":"Ninh Bình",
-  "Quảng Bình":"Quảng Trị","Quảng Trị":"Quảng Trị","Quảng Nam":"TP. Đà Nẵng","TP. Đà Nẵng":"TP. Đà Nẵng",
-  "Kon Tum":"Quảng Ngãi","Quảng Ngãi":"Quảng Ngãi","Bình Định":"Gia Lai","Gia Lai":"Gia Lai",
-  "Ninh Thuận":"Khánh Hòa","Khánh Hòa":"Khánh Hòa","Đắk Nông":"Lâm Đồng","Bình Thuận":"Lâm Đồng","Lâm Đồng":"Lâm Đồng",
-  "Phú Yên":"Đắk Lắk","Đắk Lắk":"Đắk Lắk","Bà Rịa - Vũng Tàu":"TP. Hồ Chí Minh","Bình Dương":"TP. Hồ Chí Minh",
-  "TP. Hồ Chí Minh":"TP. Hồ Chí Minh","Côn Đảo":"TP. Hồ Chí Minh","Long An":"Tây Ninh","Tây Ninh":"Tây Ninh",
-  "Bình Phước":"Đồng Nai","Đồng Nai":"Đồng Nai","Sóc Trăng":"TP. Cần Thơ","Hậu Giang":"TP. Cần Thơ","TP. Cần Thơ":"TP. Cần Thơ",
-  "Bến Tre":"Vĩnh Long","Trà Vinh":"Vĩnh Long","Vĩnh Long":"Vĩnh Long","Tiền Giang":"Đồng Tháp","Đồng Tháp":"Đồng Tháp",
-  "Bạc Liêu":"Cà Mau","Cà Mau":"Cà Mau","Kiên Giang":"An Giang","An Giang":"An Giang"
+var MERGE_GROUPS = {
+  "TP. Hà Nội":["TP. Hà Nội"],
+  "Cao Bằng":["Cao Bằng"],
+  "Lạng Sơn":["Lạng Sơn"],
+  "Lai Châu":["Lai Châu"],
+  "Điện Biên":["Điện Biên"],
+  "Sơn La":["Sơn La"],
+  "Hà Tĩnh":["Hà Tĩnh"],
+  "Nghệ An":["Nghệ An"],
+  "Quảng Ninh":["Quảng Ninh"],
+  "Thanh Hóa":["Thanh Hóa"],
+  "TP. Huế":["Thừa Thiên Huế"],
+  "Tuyên Quang":["Tuyên Quang","Hà Giang"],
+  "Lào Cai":["Lào Cai","Yên Bái"],
+  "Thái Nguyên":["Thái Nguyên","Bắc Kạn"],
+  "Phú Thọ":["Phú Thọ","Vĩnh Phúc","Hòa Bình"],
+  "Bắc Ninh":["Bắc Ninh","Bắc Giang"],
+  "TP. Hải Phòng":["TP. Hải Phòng","Hải Dương"],
+  "Hưng Yên":["Hưng Yên","Thái Bình"],
+  "Ninh Bình":["Ninh Bình","Hà Nam","Nam Định"],
+  "Quảng Trị":["Quảng Trị","Quảng Bình"],
+  "TP. Đà Nẵng":["TP. Đà Nẵng","Quảng Nam"],
+  "Quảng Ngãi":["Quảng Ngãi","Kon Tum"],
+  "Gia Lai":["Gia Lai","Bình Định"],
+  "Khánh Hòa":["Khánh Hòa","Ninh Thuận"],
+  "Lâm Đồng":["Lâm Đồng","Đắk Nông","Bình Thuận"],
+  "Đắk Lắk":["Đắk Lắk","Phú Yên"],
+  "TP. Hồ Chí Minh":["TP. Hồ Chí Minh","Bình Dương","Bà Rịa - Vũng Tàu","Côn Đảo"],
+  "Đồng Nai":["Đồng Nai","Bình Phước"],
+  "Tây Ninh":["Tây Ninh","Long An"],
+  "TP. Cần Thơ":["TP. Cần Thơ","Sóc Trăng","Hậu Giang"],
+  "Vĩnh Long":["Vĩnh Long","Bến Tre","Trà Vinh"],
+  "Đồng Tháp":["Đồng Tháp","Tiền Giang"],
+  "Cà Mau":["Cà Mau","Bạc Liêu"],
+  "An Giang":["An Giang","Kiên Giang"]
 };
-var FROM = {
-  "Cà Mau":"Cà Mau + Bạc Liêu","TP. Hồ Chí Minh":"TP.HCM + Bình Dương + BR-VT",
-  "Lâm Đồng":"Lâm Đồng + Đắk Nông + Bình Thuận","TP. Cần Thơ":"Cần Thơ + Sóc Trăng + Hậu Giang",
-  "An Giang":"An Giang + Kiên Giang","TP. Đà Nẵng":"Đà Nẵng + Quảng Nam"
+var MERGE = {};
+Object.keys(MERGE_GROUPS).forEach(function(neu){
+  MERGE_GROUPS[neu].forEach(function(old){ MERGE[old]=neu; });
+});
+var FROM = {};
+Object.keys(MERGE_GROUPS).forEach(function(neu){
+  FROM[neu]=MERGE_GROUPS[neu].filter(function(x){ return x!=="Côn Đảo"; }).map(shortOldName).join(" + ");
+});
+var OLD_ALIAS = {
+  "TP.HCM":"TP. Hồ Chí Minh","TP HCM":"TP. Hồ Chí Minh","Hồ Chí Minh":"TP. Hồ Chí Minh",
+  "Hà Nội":"TP. Hà Nội","Đà Nẵng":"TP. Đà Nẵng","Hải Phòng":"TP. Hải Phòng","Cần Thơ":"TP. Cần Thơ",
+  "Huế":"Thừa Thiên Huế","TP. Huế":"Thừa Thiên Huế","Thừa Thiên Huế":"Thừa Thiên Huế",
+  "Bà Rịa – Vũng Tàu":"Bà Rịa - Vũng Tàu","Bà Rịa-Vũng Tàu":"Bà Rịa - Vũng Tàu","BR-VT":"Bà Rịa - Vũng Tàu"
 };
 var PAL = ["#F97316","#22C55E","#3B82F6","#EAB308","#A855F7","#EF4444","#14B8A6","#F43F5E","#84CC16","#0EA5E9"];
 var SEARCH = [
@@ -181,8 +209,51 @@ var SAMPLES=[
   {id:"dl-18", label:"Tờ 24 / Thửa 18 · TP. Đà Lạt"}
 ];
 
-function colorOf(name,i){ var h=0; for(var k=0;k<name.length;k++) h=(h*31+name.charCodeAt(k))>>>0; return PAL[(h+i)%PAL.length]; }
-function displayName(old){ if(!state.mode34) return old==="Côn Đảo"?"Côn Đảo":old; return MERGE[old]||old; }
+function canonOld(name){
+  var n=String(name||"").replace(/–/g,"-").replace(/\s+/g," ").trim();
+  return OLD_ALIAS[n]||n;
+}
+function newProvName(old){
+  var key=canonOld(old);
+  return MERGE[key]||MERGE[old]||old;
+}
+function groupOldNames(neu){
+  return (MERGE_GROUPS[neu]||[neu]).slice();
+}
+function isUnchangedProv(neu){
+  return groupOldNames(neu).filter(function(x){ return x!=="Côn Đảo"; }).length<=1;
+}
+function shortNewName(name){
+  if (name==="TP. Hồ Chí Minh") return "TP.HCM";
+  if (name==="TP. Hà Nội") return "Hà Nội";
+  if (name==="TP. Đà Nẵng") return "Đà Nẵng";
+  if (name==="TP. Hải Phòng") return "Hải Phòng";
+  if (name==="TP. Cần Thơ") return "Cần Thơ";
+  if (name==="TP. Huế") return "Huế";
+  return String(name||"").replace(/^TP\.\s*/,"");
+}
+function shortOldName(name){
+  if (name==="TP. Hồ Chí Minh") return "TP.HCM";
+  if (name==="TP. Hà Nội") return "Hà Nội";
+  if (name==="TP. Đà Nẵng") return "Đà Nẵng";
+  if (name==="TP. Hải Phòng") return "Hải Phòng";
+  if (name==="TP. Cần Thơ") return "Cần Thơ";
+  if (name==="Thừa Thiên Huế") return "Huế";
+  if (name==="Bà Rịa - Vũng Tàu") return "Bà Rịa – Vũng Tàu";
+  return name;
+}
+function provinceTipHtml(old){
+  var neu=newProvName(old);
+  if (state.mode34) {
+    if (isUnchangedProv(neu)) return "<b>"+esc(shortNewName(neu))+" (giữ nguyên)</b>";
+    var parts=groupOldNames(neu).filter(function(x){ return x!=="Côn Đảo"; }).map(shortOldName);
+    return "<b>"+esc(shortNewName(neu))+" (mới)</b><span>Gồm: "+esc(parts.join(" · "))+" (cũ)</span>";
+  }
+  if (isUnchangedProv(neu) && old!=="Côn Đảo") return "<b>"+esc(shortNewName(neu))+" (giữ nguyên)</b>";
+  return "<b>"+esc(shortNewName(neu))+" – "+esc(shortOldName(old))+" (cũ)</b>";
+}
+function colorOf(name,i){ var h=0; for(var k=0;k<name.length;k++) h=(h*31+name.charCodeAt(k))>>>0; return PAL[(h+(i||0))%PAL.length]; }
+function displayName(old){ if(!state.mode34) return old==="Côn Đảo"?"Côn Đảo":old; return newProvName(old); }
 function parcelById(id){ return PARCELS.filter(function(p){return p.id===id;})[0]; }
 function listingById(id){ return LISTINGS.filter(function(d){return d.id===+id;})[0]; }
 function nearestParcel(){
@@ -190,28 +261,143 @@ function nearestParcel(){
   return PARCELS.slice().sort(function(a,b){ return (a.lat-c.lat)*(a.lat-c.lat)+(a.lng-c.lng)*(a.lng-c.lng) - ((b.lat-c.lat)*(b.lat-c.lat)+(b.lng-c.lng)*(b.lng-c.lng)); })[0];
 }
 
+var provFill = {};
+var hoverOld = null;
+function hideProvTip(){
+  var tip=$("provTip"); if(tip){ tip.hidden=true; tip.innerHTML=""; }
+  hoverOld=null;
+}
+function showProvTip(old, latlng){
+  var tip=$("provTip"); if(!tip) return;
+  tip.hidden=false;
+  tip.innerHTML=provinceTipHtml(old);
+  var pt=map.latLngToContainerPoint(latlng);
+  tip.style.left=Math.max(8, pt.x+14)+"px";
+  tip.style.top=Math.max(8, pt.y+14)+"px";
+}
+function styleProvFill(old, hover){
+  var layer=provFill[old]; if(!layer) return;
+  var neu=newProvName(old);
+  layer.eachLayer(function(path){
+    if (state.mode34) {
+      path.setStyle({
+        color: hover?"#fff":colorOf(neu),
+        weight: hover?2.4:0.4,
+        fillColor: colorOf(neu),
+        fillOpacity: hover?0.82:0.52
+      });
+    } else {
+      var inGroup = hoverOld && newProvName(hoverOld)===neu;
+      path.setStyle({
+        color: hover?"#EA580C":(inGroup?"#FDBA74":"#fff"),
+        weight: hover?3: (inGroup?2:1.15),
+        fillOpacity: hover?0.78:0.5
+      });
+    }
+    if (hover && path.bringToFront) path.bringToFront();
+  });
+}
+function setProvHover(old, latlng){
+  if (hoverOld && hoverOld!==old) {
+    if (state.mode34) groupOldNames(newProvName(hoverOld)).forEach(function(n){ styleProvFill(n,false); });
+    else {
+      styleProvFill(hoverOld,false);
+      groupOldNames(newProvName(hoverOld)).forEach(function(n){ styleProvFill(n,false); });
+    }
+  }
+  hoverOld=old;
+  if (state.mode34) groupOldNames(newProvName(old)).forEach(function(n){ styleProvFill(n,true); });
+  else {
+    groupOldNames(newProvName(old)).forEach(function(n){ styleProvFill(n,false); });
+    styleProvFill(old,true);
+  }
+  if (latlng) showProvTip(old, latlng);
+}
+function selectProvinceRegion(old){
+  var neu=newProvName(old);
+  var label=state.mode34?neu:old;
+  state.lookup.prov = state.mode34 ? (neu==="TP. Hồ Chí Minh"?"TP. Hồ Chí Minh":neu) : old;
+  var slug=slugOfProv(state.mode34?neu:old) || slugOfProv(neu);
+  if (slug){ state.province=slug; state.khoProv=slug; }
+  var group=L.featureGroup();
+  GEO.features.forEach(function(ff){
+    var hit = state.mode34 ? newProvName(ff.properties.name)===neu : ff.properties.name===old;
+    if (hit) L.geoJSON(ff).addTo(group);
+  });
+  if (group.getLayers().length) map.flyToBounds(group.getBounds().pad(0.14), {duration:0.85});
+  hideProvTip();
+  setTimeout(function(){
+    state.tier=2; tierLock=Date.now()+1400; refresh();
+    toast("Đã chọn "+label+". Tiếp theo xem phường/xã và thửa đất.");
+  }, 520);
+}
 function renderProvinces(){
-  gProv.clearLayers(); gLab.clearLayers();
-  if (!GEO || !state.layers.prov || state.tier>1) return;
-  var seen={};
+  gProv.clearLayers(); gLab.clearLayers(); provFill={};
+  if (!GEO || !state.layers.prov || state.tier>1) { hideProvTip(); return; }
+  var groups={};
+  GEO.features.forEach(function(f){
+    var neu=newProvName(f.properties.name);
+    (groups[neu]=groups[neu]||[]).push(f);
+  });
+  Object.keys(groups).forEach(function(neu){
+    var merged=groups[neu].length>1;
+    if (!state.mode34 && !merged) return;
+    groups[neu].forEach(function(f){
+      L.geoJSON(f,{interactive:false, style:{
+        color: state.mode34?"#0F2744":"#EA580C",
+        weight: state.mode34?4.5:5.5,
+        fill:false, opacity:0.95
+      }}).addTo(gProv);
+    });
+  });
   GEO.features.forEach(function(f,i){
-    var old=f.properties.name, name=displayName(old), col=colorOf(name,i);
-    var layer=L.geoJSON(f,{style:{color:"#fff", weight:1, fillColor:col, fillOpacity:0.5}});
+    var old=f.properties.name, neu=newProvName(old);
+    var col=state.mode34?colorOf(neu):colorOf(old,i);
+    var layer=L.geoJSON(f,{style:{
+      color: state.mode34?col:"#fff",
+      weight: state.mode34?0.35:1.15,
+      fillColor: col,
+      fillOpacity: 0.52
+    }});
+    layer.on("mouseover", function(e){ setProvHover(old, e.latlng); });
+    layer.on("mousemove", function(e){ showProvTip(old, e.latlng); });
+    layer.on("mouseout", function(){
+      if (state.mode34) groupOldNames(neu).forEach(function(n){ styleProvFill(n,false); });
+      else groupOldNames(neu).forEach(function(n){ styleProvFill(n,false); });
+      hideProvTip();
+    });
     layer.on("click", function(e){
       L.DomEvent.stopPropagation(e);
-      var group=L.featureGroup();
-      GEO.features.forEach(function(ff){ if(displayName(ff.properties.name)===name) L.geoJSON(ff).addTo(group); });
-      map.flyToBounds(group.getBounds().pad(0.12), {duration:0.85});
-      setTimeout(function(){ goTier(2, name); }, 500);
+      selectProvinceRegion(old);
     });
-    layer.bindTooltip(name + (state.mode34 && FROM[name] ? " · "+FROM[name] : ""), {sticky:true});
     layer.addTo(gProv);
-    if (!seen[name] && old!=="Côn Đảo" && (map.getZoom()>=7 || /Hà Nội|Hồ Chí Minh|Đà Nẵng|Cà Mau|Lâm Đồng/.test(name))) {
-      seen[name]=1;
-      var c=f.properties.c;
-      L.marker(c, {interactive:false, icon:L.divIcon({className:"map-ico", html:'<div class="lbl">'+name.replace("TP. ","")+"</div>"})}).addTo(gLab);
-    }
+    provFill[old]=layer;
   });
+  var seen={};
+  GEO.features.forEach(function(f){
+    var old=f.properties.name, neu=newProvName(old);
+    var key=state.mode34?neu:old;
+    if (seen[key] || old==="Côn Đảo") return;
+    if (map.getZoom()<6) return;
+    seen[key]=1;
+    var c=f.properties.c;
+    if (state.mode34) {
+      var members=groups[neu]||[f], lat=0, lng=0;
+      members.forEach(function(m){ lat+=m.properties.c[0]; lng+=m.properties.c[1]; });
+      c=[lat/members.length, lng/members.length];
+    }
+    var text=state.mode34?shortNewName(neu):shortOldName(old);
+    L.marker(c, {interactive:false, icon:L.divIcon({className:"map-ico", html:'<div class="lbl">'+esc(text)+"</div>"})}).addTo(gLab);
+  });
+}
+function showGuide(force){
+  var pop=$("guidePop"); if(!pop) return;
+  if (!force && sessionStorage.getItem("gnha_map_guide_seen")==="1") return;
+  pop.hidden=false;
+}
+function hideGuide(){
+  var pop=$("guidePop"); if(pop) pop.hidden=true;
+  try { sessionStorage.setItem("gnha_map_guide_seen","1"); } catch(e){}
 }
 function renderIsles(){
   gIsle.clearLayers();
@@ -408,9 +594,13 @@ function refresh(){
   syncFeatBar();
 }
 var tierLock=0;
+function fitNationalVietnam(){
+  map.flyTo([16.2,107.6], 5, {duration:.8});
+  if (window.innerWidth<900 && panelOpen) collapsePanel();
+}
 function goTier(n, name){
   state.tier=n; tierLock=Date.now()+1400;
-  if (n===1) map.flyTo([16.2,107.6], window.innerWidth<900?5:6, {duration:.8});
+  if (n===1) fitNationalVietnam();
   if (n===2) {
     if (name && /Cà Mau|Bạc Liêu/.test(name)) map.flyTo([9.1768,105.1518], 16, {duration:.8});
     else if (name && /Hồ Chí Minh|Bình Dương|Vũng Tàu/.test(name)) map.flyTo([10.7826,106.6852], 16, {duration:.8});
@@ -1395,6 +1585,8 @@ document.addEventListener("click", function(e){ if(!e.target.closest(".searchwra
 
 $("mode34").onclick=function(){ state.mode34=true; $("mode34").classList.add("on"); $("mode63").classList.remove("on"); refresh(); };
 $("mode63").onclick=function(){ state.mode34=false; $("mode63").classList.add("on"); $("mode34").classList.remove("on"); refresh(); };
+if ($("btnGuide")) $("btnGuide").onclick=function(){ showGuide(true); };
+if ($("closeGuide")) $("closeGuide").onclick=function(){ hideGuide(); };
 document.querySelectorAll("[data-tab]").forEach(function(b){ b.onclick=function(){ setTab(b.dataset.tab); }; });
 document.querySelectorAll("[data-tier]").forEach(function(b){ b.onclick=function(){ goTier(+b.dataset.tier); }; });
 $("fDeal").onchange=function(){ state.deal=this.value; if(state.tab==="tin-dang") listingCards(); refresh(); };
@@ -1567,7 +1759,8 @@ window.addEventListener("resize", function(){ map.invalidateSize(); if($("terrai
   syncBackUi();
   renderRecent();
   setTimeout(function(){ map.invalidateSize(); }, 200);
+  showGuide(false);
 })();
 
-window.__gnhaWorkspace = { map:map, state:state, setTab:setTab, openParcel:openParcel, openListing:openListing, goBack:goBack, collapsePanel:collapsePanel, expandPanel:expandPanel, hist:hist, recent:recent };
+window.__gnhaWorkspace = { map:map, state:state, setTab:setTab, openParcel:openParcel, openListing:openListing, goBack:goBack, collapsePanel:collapsePanel, expandPanel:expandPanel, hist:hist, recent:recent, showGuide:showGuide, hideGuide:hideGuide, provinceTipHtml:provinceTipHtml };
 })();
