@@ -942,6 +942,8 @@ function draw3d(){
   pctx.strokeStyle="#FDBA74"; pctx.lineWidth=2; pctx.stroke();
 }
 function open3d(scene){
+  var toastEl=$("toast");
+  if (toastEl) toastEl.classList.remove("on");
   tstate.scene=scene||"dalat";
   document.querySelectorAll("[data-scene]").forEach(function(b){ b.classList.toggle("on", b.dataset.scene===tstate.scene); });
   $("terrain").classList.add("on");

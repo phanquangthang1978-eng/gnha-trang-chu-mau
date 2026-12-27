@@ -29,7 +29,7 @@ img{max-width:100%;display:block}
 .hd-menu{display:none;width:40px;height:40px;border:1px solid var(--ln);border-radius:10px;background:#fff;font-size:18px}
 
 /* Filter / control bar */
-.fb{display:flex;flex-direction:column;gap:8px;padding:8px 12px;border-bottom:1px solid var(--ln);background:#fff;flex:none;z-index:30}
+.fb{display:flex;flex-direction:column;gap:8px;padding:8px 12px;border-bottom:1px solid var(--ln);background:#fff;flex:none;z-index:620}
 .fb-row{display:flex;align-items:center;gap:8px;min-width:0}
 .searchwrap{position:relative;flex:1;min-width:180px}
 .search{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid #cfd6de;border-radius:10px;background:#fff}
