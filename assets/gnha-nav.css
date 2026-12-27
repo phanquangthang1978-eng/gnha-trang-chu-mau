@@ -1,13 +1,13 @@
 /* Thanh điều hướng thống nhất Gnhà — Cam · Trắng · Xanh navy */
 :root{
   --gnha-o:#F97316; --gnha-o2:#EA580C;
-  --gnha-navy:#0F172A; --gnha-navy2:#1E3A5F;
+  --gnha-navy:#0F2744; --gnha-navy2:#1E3A5F;
 }
 .gnha-suite-nav{
   position:sticky; top:0; z-index:1200;
   background:#fff; color:var(--gnha-navy);
   border-bottom:1px solid #E2E8F0;
-  font-family:"Be Vietnam Pro","Inter",system-ui,sans-serif;
+  font-family:Inter,"Be Vietnam Pro",system-ui,sans-serif;
 }
 .gnha-suite-nav.compact{position:relative; z-index:1300}
 .gnha-suite-nav .gsn-in{
@@ -54,28 +54,20 @@
   padding:10px 12px; border-radius:10px;
 }
 .gnha-suite-nav .gsn-drawer a.on{background:#FFF7ED; color:var(--gnha-o2)}
-.gnha-proto-badge{
-  display:inline-flex; align-items:center; flex:none;
-  background:rgba(15,23,42,.78); color:#fff;
-  border-radius:999px; padding:3px 9px;
-  font-size:10.5px; font-weight:700; letter-spacing:.2px;
-  white-space:nowrap; pointer-events:none;
-}
 body.gnha-has-suite-nav .header,
 body.gnha-has-suite-nav header.hd,
 body.gnha-has-suite-nav header.hdr{display:none !important}
 body.gnha-map-page .gnha-suite-nav{background:rgba(255,255,255,.96); backdrop-filter:blur(8px)}
 body.gnha-has-suite-nav .top .logo{display:none}
-@media (max-width:900px){
+body.gnha-home-page header.hdr .nav>a.on{color:#EA580C}
+body.gnha-home-page header.hdr .nav>a.on::after{transform:scaleX(1)}
+@media (max-width:1180px){
+  .gnha-suite-nav .gsn-links a{font-size:12px; padding:7px 8px}
+}
+@media (max-width:980px){
   .gnha-suite-nav .gsn-links, .gnha-suite-nav .gsn-cta.desk{display:none}
   .gnha-suite-nav .gsn-burger{display:inline-flex; align-items:center; justify-content:center; margin-left:auto}
-  .gnha-suite-nav .gsn-in{flex-wrap:wrap}
-  .gnha-suite-nav .gnha-proto-badge{
-    order:5; width:100%; margin:0; justify-content:center;
-    border-radius:0; background:transparent; color:#64748B;
-    font-size:10px; padding:0 0 4px;
-  }
 }
-@media (min-width:901px){
+@media (min-width:981px){
   .gnha-suite-nav .gsn-drawer{display:none !important}
 }
