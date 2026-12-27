@@ -1,0 +1,81 @@
+/* Thanh điều hướng thống nhất Gnhà — Cam · Trắng · Xanh navy */
+:root{
+  --gnha-o:#F97316; --gnha-o2:#EA580C;
+  --gnha-navy:#0F172A; --gnha-navy2:#1E3A5F;
+}
+.gnha-suite-nav{
+  position:sticky; top:0; z-index:1200;
+  background:#fff; color:var(--gnha-navy);
+  border-bottom:1px solid #E2E8F0;
+  font-family:"Be Vietnam Pro","Inter",system-ui,sans-serif;
+}
+.gnha-suite-nav.compact{position:relative; z-index:1300}
+.gnha-suite-nav .gsn-in{
+  display:flex; align-items:center; gap:10px;
+  min-height:48px; padding:6px 12px;
+  max-width:1440px; margin:0 auto;
+}
+.gnha-suite-nav.compact .gsn-in{min-height:44px; padding:4px 10px}
+.gnha-suite-nav .gsn-logo{
+  display:flex; align-items:center; gap:8px; flex:none;
+  text-decoration:none; color:inherit; font-weight:800;
+}
+.gnha-suite-nav .gsn-logo img{height:28px; width:auto; display:block}
+.gnha-suite-nav .gsn-logo b{font-size:16px; letter-spacing:-.2px}
+.gnha-suite-nav .gsn-links{
+  display:flex; align-items:center; gap:4px; flex:1; min-width:0;
+}
+.gnha-suite-nav .gsn-links a{
+  text-decoration:none; color:#334155; font-weight:700; font-size:13px;
+  padding:7px 10px; border-radius:999px; white-space:nowrap;
+}
+.gnha-suite-nav .gsn-links a:hover{background:#FFF7ED; color:var(--gnha-o2)}
+.gnha-suite-nav .gsn-links a.on{background:var(--gnha-navy); color:#fff}
+.gnha-suite-nav .gsn-cta{
+  display:inline-flex; align-items:center; justify-content:center;
+  height:34px; padding:0 12px; border-radius:999px; flex:none;
+  background:linear-gradient(180deg,#FB923C,var(--gnha-o)); color:#fff;
+  font-weight:800; font-size:12.5px; text-decoration:none;
+  box-shadow:0 6px 16px rgba(249,115,22,.28);
+}
+.gnha-suite-nav .gsn-cta:hover{filter:brightness(1.04)}
+.gnha-suite-nav .gsn-burger{
+  display:none; width:38px; height:38px; border:1px solid #E2E8F0;
+  border-radius:10px; background:#fff; font-size:18px; flex:none;
+}
+.gnha-suite-nav .gsn-drawer{
+  display:none; position:absolute; left:0; right:0; top:100%;
+  background:#fff; border-bottom:1px solid #E2E8F0;
+  box-shadow:0 16px 30px rgba(15,23,42,.12); padding:8px 12px 12px;
+}
+.gnha-suite-nav .gsn-drawer.on{display:flex; flex-direction:column; gap:4px}
+.gnha-suite-nav .gsn-drawer a{
+  text-decoration:none; color:#0F172A; font-weight:700; font-size:14px;
+  padding:10px 12px; border-radius:10px;
+}
+.gnha-suite-nav .gsn-drawer a.on{background:#FFF7ED; color:var(--gnha-o2)}
+.gnha-proto-badge{
+  display:inline-flex; align-items:center; flex:none;
+  background:rgba(15,23,42,.78); color:#fff;
+  border-radius:999px; padding:3px 9px;
+  font-size:10.5px; font-weight:700; letter-spacing:.2px;
+  white-space:nowrap; pointer-events:none;
+}
+body.gnha-has-suite-nav .header,
+body.gnha-has-suite-nav header.hd,
+body.gnha-has-suite-nav header.hdr{display:none !important}
+body.gnha-map-page .gnha-suite-nav{background:rgba(255,255,255,.96); backdrop-filter:blur(8px)}
+body.gnha-has-suite-nav .top .logo{display:none}
+@media (max-width:900px){
+  .gnha-suite-nav .gsn-links, .gnha-suite-nav .gsn-cta.desk{display:none}
+  .gnha-suite-nav .gsn-burger{display:inline-flex; align-items:center; justify-content:center; margin-left:auto}
+  .gnha-suite-nav .gsn-in{flex-wrap:wrap}
+  .gnha-suite-nav .gnha-proto-badge{
+    order:5; width:100%; margin:0; justify-content:center;
+    border-radius:0; background:transparent; color:#64748B;
+    font-size:10px; padding:0 0 4px;
+  }
+}
+@media (min-width:901px){
+  .gnha-suite-nav .gsn-drawer{display:none !important}
+}
