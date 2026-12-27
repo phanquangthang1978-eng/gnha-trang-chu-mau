@@ -88,13 +88,47 @@
         <div class="fchips" id="featChips"></div>
         <button type="button" class="fall" id="featAll" hidden>Tắt tất cả</button>
       </div>
-      <div class="dock">
-        <button type="button" class="dpill" id="btnNen">🛰️ Nền ▾</button>
-        <button type="button" class="dpill" id="btnLop">🗂️ Lớp bản đồ</button>
-        <button type="button" class="dpill" id="btnContour">〰️ Đồng mức</button>
-        <button type="button" class="dpill" id="btn3d">⛰️ Xem 3D</button>
-        <button type="button" class="dpill" id="btnDo">📏 Đo đạc</button>
-        <button type="button" class="dpill" id="btnZone">⬠ Khoanh vùng</button>
+      <div class="zprev" id="zPrev" hidden></div>
+      <div class="cmpbar" id="cmpBar" hidden></div>
+      <div class="dock" id="dock">
+        <div class="dgroup" data-group="core">
+          <button type="button" class="dpill core" id="btnNen">🛰️ Nền ▾</button>
+          <button type="button" class="dpill core" id="btnLop">🗂️ Lớp bản đồ</button>
+        </div>
+        <div class="dgroup" data-group="gis">
+          <span class="dglabel">GIS thửa</span>
+          <button type="button" class="dpill" id="btnOcr">📸 Quét Sổ đỏ</button>
+          <button type="button" class="dpill" id="btnTra">🔎 Tra tờ/thửa</button>
+          <button type="button" class="dpill" id="btnQhpk">📐 QHPK TT16</button>
+          <button type="button" class="dpill" id="btnLo">🛣️ Lộ giới</button>
+          <button type="button" class="dpill" id="btnXemThua">▦ Xem thửa</button>
+          <button type="button" class="dpill" id="btnDraw">✏️ Vẽ thửa</button>
+          <button type="button" class="dpill" id="btnEditRanh">✂️ Sửa ranh</button>
+          <button type="button" class="dpill" id="btnClearDraw">🧹 Xóa nét vẽ</button>
+          <button type="button" class="dpill" id="btnDo">📏 Đo đạc</button>
+          <button type="button" class="dpill" id="btnContour">〰️ Đồng mức 2D</button>
+          <button type="button" class="dpill" id="btn3d">⛰️ Xem 3D DEM</button>
+          <button type="button" class="dpill" id="btnVn2000">📍 Tọa độ VN2000</button>
+        </div>
+        <div class="dgroup" data-group="zillow">
+          <span class="dglabel">Tin đăng</span>
+          <button type="button" class="dpill" id="btnZone">⬠ Khoanh vùng tìm nhà</button>
+          <button type="button" class="dpill" id="btnFilter">⚙️ Bộ lọc nhanh</button>
+          <button type="button" class="dpill" id="btn3dTin">⛰️ Xem 3D địa hình</button>
+          <button type="button" class="dpill" id="btnHeat">🌡️ Bản đồ nhiệt giá</button>
+          <button type="button" class="dpill" id="btnCompare">⚖️ So sánh BĐS</button>
+          <button type="button" class="dpill" id="btnGiaGnha">💰 Định giá Gnhà</button>
+          <button type="button" class="dpill" id="btnSavedDock">❤️ Tin đã lưu</button>
+        </div>
+        <div class="dgroup" data-group="kho">
+          <span class="dglabel">Kho dữ liệu</span>
+          <button type="button" class="dpill" id="btnKhoMode">🗺️ Chọn 34/63 tỉnh</button>
+          <button type="button" class="dpill" id="btnKhoRanh">🏘️ Bo ranh Phường/Xã</button>
+          <button type="button" class="dpill" id="btnKhoQh">📐 Lớp Quy hoạch</button>
+          <button type="button" class="dpill" id="btnKhoQd">📄 Quyết định đồ án</button>
+          <button type="button" class="dpill" id="btnKhoGia">💵 Bảng giá đất Nhà nước</button>
+          <button type="button" class="dpill" id="btnKhoZalo">💬 Nhận qua Zalo</button>
+        </div>
         <button type="button" class="dpill" id="btnReset">↺</button>
       </div>
       <div class="status" id="status">
@@ -140,7 +174,7 @@
           <button type="button" class="x" id="closePanel" title="Mở rộng toàn bản đồ" aria-label="Đóng bảng">×</button>
         </div>
         <h1 id="pTitle">Tra cứu Quy hoạch</h1>
-        <p id="pSub">Chọn thửa trên bản đồ</p>
+        <p id="pSub">Nhập tờ/thửa hoặc chọn mẫu để xem kết quả</p>
         <div class="recent" id="recentStrip" hidden>
           <span>Vừa xem</span>
           <div id="recentList"></div>
@@ -231,6 +265,7 @@
 
 <script src="./assets/vendor/leaflet/leaflet.js"></script>
 <script src="./assets/map-geo-63.js"></script>
+<script src="./assets/gnha-2tier-data.js"></script>
 <script src="./assets/map-workspace.js"></script>
 </body>
 </html>
