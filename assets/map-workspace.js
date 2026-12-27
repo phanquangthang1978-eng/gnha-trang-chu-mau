@@ -1080,7 +1080,10 @@ window.addEventListener("resize", function(){ map.invalidateSize(); if($("terrai
 (function applyQuery(){
   skipHist = true;
   var p=qs().get("parcel");
-  var province=qs().get("province"), ward=qs().get("ward");
+  var province=qs().get("province") || qs().get("tinh"), ward=qs().get("ward");
+  var modeQ=qs().get("mode");
+  if (modeQ==="3cap" || modeQ==="63") { state.mode34=false; if ($("mode34")) $("mode34").classList.remove("on"); if ($("mode63")) $("mode63").classList.add("on"); }
+  if (modeQ==="2cap" || modeQ==="34") { state.mode34=true; if ($("mode34")) $("mode34").classList.add("on"); if ($("mode63")) $("mode63").classList.remove("on"); }
   if (province) {
     var pr=PROVS.filter(function(x){ return x.slug===province || x.name.toLowerCase().indexOf(province.toLowerCase())>=0; })[0];
     if (pr) { state.khoProv=pr.slug; state.province=pr.slug; if (startTab!=="tin-dang") map.setView(pr.ll, 13); }
@@ -1107,6 +1110,7 @@ window.addEventListener("resize", function(){ map.invalidateSize(); if($("terrai
     }
   }
   if (p) { var pc=parcelById(p); if(pc){ state.tier=3; map.setView([pc.lat,pc.lng], 18); openParcel(pc); } }
+  if (qs().get("ocr")==="1" && $("ocrMask")) { $("ocrMask").classList.add("on"); $("ocrSteps").classList.remove("on"); $("ocrCard").classList.remove("on"); $("ocrPrev").style.display="none"; }
   refresh();
   updateStatus(map.getCenter());
   skipHist = false;

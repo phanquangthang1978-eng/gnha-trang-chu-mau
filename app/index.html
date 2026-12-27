@@ -829,7 +829,7 @@
           <div class="seg-3" role="tablist">
             <button class="seg-btn active" onclick="pickDataset('bando', this)">Bản đồ QH<br>63 tỉnh</button>
             <button class="seg-btn" onclick="pickDataset('quyetdinh', this)">Quyết định QH<br>63 tỉnh</button>
-            <button class="seg-btn" onclick="pickDataset('giadat', this)">Bảng giá đất<br>2026</button>
+            <button class="seg-btn" onclick="pickDataset('giadat', this)">Bảng giá đất<br>hằng năm</button>
           </div>
 
           <div class="search-card" style="margin-bottom:12px;">
@@ -911,7 +911,7 @@
         <button class="qjump" data-scr="tru6" onclick="goScreen('tru6')"><span>06 · Kho 63 tỉnh</span><span class="tag">3 bộ free</span></button>
       </div>
       <div class="guide-note">
-        <strong>Cập nhật 22/12 (A Thắng):</strong> Trụ 6 chỉ hiển thị đúng <strong>3 bộ dữ liệu miễn phí đang chạy chuẩn</strong> (Bản đồ QH, Quyết định QH, Bảng giá đất 2026) và dùng ô gõ lọc nhanh. Mục Địa giới hành chính tạm ẩn cho giai đoạn sau.
+        <strong>Cập nhật 22/12 (A Thắng):</strong> Trụ 6 chỉ hiển thị đúng <strong>3 bộ dữ liệu miễn phí đang chạy chuẩn</strong> (Bản đồ QH, Quyết định QH, Bảng giá đất hằng năm Nhà nước) và dùng ô gõ lọc nhanh. Mục Địa giới hành chính tạm ẩn cho giai đoạn sau.
       </div>
     </aside>
   </div>
@@ -942,7 +942,7 @@
           <div class="fp-node"><strong>Trụ 3 · Dịch vụ Pháp lý</strong><span>Chạm 1: chọn đầu việc (Thừa kế từ 25tr, Hoàn công…) → Chạm 2: đặt lịch LS.</span></div>
           <div class="fp-node"><strong>Trụ 4 · Tin Chính chủ</strong><span>Chạm 1: xem xử lý 6 vướng mắc trước cọc → Chạm 2: gửi sổ kiểm tra.</span></div>
           <div class="fp-node"><strong>Trụ 5 · Vay vốn & Ngân hàng</strong><span>Chạm 1: tick trong 8 hạng mục → Chạm 2: gửi hồ sơ 0đ hoặc gói 990k.</span></div>
-          <div class="fp-node free"><strong>Trụ 6 · Kho 63 tỉnh (Miễn phí)</strong><span>3 bộ chuẩn: Bản đồ QH · QĐ QH · Bảng giá đất 2026. Gõ lọc + 6 mẫu tiêu biểu.</span></div>
+          <div class="fp-node free"><strong>Trụ 6 · Kho 63 tỉnh (Miễn phí)</strong><span>3 bộ chuẩn: Bản đồ QH · QĐ QH · Bảng giá đất hằng năm Nhà nước. Gõ lọc + 6 mẫu tiêu biểu.</span></div>
         </div>
         <div class="flow-box green">
           <h4>Điểm chốt chuyển đổi</h4>
@@ -961,7 +961,7 @@
         <div class="funnel-step">
           <span class="fnum">Bước 1 · Hút khách (Miễn phí)</span>
           <h3 style="margin:0 0 6px;font-size:17px;">Trụ 6 · Kho 63 tỉnh</h3>
-          <p style="margin:0;font-size:14.5px;color:var(--muted);">Khách gõ tên tỉnh xem tổng quan Bản đồ QH, QĐ QH, Bảng giá đất 2026 miễn phí → gặp nhu cầu kiểm tra chính xác từng thửa.</p>
+          <p style="margin:0;font-size:14.5px;color:var(--muted);">Khách gõ tên tỉnh xem tổng quan Bản đồ QH, QĐ QH, Bảng giá đất hằng năm Nhà nước miễn phí → gặp nhu cầu kiểm tra chính xác từng thửa.</p>
         </div>
         <div class="funnel-step">
           <span class="fnum">Bước 2 · Chuyển đổi đầu phễu</span>
@@ -1005,12 +1005,12 @@
 
 <script>
   const SAMPLE_PROVINCES = [
-    { name: "TP. Hồ Chí Minh (TP. Thủ Đức & 21 quận/huyện)", bando: "Đã cập nhật bản đồ QH phân khu & sử dụng đất", quyetdinh: "QĐ duyệt QH chung & phân khu mới nhất", giadat: "Bảng giá đất điều chỉnh 2026 theo tuyến đường" },
-    { name: "TP. Hà Nội", bando: "Bản đồ QH phân khu đô thị & 30 quận/huyện", quyetdinh: "QĐ điều chỉnh QH Thủ đô & phân khu", giadat: "Bảng giá đất TP. Hà Nội áp dụng 2026" },
-    { name: "Tỉnh Bình Dương", bando: "Bản đồ QH sử dụng đất đến 2030 (Thuận An, Dĩ An, Thủ Dầu Một…)", quyetdinh: "QĐ phê duyệt QH tỉnh Bình Dương", giadat: "Bảng giá đất Bình Dương 2026" },
-    { name: "Tỉnh Đồng Nai", bando: "Bản đồ QH Biên Hòa, Long Thành, Nhơn Trạch, Long Khánh", quyetdinh: "QĐ quy hoạch vùng sân bay Long Thành & tỉnh", giadat: "Bảng giá đất Đồng Nai 2026" },
-    { name: "Tỉnh Long An", bando: "Bản đồ QH Đức Hòa, Bến Lức, Cần Giuộc, Tân An", quyetdinh: "QĐ phê duyệt QH chung đô thị Long An", giadat: "Bảng giá đất Long An 2026" },
-    { name: "TP. Đà Nẵng", bando: "Bản đồ QH phân khu ven biển, Hòa Vang, Liên Chiểu", quyetdinh: "QĐ điều chỉnh QH chung TP. Đà Nẵng", giadat: "Bảng giá đất Đà Nẵng 2026" }
+    { name: "TP. Hồ Chí Minh (TP. Thủ Đức & 21 quận/huyện)", bando: "Đã cập nhật bản đồ QH phân khu & sử dụng đất", quyetdinh: "QĐ duyệt QH chung & phân khu mới nhất", giadat: "Bảng giá đất hằng năm Nhà nước theo tuyến đường" },
+    { name: "TP. Hà Nội", bando: "Bản đồ QH phân khu đô thị & 30 quận/huyện", quyetdinh: "QĐ điều chỉnh QH Thủ đô & phân khu", giadat: "Bảng giá đất hằng năm Nhà nước TP. Hà Nội" },
+    { name: "Tỉnh Bình Dương", bando: "Bản đồ QH sử dụng đất đến 2030 (Thuận An, Dĩ An, Thủ Dầu Một…)", quyetdinh: "QĐ phê duyệt QH tỉnh Bình Dương", giadat: "Bảng giá đất hằng năm Nhà nước Bình Dương" },
+    { name: "Tỉnh Đồng Nai", bando: "Bản đồ QH Biên Hòa, Long Thành, Nhơn Trạch, Long Khánh", quyetdinh: "QĐ quy hoạch vùng sân bay Long Thành & tỉnh", giadat: "Bảng giá đất hằng năm Nhà nước Đồng Nai" },
+    { name: "Tỉnh Long An", bando: "Bản đồ QH Đức Hòa, Bến Lức, Cần Giuộc, Tân An", quyetdinh: "QĐ phê duyệt QH chung đô thị Long An", giadat: "Bảng giá đất hằng năm Nhà nước Long An" },
+    { name: "TP. Đà Nẵng", bando: "Bản đồ QH phân khu ven biển, Hòa Vang, Liên Chiểu", quyetdinh: "QĐ điều chỉnh QH chung TP. Đà Nẵng", giadat: "Bảng giá đất hằng năm Nhà nước Đà Nẵng" }
   ];
   const EXTRA_PROVINCES = [
     "Bà Rịa - Vũng Tàu","Cần Thơ","Hải Phòng","Bắc Ninh","Bình Phước","Tây Ninh","Khánh Hòa","Lâm Đồng",
@@ -1082,7 +1082,7 @@
     const labelMap = {
       bando: "Bản đồ quy hoạch 63 tỉnh",
       quyetdinh: "Quyết định quy hoạch 63 tỉnh",
-      giadat: "Bảng giá đất 2026"
+      giadat: "Bảng giá đất hằng năm Nhà nước"
     };
 
     let rows = [];

@@ -30,6 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/gnha-nav.css">
 
 <!-- JSON-LD Structured Data -->
 <script type="application/ld+json">
@@ -1744,7 +1745,7 @@ footer {
         <h3>Kho bản đồ quy hoạch<br>bo gọn ranh Phường/Xã</h3>
         <p>Bản đồ sử dụng đất, quy hoạch chi tiết 1/500, 1/2000 tại từng Phường/Xã – <b>bo sẵn ranh giới</b> để tra cứu nhanh.</p>
         <div class="sample-actions">
-          <a href="#map-section" class="btn btn-outline btn-sm">Xem trên bản đồ thật</a>
+          <a href="./ban-do-tin-dang-bds.html?tab=kho" class="btn btn-outline btn-sm kho-map-link">Xem trên bản đồ thật</a>
           <a href="#form-section" class="btn btn-primary btn-sm">Đăng ký tải về</a>
         </div>
       </div>
@@ -1755,7 +1756,7 @@ footer {
         <h3>Quyết định đồ án quy hoạch<br>tầm nhìn 2030 · 2045 · 2060 · 100 năm</h3>
         <p>Trích lục văn bản pháp lý chính thức, hỗ trợ yêu cầu <b>tới từng số thửa</b> cho Ngân hàng & Thẩm định giá.</p>
         <div class="sample-actions">
-          <a href="#map-section" class="btn btn-outline btn-sm">Xem trên bản đồ thật</a>
+          <a href="./ban-do-tin-dang-bds.html?tab=kho" class="btn btn-outline btn-sm kho-map-link">Xem trên bản đồ thật</a>
           <a href="#form-section" class="btn btn-primary btn-sm">Đăng ký tải về</a>
         </div>
       </div>
@@ -1766,7 +1767,7 @@ footer {
         <h3>Bảng giá đất hằng năm<br>Nhà nước ban hành</h3>
         <p>Giá đất từng vị trí, từng tuyến đường theo Quyết định UBND tỉnh – cập nhật hằng năm.</p>
         <div class="sample-actions">
-          <a href="#map-section" class="btn btn-outline btn-sm">Xem trên bản đồ thật</a>
+          <a href="./ban-do-tin-dang-bds.html?tab=kho" class="btn btn-outline btn-sm kho-map-link">Xem trên bản đồ thật</a>
           <a href="#form-section" class="btn btn-primary btn-sm">Đăng ký tải về</a>
         </div>
       </div>
@@ -2000,7 +2001,7 @@ footer {
         <h4>ThS. LS Phan Quang Thắng</h4>
         <p>Thạc sĩ, Luật sư – Chủ tịch HĐQT Gnhà</p>
         <a href="tel:1900588857" class="btn btn-primary btn-sm">☎ Gọi Hotline 1900 58 88 57</a>
-        <a href="https://zalo.me/0901627939" target="_blank" rel="noopener" class="btn btn-zalo btn-sm" style="margin-left:8px;">Nhắn Zalo 090 162 7939</a>
+        <a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener" class="btn btn-zalo btn-sm" style="margin-left:8px;">Nhắn Zalo Gnhà</a>
       </div>
     </div>
   </div>
@@ -2016,7 +2017,7 @@ footer {
         <div class="footer-contact">
           <a href="tel:1900588857">☎ Hotline: 1900 58 88 57</a>
           <a href="mailto:cskh@gnha.vn">✉ Email: cskh@gnha.vn</a>
-          <a href="https://zalo.me/0901627939" target="_blank" rel="noopener">💬 Zalo: 090 162 7939</a>
+          <a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener">💬 Nhóm Zalo Gnhà</a>
         </div>
       </div>
       <div class="footer-col">
@@ -2033,9 +2034,9 @@ footer {
       </div>
       <div class="footer-col">
         <b>Liên kết</b>
-        <a href="https://gnha.vn" target="_blank" rel="noopener">Trang chủ</a>
+        <a href="./trang-chu-cu-nang-cap.html">Trang chủ</a>
         <a href="https://gnha.vn" target="_blank" rel="noopener">gnha.vn</a>
-        <a href="https://zalo.me/0901627939" target="_blank" rel="noopener">Zalo Gnhà</a>
+        <a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener">Zalo Gnhà</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -2280,99 +2281,18 @@ const PROVINCE_CODE_TO_2TIER_SLUG = {
   '15': 'lao-cai'      // Yên Bái → Lào Cai
 };
 
-function workspaceKhoUrl(provinceSlug, wardSlug) {
-  let url = './ban-do-tin-dang-bds.html?tab=kho';
-  if (provinceSlug) url += '&province=' + encodeURIComponent(provinceSlug);
-  if (wardSlug) url += '&ward=' + encodeURIComponent(wardSlug);
-  return url;
-}
-
-// V3: Build smart local map workspace deep link URL
+// Deep link vào bản đồ quy hoạch mẫu trong bộ giao diện thống nhất
 function buildGnhaMapUrl() {
   const { mode, provinceName, districtName, wardName, street, provinceSlug: storedProvinceSlug, wardSlug: storedWardSlug } = selectedLocation;
-  
-  // V10: For 2-tier mode, use stored slugs and get ward name from data
-  if (mode === '2tier' && storedProvinceSlug) {
-    let url, label, shortLabel;
-    
-    if (storedWardSlug) {
-      url = workspaceKhoUrl(storedProvinceSlug, storedWardSlug);
-      const shortWard = getWardName2Tier(storedProvinceSlug, storedWardSlug);
-      label = `Mở bản đồ Gnhà tại ${shortWard} →`;
-      shortLabel = `Mở tại ${shortWard} →`;
-    } else {
-      url = workspaceKhoUrl(storedProvinceSlug);
-      const shortProvince = provinceName || getProvinceName2Tier(storedProvinceSlug);
-      label = `Mở bản đồ Gnhà tại ${shortProvince} →`;
-      shortLabel = `Mở tại ${shortProvince} →`;
-    }
-    
-    return { url, label, shortLabel };
-  }
-  
-  // V11: 3-tier mode: Use province CODE to map to valid 34-province slug
-  // This ensures 0% 404 errors for all 63 old provinces
-  const { provinceCode } = selectedLocation;
-  
-  // If no province selected, return general map page
-  if (!provinceCode || !provinceName) {
-    return {
-      url: workspaceKhoUrl(),
-      label: 'Xem trực tiếp trên Bản đồ Gnhà →',
-      shortLabel: 'Mở Bản đồ Gnhà →'
-    };
-  }
-  
-  // V11: Get the 2-tier province slug using the complete 63→34 mapping
-  let provinceSlug = PROVINCE_CODE_TO_2TIER_SLUG[provinceCode];
-  
-  // Fallback: if code not in mapping, try name-based lookup
-  if (!provinceSlug) {
-    provinceSlug = GNHA_PROVINCE_SLUGS[provinceName];
-    if (!provinceSlug) {
-      provinceSlug = toSlug(stripPrefix(provinceName));
-    }
-    // If still not in 34 provinces, fall back to general page
-    if (!province2TierExists(provinceSlug)) {
-      return {
-        url: workspaceKhoUrl(),
-        label: `Mở bản đồ Gnhà tại ${stripPrefix(provinceName)} →`,
-        shortLabel: `Mở tại ${stripPrefix(provinceName)} →`
-      };
-    }
-  }
-  
-  // V10: For 3-tier mode, check if the ward slug exists in 2-tier data
-  let wardSlug = null;
-  if (wardName) {
-    const cleanWard = stripPrefix(wardName);
-    const candidateSlug = toSlug(cleanWard);
-    
-    // Check if this ward slug exists in the 2-tier data for this province
-    if (ward2TierExists(provinceSlug, candidateSlug)) {
-      wardSlug = candidateSlug;
-    }
-  }
-  
-  // Determine the best URL strategy - NEVER 404
-  let url, label, shortLabel;
-  
-  // If we have a valid ward slug that exists in 2-tier data, deep link to ward
-  if (wardSlug) {
-    url = workspaceKhoUrl(provinceSlug, wardSlug);
-    const shortWard = stripPrefix(wardName);
-    label = `Mở bản đồ Gnhà tại ${shortWard} →`;
-    shortLabel = `Mở tại ${shortWard} →`;
-  }
-  // V10: Ward not found in 2-tier data - fall back to province page (never 404)
-  else {
-    url = workspaceKhoUrl(provinceSlug);
-    const shortProvince = stripPrefix(provinceName);
-    label = `Mở bản đồ Gnhà tại ${shortProvince} →`;
-    shortLabel = `Mở tại ${shortProvince} →`;
-  }
-  
-  return { url, label, shortLabel };
+  const modeQ = mode === '2tier' ? '2cap' : '3cap';
+  const provinceQ = storedProvinceSlug || (provinceName ? toSlug(stripPrefix(provinceName)) : '');
+  const wardQ = storedWardSlug || (wardName ? toSlug(stripPrefix(wardName)) : '');
+  const local = './ban-do-tin-dang-bds.html?tab=kho&mode=' + modeQ +
+    (provinceQ ? '&province=' + encodeURIComponent(provinceQ) : '') +
+    (wardQ ? '&ward=' + encodeURIComponent(wardQ) : '');
+  const label = wardName ? ('Mở bản đồ Gnhà tại ' + stripPrefix(wardName) + ' →')
+    : (provinceName ? ('Mở bản đồ Gnhà tại ' + stripPrefix(provinceName) + ' →') : 'Xem trực tiếp trên Bản đồ Gnhà →');
+  return { url: local, label: label, shortLabel: label };
 }
 
 // V3: Update all Gnha map buttons with deep links
@@ -3369,7 +3289,56 @@ document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, 
 // Initialize
 // ========================================
 loadVnData();
+document.querySelectorAll('.kho-map-link').forEach(function(a){
+  a.addEventListener('click', function(){
+    try {
+      var built = buildGnhaMapUrl();
+      if (built && built.url) a.href = built.url;
+    } catch (e) {}
+  });
+});
 </script>
-
+<script>
+(function bootKhoQuery(){
+  var params = new URLSearchParams(location.search);
+  var tinh = (params.get('tinh') || params.get('province') || '').toLowerCase();
+  var ward = (params.get('ward') || '').toLowerCase();
+  if (!tinh && !ward) return;
+  var alias = {'binh-duong':'ho-chi-minh','ba-ria-vung-tau':'ho-chi-minh','long-an':'tay-ninh','hcm':'ho-chi-minh'};
+  tinh = alias[tinh] || tinh;
+  function apply(){
+    var has2 = typeof province2TierExists === 'function' && province2TierExists(tinh);
+    if (has2) {
+      var pill = document.querySelector('.mode-pill[data-mode="2tier"]');
+      if (pill && currentMode !== '2tier') pill.click();
+      var sel2 = document.getElementById('provinceSelect2');
+      if (sel2) {
+        sel2.value = tinh;
+        sel2.dispatchEvent(new Event('change'));
+      }
+      if (ward) {
+        var input = document.getElementById('wardInput2');
+        var hidden = document.getElementById('wardSelect2');
+        if (input) input.value = ward.replace(/-/g, ' ');
+        if (hidden) hidden.value = ward;
+      }
+    } else if (tinh) {
+      var sel = document.getElementById('provinceSelect');
+      if (!sel) return;
+      var hit = [].filter.call(sel.options, function(o){
+        return o.value === tinh || (o.dataset && toSlug(stripPrefix(o.dataset.name || o.textContent)) === tinh);
+      })[0];
+      if (hit) {
+        sel.value = hit.value;
+        sel.dispatchEvent(new Event('change'));
+      }
+    }
+    if (typeof updateGnhaMapButtons === 'function') updateGnhaMapButtons();
+  }
+  setTimeout(apply, 250);
+})();
+</script>
+<script src="./assets/gnha-shared-data.js"></script>
+<script src="./assets/gnha-nav.js"></script>
 </body>
 </html>
