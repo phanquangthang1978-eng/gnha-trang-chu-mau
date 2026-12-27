@@ -42,6 +42,7 @@
         <button type="button" id="mode63">63 tỉnh cũ (3 cấp)</button>
       </div>
       <button type="button" class="btn-dvhc" id="btnDvhc">Bảng ĐVHC 34↔63</button>
+      <button type="button" class="btn-guide" id="btnGuide">? Hướng dẫn</button>
       <div class="modes" role="tablist" aria-label="Chế độ bản đồ">
         <button type="button" data-tab="quy-hoach">Tra cứu Quy hoạch</button>
         <button type="button" data-tab="tin-dang">Tin đăng BĐS</button>
@@ -79,6 +80,22 @@
 
     <section class="mapwrap" aria-label="Bản đồ Gnhà">
       <div id="map"></div>
+      <div class="swipebox" id="swipeBox" hidden>
+        <div class="swipeclip" id="swipeClip">
+          <div id="mapSwipe"></div>
+          <span class="swipelab right">Quy hoạch TT16</span>
+        </div>
+        <span class="swipelab left">Ảnh vệ tinh</span>
+        <button type="button" class="swipehandle" id="swipeHandle" aria-label="Kéo rèm so sánh"><i></i></button>
+      </div>
+      <div class="demprof" id="demProf" hidden>
+        <div class="demhd">
+          <b>Mặt cắt địa hình Gnhà</b>
+          <button type="button" class="x" id="demClose" aria-label="Đóng mặt cắt">×</button>
+        </div>
+        <div class="demsvg" id="demSvg"></div>
+        <div class="demstat" id="demStat"></div>
+      </div>
       <div class="modesw" role="tablist" aria-label="Chế độ bản đồ">
         <button type="button" data-tab="quy-hoach">Bản đồ kiểm tra quy hoạch</button>
         <button type="button" data-tab="tin-dang">Bản đồ tin đăng BĐS</button>
@@ -91,11 +108,10 @@
       </div>
       <div class="zprev" id="zPrev" hidden></div>
       <div class="provtip" id="provTip" hidden></div>
-      <button type="button" class="guidebtn" id="btnGuide">? Hướng dẫn</button>
       <div class="guidepop" id="guidePop" hidden>
         <div class="guidehd"><b>Bản đồ 34 ↔ 63 tỉnh</b><button type="button" class="x" id="closeGuide" aria-label="Đóng hướng dẫn">×</button></div>
         <ol>
-          <li><b>34 tỉnh mới (2 cấp):</b> gom vùng theo địa giới sau sáp nhập. Rê chuột hiện diện tích, dân số, mật độ và thông tin sáp nhập.</li>
+          <li><b>34 tỉnh mới (2 cấp):</b> gom vùng theo địa giới sau sáp nhập. Rê chuột hiện thẻ tỉnh đứng yên ở góc dưới phải. Bấm × để ẩn thẻ.</li>
           <li><b>63 tỉnh cũ (3 cấp):</b> hiện đủ ranh tỉnh cũ kèm <b>viền gom chung</b> tỉnh sáp nhập (vd: TP.HCM – Bình Dương, TP.HCM – Vũng Tàu).</li>
           <li><b>Bấm vào tỉnh/vùng</b> để mở bảng Hành chính Cũ → Mới. Dùng nút phóng tới tỉnh khi cần xem phường/xã và thửa đất.</li>
         </ol>
@@ -103,44 +119,59 @@
       <div class="cmpbar" id="cmpBar" hidden></div>
       <div class="dock" id="dock">
         <div class="dgroup" data-group="core">
-          <button type="button" class="dpill core" id="btnNen">🛰️ Nền ▾</button>
-          <button type="button" class="dpill core" id="btnLop">🗂️ Lớp bản đồ</button>
+          <span class="dglabel">Bản đồ</span>
+          <button type="button" class="dpill core" id="btnNen">Nền ▾</button>
+          <button type="button" class="dpill core" id="btnLop">Lớp bản đồ</button>
         </div>
-        <div class="dgroup" data-group="gis">
-          <span class="dglabel">GIS thửa</span>
-          <button type="button" class="dpill" id="btnOcr">📸 Quét Sổ đỏ</button>
-          <button type="button" class="dpill" id="btnTra">🔎 Tra tờ/thửa</button>
-          <button type="button" class="dpill" id="btnQhpk">📐 QHPK TT16</button>
-          <button type="button" class="dpill" id="btnLo">🛣️ Lộ giới</button>
-          <button type="button" class="dpill" id="btnXemThua">▦ Xem thửa</button>
-          <button type="button" class="dpill" id="btnDraw">✏️ Vẽ thửa</button>
-          <button type="button" class="dpill" id="btnEditRanh">✂️ Sửa ranh</button>
-          <button type="button" class="dpill" id="btnClearDraw">🧹 Xóa nét vẽ</button>
-          <button type="button" class="dpill" id="btnDo">📏 Đo đạc</button>
-          <button type="button" class="dpill" id="btnContour">〰️ Đồng mức 2D</button>
-          <button type="button" class="dpill" id="btn3d">⛰️ Xem 3D DEM</button>
-          <button type="button" class="dpill" id="btnVn2000">📍 Tọa độ VN2000</button>
+        <i class="dsep" aria-hidden="true"></i>
+        <div class="dgroup" data-group="svc" id="dockSvc">
+          <span class="dglabel" id="dockSvcLabel">Tin đăng</span>
+          <button type="button" class="dpill" id="btnZone">Khoanh vùng</button>
+          <button type="button" class="dpill" id="btnFilter">Bộ lọc nhanh</button>
+          <button type="button" class="dpill" id="btn3dTin">Xem 3D</button>
+          <button type="button" class="dpill" id="btnGiaGnha">Định giá</button>
         </div>
-        <div class="dgroup" data-group="zillow">
-          <span class="dglabel">Tin đăng</span>
-          <button type="button" class="dpill" id="btnZone">⬠ Khoanh vùng tìm nhà</button>
-          <button type="button" class="dpill" id="btnFilter">⚙️ Bộ lọc nhanh</button>
-          <button type="button" class="dpill" id="btn3dTin">⛰️ Xem 3D địa hình</button>
-          <button type="button" class="dpill" id="btnHeat">🌡️ Bản đồ nhiệt giá</button>
-          <button type="button" class="dpill" id="btnCompare">⚖️ So sánh BĐS</button>
-          <button type="button" class="dpill" id="btnGiaGnha">💰 Định giá Gnhà</button>
-          <button type="button" class="dpill" id="btnSavedDock">❤️ Tin đã lưu</button>
+        <i class="dsep" aria-hidden="true"></i>
+        <div class="dgroup" data-group="adv">
+          <button type="button" class="dpill" id="btnAdvTools" aria-expanded="false" aria-controls="advPop">Tiện ích nâng cao ▾</button>
         </div>
-        <div class="dgroup" data-group="kho">
-          <span class="dglabel">Kho dữ liệu</span>
-          <button type="button" class="dpill" id="btnKhoMode">🗺️ Chọn 34/63 tỉnh</button>
-          <button type="button" class="dpill" id="btnKhoRanh">🏘️ Bo ranh Phường/Xã</button>
-          <button type="button" class="dpill" id="btnKhoQh">📐 Lớp Quy hoạch</button>
-          <button type="button" class="dpill" id="btnKhoQd">📄 Quyết định đồ án</button>
-          <button type="button" class="dpill" id="btnKhoGia">💵 Bảng giá đất Nhà nước</button>
-          <button type="button" class="dpill" id="btnKhoZalo">💬 Nhận qua Zalo</button>
+      </div>
+      <div class="advpop" id="advPop" hidden>
+        <div class="advhd"><b>Tiện ích nâng cao</b><button type="button" class="x" id="closeAdv" aria-label="Đóng tiện ích">×</button></div>
+        <div class="advsec" data-adv="thua"><span>Thửa và tọa độ</span>
+          <button type="button" class="advitem" id="btnDraw"><b>Vẽ thửa</b><small>Khoanh ranh thửa trên bản đồ</small></button>
+          <button type="button" class="advitem" id="btnEditRanh"><b>Sửa ranh</b><small>Kéo đỉnh ranh thửa đang chọn</small></button>
+          <button type="button" class="advitem" id="btnClearDraw"><b>Xóa nét vẽ</b><small>Xóa nét vừa vẽ trên bản đồ</small></button>
+          <button type="button" class="advitem" id="btnVn2000"><b>Tọa độ VN2000</b><small>Bấm bản đồ để đọc tọa độ</small></button>
+          <button type="button" class="advitem" id="btnTra"><b>Tra tờ/thửa</b><small>Mở khung nhập số tờ, số thửa</small></button>
+          <button type="button" class="advitem" id="btnShareQr"><b>Chia sẻ QR</b><small>Tạo link và mã QR vị trí thửa</small></button>
         </div>
-        <button type="button" class="dpill" id="btnReset">↺</button>
+        <div class="advsec" data-adv="lop"><span>Lớp và địa hình</span>
+          <button type="button" class="advitem" id="btnQhpk"><b>QHPK TT16</b><small>Bật lớp quy hoạch phân khu</small></button>
+          <button type="button" class="advitem" id="btnLo"><b>Lộ giới</b><small>Bật lớp lộ giới đường</small></button>
+          <button type="button" class="advitem" id="btnXemThua"><b>Xem thửa</b><small>Hiện ranh thửa đang chọn</small></button>
+          <button type="button" class="advitem" id="btnDem"><b>Mặt cắt DEM</b><small>Xem cao độ dọc một tuyến</small></button>
+          <button type="button" class="advitem" id="btnContour"><b>Đồng mức 2D</b><small>Hiện đường đồng mức trên bản đồ</small></button>
+          <button type="button" class="advitem" id="btn3d"><b>Xem 3D DEM</b><small>Xem địa hình nổi của khu vực</small></button>
+        </div>
+        <div class="advsec" data-adv="tin"><span>Tin đăng</span>
+          <button type="button" class="advitem" id="btnHeat"><b>Bản đồ nhiệt giá</b><small>Tô màu theo mức giá tin đăng</small></button>
+          <button type="button" class="advitem" id="btnCompare"><b>So sánh BĐS</b><small>So hai tin cạnh nhau</small></button>
+          <button type="button" class="advitem" id="btnSavedDock"><b>Tin đã lưu</b><small>Mở danh sách tin và thửa đã lưu</small></button>
+          <button type="button" class="advitem" id="btnOcr"><b>Quét Sổ đỏ</b><small>Đọc số tờ, số thửa từ ảnh sổ</small></button>
+          <button type="button" class="advitem" id="btnVnConvert"><b>Đổi VN2000</b><small>Đổi tọa độ và vẽ thửa từ sổ</small></button>
+          <button type="button" class="advitem" id="btnDo"><b>Đo đạc</b><small>Đo chiều dài trên bản đồ</small></button>
+          <button type="button" class="advitem" id="btnSwipe"><b>So sánh rèm</b><small>Kéo rèm so vệ tinh với quy hoạch</small></button>
+        </div>
+        <div class="advsec" data-adv="kho"><span>Kho bản đồ</span>
+          <button type="button" class="advitem" id="btnKhoMode"><b>Chọn 34/63</b><small>Đổi địa giới 34 tỉnh hoặc 63 tỉnh</small></button>
+          <button type="button" class="advitem" id="btnKhoRanh"><b>Bo ranh xã</b><small>Hiện ranh phường xã đang chọn</small></button>
+          <button type="button" class="advitem" id="btnKhoZalo"><b>Nhận Zalo</b><small>Mở form nhận 3 bộ dữ liệu qua Zalo</small></button>
+          <button type="button" class="advitem" id="btnKhoQh"><b>Lớp Quy hoạch</b><small>Bật lớp quy hoạch trên kho bản đồ</small></button>
+          <button type="button" class="advitem" id="btnKhoQd"><b>Quyết định đồ án</b><small>Xem bộ quyết định đồ án trong kho</small></button>
+          <button type="button" class="advitem" id="btnKhoGia"><b>Bảng giá đất</b><small>Xem bảng giá đất Nhà nước trong kho</small></button>
+          <button type="button" class="advitem" id="btnReset"><b>Về toàn quốc</b><small>Đưa bản đồ về khung nhìn cả nước</small></button>
+        </div>
       </div>
       <div class="status" id="status">
         <span>Δλ <button type="button" class="zbtn on" id="z3">3°●</button> <button type="button" class="zbtn" id="z6">6°○</button></span>
@@ -282,12 +313,29 @@
   </div>
 </div>
 
+
+<div class="mask" id="vnMask">
+  <div class="modal vn-modal" role="dialog" aria-modal="true" aria-labelledby="vnTitle">
+    <div class="mhd"><h2 id="vnTitle">Đổi tọa độ VN-2000 ↔ WGS84</h2><button type="button" class="x" id="closeVn">×</button></div>
+    <div class="mbd" id="vnBody"></div>
+  </div>
+</div>
+
+<div class="mask" id="shareMask">
+  <div class="modal share-modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="mhd"><h2 id="shareTitle">Chia sẻ vị trí thửa Gnhà</h2><button type="button" class="x" id="closeShare">×</button></div>
+    <div class="mbd" id="shareBody"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script src="./assets/vendor/leaflet/leaflet.js"></script>
 <script src="./assets/map-geo-63.js"></script>
 <script src="./assets/gnha-2tier-data.js"></script>
 <script src="./assets/dvhc-34-63-summary.js"></script>
+<script src="./assets/gnha-vn2000.js"></script>
+<script src="./assets/gnha-qr.js"></script>
 <script src="./assets/map-workspace.js"></script>
 </body>
 </html>
