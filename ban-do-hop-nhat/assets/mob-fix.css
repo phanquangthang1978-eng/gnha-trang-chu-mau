@@ -1,0 +1,44 @@
+/* Gnhà · Bản đồ hợp nhất trên điện thoại: khóa khung ứng dụng, bảng dưới tràn màn hình có thanh kéo 3 nấc (Gnhà tự thiết kế) */
+.hn-bsg{display:none}
+@media (max-width:980px){
+  html,body{position:fixed!important;inset:0!important;width:100%!important;max-width:100vw!important;height:100%!important;height:100dvh!important;margin:0!important;overflow:hidden!important;overscroll-behavior:none!important}
+  .hdr{position:relative;flex-shrink:0;transform:translateZ(0);will-change:auto}
+  .flowbar{flex-shrink:0}
+  .stage{overflow:hidden;overscroll-behavior:none}
+  .mapwrap{flex:1 1 auto!important;height:auto!important;min-height:0}
+  .sheet-grab,#p2head .v6-pexp,#freepanel .v7-fbig{display:none!important}
+  .hn-bs > *:not(.fp-body):not(.panel-scroll):not(.hn-m2-b):not(.v6-fb){flex-shrink:0!important}
+
+  .hn-bs{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100vw!important;max-width:100vw!important;min-width:0!important;margin:0!important;
+    height:var(--hn-bs-h,52dvh)!important;max-height:none!important;min-height:0!important;box-sizing:border-box!important;flex-direction:column!important;
+    border-radius:18px 18px 0 0!important;background:#fff;box-shadow:0 -14px 36px rgba(15,23,42,.28)!important;overflow:hidden!important;padding:0!important;
+    transition:height .26s cubic-bezier(.2,.8,.2,1),transform .22s ease!important;overscroll-behavior:contain;contain:layout paint}
+  .hn-bs.hn-drag{transition:none!important}
+  #panel.hn-bs{z-index:2300!important;border-top:0!important;display:flex!important}
+  body.v7-tin #panel.hn-bs{display:none!important}
+  #panel.hn-bs.closed{height:var(--hn-bs-min,24dvh)!important}
+  #hnSheet.hn-bs{z-index:2400!important}
+  #hnSheet.hn-bs:not(.on){transform:translateY(110%)!important}
+  #freepanel.hn-bs{z-index:2450!important;transform:none!important}
+  #v6free.hn-bs{z-index:2450!important;transform:none!important}
+  #hnModal.hn-modal,#v4modal.v4-modal{align-items:flex-end!important;justify-content:stretch!important;padding:0!important}
+  #hnModal .hn-mbox.hn-bs,#v4modal .box.hn-bs{position:relative!important;z-index:1}
+
+  .hn-bsg{display:flex;flex:none;flex-direction:column;align-items:stretch;gap:4px;padding:6px 12px 6px;background:#fff;border-bottom:1px solid #E2E8F0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative;z-index:3}
+  .hn-bsg .hn-bsg-bar{align-self:center;width:54px;height:6px;border-radius:9px;background:#94A3B8}
+  .hn-bsg .hn-bsg-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .hn-bsg small{font:700 10.5px/1.2 Inter,system-ui,sans-serif;color:#64748B}
+  .hn-bsg button{border:0;border-radius:999px;background:#0F2744;color:#fff;font:800 11.5px/1 Inter,system-ui,sans-serif;padding:7px 12px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+  .hn-bs[data-snap="full"] .hn-bsg button{background:#EA580C}
+  .hn-bs .hn-bs-head{touch-action:none}
+
+  .hn-bs .panel-scroll,.hn-bs .hn-m2-b,.hn-bs .fp-body,.hn-bs .v6-fb{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain!important;touch-action:pan-y;padding-bottom:calc(80px + env(safe-area-inset-bottom))!important}
+  .hn-bs.hn-bs-self{display:block!important;overflow-y:auto!important;overflow-x:hidden!important;padding:0 16px calc(80px + env(safe-area-inset-bottom))!important}
+  #hnModal .hn-mbox.hn-bs .hn-mx{position:absolute!important;top:58px!important;right:12px!important;z-index:4!important}
+  .hn-bs-self > .hn-bsg{position:sticky;top:0;margin:0 -16px 10px;border-radius:18px 18px 0 0}
+  .hn-bs img,.hn-bs canvas,.hn-bs table{max-width:100%}
+  .leaflet-container{touch-action:none}
+}
+.flowbar .hn-bt28{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:4px;text-decoration:none;background:#0F2744;color:#fff;border:1.5px solid #F97316;border-radius:999px;padding:5px 11px;font:800 12px/1 Inter,system-ui,sans-serif;white-space:nowrap}
+.flowbar .hn-bt28:hover{background:#EA580C}
+@media (max-width:980px){.flowbar .hn-bt28{padding:5px 8px;font-size:10.5px;margin-left:4px}.flowbar .hn-bt28 .l{display:none}}

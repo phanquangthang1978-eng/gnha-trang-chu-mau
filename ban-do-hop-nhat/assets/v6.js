@@ -316,7 +316,7 @@
   function closeImg() { var m = $("#v6img"); if (m) m.classList.remove("on"); var lb = $("#v4lb"); if (lb) lb.classList.remove("on"); }
 
   /* ================= Tin đăng BĐS ================= */
-  var T = { media: "anh", photo: 0, unlocked: false, tab: "qh" };
+  var T = { media: "3d", photo: 0, unlocked: false, tab: "qh" };
   var PHOTOS = [["./data/nha_1046_mattien.jpg", "Mặt tiền nhà 4 tầng"], ["./data/nha_1046_hem_ngay.jpg", "Hẻm trước nhà (ban ngày)"], ["./data/nha_1046_phongkhach.jpg", "Phòng khách · Tầng trệt"], ["./data/nha_1046_bep.jpg", "Phòng bếp & bàn ăn"], ["./data/nha_1046_hem_toi.jpg", "Hẻm buổi tối"], ["./data/tin_cauthang.jpg", "Cầu thang lên lầu"]];
   var SIX = [["qh", "Thông tin quy hoạch"], ["gia", "Định giá BĐS"], ["thue", "Thuế mua bán"], ["nn", "Giá Nhà nước"], ["xd", "Xây dựng"], ["nc", "Ngăn chặn"]];
   function sixPane(k) {
@@ -332,12 +332,12 @@
     return '<h4>Ngăn chặn · 3/3 chỉ tiêu sạch</h4><table><tbody><tr><td>Tranh chấp / khiếu kiện</td><td>✓ Không ghi nhận</td></tr><tr><td>Kê biên / ngăn chặn giao dịch</td><td>✓ Không ghi nhận</td></tr><tr><td>Phong tỏa / hạn chế chuyển nhượng</td><td>✓ Không ghi nhận</td></tr></tbody></table><p>Kiểm tra trước khi đặt cọc · Thửa 69, Tờ 11.</p>';
   }
   function mediaHtml() {
-    var tabs = '<div class="v6-mtabs"><button type="button" data-v6media="anh" class="' + (T.media === "anh" ? "on" : "") + '">Ảnh thực tế (6)</button><button type="button" data-v6media="3d" class="' + (T.media === "3d" ? "on" : "") + '">3D 360° thực tế</button><button type="button" data-v6media="qh" class="' + (T.media === "qh" ? "on" : "") + '">Bản đồ Quy hoạch</button></div>';
+    var tabs = '<div class="v6-mtabs"><button type="button" data-v6media="anh" class="' + (T.media === "anh" ? "on" : "") + '">Ảnh thực tế (6)</button><button type="button" data-v6media="3d" class="' + (T.media === "3d" ? "on" : "") + '">3D Gnhà · Khối &amp; Tham quan</button><button type="button" data-v6media="qh" class="' + (T.media === "qh" ? "on" : "") + '">Bản đồ Quy hoạch</button></div>';
     var st = "";
     if (T.media === "anh") {
       st = '<img class="bgblur" src="' + PHOTOS[T.photo][0] + '" alt=""><img class="main" data-v6photo="' + PHOTOS[T.photo][0] + '" src="' + PHOTOS[T.photo][0] + '" alt="' + PHOTOS[T.photo][1] + ' · 1046/17 Trường Sa"><span class="tag">' + PHOTOS[T.photo][1] + '</span><div class="v6-thumbs">' + PHOTOS.map(function (p, i) { return '<button type="button" data-v6thumb="' + i + '" class="' + (i === T.photo ? "on" : "") + '"><img src="' + p[0] + '" alt="' + p[1] + '"></button>'; }).join("") + "</div>";
     } else if (T.media === "3d") {
-      st = '<canvas id="v6tinCv"></canvas>' + hotsHtml("tin") + '<span class="tag">3D 360° từ trên xuống + Ảnh thật căn 1046/17 · Thửa 69</span><button type="button" class="act" data-v6big3d="1">⤢ Bung to 360°</button>';
+      st = '<div class="g3n-host" id="g3nTin"></div>';
     } else {
       st = '<img class="main" style="object-fit:contain;background:#fff;cursor:default" src="./data/qh_levansy_clean.jpg" alt="Bản đồ quy hoạch thửa 69, Tờ 11"><span class="tag">Bản đồ quy hoạch Gnhà · Thửa 69, Tờ 11</span><button type="button" class="act navy" data-v6tomap="1">Mở trên Bản đồ lớn</button>';
     }
