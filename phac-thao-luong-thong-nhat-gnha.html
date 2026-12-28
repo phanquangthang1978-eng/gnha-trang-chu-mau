@@ -502,6 +502,58 @@ button.term{cursor:pointer;font-family:inherit}
 .tdtd6-law{margin:10px 0 0;font-size:12px;color:#475569;line-height:1.55}
 @media (max-width:720px){.tdtd6-steps{grid-template-columns:1fr}.tdtd6{padding:14px}.tdtd6 h3{font-size:16px}}
 @media print{.tdtd6{break-inside:avoid}}
+
+/* ===== QUY TRINH CHUAN 3D 6 BUOC · tone sang Cam #FD5D32 - Trang - Navy #0E294B ===== */
+.qt3d{background:#fff;color:#0E294B;border:1px solid #F6D2C6;border-top:6px solid #FD5D32;border-radius:16px;padding:18px 18px 16px;margin:18px 0;box-shadow:0 8px 22px -16px rgba(14,41,75,.35)}
+section.qt3d-page{padding:22px 0 8px;background:#fff}
+#quy-trinh-chuan-3d-6-buoc{scroll-margin-top:340px}
+.qt3d-head{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.qt3d-kicker{display:inline-block;background:#FFF4EF;color:#C2410C;border:1px solid #FD5D32;font-weight:800;font-size:12.5px;padding:4px 10px;border-radius:999px}
+.qt3d h2,.qt3d h3.qt3d-title{margin:10px 0 6px;color:#0E294B;font-size:22px;line-height:1.3;display:block}
+.qt3d-apply{margin:0 0 6px;color:#0E294B;font-size:14.5px}
+.qt3d-note{margin:0;background:#FFF4EF;border-left:4px solid #FD5D32;border-radius:8px;padding:8px 12px;color:#0E294B;font-size:13.5px}
+.qt3d-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qt3d-print,.qt3d-link{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:13.5px;border-radius:999px;padding:9px 14px;text-decoration:none;display:inline-flex;align-items:center}
+.qt3d-print{background:#FD5D32;color:#fff}
+.qt3d-link{background:#fff;color:#0E294B;border:1.5px solid #0E294B}
+.qt3d h3{color:#0E294B;font-size:16.5px;margin:16px 0 8px}
+.qt3d-principles,.qt3d-values{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.qt3d-card{background:#fff;border:1px solid #E6EAF0;border-left:5px solid #FD5D32;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.5;color:#1F2937}
+.qt3d-card b{display:block;color:#0E294B;margin-bottom:3px}
+.qt3d-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;counter-reset:qt3d}
+.qt3d-steps li{counter-increment:qt3d;position:relative;background:#fff;border:1px solid #E6EAF0;border-radius:12px;padding:10px 12px 10px 48px;font-size:13.5px;line-height:1.5;color:#1F2937}
+.qt3d-steps li:before{content:counter(qt3d);position:absolute;left:10px;top:10px;width:28px;height:28px;border-radius:50%;background:#FD5D32;color:#fff;font-weight:800;display:grid;place-items:center}
+.qt3d-steps b{display:block;color:#0E294B;margin-bottom:2px}
+@media (max-width:760px){
+  .qt3d-principles,.qt3d-values,.qt3d-steps{grid-template-columns:1fr}
+  .qt3d h2,.qt3d h3.qt3d-title{font-size:18px}
+  .qt3d{padding:14px}
+}
+@media print{
+  body.print-qt3d > header,
+  body.print-qt3d > .hero,
+  body.print-qt3d > main,
+  body.print-qt3d > footer,
+  body.print-qt3d > .modal,
+  body.print-qt3d > section:not(#quy-trinh-chuan-3d-6-buoc):not(#ban-thiet-ke-2812){display:none !important}
+  body.print-qt3d > #ban-thiet-ke-2812 > .wrap > *:not(#quy-trinh-chuan-3d-6-buoc){display:none !important}
+  body.print-qt3d .qt3d-print{display:none !important}
+  body.print-qt3d .qt3d{box-shadow:none;break-inside:avoid;margin:0}
+  body.print-qt3d{background:#fff}
+  .qt3d,.qt3d-card,.qt3d-steps li,.qt3d-note,.qt3d-kicker,.qt3d-print{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+@media print{
+  body.print-qt3d .qt3d{padding:8px 10px;break-inside:auto}
+  body.print-qt3d .qt3d h2, body.print-qt3d .qt3d h3.qt3d-title{font-size:16px;margin:4px 0}
+  body.print-qt3d .qt3d h3{margin:6px 0 4px;font-size:13px}
+  body.print-qt3d .qt3d-principles, body.print-qt3d .qt3d-values, body.print-qt3d .qt3d-steps{gap:6px}
+  body.print-qt3d .qt3d-card, body.print-qt3d .qt3d-steps li{padding-top:5px;padding-bottom:5px;font-size:11px;break-inside:avoid}
+  body.print-qt3d .qt3d-note{padding:4px 8px}
+  body.print-qt3d section.qt3d-page{padding:0}
+}
+
+
 </style>
 </head>
 <body>
@@ -514,6 +566,7 @@ button.term{cursor:pointer;font-family:inherit}
       <a href="#phan-2" data-nav="phan-2"><b>②</b> Sơ đồ luồng bấm thử theo 5 câu hỏi</a>
       <a href="#ban-thiet-ke-2812" data-nav="ban-thiet-ke-2812"><b>★</b> Bản thiết kế 28/12 &amp; 3D</a>
       <a href="./thiet-ke-3d-bds-gnha.html"><b>🧊</b> Thiết kế &amp; So sánh 3D BĐS (Họp anh Nam)</a>
+      <a href="#quy-trinh-chuan-3d-6-buoc"><b>⑥</b> Quy trình chuẩn 3D 6 bước</a>
       <a href="#phan-3" data-nav="phan-3"><b>③</b> Bảng chốt đầu mục &amp; Căn cứ pháp lý</a>
     </nav>
   </div>
@@ -573,6 +626,7 @@ button.term{cursor:pointer;font-family:inherit}
       <a href="./bo-gia-tri-mien-phi-gnha.html">🎁 Bộ giá trị miễn phí<small>5 nhóm khách · mở 1 chạm</small></a>
       <a class="o" href="#ban-thiet-ke-2812">📐 Bản thiết kế &amp; Luồng đi<small>Trang này · tài liệu họp</small></a>
       <a class="o" href="./thiet-ke-3d-bds-gnha.html" style="background:#FF6A1A">🧊 Thiết kế &amp; So sánh 3D BĐS (Họp anh Nam)<small>Bảng so sánh · sơ đồ 3 tầng · mockup · spec</small></a>
+      <a class="o" href="./thiet-ke-3d-bds-gnha.html#quy-trinh-chuan-3d-6-buoc" style="background:#FD5D32">🧊 Quy trình chuẩn 3D 6 bước<small>Lấy Gnhà làm gốc · in gọn mang họp</small></a>
     </div>
 
     <h3>1. Đường đi của khách (Trang chủ → Bản đồ → Chốt tiền)</h3>
@@ -633,6 +687,48 @@ button.term{cursor:pointer;font-family:inherit}
   </ol>
   <div class="tdtd6-note"><b>⏱️ Gnhà giúp TIẾT KIỆM THỜI GIAN định vị và đối chiếu ban đầu</b>, cung cấp dữ liệu tọa độ tham chiếu đầu vào; <b>không thay thế bước đo chính thức có đóng dấu</b> của đơn vị đo vẽ có giấy phép.</div>
   <p class="tdtd6-law"><b>Căn cứ pháp lý:</b> QĐ 05/2007/QĐ-BTNMT · TT 24/2025/TT-BNNMT · TT 16/2025/TT-BXD · TT 26/2024/TT-BTNMT · Luật Đất đai số 31/2024/QH15. <b>Miễn trừ trách nhiệm:</b> Tọa độ và dữ liệu trên Gnhà chỉ mang tính tham khảo, tham chiếu ban đầu, không thay thế kết quả đo đạc và xác nhận của đơn vị đo vẽ có giấy phép hoặc cơ quan Nhà nước. Cần kết luận chắc chắn: dùng dịch vụ Kiểm tra BĐS Trọn gói có Luật sư Gnhà · 1900 58 88 57.</p>
+</section>
+
+
+<!-- ===== QUY TRINH CHUAN 3D 6 BUOC (anh Thang 28/12/2026) ===== -->
+<section class="qt3d" id="quy-trinh-chuan-3d-6-buoc" aria-labelledby="qt3d-title">
+
+    <div class="qt3d-head">
+      <div>
+        <span class="qt3d-kicker">Tin đăng BĐS &amp; Gói Hội viên Môi giới Gnhà 1.990.000 đ/năm</span>
+        <h2 class="qt3d-title" id="qt3d-title">QUY TRÌNH CHUẨN QUAY CHIẾU SẢN PHẨM 3D LẤY GNHÀ LÀM GỐC</h2>
+        <p class="qt3d-apply">Áp dụng cho Tin đăng BĐS &amp; Gói Hội viên Môi giới Gnhà <b>1.990.000 đ/năm</b>.</p>
+        <p class="qt3d-note">Lượt tra cứu vẫn nạp gói như bình thường; Hội viên được giảm 20% gói lượt tra cứu.</p>
+      </div>
+      <div class="qt3d-actions">
+        <button type="button" class="qt3d-print">In / Lưu PDF Quy trình 6 bước</button>
+        <a class="qt3d-link" href="./thiet-ke-3d-bds-gnha.html#quy-trinh-chuan-3d-6-buoc">Xem bản đầy đủ trên trang Thiết kế 3D →</a>
+      </div>
+    </div>
+
+    <h3>3 nguyên tắc cốt lõi</h3>
+    <div class="qt3d-principles">
+      <div class="qt3d-card"><b>1. Dữ liệu Gnhà là gốc</b>Lấy trực tiếp diện tích thửa đất, lộ giới, chiều ngang, chiều dài và nền bản đồ Gnhà làm lớp dưới bắt buộc.</div>
+      <div class="qt3d-card"><b>2. 3D trực quan, chạy 0 token trên trình duyệt</b>Phục vụ khách hình dung không gian thửa đất – căn nhà – đường hẻm – môi trường xung quanh, không thay thế đo vẽ địa chính.</div>
+      <div class="qt3d-card"><b>3. Trung thực dữ liệu</b>Các lớp tương tác hỗ trợ bật/tắt (độ cao, độ ngập lún, địa hình, tiện ích xung quanh) nếu chưa có dữ liệu chính thức đều ghi rõ «Chưa có dữ liệu chính thức», tuyệt đối không bịa số.</div>
+    </div>
+
+    <h3>Quy trình 6 bước chuẩn cho môi giới</h3>
+    <ol class="qt3d-steps">
+      <li><b>Bước 1 · Chọn thửa đất trên Gnhà</b>Môi giới chọn thửa đất trên Gnhà. Hệ thống tự lấy diện tích, lộ giới, chiều ngang, chiều dài và nền bản đồ Gnhà làm lớp dưới bắt buộc.</li>
+      <li><b>Bước 2 · Tải 2–6 ảnh tin đăng</b>Môi giới tải 2–6 ảnh tin đăng vào form, thay vì quay phim tốn thời gian.</li>
+      <li><b>Bước 3 · Tự dựng 3D đúng thông số thửa</b>Hệ thống tự dựng 3D đúng thông số thửa đất trên nền bản đồ Gnhà 3 lớp (bản đồ thật + quy hoạch + map). 3D trực quan, chạy 0 token.</li>
+      <li><b>Bước 4 · Gắn lớp tương tác bật/tắt</b>Tự động gắn các lớp tương tác hỗ trợ bật/tắt: độ cao, độ ngập lún, địa hình, tiện ích xung quanh. Lớp nào chưa có dữ liệu chính thức thì ghi rõ «Chưa có dữ liệu» («Chưa có dữ liệu chính thức»), không bịa.</li>
+      <li><b>Bước 5 · Xuất 3D 360° toàn cảnh</b>Xuất sản phẩm 3D 360° toàn cảnh khu vực để khách tự quay xem.</li>
+      <li><b>Bước 6 · Gửi link 3D cho khách</b>Gửi link 3D cho khách xem ngay trên điện thoại, không cần môi giới đến tận nơi dẫn xem vòng đầu.</li>
+    </ol>
+
+    <h3>3 giá trị nhấn mạnh cho môi giới</h3>
+    <div class="qt3d-values">
+      <div class="qt3d-card"><b>(1) Tiết kiệm thời gian quay phim &amp; dẫn khách</b>Chỉ cần 2–6 ảnh chụp điện thoại, không tốn công quay dựng hay chạy thực địa vòng đầu.</div>
+      <div class="qt3d-card"><b>(2) Đi đầu thị trường</b>Công nghệ 3D gắn pháp lý thật khác biệt hoàn toàn tin đăng ảnh phẳng, nâng uy tín trên web tên miền riêng của Hội viên.</div>
+      <div class="qt3d-card"><b>(3) Khách thấy giá trị thật của BĐS</b>Nhìn trực diện ranh thửa, lộ giới, hẻm và bối cảnh khu vực ngay trên điện thoại, quyết định xem thật nhanh hơn.</div>
+    </div>
 </section>
 
     <div class="law"><b>Căn cứ pháp lý:</b> QĐ 05/2007/QĐ-BTNMT (hệ tọa độ VN-2000) · Nghị quyết sắp xếp đơn vị hành chính 2025 · Luật Đất đai số 31/2024/QH15 · Thông tư 16/2025/TT-BXD · Nghị định 10/2022/NĐ-CP (lệ phí trước bạ).<br><b>Miễn trừ trách nhiệm:</b> Dữ liệu và mô hình 3D chỉ mang tính tham khảo ban đầu, không thay thế xác nhận của cơ quan Nhà nước. Khuyến nghị xác minh bằng dịch vụ Kiểm tra BĐS Trọn gói có Luật sư Gnhà.</div>
@@ -1569,5 +1665,25 @@ if (document.getElementById("m2flow")) mountMenu(document.getElementById("m2flow
 if (history.replaceState && !m) history.replaceState(null, "", location.pathname + location.search);
 })();
 </script>
+
+<script>
+(function(){
+  function bind(){
+    var buttons = document.querySelectorAll(".qt3d-print");
+    buttons.forEach(function(btn){
+      btn.addEventListener("click", function(){
+        document.body.classList.add("print-qt3d");
+        window.print();
+      });
+    });
+    window.addEventListener("afterprint", function(){
+      document.body.classList.remove("print-qt3d");
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+  else bind();
+})();
+</script>
+
 </body>
 </html>
