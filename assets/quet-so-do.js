@@ -669,6 +669,16 @@
           '<a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener">Không rành bấm máy? Gửi ảnh Sổ qua Zalo</a>' +
           '<a href="tel:1900588857">Gọi 1900 58 88 57</a>' +
         "</div>" +
+        '<div class="qsd-assist" id="qsdAssist">' +
+          '<button type="button" class="qsd-ask" id="qsdAskBtn" aria-expanded="false">💬 Vướng chỗ nào? Hỏi trợ lý Gnhà dẫn tiếp</button>' +
+          '<div class="qsd-askbox" id="qsdAskBox" hidden>' +
+            '<p class="qsd-where">Anh/chị đang ở bước <b>Quét Sổ đỏ</b>: chọn cách đưa Sổ đỏ lên.</p>' +
+            '<div class="qsd-qs"><button type="button" data-qa="chup">Tôi có ảnh trang tọa độ</button><button type="button" data-qa="cham">Sổ cũ không có tọa độ</button><button type="button" data-qa="mau">Xem thử một mẫu trước</button><button type="button" data-qa="gia">Kiểm tra pháp lý giá bao nhiêu?</button></div>' +
+            '<p class="qsd-ans" id="qsdAns">Bấm một câu hỏi ở trên, Gnhà trả lời ngắn và đưa nút đi tiếp.</p>' +
+            '<button type="button" class="qsd-go" id="qsdGo">📷 Chụp ảnh Sổ đỏ gửi lên</button>' +
+            '<div class="qsd-short"><label class="qsd-shortbtn">📷 Chụp ảnh Sổ đỏ gửi lên<input id="qsdAskFile" type="file" accept="image/*" capture="environment" hidden></label><a href="tel:1900588857">📞 Gọi 1900 58 88 57</a><a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener">Zalo gửi ảnh Sổ</a></div>' +
+          '</div>' +
+        '</div>' +
         '<p class="qsd-note" id="qsdUploadNote">Sổ cũ không có bảng tọa độ thì bấm «Chấm trực tiếp trên bản đồ / Khoanh vùng».</p>' +
         '<div class="qsd-mode">' +
           '<button type="button" id="qsdAdvBtn">Chế độ chuyên sâu / Đo vẽ ▾</button>' +
@@ -857,6 +867,36 @@
       var b = L.geoJSON(geo.qh).getBounds();
       map.flyToBounds(b, { duration: 0.8 });
     });
+
+    (function () {
+      var btn = $("qsdAskBtn"), box = $("qsdAskBox"), ans = $("qsdAns"), go = $("qsdGo");
+      if (!btn) return;
+      var next = "upload";
+      btn.addEventListener("click", function () {
+        var open = box.hidden;
+        box.hidden = !open;
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      box.addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-qa]");
+        if (!b) return;
+        var q = b.dataset.qa;
+        if (q === "chup") { ans.textContent = "Bấm nút cam «Chụp / tải ảnh trang tọa độ Sổ đỏ», chọn ảnh. Gnhà tự đọc tọa độ, vẽ ranh và tính diện tích."; go.textContent = "📷 Chụp / tải ảnh trang tọa độ Sổ đỏ"; next = "upload"; }
+        else if (q === "cham") { ans.textContent = "Sổ cũ không có bảng tọa độ thì bấm «Chấm trực tiếp trên bản đồ / Khoanh vùng», rồi chạm từng góc thửa trên bản đồ Gnhà."; go.textContent = "🗺️ Chấm trực tiếp trên bản đồ"; next = "draw"; }
+        else if (q === "mau") { ans.textContent = "Bấm «Đọc thử mẫu Sổ đỏ» để xem Gnhà đọc một Sổ mẫu, chưa cần gửi Sổ của anh/chị."; go.textContent = "Đọc thử mẫu Sổ đỏ"; next = "sample"; }
+        else { ans.textContent = "Tra lẻ 99.000 đ/lượt · 1 tháng 300.000 đ · 3 tháng 750.000 đ · 6 tháng 1.200.000 đ · 12 tháng 1.500.000 đ · Chuyên gia 1–1 1.000.000 đ · Trọn gói 6 thông tin có Luật sư 3.000.000 đ. Bộ giá trị miễn phí 100%."; go.textContent = "📷 Chụp ảnh Sổ đỏ gửi lên"; next = "upload"; }
+      });
+      go.addEventListener("click", function () {
+        if (next === "draw") $("qsdDrawBtn").click();
+        else if (next === "sample") $("qsdSample").click();
+        else $("qsdUploadBtn").click();
+      });
+      $("qsdAskFile").addEventListener("change", function () {
+        var f = $("qsdFile");
+        if (!this.files || !this.files.length || !f) return;
+        try { f.files = this.files; f.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) { $("qsdUploadBtn").click(); }
+      });
+    })();
 
     initMap();
     if (location.hash === "#quet-so-do") setTimeout(function () { sec.scrollIntoView(); }, 400);

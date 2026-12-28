@@ -1214,12 +1214,12 @@
     }
     var lab = null;
     [].forEach.call(host.querySelectorAll(".g3n-lb"), function (el) {
-      if (/tâm ranh thửa/.test(el.textContent) && el.style.opacity !== "0") lab = el;
+      if (/tâm ranh thửa/.test(el.textContent) && (el.style.opacity !== "0" || host.classList.contains("g4"))) lab = el;
     });
     if (lab) {
       var lr = lab.getBoundingClientRect(), br = block.getBoundingClientRect();
       pin.style.left = (lr.left + lr.width / 2 - br.left) + "px";
-      pin.style.top = (lr.top + lr.height / 2 - br.top + 2) + "px";
+      pin.style.top = (lr.top + lr.height / 2 - br.top + 2 + (host.classList.contains("g4") ? (window.innerWidth < 700 ? 78 : 28) : 0)) + "px";
       pin.style.zIndex = "24";
       pin.hidden = false;
     } else {

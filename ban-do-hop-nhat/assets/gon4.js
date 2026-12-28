@@ -177,6 +177,78 @@
       '<button type="button" class="sale" data-g4="law">4. Kiểm tra pháp lý thửa này</button>';
     host.appendChild(bar);
 
+    var ask = document.createElement("button");
+    ask.type = "button";
+    ask.className = "g4-ask";
+    ask.textContent = "💬 Vướng chỗ nào? Hỏi trợ lý Gnhà dẫn tiếp";
+    host.appendChild(ask);
+
+    var box = document.createElement("div");
+    box.className = "g4-askbox";
+    box.setAttribute("role", "dialog");
+    box.innerHTML = '<button type="button" class="x" aria-label="Đóng">×</button>' +
+      '<h4>Trợ lý Gnhà dẫn tiếp</h4><p class="where"></p>' +
+      '<div class="qs"><button type="button" data-q="hem">Hẻm vào nhà rộng bao nhiêu?</button><button type="button" data-q="qh">Quy hoạch thửa này thế nào?</button><button type="button" data-q="free">Xem miễn phí được gì?</button><button type="button" data-q="gia">Mở thông tin pháp lý giá bao nhiêu?</button></div>' +
+      '<p class="ans"></p>' +
+      '<button type="button" class="go"></button>' +
+      '<a class="tel" href="tel:1900588857">Gọi 1900 58 88 57</a>' +
+      '<a class="g4-zl" href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener">Gửi ảnh Sổ đỏ qua Zalo</a>';
+    host.appendChild(box);
+
+    function stepName() {
+      if (host.classList.contains("g4-photos-on")) return "đang xem ảnh hẻm & nhà thật";
+      if (host.classList.contains("g4-qh")) return "đang bật lớp quy hoạch Gnhà";
+      if (legal.classList.contains("on")) return "đang mở phần kiểm tra pháp lý";
+      var on = host.querySelector(".g4-bar button.on");
+      if (on && on.dataset.g4 === "rot") return "đang quay 3D ngay hẻm";
+      return "đang xem mô hình 3D thửa";
+    }
+    function refreshWhere() {
+      box.querySelector(".where").textContent = "Anh/chị đang ở thửa 69, tờ 11 · 1046/17 Trường Sa — " + stepName() + ".";
+    }
+    var nextKey = "law";
+    function answer(q) {
+      var ans = box.querySelector(".ans"), go = box.querySelector(".go");
+      if (q === "hem") {
+        ans.textContent = "Hẻm hiện hữu ngay trước nhà rộng 2,6 m; khúc hẻm nhỏ nhất trên lối vào là 1,69 m; lộ giới hẻm quy hoạch là 5 m. Bấm «1. Xem hẻm & nhà thật» để xem ảnh từng đoạn.";
+        go.textContent = "1. Xem hẻm & nhà thật"; nextKey = "real";
+      } else if (q === "qh") {
+        ans.textContent = "Bấm «3. Bật quy hoạch Gnhà» để xem lớp quy hoạch: xám nhạt là hẻm hiện hữu, xám đậm là lộ giới mở rộng, cam là đất ở. Kết quả quy hoạch chi tiết có đóng dấu là thông tin trả phí, chỉ mở sau khi thanh toán.";
+        go.textContent = "3. Bật quy hoạch Gnhà"; nextKey = "qh";
+      } else if (q === "free") {
+        ans.textContent = "Xem trước miễn phí gồm: độ ngập, độ lún, độ cao nền và tiện ích xung quanh. Mục nào chưa có số liệu sẽ ghi «Chưa có dữ liệu». 6 thông tin pháp lý chỉ mở khi thanh toán.";
+        go.textContent = "Xem độ ngập, độ lún, tiện ích"; nextKey = "free";
+      } else {
+        ans.textContent = "Tra lẻ 99.000 đ/lượt · 1 tháng 300.000 đ · 3 tháng 750.000 đ · 6 tháng 1.200.000 đ · 12 tháng 1.500.000 đ · Chuyên gia 1–1 1.000.000 đ · Trọn gói 6 thông tin có Luật sư 3.000.000 đ. Bộ giá trị miễn phí 100%.";
+        go.textContent = "4. Kiểm tra pháp lý thửa này"; nextKey = "law";
+      }
+    }
+    function openAsk() {
+      drawer.classList.remove("on");
+      refreshWhere();
+      answer(host.classList.contains("g4-qh") ? "qh" : "gia");
+      box.classList.add("on");
+    }
+    ask.addEventListener("click", function () { if (box.classList.contains("on")) box.classList.remove("on"); else openAsk(); });
+    box.querySelector(".x").addEventListener("click", function () { box.classList.remove("on"); });
+    box.querySelector(".qs").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-q]");
+      if (b) answer(b.dataset.q);
+    });
+    box.querySelector(".go").addEventListener("click", function () {
+      box.classList.remove("on");
+      if (nextKey === "free") {
+        ensureBlock(host);
+        var api = apiOf(host);
+        if (api && api.layer) api.layer("ngap", true);
+        setLayer(host, "ti", true);
+        return;
+      }
+      var t = bar.querySelector('button[data-g4="' + nextKey + '"]');
+      if (t) t.click();
+    });
+    bar.addEventListener("click", function () { box.classList.remove("on"); });
+
     bar.addEventListener("click", function (e) {
       var b = e.target.closest("button[data-g4]");
       if (!b) return;

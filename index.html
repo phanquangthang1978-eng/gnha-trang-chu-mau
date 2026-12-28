@@ -685,6 +685,51 @@ section.tb:hover::before{transform:scale(1.03)}
 <div class="chips"><button type="button" class="chip on" data-ph="Nhập địa chỉ: số nhà, đường, phường…"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Nhập địa chỉ</button><button type="button" class="chip" data-ph="Nhập số tờ, số thửa: ví dụ Tờ 11, Thửa 69"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-map"/></svg>Số tờ / số thửa</button><button type="button" class="chip" data-focus="tinh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-layers"/></svg>Chọn tỉnh/thành</button><a class="chip" href="./ban-do-hop-nhat/index.html?tab=tra-cuu&ocr=1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg>Tải ảnh sổ đỏ</a></div>
 <div class="trust"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>6 công cụ pháp lý tự động</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Dữ liệu quy hoạch 63 tỉnh</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Từ 99.000 đ/lượt</span></div>
 </div></div></section>
+
+<section class="gn-assist" id="tro-ly-gnha" aria-label="Trợ lý Gnhà dẫn tiếp"><div class="wrap">
+  <button type="button" class="gn-ask" id="gnAskBtn" aria-expanded="false" aria-controls="gnAskBox">💬 Vướng chỗ nào? Hỏi trợ lý Gnhà dẫn tiếp</button>
+  <div class="gn-askbox" id="gnAskBox" hidden>
+    <p class="gn-where">Anh/chị đang ở <b>trang chủ Gnhà</b>, bước đầu tiên: chọn việc cần làm.</p>
+    <div class="gn-qs">
+      <button type="button" data-gq="so">Tôi muốn xem thửa theo Sổ đỏ</button>
+      <button type="button" data-gq="mua">Tôi sắp mua nhà đất</button>
+      <button type="button" data-gq="gia">Giá kiểm tra pháp lý bao nhiêu?</button>
+      <button type="button" data-gq="mg">Tôi là môi giới</button>
+    </div>
+    <p class="gn-ans" id="gnAns">Bấm một câu hỏi, Gnhà trả lời ngắn rồi đưa nút đi tiếp.</p>
+    <a class="gn-go" id="gnGo" href="#quet-so-do">📷 Chụp ảnh Sổ đỏ gửi lên</a>
+    <div class="gn-short"><a href="#quet-so-do">📷 Chụp ảnh Sổ đỏ gửi lên</a><a href="tel:1900588857">📞 Gọi 1900 58 88 57</a><a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener">Zalo Gnhà</a></div>
+  </div>
+</div></section>
+<style>
+.gn-assist{position:relative;z-index:3;background:#fff;padding:14px 0 6px;margin-bottom:84px}
+.gn-assist .wrap{max-width:1120px}
+.gn-ask{min-height:54px;width:100%;border:2px dashed #0F2744;border-radius:14px;background:#fff;color:#0F2744;font:800 18px/1.25 Inter,system-ui,sans-serif;padding:10px 14px;cursor:pointer}
+.gn-askbox{margin-top:8px;border:2px solid #FDBA74;border-radius:16px;background:#fff;padding:14px}
+.gn-where{margin:0 0 8px;font:700 16px/1.4 Inter,system-ui,sans-serif;color:#9a3412}
+.gn-qs{display:flex;flex-wrap:wrap;gap:8px}
+.gn-qs button{min-height:48px;border:1.5px solid #cbd5e1;border-radius:12px;background:#f8fafc;color:#0F2744;font:700 16px Inter,system-ui,sans-serif;padding:8px 12px;cursor:pointer}
+.gn-ans{margin:10px 0;font:600 17px/1.45 Inter,system-ui,sans-serif;color:#1e293b}
+.gn-go{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;background:#ea580c;color:#fff!important;font:800 18px Inter,system-ui,sans-serif;text-decoration:none}
+.gn-short{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+.gn-short a{display:flex;align-items:center;justify-content:center;min-height:50px;border:2px solid #0F2744;border-radius:12px;background:#fff;color:#0F2744!important;font:800 16px Inter,system-ui,sans-serif;text-decoration:none}
+@media (min-width:760px){.gn-short{grid-template-columns:repeat(3,1fr)}.gn-ask{width:auto;padding:10px 22px}}
+</style>
+<script>
+(function(){
+  var btn=document.getElementById("gnAskBtn"), box=document.getElementById("gnAskBox"), ans=document.getElementById("gnAns"), go=document.getElementById("gnGo");
+  if(!btn) return;
+  btn.addEventListener("click", function(){ var open=box.hidden; box.hidden=!open; btn.setAttribute("aria-expanded", open?"true":"false"); });
+  box.addEventListener("click", function(e){
+    var b=e.target.closest("button[data-gq]"); if(!b) return;
+    var q=b.dataset.gq;
+    if(q==="so"){ ans.textContent="Anh/chị chụp trang tọa độ Sổ đỏ gửi lên, hoặc chấm từng góc thửa trên bản đồ. Gnhà vẽ ranh và tính diện tích giúp."; go.textContent="📷 Chụp ảnh Sổ đỏ gửi lên"; go.href="#quet-so-do"; }
+    else if(q==="mua"){ ans.textContent="Trước khi đặt cọc, nên kiểm tra 6 thông tin pháp lý: Quy hoạch, Định giá, Giá khai thuế, Bảng giá đất, Xây dựng, Ngăn chặn. Có Luật sư Gnhà kiểm chứng."; go.textContent="Xem gói kiểm tra pháp lý"; go.href="#goi-tra-cuu"; }
+    else if(q==="gia"){ ans.textContent="Tra lẻ 99.000 đ/lượt · 1 tháng 300.000 đ · 3 tháng 750.000 đ · 6 tháng 1.200.000 đ · 12 tháng 1.500.000 đ · Chuyên gia 1–1 1.000.000 đ · Trọn gói 6 thông tin có Luật sư 3.000.000 đ. Bộ giá trị miễn phí 100%."; go.textContent="Xem bảng giá tra cứu"; go.href="#goi-tra-cuu"; }
+    else { ans.textContent="Gói Hội viên Môi giới 1.990.000 đ/năm: công cụ tra cứu, web riêng và tin đăng 3D cho môi giới."; go.textContent="Xem Gói Hội viên Môi giới"; go.href="#hoi-vien-moi-gioi"; }
+  });
+})();
+</script>
 <section class="pillars" id="he-sinh-thai"><div class="wrap"><div class="pl-head rv"><h2>6 Trụ cột Hệ sinh thái Gnhà</h2></div><div class="pl-grid"><a class="pl rv" style="transition-delay:0ms" href="./ban-do-hop-nhat/index.html?tab=tra-cuu"><div class="pl-art t1"><span class="pl-no">Trụ 1</span><span class="pl-tag ">Gói Tháng chủ lực · Từ 99k/lượt</span><div class="shot"><i><b></b><b></b><b></b></i><img src="./assets/tru1-ket-qua-quy-hoach.jpg" alt="Kết quả tra cứu quy hoạch từng thửa trên Gnhà" loading="lazy"></div></div><div class="pl-bd"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>Tra cứu pháp lý BĐS</h3><p>6 công cụ tự động cho từng thửa đất, kết quả có Luật sư kiểm chứng.</p><div class="tools"><span>Quy hoạch</span><span>Định giá 70%</span><span>Giá khai thuế</span><span>Giá Nhà nước</span><span>Xây dựng</span><span>Ngăn chặn</span></div><span class="pl-cta">Tra cứu ngay<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></div></a><a class="pl rv" style="transition-delay:60ms" href="#hoi-vien-moi-gioi"><div class="pl-art t2"><span class="pl-no">Trụ 2</span><span class="pl-tag d">1.990.000 đ/năm</span><div class="shot"><i><b></b><b></b><b></b></i><img src="./assets/landing-cu/hv-kho-tin-angialand.webp" alt="Website cá nhân của Môi giới Hội viên Gnhà" loading="lazy"></div></div><div class="pl-bd"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-badge"/></svg>Gói Hội viên Môi giới</h3><p>Công cụ tra cứu nhanh + Website cá nhân chuyên nghiệp cho Môi giới.</p><span class="pl-cta">Đăng ký Hội viên<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></div></a><a class="pl rv" style="transition-delay:120ms" href="#dich-vu-phap-ly"><div class="pl-art t3"><span class="pl-no">Trụ 3</span><span class="pl-tag ">Doanh thu chủ lực · 10 dịch vụ</span><img class="tri" src="./assets/landing-cu/feature-card-1.webp" alt="" loading="lazy"></div><div class="pl-bd"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-scale"/></svg>Dịch vụ Pháp lý BĐS 1-1</h3><p>Luật sư trực tiếp xem sổ, làm trọn gói: kiểm tra, thừa kế, di chúc, hợp thức hoá, cấp đổi sổ, xin phép xây dựng, hoàn công, tố tụng.</p><span class="pl-cta">Xem 10 dịch vụ<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></div></a><a class="pl rv" style="transition-delay:180ms" href="./ban-do-hop-nhat/index.html#tin/lvs"><div class="pl-art t4"><span class="pl-no">Trụ 4</span><span class="pl-tag d">Bản đồ 2 chiều</span><img class="tri" src="./assets/landing-cu/feature-card-4.webp" alt="" loading="lazy"></div><div class="pl-bd"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-map"/></svg>Bản đồ & Tin đăng Chính chủ</h3><p>Xem tin đăng kèm ghim quy hoạch từng thửa, mở khoá kiểm tra pháp lý 99k ngay trên tin.</p><span class="pl-cta">Mở bản đồ tin đăng<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></div></a><a class="pl rv" style="transition-delay:240ms" href="#tu-van-vay-von"><div class="pl-art t5"><span class="pl-no">Trụ 5</span><span class="pl-tag d">Hạn mức tới 70%</span><img class="photo" src="./assets/landing-cu/bank_loan.webp" alt="Tư vấn hồ sơ vay vốn ngân hàng cùng Gnhà" loading="lazy"></div><div class="pl-bd"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-bank"/></svg>Tư vấn hồ sơ vay vốn ngân hàng</h3><p>Kết nối ngân hàng đối tác, chọn gói lãi suất tối ưu, không thu phí khách vay qua ngân hàng liên kết.</p><span class="pl-cta">Tư vấn hồ sơ vay<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></div></a><a class="pl rv" style="transition-delay:300ms" href="./bo-gia-tri-mien-phi-gnha.html?v=20261228-03"><div class="pl-art t6"><span class="pl-no">Trụ 6</span><span class="pl-tag g">Miễn phí</span><img class="tri" src="./assets/landing-cu/feature-card-2.webp" alt="" loading="lazy"></div><div class="pl-bd"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-layers"/></svg>Kho bản đồ quy hoạch – Quyết định đồ án quy hoạch tầm nhìn 2030, 2045, 2060, tầm nhìn 100 năm – Bảng giá đất hằng năm Nhà nước (63 tỉnh thành cả nước) <span class="kfree">Tải miễn phí</span></h3><p>Bản đồ quy hoạch, Quyết định đồ án quy hoạch tầm nhìn 2030, 2045, 2060, Bảng giá đất hằng năm Nhà nước (63 tỉnh thành cả nước). Tải miễn phí.</p><span class="pl-cta">Vào kho dữ liệu<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></div></a></div></div></section>
 <section class="sec tb tb3" id="dich-vu-phap-ly"><div class="wrap">
 <div class="sh rv"><div><p class="kick">Trụ 3 · Dịch vụ pháp lý 1-1 với Luật sư</p><h2>10 dịch vụ pháp lý nhà đất — mỗi việc một gói riêng</h2><p>Chọn đúng việc bạn cần. Luật sư Gnhà xem sổ, báo phí minh bạch và làm trọn gói đến khi xong.</p></div><a class="lnk" href="#tu-van">Gửi ảnh sổ để Luật sư xem <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div>
@@ -839,8 +884,71 @@ if(hf){hf.addEventListener('submit',function(e){e.preventDefault();go('./ban-do-
 <script src="./assets/gnha-vn2000.js?v=20261229-0115"></script>
 <link rel="stylesheet" href="./assets/vendor/leaflet/leaflet.css">
 <script src="./assets/vendor/leaflet/leaflet.js"></script>
-<script src="./assets/gnha-he-sinh-thai.js?v=20261229-0115"></script>
-<link rel="stylesheet" href="./assets/quet-so-do.css?v=20261229-0220">
-<script src="./assets/quet-so-do.js?v=20261229-0220"></script>
+<script src="./assets/gnha-he-sinh-thai.js?v=20261229-0430"></script>
+<link rel="stylesheet" href="./assets/quet-so-do.css?v=20261229-0440">
+<script src="./assets/quet-so-do.js?v=20261229-0430"></script>
+
+<script id="gn-bt28-safe">
+/* Thẻ nổi «Bản thiết kế & Luồng đi»: tự né mọi nút/ô nhập, không bao giờ đè lên nút chính (29/12/2026). */
+(function () {
+  var chip = document.querySelector(".gn-bt28");
+  if (!chip) return;
+  var SEL = 'a,button,input,select,textarea,summary,[role="button"]';
+  function hit(r) {
+    var els = document.querySelectorAll(SEL);
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (e === chip || chip.contains(e)) continue;
+      var b = e.getBoundingClientRect();
+      if (b.width < 2 || b.height < 2 || b.bottom < 0 || b.top > innerHeight || b.right < 0 || b.left > innerWidth) continue;
+      var cs = getComputedStyle(e);
+      if (cs.visibility === "hidden" || cs.display === "none") continue;
+      if (r.left < b.right + 4 && r.right > b.left - 4 && r.top < b.bottom + 4 && r.bottom > b.top - 4) return true;
+    }
+    var tx = document.querySelectorAll("h1,h2,h3,p,li,label,.lead");
+    for (var j = 0; j < tx.length; j++) {
+      var t = tx[j];
+      if (chip.contains(t) || t.closest("a,button")) continue;
+      var tb = t.getBoundingClientRect();
+      if (tb.width < 2 || tb.height < 2 || tb.bottom < 0 || tb.top > innerHeight) continue;
+      if (!(t.textContent || "").trim()) continue;
+      var tcs = getComputedStyle(t);
+      if (tcs.visibility === "hidden" || tcs.display === "none") continue;
+      if (r.left < tb.right + 2 && r.right > tb.left - 2 && r.top < tb.bottom + 2 && r.bottom > tb.top - 2) return true;
+    }
+    return false;
+  }
+  var spots = [
+    { left: "10px", right: "auto", bottom: "calc(10px + env(safe-area-inset-bottom))", top: "auto" },
+    { left: "auto", right: "10px", bottom: "calc(10px + env(safe-area-inset-bottom))", top: "auto" },
+    { left: "auto", right: "10px", bottom: "auto", top: "calc(50% - 18px)" },
+    { left: "10px", right: "auto", bottom: "auto", top: "calc(50% - 18px)" },
+    { left: "auto", right: "10px", bottom: "auto", top: "118px" },
+    { left: "10px", right: "auto", bottom: "auto", top: "118px" }
+  ];
+  var pending = false;
+  function place() {
+    pending = false;
+    var ok = false;
+    chip.style.visibility = "hidden";
+    for (var i = 0; i < spots.length; i++) {
+      var s = spots[i];
+      chip.style.left = s.left; chip.style.right = s.right; chip.style.top = s.top; chip.style.bottom = s.bottom;
+      chip.style.visibility = "visible";
+      if (!hit(chip.getBoundingClientRect())) { ok = true; break; }
+    }
+    if (!ok) { chip.style.visibility = "hidden"; chip.style.pointerEvents = "none"; }
+    else chip.style.pointerEvents = "auto";
+  }
+  function schedule() { if (!pending) { pending = true; requestAnimationFrame(place); } }
+  addEventListener("scroll", schedule, { passive: true });
+  addEventListener("resize", schedule);
+  addEventListener("hashchange", function () { setTimeout(schedule, 300); });
+  document.addEventListener("click", function () { setTimeout(schedule, 350); }, true);
+  setInterval(schedule, 1500);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", schedule); else schedule();
+  setTimeout(schedule, 1200);
+})();
+</script>
 </body>
 </html>

@@ -80,3 +80,45 @@
   .g3n.g4-qh .g4-sum { bottom: 206px; }
   .g4-legend { top: 62px; max-width: 210px; }
 }
+
+/* 29/12/2026 · Ghim «Tâm thửa» luôn nổi rõ, kể cả khi bật quy hoạch: nằm trên chú giải, có vòng sáng cam-đỏ */
+.g3n.g4 .g3n-block > .gnha-target-pin { z-index: 34 !important; }
+.g3n.g4 .gnha-target-pin .drop { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #EA580C, 0 0 0 9px rgba(220,38,38,.35), 0 8px 18px rgba(220,38,38,.55); }
+.g3n.g4 .gnha-target-pin .pulse { width: 26px; height: 26px; margin-left: -13px; bottom: -10px; border: 3px solid #DC2626; background: rgba(249,115,22,.45); box-sizing: border-box; }
+.g3n.g4 .gnha-target-pin .tag { font-size: 13px; padding: 6px 9px; border: 2px solid #F97316; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.g3n.g4-qh .g4-legend { z-index: 27; }
+
+/* Khung trợ lý nhẹ cạnh thanh 4 nút */
+.g4-ask { position: absolute; right: 10px; z-index: 33; min-height: 48px; border: 2px dashed #0F2744; border-radius: 999px; background: #fff; color: #0F2744; font: 800 15px/1.2 Inter, system-ui, sans-serif; padding: 8px 14px; box-shadow: 0 6px 16px rgba(15,23,42,.22); cursor: pointer; max-width: calc(100% - 20px); }
+.g4-askbox { position: absolute; left: 10px; right: 10px; z-index: 42; background: #fff; border-radius: 18px; box-shadow: 0 16px 40px rgba(15,23,42,.35); padding: 14px; display: none; border: 2px solid #FDBA74; }
+.g4-askbox.on { display: block; }
+.g4-askbox h4 { margin: 0 28px 6px 0; font: 800 18px/1.3 Inter, system-ui, sans-serif; color: #0F2744; }
+.g4-askbox .where { margin: 0 0 8px; font: 700 14px/1.35 Inter, system-ui, sans-serif; color: #9a3412; }
+.g4-askbox .ans { margin: 0 0 8px; font: 600 16px/1.45 Inter, system-ui, sans-serif; color: #1e293b; }
+.g4-askbox .qs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.g4-askbox .qs button { min-height: 44px; border: 1.5px solid #cbd5e1; border-radius: 12px; background: #f8fafc; color: #0F2744; font: 700 15px Inter, system-ui, sans-serif; padding: 6px 10px; cursor: pointer; }
+.g4-askbox .go, .g4-askbox .tel, .g4-askbox .g4-zl { display: flex; align-items: center; justify-content: center; min-height: 50px; margin-top: 8px; border-radius: 14px; font: 800 17px Inter, system-ui, sans-serif; text-decoration: none; border: 0; width: 100%; cursor: pointer; }
+.g4-askbox .go { background: #ea580c; color: #fff; }
+.g4-askbox .tel { background: #0F2744; color: #fff; }
+.g4-askbox .g4-zl { background: #fff7ed; color: #9a3412; border: 2px solid #fdba74; }
+.g4-askbox .x { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border: 0; border-radius: 10px; background: #f1f5f9; font-size: 22px; cursor: pointer; }
+.g4-ask { bottom: 196px; }
+.g3n.g4-qh .g4-ask { bottom: 250px; }
+.g4-askbox { bottom: 196px; }
+@media (max-width: 700px) {
+  .g4-ask { bottom: 246px; font-size: 15px; }
+  .g3n.g4-qh .g4-ask { bottom: 300px; }
+  .g4-askbox { bottom: 150px; max-height: calc(100% - 170px); overflow: auto; }
+  .g3n.g4-qh .g4-legend { top: auto; bottom: 262px; left: 10px; right: auto; max-width: 190px; font-size: 12.5px; }
+  .g4-ask { left: auto; right: 10px; }
+}
+/* Trợ lý không đè chú giải và nút thu phóng */
+@media (max-width: 700px) {
+  .g4-ask { left: auto; right: 8px; transform: none; white-space: nowrap; font-size: 14.5px; }
+  .g3n.g4-qh .g4-ask { bottom: 262px; left: auto; right: 8px; transform: none; max-width: 180px; white-space: normal; text-align: left; }
+}
+.g4-askbox .g4-zl { position: static; transform: none; top: auto; left: auto; box-shadow: none; }
+@media (max-width: 700px) {
+  .g3n.g4 .g4-ask { left: auto !important; right: 8px !important; transform: none !important; width: 236px; max-width: 236px; white-space: normal; text-align: center; bottom: 250px; }
+  .g3n.g4.g4-qh .g4-ask { bottom: 262px; width: 176px; max-width: 176px; }
+}

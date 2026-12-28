@@ -75,3 +75,17 @@
   .qsd-help a, .qsd-help button { min-height: 52px; font-size: 17px; width: 100%; justify-content: center; }
   #quet-so-do .qsd-mode #qsdAdvBtn { width: 100%; }
 }
+
+/* 29/12/2026 · Khung trợ lý nhẹ cho người lớn tuổi */
+.qsd-assist{margin:4px 0 12px}
+.qsd-ask{min-height:52px;width:100%;border:2px dashed #0F2744;border-radius:14px;background:#fff;color:#0F2744;font:800 17px/1.25 Inter,system-ui,sans-serif;padding:10px 14px;cursor:pointer}
+.qsd-askbox{margin-top:8px;border:2px solid #FDBA74;border-radius:16px;background:#fff;padding:14px}
+.qsd-where{margin:0 0 8px;font:700 16px/1.4 Inter,system-ui,sans-serif;color:#9a3412}
+.qsd-qs{display:flex;flex-wrap:wrap;gap:8px}
+.qsd-qs button{min-height:48px;border:1.5px solid #cbd5e1;border-radius:12px;background:#f8fafc;color:#0F2744;font:700 16px Inter,system-ui,sans-serif;padding:8px 12px;cursor:pointer}
+.qsd-ans{margin:10px 0;font:600 17px/1.45 Inter,system-ui,sans-serif;color:#1e293b}
+.qsd-go{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:14px;background:#ea580c;color:#fff;font:800 18px Inter,system-ui,sans-serif;cursor:pointer}
+.qsd-short{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+.qsd-short a,.qsd .qsd-shortbtn{display:flex;align-items:center;justify-content:center;min-height:50px;border:2px solid #0F2744;border-radius:12px;background:#fff;color:#0F2744;font:800 16px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+@media (min-width:760px){.qsd-short{grid-template-columns:repeat(3,1fr)}}
+.qsd .qsd-shortbtn{display:flex !important;align-items:center;justify-content:center;gap:6px;margin-bottom:0;text-align:center}

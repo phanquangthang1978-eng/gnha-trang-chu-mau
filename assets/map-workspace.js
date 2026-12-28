@@ -1565,7 +1565,7 @@ function unlockGateHtml(){
   return '<div class="unlockbox" id="priceCta"><h3>Chọn gói Gnhà</h3>'+
     '<div class="ladder">'+
       '<article class="tier"><small>Bậc 1 · Tra cứu online</small><b>Tra cứu online lẻ — 99.000 đ/lượt</b><p>1 thông tin · Có kết quả ngay trên bản đồ.</p>'+tier1+'</article>'+
-      '<article class="tier"><small>Bậc 2 · Hội viên</small><b>Gói Hội viên Gnhà — 1.990.000 đ/năm</b><p>Tiết kiệm cho Môi giới / Ngân hàng / Thẩm định giá tra nhiều lượt + quyền lợi cộng đồng. Đến hết 31/12/2026: giá sáng lập 990.000 đ/năm đầu.</p><button type="button" class="cta n" data-open="hv">Xem quyền lợi Hội viên</button></article>'+
+      '<article class="tier"><small>Bậc 2 · Hội viên</small><b>Gói Hội viên Gnhà — 1.990.000 đ/năm</b><p>Tiết kiệm cho Môi giới / Ngân hàng / Thẩm định giá tra nhiều lượt + quyền lợi cộng đồng.</p><button type="button" class="cta n" data-open="hv">Xem quyền lợi Hội viên</button></article>'+
       '<article class="tier"><small>Bậc 3 · Chuyên gia</small><b>Chuyên gia kiểm tra 1 thông tin — 1.000.000 đ</b><p>Rà sâu 1 điểm nóng: ngăn chặn, tranh chấp hoặc quy hoạch phức tạp. Nếu kết quả sai hoặc không kiểm tra được, Gnhà hoàn lại tiền đã nhận.</p><a class="cta" href="./dich-vu-kiem-tra-bds-tron-goi.html">Đặt kiểm tra 1 thông tin</a></article>'+
       '<article class="tier best"><span class="rec">Khuyên dùng</span><small>Bậc 4 · Trọn gói</small><b>Kiểm tra BĐS Trọn gói đủ 6 thông tin — 3.000.000 đ</b>'+
         '<p>Nhận đủ 6 thông tin: Quy hoạch, Định giá, Thuế, Giá Nhà nước, Xây dựng, Ngăn chặn.</p>'+
@@ -2871,7 +2871,7 @@ function renderHoiVienPanel(){
   $("pSub").textContent="1.990.000 đ/năm · môi giới, ngân hàng, thẩm định giá";
   $("pBody").innerHTML='<div class="svcintro"><h3>Gói Hội viên Gnhà — 1.990.000 đ/năm</h3>'+
     '<p>Tiết kiệm cho Môi giới / Ngân hàng / Thẩm định giá tra nhiều lượt. Web nhà đất mang tên hội viên, gắn công cụ tra cứu, kho tin, thưởng giới thiệu 25% phí Hội viên.</p>'+
-    '<p>Đến hết 31/12/2026: giá sáng lập 990.000 đ/năm đầu.</p>'+
+    ''+
     '<button type="button" class="cta o" data-open="hv">Mở quyền lợi Hội viên</button>'+
     '<a class="cta" href="./dich-vu-hoi-vien-moi-gioi.html">Xem trang Hội viên</a></div>';
   bindParcelActs(parcelById(state.selected)||parcelById("hcm-xh-38"));
