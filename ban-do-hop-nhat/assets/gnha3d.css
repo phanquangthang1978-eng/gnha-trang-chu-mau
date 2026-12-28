@@ -176,3 +176,15 @@ html.g3n-lock,html.g3n-lock body{overflow:hidden!important}
 .g3n-stg .g3n-zoom button{width:34px;height:34px;border-radius:10px;border:1px solid #E2E8F0;background:rgba(255,255,255,.96);color:#241F1F;font:800 19px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 10px rgba(15,23,42,.2);padding:0}
 .g3n-stg .g3n-zoom button[data-g3z="fit"]{font-size:15px}
 .g3n-stg .g3n-zoom button:active{background:#FD6D41;color:#fff}
+
+/* 28/12 15:36 — dòng «Căn cứ pháp lý · nguồn dữ liệu · miễn trừ» đưa xuống dưới thanh nút, không còn đè lên hàng nút */
+.g3n-block > .g3n-foot{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;max-width:none!important;margin:10px 6px 6px!important;border:1px solid #E6D9D4;background:#fff;flex:none}
+.g3n-block > .g3n-foot summary{padding:6px 9px}
+.g3n-fs .g3n-block > .g3n-foot{margin-bottom:max(6px,env(safe-area-inset-bottom))!important}
+/* 3 thước đo ngang lòng hẻm */
+.g3n-lb.ms1,.g3n-lb.ms2,.g3n-lb.ms3{white-space:normal;text-align:center;max-width:128px;font-size:10.5px;padding:2px 6px;line-height:1.2;z-index:3}
+.g3n-lb.ms1{background:#0F2744;color:#fff;border:1.5px solid #fff}
+.g3n-lb.ms2{background:#FFFBEB;color:#92400E;border:1.5px solid #D97706}
+.g3n-lb.ms3{background:#FEF2F2;color:#B91C1C;border:1.5px dashed #DC2626}
+.g3n-lb.ms1 small,.g3n-lb.ms2 small,.g3n-lb.ms3 small{display:block;font-size:9.5px;font-weight:600;opacity:.92}
+@media (max-width:720px){.g3n-block > .g3n-foot{margin-top:12px!important}.g3n-lb.ms1,.g3n-lb.ms2,.g3n-lb.ms3{font-size:9.5px;max-width:104px;padding:2px 5px}}

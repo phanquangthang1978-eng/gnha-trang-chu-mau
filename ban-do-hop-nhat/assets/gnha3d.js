@@ -341,10 +341,10 @@
       /* Lộ giới hẻm quy hoạch 5 m: 2 nét đứt dọc hẻm (dữ liệu quy hoạch mẫu Gnhà của thửa) */
       (function () { var LGH = 5; for (var i = 0; i < hr.length - 1; i++) { var a = hr[i], b = hr[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz), ux = dx / L, uz = dz / L, nx = -uz * LGH / 2, nz = ux * LGH / 2;
         for (var s2 = 0; s2 < L; s2 += 1.6) { var e2 = Math.min(L, s2 + 0.9); [1, -1].forEach(function (sg) { S.strip([a[0] + ux * s2 + nx * sg, a[1] + uz * s2 + nz * sg], [a[0] + ux * e2 + nx * sg, a[1] + uz * e2 + nz * sg], 0.16, 0.06, hex("#DC2626", 1), { grp: "hem" }); }); } }
-        var q = hr[Math.min(1, hr.length - 1)]; lab([(ent[0] * 0.3 + q[0] * 0.7), 0.5, (ent[1] * 0.3 + q[1] * 0.7)], "┆ Lộ giới hẻm quy hoạch <b>5 m</b> · dữ liệu quy hoạch mẫu Gnhà", "r2", 2, "lg");
+        var q = hr[Math.min(1, hr.length - 1)]; if (0) lab([(ent[0] * 0.3 + q[0] * 0.7), 0.5, (ent[1] * 0.3 + q[1] * 0.7)], "┆ Lộ giới hẻm quy hoạch <b>5 m</b> · dữ liệu quy hoạch mẫu Gnhà", "r2", 2, "lg");
         var nm = [ent[0] * 0.55 + q[0] * 0.45, ent[1] * 0.55 + q[1] * 0.45]; S.strip([nm[0] - 1.2, nm[1] - 1.2], [nm[0] + 1.2, nm[1] + 1.2], 0.9, 0.07, hex("#F59E0B", 0.95), { grp: "hem" });
-        lab([nm[0], 0.6, nm[1]], "⚠️ Khúc hẹp nhất <b>1,69 m</b> · vị trí minh họa, chờ đo thực địa", "c", 2, "lg");
-        var fr = hr[hr.length - 1]; lab([fr[0], 0.5, fr[1]], "Hẻm hiện hữu trước nhà <b>" + fmt(o.hem) + " m</b>", "n", 1, "lg");
+        if (0) lab([nm[0], 0.6, nm[1]], "⚠️ Khúc hẹp nhất <b>1,69 m</b> · vị trí minh họa, chờ đo thực địa", "c", 2, "lg");
+        var fr = hr[hr.length - 1]; if (0) lab([fr[0], 0.5, fr[1]], "Hẻm hiện hữu trước nhà <b>" + fmt(o.hem) + " m</b>", "n", 1, "lg");
         lab([0, H + 2.4, Dd / 2], "📍 " + (o.diaChi ? esc(o.diaChi) : "Vị trí BĐS") + (o.name ? " · " + esc(o.name) : "") + " · tâm ranh thửa", "o", 1, "ranh"); })();
       lab([(ent[0] + hr[hr.length - 1][0]) / 2, 0.5, (ent[1] + hr[hr.length - 1][1]) / 2], "🚶 Từ đầu đường vào tới BĐS <b>" + fmt2(o.cachMt) + " m</b> · hẻm " + fmt(o.hem) + " m · đường " + esc(o.duong), "n", 1, "lg");
       if (dLg > 0.001) { lab([x1 + 0.4, 0.8, dLg / 2], "🟥 Lộ giới <b>" + fmt2(o.dtLg) + " m²</b>", "r", 1, "lg"); lab([x0 - 1.3, 0.3, dLg], "Chỉ giới XD · lùi " + fmt2(dLg) + " m", "r2", 5, "lg"); }
@@ -352,12 +352,12 @@
       lab([0, 0.3, dLg + (Dd - dLg) * 0.55], "🟩 Đất ở an toàn <b>" + fmt2(o.dtAn) + " m²</b>", "g", 1, "lg");
       /* LỚP 6 · RANH THỬA + KHỐI NHÀ THEO SỐ ĐO SỔ */
       [[[x0, 0], [x1, 0]], [[x1, 0], [x1, Dd]], [[x1, Dd], [x0, Dd]], [[x0, Dd], [x0, 0]]].forEach(function (e) { S.strip(e[0], e[1], 0.2, 0, hex("#0F2744", 1), { grp: "nha" }); S.strip(e[0], e[1], 0.08, 0, hex("#FFFFFF", 1), { grp: "nha" }); });
-      var zf = 0.12, zb = Math.min(Dd - 0.08, zf + Math.max(3, o.dtXd / W)), wall = ["#F5F1EA", "#F1ECE3"], glass = hex("#24476B");
+      var zf = dLg > 0.001 ? dLg + 0.06 : 0.12, zLim = dLg > 0.001 ? dLg + 0.01 : -1e9, zb = Math.min(Dd - 0.08, zf + Math.max(3, o.dtXd / W)), wall = ["#F5F1EA", "#F1ECE3"], glass = hex("#24476B");
       var tex = o.anhThat && o.facade ? T(o.facade) : null;
       for (var fl = 0; fl < N; fl++) {
         var y0 = fl * FH, y1 = (fl + 1) * FH;
         S.box(x0 + 0.04, y0 + 0.18, zf, x1 - 0.04, y1, zb, hex(wall[fl % 2]), { shadow: true, grp: "nha", tag: "house" });
-        S.box(x0 - 0.03, y0, zf - 0.06, x1 + 0.03, y0 + 0.18, zb + 0.03, hex(fl ? "#CBD5E1" : "#94A3B8"), { shadow: false, grp: "nha" });
+        S.box(x0 - 0.03, y0, Math.max(zf - 0.06, zLim), x1 + 0.03, y0 + 0.18, zb + 0.03, hex(fl ? "#CBD5E1" : "#94A3B8"), { shadow: false, grp: "nha" });
         var nwin = Math.max(1, Math.floor((zb - zf) / 3.2));
         for (var wi = 0; wi < nwin; wi++) { var zc = zf + (wi + 0.5) * (zb - zf) / nwin; [x0 + 0.02, x1 - 0.02].forEach(function (xs, si) { var xo = si ? xs + 0.03 : xs - 0.03; S.quad([[xo, y0 + 0.9, zc - 0.6], [xo, y0 + 0.9, zc + 0.6], [xo, y1 - 0.7, zc + 0.6], [xo, y1 - 0.7, zc - 0.6]], glass, { n: [si ? 1 : -1, 0, 0], lit: true, grp: "nha" }); }); }
         S.quad([[x0 + 0.5, y0 + 0.9, zb + 0.03], [x1 - 0.5, y0 + 0.9, zb + 0.03], [x1 - 0.5, y1 - 0.7, zb + 0.03], [x0 + 0.5, y1 - 0.7, zb + 0.03]], glass, { n: [0, 0, 1], lit: true, grp: "nha" });
@@ -365,14 +365,14 @@
           if (fl === 0) S.quad([[x0 + 0.5, 0.2, zf - 0.02], [x1 - 0.5, 0.2, zf - 0.02], [x1 - 0.5, FH - 0.5, zf - 0.02], [x0 + 0.5, FH - 0.5, zf - 0.02]], hex("#374151"), { n: [0, 0, -1], lit: true, grp: "nha" });
           else S.quad([[x0 + 0.45, y0 + 0.5, zf - 0.02], [x1 - 0.45, y0 + 0.5, zf - 0.02], [x1 - 0.45, y1 - 0.45, zf - 0.02], [x0 + 0.45, y1 - 0.45, zf - 0.02]], glass, { n: [0, 0, -1], lit: true, grp: "nha" });
         }
-        if (fl > 0) { S.box(x0 + 0.12, y0 - 0.02, zf - 0.95, x1 - 0.12, y0 + 0.14, zf, hex("#E2E8F0"), { shadow: true, grp: "nha" }); S.box(x0 + 0.12, y0 + 0.95, zf - 0.97, x1 - 0.12, y0 + 1.05, zf - 0.9, hex("#334155"), { grp: "nha" });
-          for (var rx = x0 + 0.15; rx <= x1 - 0.12; rx += 0.45) S.box(rx, y0 + 0.14, zf - 0.96, rx + 0.04, y0 + 0.97, zf - 0.92, hex("#475569"), { grp: "nha" }); }
+        if (fl > 0 && zf - Math.max(zf - 0.95, zLim) > 0.25) { S.box(x0 + 0.12, y0 - 0.02, Math.max(zf - 0.95, zLim), x1 - 0.12, y0 + 0.14, zf, hex("#E2E8F0"), { shadow: true, grp: "nha" }); S.box(x0 + 0.12, y0 + 0.95, Math.max(zf - 0.97, zLim), x1 - 0.12, y0 + 1.05, zf - 0.9, hex("#334155"), { grp: "nha" });
+          for (var rx = x0 + 0.15; rx <= x1 - 0.12; rx += 0.45) S.box(rx, y0 + 0.14, Math.max(zf - 0.96, zLim), rx + 0.04, y0 + 0.97, zf - 0.92, hex("#475569"), { grp: "nha" }); }
       }
       if (tex) S.quad([[x0 + 0.04, 0.18, zf - 0.015], [x1 - 0.04, 0.18, zf - 0.015], [x1 - 0.04, H, zf - 0.015], [x0 + 0.04, H, zf - 0.015]], [1, 1, 1, 1], { n: [0, 0, -1], lit: true, tex: tex, uv: [[0.08, 1], [0.92, 1], [0.92, 0], [0.08, 0]], grp: "nha" });
-      S.box(x0 - 0.03, H, zf - 0.08, x1 + 0.03, H + 0.95, zf + 0.1, hex("#FD6D41"), { shadow: true, grp: "nha" });
+      S.box(x0 - 0.03, H, Math.max(zf - 0.08, zLim), x1 + 0.03, H + 0.95, zf + 0.1, hex("#FD6D41"), { shadow: true, grp: "nha" });
       S.box(x0 - 0.03, H, zf, x1 + 0.03, H + 0.12, zb + 0.03, hex("#94A3B8"), { grp: "nha" });
       if (N >= 2) S.box(x0 + 0.35, H, Math.max(zf + 1, zb - 3.8), x1 - 0.35, H + 2.6, zb - 0.4, hex("#E8E2D6"), { shadow: true, grp: "nha" });
-      if (dLg > 0.001) S.box(x0 - 0.07, 0.02, -0.07, x1 + 0.07, H + 1.05, dLg, hex("#EF4444", 0.22), { lit: false, tag: "lg", grp: "lg" });
+      if (dLg > 0.001) S.box(x0 - 0.07, 0.02, -0.07, x1 + 0.07, 0.16, dLg, hex("#EF4444", 0.22), { lit: false, tag: "lg", grp: "lg" });
       /* đường gióng kích thước */
       var nav = hex("#0F2744"), org = hex("#EA580C");
       dimLine([x0, 0.08, Dd + 0.9], [x1, 0.08, Dd + 0.9], [0, 0, 1], nav, "nha");
@@ -381,6 +381,30 @@
       for (var tk = 0; tk <= N; tk++) S.bar([x0 - 1.05, tk * FH, -0.3], [x0 - 0.45, tk * FH, -0.3], 0.03, org, { lit: false, grp: "nha" });
       var hA = hr[hr.length - 1], hB = hr[hr.length - 2], hdx = hB[0] - hA[0], hdz = hB[1] - hA[1], hl = Math.hypot(hdx, hdz) || 1, pnx = -hdz / hl * o.hem / 2, pnz = hdx / hl * o.hem / 2, hc = [hA[0] + hdx / hl * 1.5, hA[1] + hdz / hl * 1.5];
       dimLine([hc[0] - pnx, 0.12, hc[1] - pnz], [hc[0] + pnx, 0.12, hc[1] + pnz], [hdx / hl, 0, hdz / hl], hex("#FFFFFF"), "lg");
+      /* 3 thước đo NGANG cắt ngang lòng hẻm (28/12 15:36): khúc nhỏ nhất · hiện hữu trước nhà · lộ giới hẻm quy hoạch 5 m */
+      (function () {
+        if (hr.length < 2) return; var RG = "ranh", aspR = (cv.clientWidth || 600) / (cv.clientHeight || 400), mob = aspR < 0.95;
+        var P = hr.slice().reverse(), cum = [0]; for (var i = 1; i < P.length; i++) cum.push(cum[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+        function at(d) { for (var i = 1; i < P.length; i++) { if (d <= cum[i] || i === P.length - 1) { var L = cum[i] - cum[i - 1] || 1, t = Math.max(0, Math.min(1, (d - cum[i - 1]) / L)), ux = (P[i][0] - P[i - 1][0]) / L, uz = (P[i][1] - P[i - 1][1]) / L; return { c: [P[i - 1][0] + (P[i][0] - P[i - 1][0]) * t, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * t], u: [ux, uz], n: [-uz, ux] }; } } }
+        function head(tip, dir, col) { var L = 0.62, Wd = 0.26, bx = tip[0] - dir[0] * L, bz = tip[1] - dir[1] * L; S.tri([tip[0], tip[1]], [bx - dir[1] * Wd, bz + dir[0] * Wd], [bx + dir[1] * Wd, bz - dir[0] * Wd], 0.2, col, { grp: RG }); }
+        function ruler(d, w, col, ext) {
+          var q = at(d), nx = q.n[0], nz = q.n[1], hw = w / 2 + (ext || 0);
+          var a = [q.c[0] - nx * hw, q.c[1] - nz * hw], b = [q.c[0] + nx * hw, q.c[1] + nz * hw];
+          S.strip(a, b, 0.42, 0.18, hex("#FFFFFF", 0.95), { grp: RG });
+          S.strip([q.c[0] - nx * w / 2, q.c[1] - nz * w / 2], [q.c[0] + nx * w / 2, q.c[1] + nz * w / 2], 0.26, 0.19, col, { grp: RG });
+          head([q.c[0] - nx * w / 2, q.c[1] - nz * w / 2], [-nx, -nz], col); head([q.c[0] + nx * w / 2, q.c[1] + nz * w / 2], [nx, nz], col);
+          [1, -1].forEach(function (sg) { var e = [q.c[0] + nx * sg * w / 2, q.c[1] + nz * sg * w / 2]; S.strip([e[0] - q.u[0] * 0.45, e[1] - q.u[1] * 0.45], [e[0] + q.u[0] * 0.45, e[1] + q.u[1] * 0.45], 0.1, 0.19, col, { grp: RG }); });
+          return q;
+        }
+        var dF = Math.max(1.2, Math.hypot(hA[0], hA[1]) + 0.4);
+        function side(q, sg, m, along) { return [q.c[0] + q.n[0] * sg * m + q.u[0] * (along || 0), 0.5, q.c[1] + q.n[1] * sg * m + q.u[1] * (along || 0)]; }
+        var q1 = ruler(dF, o.hem, hex("#0F2744"));
+        lab(side(q1, -1, o.hem / 2 + 2.4, -1.0), "↔ <b>" + fmt(o.hem) + " m</b> · hẻm hiện hữu trước nhà", "ms1", -5, RG);
+        var q3 = ruler(dF + (mob ? 3.8 : 4.8), 5, hex("#DC2626"));
+        lab(side(q3, -1, 4.6, 0.6), "↔ <b>5 m</b> · lộ giới hẻm quy hoạch<small>┆ 2 nét đứt biên mở hẻm</small>", "ms3", -4, RG);
+        var q2 = ruler(dF + (mob ? 7.4 : 9.0), 1.69, hex("#D97706"));
+        lab(side(q2, -1, 3.2, 0.8), "↔ <b>1,69 m</b> · khúc hẻm nhỏ nhất<small>vị trí minh họa, chờ đo thực địa</small>", "ms2", -6, RG);
+      })();
       lab([0, 0.4, Dd + 1.7], "<b>" + fmt2(W) + " m × " + fmt2(Dd) + " m = " + fmt2(o.dtSo) + " m²</b>", "o", 1, "nha");
       lab([x1 + 0.9, 0.3, Dd * 0.5], "Dài " + fmt2(Dd) + " m", "d", 4, "nha");
       lab([x0 - 0.75, H + 1.0, -0.3], "<b>" + N + " tầng</b> · cao " + fmt1(H) + " m", "o", 1, "nha");
@@ -523,7 +547,10 @@
       var Wc = cv.clientWidth, Hc = cv.clientHeight, placed = [[0, 0, Wc, bandT], [0, Hc - bandB, Wc, Hc]], order = labels.map(function (l, i) { return i; }).sort(function (a, b) { return labels[a].pr - labels[b].pr; }); vis = [];
       for (var oi = 0; oi < order.length; oi++) { var i = order[oi], l = labels[i], el = els[i]; if (!el) continue; var s = l.off ? null : proj(vp, l.p);
         if (!s) { el.style.opacity = 0; continue; } var x = s[0] * Wc, y = s[1] * Hc, sz = sizes[i] || [80, 20], r = [x - sz[0] / 2 - 2, y - sz[1] / 2 - 2, x + sz[0] / 2 + 2, y + sz[1] / 2 + 2];
+        var msL = /^ms/.test(l.c || "");
+        if (msL && s) { var hw2 = sz[0] / 2 + 3, hh2 = sz[1] / 2 + 3; if (x < hw2) x = hw2; if (x > Wc - hw2) x = Wc - hw2; if (y < bandT + hh2) y = bandT + hh2; if (y > Hc - bandB - hh2) y = Hc - bandB - hh2; r = [x - sz[0] / 2 - 2, y - sz[1] / 2 - 2, x + sz[0] / 2 + 2, y + sz[1] / 2 + 2]; }
         var bad = r[0] < 0 || r[1] < 0 || r[2] > Wc || r[3] > Hc; for (var pi = 0; !bad && pi < placed.length; pi++) { var P2 = placed[pi]; if (r[0] < P2[2] && r[2] > P2[0] && r[1] < P2[3] && r[3] > P2[1]) bad = true; }
+        if (msL && bad && s) { var cand = [[0, -(sz[1] + 5)], [0, sz[1] + 5], [-(sz[0] * 0.55 + 6), 0], [sz[0] * 0.55 + 6, 0], [-(sz[0] * 0.55 + 6), -(sz[1] + 5)], [sz[0] * 0.55 + 6, sz[1] + 5], [0, -1.7 * (sz[1] + 5)], [0, 1.7 * (sz[1] + 5)]]; for (var ci = 0; ci < cand.length && bad; ci++) { var cx2 = x + cand[ci][0], cy2 = y + cand[ci][1], r2 = [cx2 - sz[0] / 2 - 2, cy2 - sz[1] / 2 - 2, cx2 + sz[0] / 2 + 2, cy2 + sz[1] / 2 + 2]; if (r2[0] < 0 || r2[1] < bandT || r2[2] > Wc || r2[3] > Hc - bandB + 20) continue; var hit = false; for (var pj = 0; pj < placed.length; pj++) { var P3 = placed[pj]; if (r2[0] < P3[2] && r2[2] > P3[0] && r2[1] < P3[3] && r2[3] > P3[1]) { hit = true; break; } } if (!hit) { x = cx2; y = cy2; r = r2; bad = false; } } if (bad) bad = false; }
         if (bad) { el.style.opacity = 0; continue; } placed.push(r); vis.push(el.textContent); el.style.opacity = 1; el.style.transform = "translate(" + x + "px," + y + "px) translate(-50%,-50%)"; }
       var c0 = proj(vp, [0, 0, Dd / 2]), nv = g2s(0, 1), c1 = proj(vp, [nv[0] * 5, 0, Dd / 2 + nv[1] * 5]);
       if (c0 && c1) { var ang = Math.atan2((c1[0] - c0[0]) * Wc, -(c1[1] - c0[1]) * Hc) * 180 / Math.PI; comp.firstChild.style.transform = "rotate(" + ang + "deg)"; comp.__ang = ang; }

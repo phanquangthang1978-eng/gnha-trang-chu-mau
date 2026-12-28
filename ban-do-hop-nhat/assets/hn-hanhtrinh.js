@@ -125,7 +125,7 @@
     return '<section class="hnht-t hnht-t1"><h4><em>Tầng 1</em> Nhìn trực quan thửa đất tìm được</h4>' +
       '<div class="hnht-3d" aria-label="Khối 3D pháp lý trên nền bản đồ Gnhà"></div>' +
       '<div class="hnht-chips">' + chips + '</div>' +
-      '<p class="hnht-s">' + (I.sample ? "Thửa 69, Tờ 11 · 1046/17 Trường Sa, P. Nhiêu Lộc · nền bản đồ Gnhà (tiles.gnha.vn) là lớp chính, khối 3D dựng theo số đo Sổ, mang tính trực quan." : "Diện tích lấy từ ranh thửa trong kho Gnhà" + (I.xa ? " (" + esc(I.xa) + ")" : "") + ". Thửa này chờ đồng bộ số đo Sổ (ngang × dài, lộ giới) — khối 3D phía trên là mẫu dựng theo Thửa 69, Tờ 11 để khách hình dung cách hiển thị.") + '</p></section>';
+      '<p class="hnht-s">' + (I.sample ? "Thửa 69, Tờ 11 · 1046/17 Trường Sa, P. Nhiêu Lộc · nền bản đồ Gnhà (tiles.gnha.vn) là lớp chính, khối 3D dựng theo số đo Sổ, mang tính trực quan." : "Diện tích lấy từ ranh thửa trong kho Gnhà" + (I.xa ? " (" + esc(I.xa) + ")" : "") + ". Thửa này chờ đồng bộ số đo Sổ (ngang × dài, lộ giới) — khối 3D phía trên là mẫu dựng theo Thửa 69, Tờ 11 để khách hình dung cách hiển thị.") + '</p>' + NS1 + '</section>';
   }
   function t2(I) {
     return '<section class="hnht-t hnht-t2"><h4><em>Tầng 2</em> Hình ảnh trực quan vị trí thực tế</h4>' +
@@ -137,7 +137,7 @@
       '<div class="hnht-st"><b></b><span></span></div></div>' +
       '<div class="hnht-segs">' + STG.map(function (s, i) { return '<button type="button" class="hnht-seg" data-hnht="seg" data-i="' + i + '" title="' + esc(s.t) + '"><i></i><span>' + (i + 1) + ". " + ["Đầu đường", "Dọc hẻm", "Sát cổng", "Cổng 1046/17"][i] + '</span></button>'; }).join("") + '</div>' +
       '<div class="hnht-ctl"><button type="button" data-hnht="pause">▶ Chạy tiếp</button><button type="button" data-hnht="again">↻ Chạy lại</button></div></div>' +
-      routeHtml() + (I.sample ? "" : '<p class="hnht-s">Hành trình mẫu tại thửa đã đồng bộ ảnh đường phố (1046/17 Trường Sa). Thửa đang xem chờ đồng bộ panorama theo đặc tả StreetViewService bên dưới.</p>') + '</section>';
+      routeHtml() + (I.sample ? "" : '<p class="hnht-s">Hành trình mẫu tại thửa đã đồng bộ ảnh đường phố (1046/17 Trường Sa). Thửa đang xem chờ đồng bộ panorama theo đặc tả StreetViewService bên dưới.</p>') + NS2 + '</section>';
   }
   function cen() { return (window.GNHA3D && GNHA3D.centroid) ? GNHA3D.centroid() : { lat: 10.7877486, lng: 106.6731182, dauHem: { lat: 10.7874805, lng: 106.6729861 }, heading: 135 }; }
   function routeHtml() {
@@ -147,7 +147,7 @@
     return '<div class="hnht-route"><div class="hnht-rt"><span><small>📍 Đầu Hẻm 1046 · Đường Trường Sa</small><b>' + c.dauHem.lat.toFixed(7) + ", " + c.dauHem.lng.toFixed(7) + '</b></span><span class="ar">→ 36,98 m →</span><span><small>🎯 Tâm ranh thửa 69, Tờ 11</small><b>' + c.lat.toFixed(7) + ", " + c.lng.toFixed(7) + '</b></span></div>' +
       '<div class="hnht-4cs"><span><small>Đầu đường → BĐS</small><b>36,98 m</b></span><span><small>Hẻm khúc nhỏ nhất</small><b>1,69 m</b><em>mẫu · chờ đo thực địa</em></span><span><small>Hẻm hiện hữu trước nhà</small><b>2,6 m</b></span><span><small>Lộ giới hẻm quy hoạch</small><b>5 m</b><em>dữ liệu quy hoạch mẫu Gnhà</em></span></div>' +
       '<div class="hnht-tiq">' + ti.map(function (t) { return '<span>' + ic(t.loai) + " " + esc(t.ten) + " · " + vi(t.d, 0) + ' m</span>'; }).join("") + '</div>' +
-      '<a class="hnht-sv" href="' + sv + '" target="_blank" rel="noopener">📍 Mở Street View tại tâm ranh thửa · hướng ' + c.heading + '° nhìn thẳng mặt tiền</a></div>';
+      '<a class="hnht-sv" href="' + sv + '" target="_blank" rel="noopener">📍 Mở Street View tại tâm ranh thửa · hướng ' + c.heading + '° nhìn thẳng mặt tiền</a>' + COORD + '</div>';
   }
   function t3() {
     var G = geo(), ti = (G.tienIch || []).slice().sort(function (a, b) { return a.d - b.d; }).slice(0, 5);
@@ -168,15 +168,117 @@
       '<li>Gọi <code>StreetViewService.getPanorama({location, radius: 50, source: OUTDOOR, preference: NEAREST})</code> tìm điểm đầu đường lớn gần nhất (Trường Sa).</li>' +
       '<li>Nội suy theo tuyến hẻm trong kho Gnhà, gọi nối chuỗi panorama mỗi 8–12 m dọc hẻm tới sát thửa (dừng khi khoảng cách &lt; 6 m).</li>' +
       '<li>Tính <code>computeHeading(panoPos, parcelFrontPos)</code> (google.maps.geometry.spherical) rồi <code>setPov({heading, pitch: 0})</code> để camera tự xoay chính diện vào cổng; gắn nhãn ghim «Đích đến: Thửa … Tờ …».</li>' +
-      '<li>Link Street View ngoài: <code>viewpoint=&lt;centroid_lat&gt;,&lt;centroid_lng&gt;&amp;heading=&lt;heading&gt;&amp;pitch=0</code>, heading = góc từ điểm đứng trong hẻm tới mặt tiền (mẫu ' + cen().heading + '°).</li><li>Nguyên tắc chọn nguồn dữ liệu (anh Thắng chốt): ưu tiên kho dữ liệu Gnhà → mã nguồn mở &amp; miễn phí → chỉ dùng API trả phí khi mở rộng quy mô.</li><li>Dự phòng: thửa chưa có panorama thì chạy chặng 1–2 trên bản đồ Gnhà + vệ tinh và ghi rõ «chưa có ảnh đường phố».</li></ol></details>' +
-      '<p class="hnht-mien">' + MIEN + '</p></section>';
+      '<li>Link Street View ngoài: <code>viewpoint=&lt;centroid_lat&gt;,&lt;centroid_lng&gt;&amp;heading=&lt;heading&gt;&amp;pitch=0</code>, heading = góc từ điểm đứng trong hẻm tới mặt tiền (mẫu ' + cen().heading + '°).</li><li>Nguyên tắc chọn nguồn dữ liệu (anh Thắng chốt): ưu tiên kho dữ liệu Gnhà → mã nguồn mở &amp; miễn phí → chỉ dùng API trả phí khi mở rộng quy mô.</li><li class="hnht-coord-li"><b>⚠️ Lưu ý toạ độ cho anh Nam:</b> bản mẫu đang dùng <b>toạ độ ước lượng từ OSM (10.7877868, 106.6730796)</b> nên khi mở Google Street View ngoài có thể có <b>sai số vài chục mét</b>. Khi triển khai lên <b>web thật gnha.vn</b>, sẽ nối thẳng <b>toạ độ tâm thửa chính xác từ DB/PostGIS của Gnhà</b> vào tham số Street View / Google Maps để khách bấm <b>1 chạm dừng đúng ngay trước cổng nhà</b>.</li><li class="hnht-coord-li"><b>Kiến trúc 2 lớp cho Trợ lý dẫn hành trình («💬 Vướng chỗ nào? Hỏi trợ lý Gnhà dẫn tiếp»):</b> <b>90% kịch bản rule-based tại client (0 đ)</b> — nhận diện thửa đang xem và tầng đang đứng, trả lời theo từ khoá (lộ giới, hẻm/xe hơi, ngập/lún, quy hoạch/tranh chấp, giá gói, mẫu biểu/Hội viên) kèm nút 1 chạm dẫn tới đúng tầng; <b>10% lớp hỏi sâu nối hạ tầng chat Gnhà</b> khi khách hỏi ngoài kịch bản (bản mẫu chỉ ghi nhận và hướng dẫn hotline 1900 58 88 57, chưa gửi dữ liệu đi đâu).</li><li>Dự phòng: thửa chưa có panorama thì chạy chặng 1–2 trên bản đồ Gnhà + vệ tinh và ghi rõ «chưa có ảnh đường phố».</li></ol></details>' +
+      '<p class="hnht-mien">' + MIEN + '</p>' + NS3 + '</section>';
   }
   function t4() {
     return '<section class="hnht-t hnht-t4" id="hnht-t4"><h4><em>Tầng 4</em> Dịch vụ đáp ứng · mở 6 thông tin pháp lý chuyên sâu</h4>' +
-      '<div class="hnht-goi"><div><small>Mở theo lượt</small><b>99.000 đ/lượt</b></div><div><small>Gói Tháng / Quý / Năm</small><b>300k – 1,5tr</b></div><div><small>Chuyên gia 1–1</small><b>1tr</b></div><div><small>Trọn gói có Luật sư</small><b>3tr</b></div></div>' +
+      '<div class="hnht-goi"><div data-goi="p99"><small>Mở theo lượt</small><b>99.000 đ/lượt</b></div><div><small>Gói Tháng / Quý / Năm</small><b>300k – 1,5tr</b></div><div><small>Chuyên gia 1–1</small><b>1tr</b></div><div data-goi="p3tr"><small>Trọn gói có Luật sư</small><b>3tr</b></div></div>' +
       '<div class="hnht-acts"><a class="hnht-cta" href="https://gnha.vn" target="_blank" rel="noopener">🔓 Mở 6 thông tin pháp lý chuyên sâu</a><a class="hnht-cta2" href="tel:1900588857">📞 Hotline 1900 58 88 57</a><a class="hnht-cta2" href="../bo-gia-tri-mien-phi-gnha.html">🧭 Dịch vụ theo nhóm khách (Bộ giá trị)</a></div>' +
       '<p class="hnht-s">Kết quả 6 thông tin: Quy hoạch · Định giá · Giá khai thuế · Bảng giá đất Nhà nước · Xây dựng · Ngăn chặn — chỉ hiện sau khi thanh toán lượt hoặc gói.</p></section>';
   }
+
+  /* ---------- 28/12 15:36 + 15:41 · Gợi ý bước tiếp theo + Trợ lý dẫn hành trình (kịch bản tại client, 0 đ) ---------- */
+  function nsBar(ctx, btns) {
+    return '<div class="hnht-ns" data-nsctx="' + ctx + '"><div class="hnht-ns-row"><b class="hnht-ns-t">💡 Gnhà gợi ý bước tiếp theo cho bạn:</b><div class="hnht-ns-b">' +
+      btns.map(function (x) { return '<button type="button" class="hnht-nsb-i" data-ns="' + x[0] + '">' + x[1] + '</button>'; }).join("") + '</div></div>' +
+      '<button type="button" class="hnht-ask" data-ask="' + ctx + '">💬 Vướng chỗ nào? Hỏi trợ lý Gnhà dẫn tiếp</button></div>';
+  }
+  var NS1 = nsBar("t1", [["hem", "🚗 Xem đoạn hẻm nhỏ nhất &amp; lối vào"], ["t3", "🌊 Kiểm tiếp độ ngập, độ lún &amp; tiện ích quanh đây"], ["t4", "🔒 Mở 6 thông tin pháp lý trước khi đặt cọc"]]);
+  var NS2 = nsBar("t2", [["t3", "🌊 Kiểm tiếp độ ngập, độ lún &amp; tiện ích quanh đây"], ["t4", "🔒 Mở 6 thông tin pháp lý trước khi đặt cọc"], ["t1", "📐 Quay lại xem 3D &amp; 3 thước đo hẻm"]]);
+  var NS3 = nsBar("t3", [["p99", "⚖️ Kiểm tra Quy hoạch &amp; Ngăn chặn tranh chấp (99.000 đ)"], ["p3tr", "💰 Xem trọn gói 6 thông tin có Luật sư Gnhà (3.000.000 đ)"], ["bgv", "📋 Mở mẫu form đúng nhu cầu của bạn"]]);
+  var COORD = '<p class="hnht-coord"><b>⚠️ Lưu ý toạ độ:</b> bản mẫu đang dùng <b>toạ độ ước lượng từ OSM (10.7877868, 106.6730796)</b> nên khi mở Google Street View ngoài có thể có <b>sai số vài chục mét</b>. Khi triển khai lên <b>web thật gnha.vn</b>, sẽ nối thẳng <b>toạ độ tâm thửa chính xác từ DB/PostGIS của Gnhà</b> vào tham số Street View / Google Maps để khách bấm <b>1 chạm dừng đúng ngay trước cổng nhà</b>.</p>';
+  function flash(el) { if (!el) return; el.classList.remove("hnht-flash"); void el.offsetWidth; el.classList.add("hnht-flash"); setTimeout(function () { el.classList.remove("hnht-flash"); }, 1700); }
+  function go(el, block) { if (!el) return false; try { el.scrollIntoView({ behavior: "smooth", block: block || "start" }); } catch (e) { el.scrollIntoView(); } flash(el); return true; }
+  function visibleBox() { var all = [].slice.call(document.querySelectorAll(".hnht:not(.hnht-t4w)")); return all.filter(function (b) { return b.offsetParent && b.querySelector(".hnht-t1"); })[0] || all[0] || null; }
+  function hostOf(el) { var b = el && el.closest && el.closest(".hnht"); if (b && b.classList.contains("hnht-t4w")) { var pv = b.previousElementSibling; while (pv && !(pv.classList.contains("hnht") && !pv.classList.contains("hnht-t4w"))) pv = pv.previousElementSibling; b = pv; } if (!b || !b.querySelector(".hnht-t1")) b = visibleBox(); return b ? b.parentNode : null; }
+  function tier(host, sel) { var box = host && host.querySelector(":scope > .hnht:not(.hnht-t4w)"); return (box && box.querySelector(sel)) || (host && host.querySelector(sel)) || document.querySelector(sel); }
+  function t4Of(host) { return (host && host.querySelector(":scope > .hnht-t4w")) || document.querySelector(".hnht-t4w"); }
+  function openBgv() {
+    var fp = document.getElementById("freepanel");
+    if (fp && !fp.classList.contains("on")) { var fb = document.getElementById("freebtn"); if (fb) fb.click(); if (!fp.classList.contains("on")) fp.classList.add("on"); }
+    setTimeout(function () { var box = document.querySelector("#freepanel .bgvf-mapbox") || fp; if (box) { try { box.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} flash(box); } }, 450);
+  }
+  function act(k, from) {
+    var host = hostOf(from);
+    if (k === "hem") { var t2 = tier(host, ".hnht-t2"); go(t2); var pl = t2 && t2.__p; if (pl && pl.jump) pl.jump(1); var sg = t2 && t2.querySelector('.hnht-seg[data-i="1"]'); flash(sg); return; }
+    if (k === "t1") { var t1 = tier(host, ".hnht-t1"); go(t1); var v = t1 && t1.querySelector('[data-g3v="tren"]'); if (v) setTimeout(function () { v.click(); }, 600); return; }
+    if (k === "t2") { go(tier(host, ".hnht-t2")); return; }
+    if (k === "t3") { go(tier(host, ".hnht-t3")); return; }
+    if (k === "t4" || k === "p99" || k === "p3tr") {
+      var w4 = t4Of(host); go(w4);
+      if (w4 && (k === "p99" || k === "p3tr")) { var g = w4.querySelector('[data-goi="' + k + '"]'); if (g) { [].forEach.call(w4.querySelectorAll(".hnht-goi-hi"), function (x) { x.classList.remove("hnht-goi-hi"); }); g.classList.add("hnht-goi-hi"); setTimeout(function () { g.classList.remove("hnht-goi-hi"); }, 3200); } }
+      return;
+    }
+    if (k === "bgv") { openBgv(); return; }
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-ns]"); if (!b) return; e.preventDefault(); act(b.dataset.ns, b);
+  });
+
+  /* Trợ lý dẫn hành trình */
+  var STEP = { t1: "Tầng 1 · xem 3D & hẻm", t2: "Tầng 2 · Hành trình đường vào", t3: "Tầng 3 · Ngập, lún & tiện ích (miễn phí)", t4: "Tầng 4 · Pháp lý & thanh toán", bgv: "Bộ giá trị 7 đối tượng" };
+  var QUICK = {
+    t1: ["Hẻm 2,6 m xe hơi vào được không?", "Dính lộ giới 5,14 m² có được bồi thường/xây dựng không?", "3 thước đo ngang lòng hẻm nghĩa là gì?"],
+    t2: ["Từ đầu đường vào tới nhà bao xa?", "Hẻm 2,6 m xe hơi vào được không?", "Vì sao Street View có thể lệch vài chục mét?"],
+    t3: ["Độ ngập, độ lún ở đây thế nào?", "Gói 99.000 đ và 3.000.000 đ khác nhau gì?", "Dính lộ giới 5,14 m² có được bồi thường/xây dựng không?"],
+    t4: ["Gói 99.000 đ và 3.000.000 đ khác nhau gì?", "Hội viên 1.990.000 đ/năm có gồm 6 thông tin pháp lý không?", "Tôi cần mẫu biểu nào?"],
+    bgv: ["Tôi cần mẫu biểu nào?", "Gói 99.000 đ và 3.000.000 đ khác nhau gì?", "Hẻm 2,6 m xe hơi vào được không?"]
+  };
+  function noDia(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d"); }
+  function answer(q) {
+    var k = noDia(q);
+    var has = function () { for (var i = 0; i < arguments.length; i++) if (k.indexOf(arguments[i]) >= 0) return true; return false; };
+    if (has("hoi vien", "1.990", "1990", "1,990")) return { t: "Gói Hội viên Môi giới là gói riêng, thanh toán qua Ví Gnhà: 990.000 đ năm đầu (áp dụng đến hết 31/12/2026), từ 01/01/2027 là 1.990.000 đ/năm. Gói này không thay cho các gói mở 6 thông tin pháp lý (99.000 đ/lượt · 300k–1,5tr · Chuyên gia 1–1 1.000.000 đ · Trọn gói Luật sư 3.000.000 đ).", go: [["t4", "Xem Tầng 4 · Dịch vụ"]] };
+    if (has("99", "3.000", "3 tr", "3tr", "300", "1,5", "1.5", "gia goi", "goi nao", "bao nhieu tien", "chi phi", "khac nhau")) return { t: "Các gói mở 6 thông tin pháp lý ở Tầng 4: mở theo lượt 99.000 đ/lượt (phù hợp kiểm nhanh Quy hoạch & Ngăn chặn trước khi đặt cọc) · Gói Tháng/Quý/Năm 300k–1,5tr · Chuyên gia 1–1 1.000.000 đ · Trọn gói 6 thông tin có Luật sư Gnhà 3.000.000 đ. Kết quả 6 thông tin chỉ hiện sau khi thanh toán.", go: [["p99", "Xem gói 99.000 đ"], ["p3tr", "Xem gói 3.000.000 đ"]] };
+    if (has("lo gioi", "boi thuong", "chi gioi", "5,14", "5.14")) return { t: "Thửa 69, Tờ 11 có dải lộ giới 5,14 m² (sâu khoảng 1,25 m) phía trước mặt tiền; phần đất ở an toàn còn 43,84 m². Khối nhà 3D được dựng gọn trong phần đất ở an toàn, không chồng lên dải lộ giới. Việc bồi thường hay được xây dựng thế nào phải đối chiếu hồ sơ quy hoạch và cơ quan có thẩm quyền — nội dung này nằm trong 6 thông tin pháp lý đang khóa ở Tầng 4.", go: [["t1", "Xem 3D & dải lộ giới"], ["t4", "Mở khóa ở Tầng 4"]] };
+    if (has("hem", "xe hoi", "xe may", "o to", "oto", "loi vao", "thuoc do")) return { t: "Hẻm hiện hữu ngay trước nhà 2,6 m; từ đầu đường Trường Sa vào tới BĐS 36,98 m; lộ giới hẻm quy hoạch 5 m (dữ liệu quy hoạch mẫu Gnhà). Khúc hẻm nhỏ nhất 1,69 m chỉ là vị trí minh họa, chờ đo thực địa. Vì vậy Gnhà chưa kết luận xe hơi vào được hay không khi chưa có số đo thực địa; anh/chị xem 3 thước đo ngang trên khung 3D hoặc đi thử hành trình ở Tầng 2.", go: [["t1", "Xem 3 thước đo hẻm"], ["hem", "Đi hành trình dọc hẻm"]] };
+    if (has("ngap", "lun", "do cao", "tien ich")) return { t: "Độ ngập (TT 14/2021), độ lún (TCVN 9360), độ cao nền hiện để «—»: Chưa có dữ liệu chính thức — chờ đồng bộ nguồn BNNMT. Tiện ích xung quanh lấy từ OpenStreetMap, khoảng cách đường chim bay.", go: [["t3", "Xem Tầng 3"]] };
+    if (has("quy hoach", "tranh chap", "ngan chan", "the chap", "dinh gia", "khai thue", "xay dung", "6 thong tin", "phap ly")) return { t: "6 thông tin pháp lý (Quy hoạch, Định giá, Giá khai thuế, Bảng giá đất Nhà nước, Xây dựng, Ngăn chặn) đang khóa 🔒 và chỉ mở sau khi thanh toán ở Tầng 4. Tầng 3 chỉ xem trước miễn phí ngập, lún, độ cao nền và tiện ích.", go: [["t4", "Xem dịch vụ ở Tầng 4"]] };
+    if (has("mau bieu", "mau form", "docx", "bieu mau", "tai file", "form")) return { t: "Bộ giá trị Gnhà có 7 mẫu form riêng cho 7 nhóm đối tượng (Người đầu tư, Người mua nhà, Môi giới, Chủ nhà pháp lý, Công ty đo vẽ, Ngân hàng, Thẩm định giá), mỗi mẫu có file .docx để tải.", go: [["bgv", "Mở Bộ giá trị 7 đối tượng"]] };
+    if (has("toa do", "street view", "lech", "tam thua", "dinh vi")) return { t: "Bản mẫu đang dùng toạ độ ước lượng từ OSM (10.7877868, 106.6730796) nên khi mở Google Street View ngoài có thể sai số vài chục mét. Khi lên web thật gnha.vn sẽ nối thẳng toạ độ tâm thửa chính xác từ DB/PostGIS của Gnhà để bấm 1 chạm dừng đúng trước cổng.", go: [["t2", "Xem hành trình Tầng 2"]] };
+    if (has("bao xa", "khoang cach", "36")) return { t: "Từ đầu đường Trường Sa vào tới BĐS 1046/17 là 36,98 m dọc hẻm 1046. Bấm «▶ Đi tự động từ đầu đường → tận BĐS» ở Tầng 2 để xem hành trình.", go: [["t2", "Xem hành trình Tầng 2"]] };
+    return { t: "Câu này nằm ngoài kịch bản mẫu tại trình duyệt. Khi lên web thật, câu hỏi sâu sẽ được nối sang hạ tầng chat Gnhà. Anh/chị có thể gọi hotline Gnhà 1900 58 88 57 hoặc chọn một gợi ý bên dưới.", go: [["t3", "Xem Tầng 3 miễn phí"], ["t4", "Xem Tầng 4"]] };
+  }
+  var chat = null, chatCtx = "t1", chatFrom = null;
+  function ensureChat() {
+    if (chat) return chat;
+    chat = document.createElement("div"); chat.className = "hnht-chat"; chat.hidden = true; chat.setAttribute("role", "dialog"); chat.setAttribute("aria-label", "Trợ lý Gnhà dẫn tiếp");
+    chat.innerHTML = '<div class="hnht-chat-h"><b>💬 Trợ lý Gnhà dẫn tiếp</b><button type="button" class="hnht-chat-x" data-chat-x aria-label="Đóng">×</button></div>' +
+      '<div class="hnht-chat-ctx" data-chat-ctx></div><div class="hnht-chat-log" data-chat-log aria-live="polite"></div>' +
+      '<div class="hnht-chat-q" data-chat-q></div>' +
+      '<form class="hnht-chat-f" data-chat-f><input type="text" data-chat-in placeholder="Gõ câu hỏi mẫu, ví dụ: độ ngập thế nào?" aria-label="Câu hỏi mẫu" autocomplete="off"><button type="submit">Gửi</button></form>' +
+      '<div class="hnht-chat-ft">Kịch bản tại trình duyệt · 0 đ · Hotline Gnhà 1900 58 88 57</div>';
+    document.body.appendChild(chat);
+    chat.addEventListener("click", function (e) {
+      if (e.target.closest("[data-chat-x]")) { chat.hidden = true; return; }
+      var q = e.target.closest("[data-chat-ask]"); if (q) { ask(q.textContent); return; }
+      var g = e.target.closest("[data-chat-go]"); if (g) { if (window.innerWidth <= 720) chat.hidden = true; act(g.dataset.chatGo, chatFrom); }
+    });
+    chat.querySelector("[data-chat-f]").addEventListener("submit", function (e) { e.preventDefault(); var i = chat.querySelector("[data-chat-in]"); if (i.value.trim()) { ask(i.value.trim()); i.value = ""; } });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && chat && !chat.hidden) chat.hidden = true; });
+    return chat;
+  }
+  function bubble(cls, html) { var log = chat.querySelector("[data-chat-log]"); var d = document.createElement("div"); d.className = "hnht-chat-m " + cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; }
+  function ask(q) {
+    bubble("me", esc(q));
+    var a = answer(q);
+    bubble("bot", esc(a.t) + (a.go && a.go.length ? '<div class="hnht-chat-go">' + a.go.map(function (g) { return '<button type="button" data-chat-go="' + g[0] + '">' + esc(g[1]) + " →</button>"; }).join("") + "</div>" : ""));
+  }
+  function openChat(ctx, from) {
+    ensureChat(); chatCtx = STEP[ctx] ? ctx : "t1"; chatFrom = from || chatFrom;
+    chat.querySelector("[data-chat-ctx]").innerHTML = "📍 Đang xem: <b>1046/17 Trường Sa</b> (Thửa 69, Tờ 11)<br>🧭 Đang ở: <b>" + STEP[chatCtx] + "</b>";
+    chat.querySelector("[data-chat-q]").innerHTML = QUICK[chatCtx].map(function (q) { return '<button type="button" data-chat-ask="1">' + esc(q) + "</button>"; }).join("");
+    var log = chat.querySelector("[data-chat-log]");
+    if (!log.children.length) bubble("bot", "Chào anh/chị! Gnhà đang dẫn anh/chị xem thửa 1046/17 Trường Sa. Anh/chị vướng chỗ nào thì bấm câu hỏi nhanh hoặc gõ câu hỏi bên dưới nhé.");
+    chat.hidden = false;
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-ask]"); if (!b) return; e.preventDefault();
+    openChat(b.dataset.ask, b.closest(".hnht"));
+  });
+  window.HNHT_NS = { act: act, answer: answer, openChat: openChat };
+
   function build(I) { return t1(I) + t2(I) + t3(); }
 
   /* ---------- Gắn mặc định vào mọi khung thửa đất ---------- */

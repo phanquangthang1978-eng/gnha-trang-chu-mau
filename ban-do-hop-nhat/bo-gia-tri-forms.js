@@ -513,6 +513,11 @@
     var box = document.createElement("div");
     box.className = "bgvf bgvf-mapbox";
     box.innerHTML = '<p class="bgvf-mt">📝 7 đối tượng · bấm để mở form dùng thử riêng</p>' + objsHtml("map");
+    box.insertAdjacentHTML("beforeend", '<div class="hnht-ns bgvf-ns" data-nsctx="bgv"><div class="hnht-ns-row"><b class="hnht-ns-t">💡 Gnhà gợi ý bước tiếp theo cho bạn:</b><div class="hnht-ns-b">' +
+      '<button type="button" class="hnht-nsb-i" data-ns="t1">🧊 Quay lại Tra cứu 3D &amp; 3 thước đo hẻm</button>' +
+      '<button type="button" class="hnht-nsb-i" data-ns="t4">🔒 Xem 6 thông tin pháp lý (Tầng 4)</button>' +
+      '<a class="hnht-nsb-i" href="' + MAU + '02-checklist-phap-ly-truoc-dat-coc.docx" download="02-checklist-phap-ly-truoc-dat-coc.docx">⬇ Tải mẫu biểu .docx</a></div></div>' +
+      '<button type="button" class="hnht-ask" data-ask="bgv">💬 Vướng chỗ nào? Hỏi trợ lý Gnhà dẫn tiếp</button></div>');
     var anchor = p.querySelector("#v7fsearch") || p.querySelector(".fp-who");
     if (anchor && anchor.parentNode === p) p.insertBefore(box, anchor);
     else { var hd = p.querySelector(".fp-head"); if (hd) p.insertBefore(box, hd.nextSibling); else p.appendChild(box); }

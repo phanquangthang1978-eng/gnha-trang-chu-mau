@@ -93,3 +93,36 @@
 .hnht-qhlock span{display:block;font-size:11.5px;color:#5E5552;margin-top:4px;line-height:1.45}
 .hnht-qhlock button{margin-top:8px;border:0;border-radius:9px;background:#241F1F;color:#fff;font-weight:700;padding:8px 12px;cursor:pointer;font-family:inherit}
 @media (min-width:900px){#v6tin .hnht-3d{height:470px}#v6tin .hnht-stage{height:400px}}
+
+/* 28/12 15:36 — Gợi ý bước tiếp theo + 15:41 Trợ lý dẫn hành trình */
+.hnht-ns,.bgvf-ns{margin:12px 0 2px;border:1px solid #FBD3C4;background:linear-gradient(180deg,#FFF7F3,#fff);border-radius:12px;padding:9px 10px;display:flex;flex-direction:column;gap:8px;min-width:0;max-width:100%;box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
+.bgvf-ns{margin-top:12px}
+.hnht-ns *{box-sizing:border-box}
+.hnht-ns-t{display:block;font-size:12.5px;font-weight:800;color:#9A3412;margin-bottom:6px}
+.hnht-ns-b{display:flex;flex-wrap:wrap;gap:6px}
+.hnht-nsb-i{display:inline-flex;align-items:center;border:1px solid #FD6D41;background:#fff;color:#241F1F;border-radius:999px;padding:7px 11px;font:700 12px/1.3 Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;text-align:left;max-width:100%}
+.hnht-nsb-i:hover{background:#FD6D41;color:#fff}
+.hnht-ask{align-self:flex-start;border:1px dashed #0F2744;background:#F8FAFC;color:#0F2744;border-radius:999px;padding:7px 11px;font:800 12px/1.3 Inter,system-ui,sans-serif;cursor:pointer;max-width:100%;text-align:left}
+.hnht-ask:hover{background:#0F2744;color:#fff}
+.hnht-coord{margin:8px 0 0;border:1.5px solid #F59E0B;background:#FFFBEB;color:#78350F;border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.5}
+.hnht-coord-li{background:#FFFBEB}
+.hnht-goi-hi{outline:3px solid #FB4114;box-shadow:0 0 0 6px rgba(251,65,20,.25);background:#FFE8DF!important;transition:.2s}
+.hnht .hnht-t,.hnht-t4w,.hnht-3d{scroll-margin-top:76px}
+.hnht-chat{position:fixed;right:14px;bottom:14px;z-index:2147483000;width:min(360px,calc(100vw - 28px));max-height:min(560px,calc(100vh - 90px));display:flex;flex-direction:column;background:#fff;border:1px solid #F3D6CC;border-radius:16px;box-shadow:0 16px 40px rgba(36,31,31,.28);font-family:Inter,system-ui,sans-serif;color:#241F1F;overflow:hidden}
+.hnht-chat[hidden]{display:none!important}
+.hnht-chat-h{display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(90deg,#FB4114,#FD6D41);color:#fff;padding:9px 12px;font-size:14px}
+.hnht-chat-x{border:0;background:rgba(255,255,255,.22);color:#fff;width:30px;height:30px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}
+.hnht-chat-ctx{padding:7px 12px;background:#FFF7F3;font-size:12px;line-height:1.45;border-bottom:1px solid #F3D6CC}
+.hnht-chat-log{flex:1;min-height:90px;overflow:auto;padding:9px 10px;display:flex;flex-direction:column;gap:7px;background:#fff}
+.hnht-chat-m{max-width:92%;border-radius:12px;padding:7px 10px;font-size:12.5px;line-height:1.5}
+.hnht-chat-m.bot{align-self:flex-start;background:#F4F1F0}
+.hnht-chat-m.me{align-self:flex-end;background:#241F1F;color:#fff}
+.hnht-chat-go{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.hnht-chat-go button{border:1px solid #FB4114;background:#fff;color:#FB4114;border-radius:999px;padding:4px 9px;font:700 11.5px Inter,sans-serif;cursor:pointer}
+.hnht-chat-q{display:flex;flex-wrap:wrap;gap:5px;padding:7px 10px;border-top:1px solid #F3E7E2}
+.hnht-chat-q button{border:1px solid #FBD3C4;background:#FFF4EF;color:#9A3412;border-radius:999px;padding:5px 9px;font:700 11.5px/1.3 Inter,sans-serif;cursor:pointer;text-align:left;max-width:100%}
+.hnht-chat-f{display:flex;gap:6px;padding:8px 10px}
+.hnht-chat-f input{flex:1;min-width:0;border:1px solid #E6D9D4;border-radius:999px;padding:8px 11px;font:500 12.5px Inter,sans-serif}
+.hnht-chat-f button{border:0;border-radius:999px;background:#FB4114;color:#fff;font:800 12.5px Inter,sans-serif;padding:8px 13px;cursor:pointer}
+.hnht-chat-ft{padding:0 12px 8px;font-size:10.5px;color:#6B5E5A}
+@media (max-width:720px){.hnht-chat{right:8px;left:8px;bottom:calc(64px + env(safe-area-inset-bottom));width:auto;max-height:min(62vh,520px)}.hnht-nsb-i,.hnht-ask{font-size:11.5px;padding:7px 10px}}
