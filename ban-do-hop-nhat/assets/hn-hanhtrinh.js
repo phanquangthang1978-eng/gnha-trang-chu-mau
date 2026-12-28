@@ -129,7 +129,7 @@
   }
   function t2(I) {
     return '<section class="hnht-t hnht-t2"><h4><em>Tầng 2</em> Hình ảnh trực quan vị trí thực tế</h4>' +
-      '<button type="button" class="hnht-go" data-hnht="go">▶ Đi tự động đầu đường → tận cổng</button>' +
+      '<button type="button" class="hnht-go" data-hnht="go">▶ Đi tự động từ đầu đường → tận BĐS</button>' +
       '<div class="hnht-pl"><div class="hnht-stage"><canvas class="hnht-cv on"></canvas>' +
       '<figure class="hnht-f3"><img class="hnht-ph" src="' + IMG.hem + '" alt="Ảnh đường phố thật hẻm trước cổng 1046/17 Trường Sa"><figcaption>Ảnh đường phố Google 04/2019 — hệ thống tự định vị đúng toạ độ thửa Gnhà</figcaption></figure>' +
       '<figure class="hnht-f4"><img class="hnht-pc" src="' + IMG.cong + '" alt="Cổng nhà 1046/17 Trường Sa nhìn chính diện"><div class="hnht-pin"><b>📍 Đích đến: Thửa 69, Tờ 11 · 48,99 m² · Lộ giới 5,14 m²</b><i></i></div>' +
@@ -137,7 +137,17 @@
       '<div class="hnht-st"><b></b><span></span></div></div>' +
       '<div class="hnht-segs">' + STG.map(function (s, i) { return '<button type="button" class="hnht-seg" data-hnht="seg" data-i="' + i + '" title="' + esc(s.t) + '"><i></i><span>' + (i + 1) + ". " + ["Đầu đường", "Dọc hẻm", "Sát cổng", "Cổng 1046/17"][i] + '</span></button>'; }).join("") + '</div>' +
       '<div class="hnht-ctl"><button type="button" data-hnht="pause">▶ Chạy tiếp</button><button type="button" data-hnht="again">↻ Chạy lại</button></div></div>' +
-      (I.sample ? "" : '<p class="hnht-s">Hành trình mẫu tại thửa đã đồng bộ ảnh đường phố (1046/17 Trường Sa). Thửa đang xem chờ đồng bộ panorama theo đặc tả StreetViewService bên dưới.</p>') + '</section>';
+      routeHtml() + (I.sample ? "" : '<p class="hnht-s">Hành trình mẫu tại thửa đã đồng bộ ảnh đường phố (1046/17 Trường Sa). Thửa đang xem chờ đồng bộ panorama theo đặc tả StreetViewService bên dưới.</p>') + '</section>';
+  }
+  function cen() { return (window.GNHA3D && GNHA3D.centroid) ? GNHA3D.centroid() : { lat: 10.7877486, lng: 106.6731182, dauHem: { lat: 10.7874805, lng: 106.6729861 }, heading: 135 }; }
+  function routeHtml() {
+    var c = cen(), G = geo(), ti = (G.tienIch || []).slice().sort(function (a, b) { return a.d - b.d; }).slice(0, 4);
+    var sv = "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=" + c.lat.toFixed(7) + "," + c.lng.toFixed(7) + "&heading=" + c.heading + "&pitch=0";
+    var ic = function (l) { return /school|kindergarten/.test(l) ? "🏫" : /hospital|clinic/.test(l) ? "🏥" : /park/.test(l) ? "🌳" : "🛒"; };
+    return '<div class="hnht-route"><div class="hnht-rt"><span><small>📍 Đầu Hẻm 1046 · Đường Trường Sa</small><b>' + c.dauHem.lat.toFixed(7) + ", " + c.dauHem.lng.toFixed(7) + '</b></span><span class="ar">→ 36,98 m →</span><span><small>🎯 Tâm ranh thửa 69, Tờ 11</small><b>' + c.lat.toFixed(7) + ", " + c.lng.toFixed(7) + '</b></span></div>' +
+      '<div class="hnht-4cs"><span><small>Đầu đường → BĐS</small><b>36,98 m</b></span><span><small>Hẻm khúc nhỏ nhất</small><b>1,69 m</b><em>mẫu · chờ đo thực địa</em></span><span><small>Hẻm hiện hữu trước nhà</small><b>2,6 m</b></span><span><small>Lộ giới hẻm quy hoạch</small><b>5 m</b><em>dữ liệu quy hoạch mẫu Gnhà</em></span></div>' +
+      '<div class="hnht-tiq">' + ti.map(function (t) { return '<span>' + ic(t.loai) + " " + esc(t.ten) + " · " + vi(t.d, 0) + ' m</span>'; }).join("") + '</div>' +
+      '<a class="hnht-sv" href="' + sv + '" target="_blank" rel="noopener">📍 Mở Street View tại tâm ranh thửa · hướng ' + c.heading + '° nhìn thẳng mặt tiền</a></div>';
   }
   function t3() {
     var G = geo(), ti = (G.tienIch || []).slice().sort(function (a, b) { return a.d - b.d; }).slice(0, 5);
@@ -154,11 +164,11 @@
       '<button type="button" class="hnht-down" data-hnht4="1">↓ Xem dịch vụ mở khóa ở Tầng 4</button>' +
       '<details class="hnht-cc"><summary>⚖️ Căn cứ pháp lý &amp; nguồn dữ liệu</summary><ul><li>Bản đồ nền, toạ độ, đo vẽ: QĐ 05/2007/QĐ-BTNMT · TT 26/2024/TT-BTNMT · TT 24/2025/TT-BNNMT</li><li>Thửa đất, quy hoạch, lộ giới, khối 3D: Luật Đất đai 31/2024/QH15 · TT 16/2025/TT-BXD · QCVN 01:2021/BXD</li><li>Ngập lụt, độ cao nền, độ lún: TT 14/2021/TT-BTNMT · TCVN 14288:2024 · TCVN 9360:2012 — lớp chưa có dữ liệu chính thức để trống «—»</li><li>Nguồn: kho dữ liệu thửa Gnhà, bản đồ Gnhà (tiles.gnha.vn), ảnh vệ tinh nguồn mở, ảnh đường phố Google 04/2019, OpenStreetMap.</li></ul></details>' +
       '<details class="hnht-cc hnht-spec"><summary>⚙️ Đặc tả kỹ thuật StreetViewService (bàn giao đội Dev anh Nam)</summary><ol>' +
-      '<li><b>Lấy toạ độ gốc thửa từ kho Gnhà</b> (vd. 10.7877868, 106.6730796) — không dùng tìm kiếm tên đường Google vì dễ lệch nhãn hẻm.</li>' +
+      '<li><b>Backend lấy tâm ranh thửa (centroid đa giác thửa) từ kho GIS Gnhà</b> (mẫu: toạ độ gốc 10.7877868, 106.6730796 → tâm ranh ≈ ' + cen().lat.toFixed(7) + ", " + cen().lng.toFixed(7) + ') và <b>điểm nút giao đầu đường gần nhất</b> trên lớp giao thông Gnhà (mẫu: đầu hẻm 1046 trên đường Trường Sa ≈ ' + cen().dauHem.lat.toFixed(7) + ", " + cen().dauHem.lng.toFixed(7) + ') — nối thành 1 tuyến cố định, khách không cần biết khu vực, không dùng tìm kiếm tên đường Google vì dễ lệch nhãn hẻm.</li>' +
       '<li>Gọi <code>StreetViewService.getPanorama({location, radius: 50, source: OUTDOOR, preference: NEAREST})</code> tìm điểm đầu đường lớn gần nhất (Trường Sa).</li>' +
       '<li>Nội suy theo tuyến hẻm trong kho Gnhà, gọi nối chuỗi panorama mỗi 8–12 m dọc hẻm tới sát thửa (dừng khi khoảng cách &lt; 6 m).</li>' +
       '<li>Tính <code>computeHeading(panoPos, parcelFrontPos)</code> (google.maps.geometry.spherical) rồi <code>setPov({heading, pitch: 0})</code> để camera tự xoay chính diện vào cổng; gắn nhãn ghim «Đích đến: Thửa … Tờ …».</li>' +
-      '<li>Dự phòng: thửa chưa có panorama thì chạy chặng 1–2 trên bản đồ Gnhà + vệ tinh và ghi rõ «chưa có ảnh đường phố».</li></ol></details>' +
+      '<li>Link Street View ngoài: <code>viewpoint=&lt;centroid_lat&gt;,&lt;centroid_lng&gt;&amp;heading=&lt;heading&gt;&amp;pitch=0</code>, heading = góc từ điểm đứng trong hẻm tới mặt tiền (mẫu ' + cen().heading + '°).</li><li>Nguyên tắc chọn nguồn dữ liệu (anh Thắng chốt): ưu tiên kho dữ liệu Gnhà → mã nguồn mở &amp; miễn phí → chỉ dùng API trả phí khi mở rộng quy mô.</li><li>Dự phòng: thửa chưa có panorama thì chạy chặng 1–2 trên bản đồ Gnhà + vệ tinh và ghi rõ «chưa có ảnh đường phố».</li></ol></details>' +
       '<p class="hnht-mien">' + MIEN + '</p></section>';
   }
   function t4() {
@@ -174,11 +184,16 @@
   function place(host, before, after, key) {
     var I = info(key), sig = key + "|" + (I.sample ? "s" : "p" + I.area);
     var box = host.querySelector(":scope > .hnht");
-    if (box && box.dataset.sig !== sig) { box.remove(); box = null; var o4 = host.querySelector(":scope > .hnht-t4w"); if (o4) o4.remove(); }
+    if (box && box.dataset.sig !== sig) { box.remove(); box = null; var o4 = host.querySelector(":scope > .hnht-t4w"); if (o4) o4.remove(); var ol = host.querySelector(":scope > .hnht-qhlock"); if (ol) ol.remove(); }
     if (!box) {
       box = document.createElement("div"); box.className = "hnht"; box.dataset.sig = sig; box.innerHTML = '<div class="hnht-hd">🏠 Xem trước thửa đất · 4 tầng giá trị Gnhà</div>' + build(I);
       if (after && after.parentNode === host) after.insertAdjacentElement("afterend", box); else host.insertBefore(box, host.firstChild);
       new Player($(".hnht-t2", box)); mount3d($(".hnht-3d", box));
+    }
+    if (key === "panel") {
+      var lk = host.querySelector(":scope > .hnht-qhlock");
+      if (!lk) { lk = document.createElement("div"); lk.className = "hnht-qhlock"; lk.innerHTML = '<b>🔒 Kết quả quy hoạch chi tiết nằm trong 6 thông tin pháp lý trả phí — xem &amp; mở khóa tại Tầng 4</b><span>Loại đất, ký hiệu TT16, tỷ lệ % quy hoạch, số Quyết định, định giá, xây dựng, ngăn chặn chỉ hiện sau khi thanh toán lượt hoặc gói.</span><button type="button" data-hnht4="1">↓ Xem dịch vụ mở khóa ở Tầng 4</button>'; box.insertAdjacentElement("afterend", lk); }
+      var past = false; [].forEach.call(host.children, function (el) { if (el === box) { past = true; return; } if (!past || el === lk || el.classList.contains("hnht-t4w")) return; if (!el.classList.contains("hnht-hid")) el.classList.add("hnht-hid"); });
     }
     var w4 = host.querySelector(":scope > .hnht-t4w");
     if (!w4) { w4 = document.createElement("div"); w4.className = "hnht hnht-t4w"; w4.innerHTML = t4(); host.appendChild(w4); }
@@ -191,7 +206,7 @@
       if (pb) {
         var isRes = pb.querySelector(".rhead") || (G && G.S && G.S.sel != null && G.S.view !== "search");
         if (isRes) { var anchor = pb.querySelector(":scope > .addr") || pb.querySelector(":scope > .rhead") || pb.querySelector(":scope > .back"); place(pb, null, anchor, "panel"); }
-        else { [].forEach.call(pb.querySelectorAll(":scope > .hnht"), function (n) { n.remove(); }); }
+        else { [].forEach.call(pb.querySelectorAll(":scope > .hnht, :scope > .hnht-qhlock"), function (n) { n.remove(); }); [].forEach.call(pb.querySelectorAll(":scope > .hnht-hid"), function (n) { n.classList.remove("hnht-hid"); }); }
       }
       var tin = $("#v6tin .inner");
       if (tin) place(tin, null, tin.querySelector(":scope > .v6-back"), "tin");
