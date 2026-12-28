@@ -147,7 +147,7 @@
     return '<div class="hnht-route"><div class="hnht-rt"><span><small>📍 Đầu Hẻm 1046 · Đường Trường Sa</small><b>' + c.dauHem.lat.toFixed(7) + ", " + c.dauHem.lng.toFixed(7) + '</b></span><span class="ar">→ 36,98 m →</span><span><small>🎯 Tâm ranh thửa 69, Tờ 11</small><b>' + c.lat.toFixed(7) + ", " + c.lng.toFixed(7) + '</b></span></div>' +
       '<div class="hnht-4cs"><span><small>Đầu đường → BĐS</small><b>36,98 m</b></span><span><small>Hẻm khúc nhỏ nhất</small><b>1,69 m</b><em>mẫu · chờ đo thực địa</em></span><span><small>Hẻm hiện hữu trước nhà</small><b>2,6 m</b></span><span><small>Lộ giới hẻm quy hoạch</small><b>5 m</b><em>dữ liệu quy hoạch mẫu Gnhà</em></span></div>' +
       '<div class="hnht-tiq">' + ti.map(function (t) { return '<span>' + ic(t.loai) + " " + esc(t.ten) + " · " + vi(t.d, 0) + ' m</span>'; }).join("") + '</div>' +
-      '<a class="hnht-sv" href="' + sv + '" target="_blank" rel="noopener">📍 Mở Street View tại tâm ranh thửa · hướng ' + c.heading + '° nhìn thẳng mặt tiền</a>' + COORD + '</div>';
+      '<button type="button" class="hnht-sv" data-g3-stay="photo">📍 Xem ảnh thực tế tại tâm ranh thửa · hướng ' + c.heading + '° nhìn thẳng mặt tiền</button>' + COORD + '</div>';
   }
   function t3() {
     var G = geo(), ti = (G.tienIch || []).slice().sort(function (a, b) { return a.d - b.d; }).slice(0, 5);

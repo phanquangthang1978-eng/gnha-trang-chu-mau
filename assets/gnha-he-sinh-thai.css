@@ -1,0 +1,89 @@
+/* Hệ sinh thái Bản đồ & Công cụ Gnhà · thẩm mỹ trực quan, tông Cam–Trắng–Navy */
+.ghs{background:linear-gradient(180deg,#fff 0%,#F7F9FC 100%);padding:54px 0 46px;border-top:1px solid #E5E9F0}
+.ghs .wrap{max-width:1240px;margin:0 auto;padding:0 24px;display:block;height:auto}
+.ghs-head{display:flex;justify-content:space-between;gap:18px;align-items:end;margin-bottom:18px}
+.ghs-k{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#C2410C;background:#FFF3EB;border-radius:999px;padding:5px 11px}
+.ghs h2{margin:8px 0 6px;font-size:30px;line-height:1.2;color:#0F2744;font-weight:800}
+.ghs-head p{margin:0;color:#64748B;max-width:640px}
+.ghs-grid{display:grid;grid-template-columns:1.35fr .95fr;gap:16px;align-items:stretch}
+.ghs-stage{position:relative;min-height:520px;border-radius:22px;overflow:hidden;background:#0B1B33;box-shadow:0 30px 60px -28px rgba(15,39,68,.55);border:1px solid rgba(15,39,68,.12)}
+.ghs-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.ghs-cap{position:absolute;left:16px;right:16px;bottom:14px;z-index:3;display:flex;justify-content:space-between;gap:10px;align-items:end;pointer-events:none}
+.ghs-cap div{pointer-events:auto}
+.ghs-cap b{display:block;color:#fff;font-size:22px;line-height:1.15;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.ghs-cap small{display:block;color:#E2E8F0;margin-top:4px;max-width:420px;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.ghs-try{pointer-events:auto;border:0;border-radius:12px;background:#2563EB;color:#fff;font-weight:800;padding:11px 16px;cursor:pointer;box-shadow:0 10px 22px -10px rgba(37,99,235,.8)}
+.ghs-try:hover{background:#1D4ED8}
+.ghs-replay{position:absolute;top:12px;right:12px;z-index:3;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:#0F2744;font-weight:800;padding:8px 12px;cursor:pointer}
+.ghs-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.ghs-tool{display:flex;gap:10px;text-align:left;border:1.5px solid #E5E9F0;background:#fff;border-radius:16px;padding:12px;cursor:pointer;min-height:108px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.ghs-tool:hover{border-color:#F9C2A3;transform:translateY(-2px)}
+.ghs-tool.on{border-color:#2563EB;box-shadow:0 0 0 3px rgba(37,99,235,.16);background:#F8FBFF}
+.ghs-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;font-size:20px;background:#ECFDF5}
+.ghs-tool b{display:block;color:#0F2744;font-size:14.5px;line-height:1.25}
+.ghs-tool small{display:block;color:#64748B;font-size:12.4px;line-height:1.35;margin-top:3px}
+.ghs-panel{margin-top:16px;background:#fff;border:1px solid #E5E9F0;border-radius:20px;padding:16px;box-shadow:0 8px 24px -16px rgba(15,39,68,.25)}
+.ghs-panel h3{margin:0 0 6px;color:#0F2744;font-size:20px}
+.ghs-panel .lead{margin:0 0 12px;color:#64748B}
+.ghs-draw{display:grid;grid-template-columns:1.25fr .85fr;gap:14px}
+.ghs-map{position:relative;min-height:420px;border-radius:16px;overflow:hidden;background:#123;border:1px solid #dbe3ee}
+.ghs-map canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.ghs-side label{display:block;font-weight:700;color:#0F2744;font-size:13px;margin:8px 0 4px}
+.ghs-side textarea{width:100%;min-height:118px;border:1px solid #E5E9F0;border-radius:12px;padding:10px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.ghs-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ghs-btns button,.ghs-btns label.up{border:1px solid #E5E9F0;background:#fff;color:#0F2744;border-radius:10px;padding:8px 11px;font-weight:750;cursor:pointer;font-size:13px}
+.ghs-btns button.pri{background:#EA580C;border-color:#EA580C;color:#fff}
+.ghs-btns button.go{background:#0F2744;border-color:#0F2744;color:#fff}
+.ghs-stat{margin-top:10px;background:#F8FAFC;border-radius:12px;padding:10px 12px;font-size:13.5px;color:#334155}
+.ghs-stat b{color:#0F2744}
+.ghs-next{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ghs-next a,.ghs-next button{display:inline-flex;align-items:center;border-radius:999px;padding:8px 12px;font-weight:800;font-size:13px;text-decoration:none;border:1px solid #FDBA74;background:#FFF7ED;color:#9A3412;cursor:pointer}
+.ghs-next a.main,.ghs-next button.main{background:#EA580C;border-color:#EA580C;color:#fff}
+.ghs-legal{margin:12px 0 0;font-size:12.4px;color:#64748B;line-height:1.45}
+.ghs-legal b{color:#0F2744}
+.ghs-layers{position:absolute;left:12px;top:12px;z-index:3;display:flex;flex-wrap:wrap;gap:6px;max-width:78%}
+.ghs-layers button{border:0;border-radius:999px;background:rgba(15,39,68,.78);color:#fff;font-weight:750;font-size:12px;padding:6px 9px;cursor:pointer}
+.ghs-layers[hidden]{display:none}
+.ghs-layers button.off{opacity:.48}
+.ghs{scroll-margin-top:96px}
+.ghs-cap{background:linear-gradient(180deg,transparent,rgba(8,20,36,.72));margin:0;left:0;right:0;bottom:0;padding:28px 16px 14px}
+.g3n-cq .ghs-layers{top:54px;right:150px}
+.g3n-cq .ghs-replay{top:12px;right:148px}
+.g3n-cq .ghs-note3d{top:96px;left:12px}
+.ghs-note3d{position:absolute;left:12px;top:52px;z-index:3;color:#FEF3C7;font-size:12px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.5);max-width:70%}
+.g3n-cq{position:absolute;inset:0;z-index:8;background:#0B1B33}
+.g3n-cq canvas{width:100%;height:100%;display:block}
+.g3n-cq .ghs-layers{top:48px}
+.g3n-cq-close{position:absolute;top:10px;right:10px;z-index:9;border:0;border-radius:999px;background:#fff;color:#0F2744;font-weight:800;padding:7px 11px;cursor:pointer}
+@media (max-width:900px){
+  .ghs-grid,.ghs-draw{grid-template-columns:1fr}
+  .ghs-stage{min-height:380px}
+  .ghs h2{font-size:24px}
+  .ghs-tools{grid-template-columns:1fr 1fr}
+  .ghs-head{display:block}
+}
+@media (max-width:560px){
+  .ghs-tools{grid-template-columns:1fr}
+  .ghs-cap{flex-direction:column;align-items:flex-start}
+  .ghs-stage{min-height:340px}
+}
+
+.ghs-next[hidden]{display:none!important}
+
+/* Ghim mục tiêu lớn trên bản đồ / 3D Gnhà */
+.gnha-target-pin{position:absolute;z-index:7;width:44px;height:54px;border:0;background:transparent;padding:0;cursor:pointer;transform:translate(-50%,-100%);pointer-events:auto}
+.gnha-target-pin .drop{display:block;width:40px;height:40px;margin:0 auto;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(145deg,#FF6A2A,#DC2626);border:3px solid #fff;box-shadow:0 8px 18px rgba(220,38,38,.45)}
+.gnha-target-pin .drop:after{content:"";position:absolute;left:12px;top:12px;width:12px;height:12px;border-radius:50%;background:#fff}
+.gnha-target-pin .pulse{position:absolute;left:50%;bottom:-6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:rgba(234,88,12,.35);animation:gnhaPulse 1.6s ease-out infinite}
+.gnha-target-pin .tag{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);white-space:nowrap;background:#0F2744;color:#fff;font:800 11px/1 Inter,sans-serif;padding:5px 8px;border-radius:999px;border:1.5px solid #F97316}
+@keyframes gnhaPulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.gnha-map-pin{background:transparent!important;border:0!important}
+.gnha-stay-photos{position:fixed;inset:auto 16px 16px auto;z-index:8000;width:min(420px,calc(100vw - 24px));background:#fff;border-radius:16px;box-shadow:0 24px 50px -20px rgba(15,39,68,.55);border:1px solid #E5E9F0;overflow:hidden}
+.gnha-stay-photos header{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#0F2744;color:#fff;font-weight:800}
+.gnha-stay-photos header button{border:0;background:transparent;color:#fff;font-size:18px;cursor:pointer}
+.gnha-stay-photos img{display:block;width:100%;height:180px;object-fit:cover}
+.gnha-stay-photos p{margin:0;padding:8px 12px 12px;font-size:13px;color:#334155}
+.gnha-panel-go{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.gnha-panel-go button,.gnha-panel-go a{border-radius:999px;padding:8px 12px;font-weight:800;font-size:13px;text-decoration:none;cursor:pointer;border:1px solid #FDBA74}
+.gnha-panel-go button{background:#EA580C;color:#fff;border-color:#EA580C}
+.gnha-panel-go a{background:#fff;color:#0F2744}

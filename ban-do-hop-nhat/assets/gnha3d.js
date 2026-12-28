@@ -221,7 +221,7 @@
     var o = normP(p0), LY = { qh: true, lg: true, dc: false, ngap: false, ti: true, nha: true, vt: 0.5, sc: "do", hem: true, ranh: true }, BARE = null;
     var wrap = document.createElement("div"); wrap.className = "g3n-block";
     wrap.innerHTML = '<canvas class="g3n-cv" aria-label="Mô hình 3D khối nhà trên nền bản đồ Gnhà"></canvas><div class="g3n-lbls"></div>' +
-      '<div class="g3n-tools"><button type="button" data-g3k="nha" class="g3n-k">🏠 Ẩn nhà 3D</button><button type="button" data-g3p="lop">🗂 6 lớp</button><button type="button" data-g3p="so">📕 Sổ đỏ</button><a class="g3n-sv" target="_blank" rel="noopener" href="' + svUrl() + '">📍 Street View</a><a class="g3n-sv" target="_blank" rel="noopener" href="https://www.google.com/maps/@' + GEO.anchor[0] + "," + GEO.anchor[1] + ',120a,35y,315h,45t/data=!3m1!1e1">🌐 Vệ tinh 3D</a><button type="button" data-g3k="vt" class="g3n-k">🛰️ Tắt ảnh hiện trạng</button></div>' +
+      '<div class="g3n-tools"><button type="button" data-g3k="nha" class="g3n-k">🏠 Ẩn nhà 3D</button><button type="button" data-g3p="lop">🗂 6 lớp</button><button type="button" data-g3p="so">📕 Sổ đỏ</button><button type="button" class="g3n-sv" data-g3-stay="photo">📍 Ảnh thực tế tại chỗ</button><button type="button" class="g3n-sv" data-g3-stay="sat">🛰️ Ảnh vệ tinh thực tế</button><button type="button" class="g3n-sv" data-g3-stay="photo">📍 Tới vị trí thửa</button><a class="g3n-sv g3n-dir" target="_blank" rel="noopener" data-g3-dir="1" href="#">Chỉ đường tới nơi</a><button type="button" data-g3k="vt" class="g3n-k">🛰️ Tắt ảnh hiện trạng</button></div>' +
       '<div class="g3n-chips"></div><div class="g3n-hud" hidden></div>' +
       '<div class="g3n-vt"><span>🛰️ Vệ tinh hiện trạng</span><input type="range" min="0" max="100" data-g3op="vt" aria-label="Giao thoa vệ tinh hiện trạng thật và bản đồ Gnhà"><span>🗺️ Bản đồ Gnhà</span></div>' +
       '<div class="g3n-pn" data-pn="so" hidden></div><div class="g3n-pn" data-pn="lop" hidden></div><button type="button" class="g3n-tab" data-g3p="lop" title="Mở lại bảng lớp">🗂️ Lớp</button>' +
@@ -279,7 +279,7 @@
       return S.quad(q.map(function (p) { return [p[0], 0, p[1]]; }), [1, 1, 1, a], { g: true, tex: T(url), grp: grp, uv: q.map(function (p) { return uvOf(m, p[0], p[1]); }), tag: "mos" });
     }
     function poly(pts, w, y, c, grp) { for (var i = 0; i < pts.length - 1; i++) S.strip(pts[i], pts[i + 1], w, y, c, { grp: grp }); }
-    function lab(p, t, c, pr, grp) { labels.push({ p: p, t: t, c: c, pr: pr, grp: grp || "nha" }); }
+    function lab(p, t, c, pr, grp, anchor) { labels.push({ p: p, t: t, c: c, pr: pr, grp: grp || "nha", anchor: anchor || null }); }
     function dimLine(a, b, tick, col, grp) {
       S.bar(a, b, 0.035, col, { lit: false, grp: grp });
       [a, b].forEach(function (q) { S.bar([q[0] - tick[0] * 0.35, q[1] - tick[1] * 0.35, q[2] - tick[2] * 0.35], [q[0] + tick[0] * 0.35, q[1] + tick[1] * 0.35, q[2] + tick[2] * 0.35], 0.03, col, { lit: false, grp: grp }); });
@@ -399,11 +399,11 @@
         var dF = Math.max(1.2, Math.hypot(hA[0], hA[1]) + 0.4);
         function side(q, sg, m, along) { return [q.c[0] + q.n[0] * sg * m + q.u[0] * (along || 0), 0.5, q.c[1] + q.n[1] * sg * m + q.u[1] * (along || 0)]; }
         var q1 = ruler(dF, o.hem, hex("#0F2744"));
-        lab(side(q1, -1, o.hem / 2 + 2.4, -1.0), "↔ <b>" + fmt(o.hem) + " m</b> · hẻm hiện hữu trước nhà", "ms1", -5, RG);
+        lab(side(q1, -1, 18, 0), "↔ <b>" + fmt(o.hem) + " m</b> · hẻm hiện hữu trước nhà", "ms1", -5, RG, [q1.c[0], 0.35, q1.c[1]]);
         var q3 = ruler(dF + (mob ? 3.8 : 4.8), 5, hex("#DC2626"));
-        lab(side(q3, -1, 4.6, 0.6), "↔ <b>5 m</b> · lộ giới hẻm quy hoạch<small>┆ 2 nét đứt biên mở hẻm</small>", "ms3", -4, RG);
+        lab(side(q3, 1, 18, 0), "↔ <b>5 m</b> · lộ giới hẻm quy hoạch<small>┆ 2 nét đứt biên mở hẻm</small>", "ms3", -4, RG, [q3.c[0], 0.35, q3.c[1]]);
         var q2 = ruler(dF + (mob ? 7.4 : 9.0), 1.69, hex("#D97706"));
-        lab(side(q2, -1, 3.2, 0.8), "↔ <b>1,69 m</b> · khúc hẻm nhỏ nhất<small>vị trí minh họa, chờ đo thực địa</small>", "ms2", -6, RG);
+        lab(side(q2, -1, 24, 0), "↔ <b>1,69 m</b> · khúc hẻm nhỏ nhất<small>vị trí minh họa, chờ đo thực địa</small>", "ms2", -6, RG, [q2.c[0], 0.35, q2.c[1]]);
       })();
       lab([0, 0.4, Dd + 1.7], "<b>" + fmt2(W) + " m × " + fmt2(Dd) + " m = " + fmt2(o.dtSo) + " m²</b>", "o", 1, "nha");
       lab([x1 + 0.9, 0.3, Dd * 0.5], "Dài " + fmt2(Dd) + " m", "d", 4, "nha");
@@ -551,9 +551,46 @@
         if (msL && s) { var hw2 = sz[0] / 2 + 3, hh2 = sz[1] / 2 + 3; if (x < hw2) x = hw2; if (x > Wc - hw2) x = Wc - hw2; if (y < bandT + hh2) y = bandT + hh2; if (y > Hc - bandB - hh2) y = Hc - bandB - hh2; r = [x - sz[0] / 2 - 2, y - sz[1] / 2 - 2, x + sz[0] / 2 + 2, y + sz[1] / 2 + 2]; }
         var bad = r[0] < 0 || r[1] < 0 || r[2] > Wc || r[3] > Hc; for (var pi = 0; !bad && pi < placed.length; pi++) { var P2 = placed[pi]; if (r[0] < P2[2] && r[2] > P2[0] && r[1] < P2[3] && r[3] > P2[1]) bad = true; }
         if (msL && bad && s) { var cand = [[0, -(sz[1] + 5)], [0, sz[1] + 5], [-(sz[0] * 0.55 + 6), 0], [sz[0] * 0.55 + 6, 0], [-(sz[0] * 0.55 + 6), -(sz[1] + 5)], [sz[0] * 0.55 + 6, sz[1] + 5], [0, -1.7 * (sz[1] + 5)], [0, 1.7 * (sz[1] + 5)]]; for (var ci = 0; ci < cand.length && bad; ci++) { var cx2 = x + cand[ci][0], cy2 = y + cand[ci][1], r2 = [cx2 - sz[0] / 2 - 2, cy2 - sz[1] / 2 - 2, cx2 + sz[0] / 2 + 2, cy2 + sz[1] / 2 + 2]; if (r2[0] < 0 || r2[1] < bandT || r2[2] > Wc || r2[3] > Hc - bandB + 20) continue; var hit = false; for (var pj = 0; pj < placed.length; pj++) { var P3 = placed[pj]; if (r2[0] < P3[2] && r2[2] > P3[0] && r2[1] < P3[3] && r2[3] > P3[1]) { hit = true; break; } } if (!hit) { x = cx2; y = cy2; r = r2; bad = false; } } if (bad) bad = false; }
+        if (msL && l.anchor) {
+          var anc = proj(vp, l.anchor);
+          if (anc) {
+            var ax = anc[0] * Wc, ay = anc[1] * Hc;
+            var sideSign = l.c === "ms3" ? 1 : -1;
+            var gap = Math.max(118, sz[0] * 0.72 + 78);
+            x = ax + sideSign * gap;
+            y = ay + (l.c === "ms2" ? 28 : l.c === "ms1" ? 46 : 64);
+            var hw3 = sz[0] / 2 + 6, hh3 = sz[1] / 2 + 6;
+            if (x < hw3 || x > Wc - hw3) { sideSign = -sideSign; x = ax + sideSign * gap; }
+            if (x < hw3) x = hw3; if (x > Wc - hw3) x = Wc - hw3;
+            if (y < bandT + hh3) y = bandT + hh3; if (y > Hc - bandB - hh3) y = Hc - bandB - hh3;
+            r = [x - sz[0] / 2 - 2, y - sz[1] / 2 - 2, x + sz[0] / 2 + 2, y + sz[1] / 2 + 2];
+            bad = false;
+            l._ax = ax; l._ay = ay; l._lx = x; l._ly = y;
+          }
+        }
         if (bad) { el.style.opacity = 0; continue; } placed.push(r); vis.push(el.textContent); el.style.opacity = 1; el.style.transform = "translate(" + x + "px," + y + "px) translate(-50%,-50%)"; }
+      drawLeaders();
       var c0 = proj(vp, [0, 0, Dd / 2]), nv = g2s(0, 1), c1 = proj(vp, [nv[0] * 5, 0, Dd / 2 + nv[1] * 5]);
       if (c0 && c1) { var ang = Math.atan2((c1[0] - c0[0]) * Wc, -(c1[1] - c0[1]) * Hc) * 180 / Math.PI; comp.firstChild.style.transform = "rotate(" + ang + "deg)"; comp.__ang = ang; }
+    }
+    function drawLeaders() {
+      var hostL = wrap.querySelector(".g3n-lbls"); if (!hostL) return;
+      var svg = wrap.querySelector(".g3n-leaders");
+      if (!svg) {
+        svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("class", "g3n-leaders");
+        svg.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2";
+        hostL.parentNode.insertBefore(svg, hostL);
+      }
+      var bits = [];
+      labels.forEach(function (l, i) {
+        if (!l.anchor || l._ax == null) return;
+        var el = els[i]; if (!el || el.style.opacity === "0") return;
+        bits.push('<line x1="' + l._lx + '" y1="' + l._ly + '" x2="' + l._ax + '" y2="' + l._ay + '" stroke="#F97316" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/>');
+        bits.push('<circle cx="' + l._ax + '" cy="' + l._ay + '" r="4.2" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>');
+        bits.push('<circle cx="' + l._ax + '" cy="' + l._ay + '" r="7.5" fill="none" stroke="#FDBA74" stroke-width="1.2" opacity="0.8"/>');
+      });
+      svg.innerHTML = bits.join("");
     }
     function footHtml() { wrap.querySelector(".g3n-foot div").innerHTML = "<p><b>Căn cứ pháp lý:</b> 3D khối nhà & diện tích/lộ giới: " + CC.nha + " · Tọa độ & bản đồ nền/đo vẽ: " + CC.toado + " · Ngập lụt/độ cao/độ lún: " + CC.ngap + " · TCVN 9360:2012" + ".</p><p><b>Nguồn dữ liệu:</b> Dữ liệu Gnhà của thửa (" + esc(o.diaChi) + ", " + esc(o.name) + ") · Bản đồ Gnhà tiles.gnha.vn/79 · Vệ tinh Esri World Imagery · Đường, tiện ích OpenStreetMap · Độ cao nền, ngập lụt, độ lún: " + CHUA + ".</p><p><b>Đầu ra công việc thực tế:</b> kiểm tra ranh thửa + lộ giới + đường hẻm + 3D để ra quyết định mua/đặt cọc an toàn · gửi link 3D chốt khách · đối chiếu ranh lập hồ sơ đo vẽ · duyệt tín dụng · xuất Chứng thư thẩm định giá.</p><p class='mien'>" + MIEN + "</p>"; }
     build(); footHtml(); updViews(); setTimeout(function () { lastW = 0; }, 50);
