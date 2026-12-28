@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Thiết kế &amp; So sánh giải pháp 3D BĐS Gnhà · Họp anh Thắng – anh Nam</title>
+<style>
+:root{--cam:#FF6A1A;--cam2:#EA580C;--navy:#0F2744;--navy2:#1E3A5F;--nen:#F6F8FB;--vien:#E2E8F0;--chu:#1F2937;--phu:#475569;--xanh:#16A34A;--do:#DC2626;--vang:#F59E0B}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--nen);color:var(--chu);font-family:"Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:3px solid var(--cam);box-shadow:0 2px 10px rgba(15,39,68,.06)}
+.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-weight:800;font-size:18px}
+.brand .logo{width:38px;height:38px;border-radius:10px;background:var(--cam);color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px}
+.brand small{display:block;font-weight:600;font-size:11.5px;color:var(--phu)}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.nav a{font-size:12.5px;font-weight:700;color:var(--navy);text-decoration:none;padding:6px 10px;border-radius:999px;background:#FFF7ED;border:1px solid #FED7AA}
+.nav a.back{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#17375E 60%,#1E3A5F 100%);color:#fff;padding:34px 0 30px}
+.pill{display:inline-block;background:var(--cam);color:#fff;font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;letter-spacing:.2px}
+.hero h1{margin:12px 0 8px;font-size:30px;line-height:1.25}
+.hero p{margin:0;max-width:900px;color:#E2E8F0}
+.hero .meta{margin-top:12px;font-size:12.5px;color:#FDBA74}
+section{padding:30px 0 6px}
+h2{color:var(--navy);font-size:23px;margin:0 0 6px;display:flex;gap:10px;align-items:center}
+h2 .n{background:var(--cam);color:#fff;border-radius:9px;min-width:32px;height:32px;display:inline-grid;place-items:center;font-size:16px;padding:0 6px}
+.lead{color:var(--phu);margin:0 0 16px}
+h3{color:var(--navy2);font-size:17px;margin:20px 0 8px}
+.card{background:#fff;border:1px solid var(--vien);border-radius:16px;padding:16px 18px;box-shadow:0 6px 18px -14px rgba(15,39,68,.35)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:#fff;border:1px solid var(--vien);border-left:5px solid var(--cam);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;color:var(--navy);font-size:20px}
+.kpi span{font-size:12.5px;color:var(--phu)}
+.dec{border-left:6px solid var(--cam)}
+.dec ol{margin:6px 0 0;padding-left:20px}
+.dec li{margin:5px 0}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.t-ok{background:#DCFCE7;color:#166534}.t-mid{background:#FEF3C7;color:#92400E}.t-no{background:#FEE2E2;color:#991B1B}.t-navy{background:#E0E7FF;color:#1E3A8A}
+.tblwrap{overflow-x:auto;background:#fff;border:1px solid var(--vien);border-radius:14px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--vien);padding:9px 10px;vertical-align:top;text-align:left}
+thead th{background:var(--navy);color:#fff;font-weight:700;position:sticky;top:0}
+tbody tr:nth-child(even){background:#F8FAFC}
+td.grp{font-weight:800;color:var(--navy)}
+.src{font-size:11.5px;color:var(--phu)}
+.src a{color:var(--cam2)}
+.truth{background:#FFF7ED;border:1px solid #FED7AA;border-radius:16px;padding:16px 18px}
+.truth h3{margin-top:0;color:var(--cam2)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tier{background:#fff;border-radius:16px;border:1px solid var(--vien);overflow:hidden}
+.tier .hd{padding:12px 16px;color:#fff;font-weight:800}
+.tier.t1 .hd{background:var(--xanh)}.tier.t2 .hd{background:var(--cam)}.tier.t3 .hd{background:var(--navy)}
+.tier .bd{padding:12px 16px;font-size:13.5px}
+.tier ul{margin:6px 0 0;padding-left:18px}
+.arch{background:#fff;border:1px solid var(--vien);border-radius:16px;padding:10px}
+.arch svg{width:100%;height:auto;display:block}
+/* mockup */
+.mock{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;align-items:start}
+.screen{background:#0B1B30;border-radius:18px;padding:10px;box-shadow:0 18px 40px -22px rgba(15,39,68,.7)}
+.screen .bar{display:flex;align-items:center;gap:8px;color:#fff;font-size:12.5px;padding:4px 6px 8px;flex-wrap:wrap}
+.screen .bar .lg{background:var(--cam);border-radius:6px;width:22px;height:22px;display:grid;place-items:center;font-weight:900}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chip{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:#1E3A5F;color:#fff;border:1px solid #33527A}
+.chip.on{background:var(--cam);border-color:var(--cam)}
+.scene{position:relative;border-radius:12px;overflow:hidden;background:#0B1B30}
+.scene svg{width:100%;height:auto;display:block}
+.modes{display:flex;gap:6px;flex-wrap:wrap;padding:8px 4px 2px}
+.modes span{font-size:11.5px;font-weight:700;color:#fff;background:#17375E;border-radius:8px;padding:5px 9px}
+.modes span.on{background:var(--cam)}
+.side .card{margin-bottom:10px;padding:12px 14px}
+.side h4{margin:0 0 6px;color:var(--navy);font-size:14.5px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13px}
+.kv span{color:var(--phu)}
+.kv b{color:var(--navy);text-align:right}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.photos figure{margin:0;position:relative;border-radius:8px;overflow:hidden;aspect-ratio:4/3;background:#E2E8F0}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.photos figcaption{position:absolute;left:0;right:0;bottom:0;background:rgba(15,39,68,.78);color:#fff;font-size:10px;padding:2px 5px}
+.layers{display:flex;flex-direction:column;gap:6px}
+.ly{display:flex;align-items:center;gap:8px;font-size:13px;background:#F8FAFC;border:1px solid var(--vien);border-radius:10px;padding:6px 10px}
+.ly i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.ly .sw{margin-left:auto;width:30px;height:16px;border-radius:999px;background:var(--xanh);position:relative}
+.ly .sw:after{content:"";position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff}
+.note{font-size:12px;color:var(--phu)}
+.mobhint{display:none}
+@media (max-width:760px){.mobhint{display:block;margin:0 0 6px}}
+@media print{.mobhint{display:none}}
+.spec td:first-child{font-weight:800;color:var(--navy);white-space:nowrap}
+code{background:#F1F5F9;border-radius:5px;padding:1px 5px;font-size:12px}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ph{background:#fff;border:1px solid var(--vien);border-top:5px solid var(--cam);border-radius:14px;padding:14px 16px;font-size:13.5px}
+.ph b.t{display:block;color:var(--navy);font-size:15.5px;margin-bottom:4px}
+.ph ul{margin:4px 0 0;padding-left:18px}
+.legal{background:#fff;border:1px dashed #94A3B8;border-radius:14px;padding:14px 16px;font-size:12.5px;color:var(--phu)}
+footer{margin-top:30px;background:var(--navy);color:#CBD5E1;padding:18px 0;font-size:12.5px}
+footer a{color:#FDBA74}
+@media (max-width:980px){.g3,.g4,.tiers,.road{grid-template-columns:1fr 1fr}.mock{grid-template-columns:1fr}}
+@media (max-width:640px){
+ .g2,.g3,.g4,.tiers,.road{grid-template-columns:1fr}
+ .hero h1{font-size:23px}.nav{margin-left:0}
+ h2{font-size:19px}
+ table{font-size:12px}
+ .cmp{min-width:980px}
+ .spec{min-width:720px}
+}
+@media print{
+ @page{size:A4 landscape;margin:10mm}
+ body{background:#fff;font-size:11px}
+ .top{position:static;box-shadow:none}
+ .nav{display:none}
+ .hero{padding:18px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .card,.tier,.ph,.kpi,.truth,.arch,.screen{box-shadow:none;break-inside:avoid}
+ .tblwrap{box-shadow:none;break-inside:auto} tr{break-inside:avoid}
+ h2,h3{break-after:avoid} .lead{break-after:avoid}
+ section{padding:14px 0 4px}
+ .pb{break-before:page}
+ thead th,.tier .hd,.pill,.chip,.modes span,.ly .sw,.brand .logo,h2 .n{ -webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .tblwrap{overflow:visible}
+ .cmp{min-width:0}
+ a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./index.html"><span class="logo">G</span><span>Gnhà<small>Thiết kế &amp; So sánh 3D BĐS · tài liệu họp</small></span></a>
+    <nav class="nav" aria-label="Điều hướng">
+      <a class="back" href="./phac-thao-luong-thong-nhat-gnha.html#ban-thiet-ke-2812">← Bản thiết kế &amp; Luồng đi</a>
+      <a href="#quyet-dinh">Quyết định</a>
+      <a href="#so-sanh">Bảng so sánh</a>
+      <a href="#ket-hop">3 tầng kết hợp</a>
+      <a href="#mockup">Mockup</a>
+      <a href="#spec">Spec cho anh Nam</a>
+      <a href="#lo-trinh">Lộ trình</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="pill">Chuẩn bị họp anh Thắng – anh Nam · 28/12/2026 (giờ VN)</span>
+    <h1>🧊 Thiết kế &amp; So sánh các giải pháp dựng 3D bất động sản từ ảnh cho Gnhà</h1>
+    <p>Theo chuẩn <b>3D Pháp lý Gnhà</b> anh Thắng chốt ngày 28/12: 3D dựng đúng thửa đất theo Sổ đỏ từ 2–6 ảnh (ngang × dài, diện tích nhà, số tầng, chiều cao tầng), giao thoa 3 lớp (nền bản đồ thật Gnhà + quy hoạch + đường phố/vệ tinh), hiển thị rõ ngang/dài hẻm, khoảng cách ra mặt tiền, độ xoay/hướng nhà và lộ giới; chạy trên trình duyệt, không tốn token.</p>
+    <div class="meta">Nằm trong 1 link ghim duy nhất: phanquangthang1978-eng.github.io/gnha-trang-chu-mau/ → «📐 Bản thiết kế &amp; Luồng đi» → «🧊 Thiết kế &amp; So sánh 3D BĐS» · Giá công cụ tra ngày 28/12/2026, tính bằng USD theo trang giá gốc (trừ khi ghi nguồn khác)</div>
+  </div>
+</div>
+
+<section id="quyet-dinh">
+  <div class="wrap">
+    <h2><span class="n">1</span>Tóm tắt quyết định cho buổi họp</h2>
+    <div class="g4" style="margin:12px 0 14px">
+      <div class="kpi"><b>0 token</b><span>Tầng 1 dựng 3D theo Sổ đỏ chạy hoàn toàn trên trình duyệt (WebGL), không gọi API AI</span></div>
+      <div class="kpi"><b>2–6 ảnh</b><span>Đủ để dựng khối nhà đúng kích thước + áp ảnh thật; không đủ để «quét» 3D thật</span></div>
+      <div class="kpi"><b>50–150 ảnh / video 1 vòng</b><span>Mức tối thiểu để Photogrammetry, Gaussian Splatting, NeRF, Matterport cho ra cảnh thật</span></div>
+      <div class="kpi"><b>3 tầng</b><span>Miễn phí đại trà → Hội viên tự quét miễn phí → Cao cấp trả phí theo nhu cầu</span></div>
+    </div>
+    <div class="card dec">
+      <b style="color:var(--navy);font-size:16px">Đề xuất chốt: Phương án kết hợp 3 tầng, lấy lõi tự viết làm chuẩn</b>
+      <ol>
+        <li><b>Tầng 1 – Lõi 3D Pháp lý Gnhà (100% miễn phí, 0 token, áp cho mọi tin đăng 2–6 ảnh và Hội viên 1.990.000 đ/năm):</b> Three.js/WebGL tự viết + MapLibre GL JS. Đọc thông số Sổ đỏ → dựng đúng khối nhà trên ranh thửa thật → giao thoa 3 lớp (tiles.gnha.vn + quy hoạch + vệ tinh/đường phố) → ghi kích thước hẻm, khoảng cách ra mặt tiền, lộ giới, hướng/độ xoay nhà → tour chiều sâu từ 2–6 ảnh.</li>
+        <li><b>Tầng 2 – Hội viên tự quét bằng điện thoại (miễn phí cho môi giới, Gnhà chỉ tốn lưu trữ file tĩnh):</b> cho tải ảnh 360° (xem bằng Pannellum) hoặc file <code>.splat/.ply/.spz</code> quét bằng <b>Scaniverse Classic</b> (xử lý ngay trên máy, miễn phí); hiển thị bằng thư viện Gaussian Splatting mã nguồn mở (Spark.js / GaussianSplats3D, giấy phép MIT) ngay trên web Gnhà, không thuê bao Matterport.</li>
+        <li><b>Tầng 3 – Tùy chọn cao cấp cho BĐS giá trị lớn / dự án:</b> nhúng đường dẫn Matterport hoặc Polycam do chủ nhà/đơn vị quét cung cấp, khi cần đo đạc chi tiết. Chi phí do bên đặt dịch vụ chịu.</li>
+      </ol>
+      <p style="margin:10px 0 0"><b>Không chọn làm lõi:</b> Spline (thiết kế cảnh thủ công từng cảnh, không tự sinh theo từng thửa); AI dựng 3D từ 1–vài ảnh (Tripo, Meshy, Rodin, Hunyuan3D) vì kết quả là <i>vật thể do AI đoán</i>, không đúng số đo pháp lý; Luma AI vì đã chuyển sang làm video AI, phần quét 3D/Genie đã thành sản phẩm cũ.</p>
+    </div>
+  </div>
+</section>
+
+<section id="su-that">
+  <div class="wrap">
+    <h2><span class="n">2</span>Sự thật kỹ thuật khi chỉ có 2–6 tấm ảnh thường</h2>
+    <div class="g2">
+      <div class="truth">
+        <h3>✅ Làm được tốt từ 2–6 ảnh</h3>
+        <ul>
+          <li><b>Khối nhà tham số theo Sổ đỏ:</b> kích thước lấy từ sổ/dữ liệu thửa (ngang, dài, diện tích, số tầng, chiều cao tầng), không cần đoán từ ảnh. Ảnh chỉ dùng để áp mặt tiền và làm tour bên trong.</li>
+          <li><b>Áp ảnh mặt tiền lên khối nhà</b> và đặt ảnh phòng thành các «trạm» tham quan.</li>
+          <li><b>Hiệu ứng chiều sâu (parallax 2.5D):</b> ước lượng độ sâu từng điểm ảnh bằng mô hình ước lượng độ sâu chạy ngay trên trình duyệt (ví dụ Depth Anything V2 bản Small, giấy phép Apache-2.0) hoặc bản đồ độ sâu dựng sẵn; rê/nghiêng điện thoại thì ảnh có chiều sâu. Đây là hiệu ứng nhìn có chiều sâu, <b>không phải mô hình 3D đo được</b>.</li>
+        </ul>
+      </div>
+      <div class="truth" style="background:#FEF2F2;border-color:#FECACA">
+        <h3 style="color:var(--do)">⛔ Không thể dựng 3D thật chỉ từ 2–6 ảnh</h3>
+        <ul>
+          <li><b>Photogrammetry, Gaussian Splatting, NeRF, Matterport</b> cần rất nhiều ảnh chồng lấn hoặc video quay 1 vòng quanh vật/không gian (thực tế thường hàng chục đến hàng trăm ảnh), hoặc máy ảnh 360°, máy LiDAR. Ít ảnh thì mặt sau, mặt bên bị thiếu hoặc méo.</li>
+          <li><b>AI dựng 3D từ 1 ảnh / vài ảnh</b> (Tripo, Meshy, Rodin, Hunyuan3D) tạo ra mô hình vật thể bằng cách suy đoán phần không nhìn thấy: đẹp để minh họa nhưng <b>không bảo đảm đúng ngang × dài, số tầng</b> → không dùng làm căn cứ pháp lý.</li>
+          <li>Vì vậy Gnhà lấy <b>số đo trên Sổ đỏ và ranh thửa</b> làm gốc hình học, ảnh chỉ làm phần «thật» về hình ảnh.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="so-sanh" class="pb">
+  <div class="wrap">
+    <h2><span class="n">3</span>Bảng đối chiếu các nhóm giải pháp</h2>
+    <p class="lead">Cột «Độ thực tế từ 2–6 ảnh» đánh giá khi đầu vào chỉ là 2–6 ảnh thường của tin đăng. Giá ghi theo trang giá chính thức tại ngày tra 28/12/2026; chỗ dùng nguồn tổng hợp được ghi rõ.</p>
+    <p class="note mobhint">Trên điện thoại: vuốt ngang trong bảng để xem đủ các cột.</p>
+    <div class="tblwrap">
+      <table class="cmp">
+        <thead><tr><th style="width:16%">Giải pháp</th><th style="width:12%">Nhóm</th><th style="width:14%">Đầu vào tối thiểu</th><th style="width:15%">Độ thực tế từ 2–6 ảnh</th><th style="width:19%">Chi phí / token</th><th style="width:13%">Phù hợp Gnhà</th><th style="width:11%">Nguồn</th></tr></thead>
+        <tbody>
+          <tr><td class="grp">WebGL thuần / Three.js tự viết</td><td>Miễn phí · tự code trên trình duyệt</td><td>Thông số Sổ đỏ + ranh thửa; 2–6 ảnh để áp mặt tiền/phòng</td><td><span class="tag t-ok">Cao về độ đúng kích thước</span> khối nhà đúng ngang × dài × số tầng; bề mặt là ảnh thật</td><td>0 đ · 0 token · giấy phép MIT (Three.js)</td><td><span class="tag t-ok">Lõi Tầng 1</span></td><td class="src">github.com/mrdoob/three.js (MIT)</td></tr>
+          <tr><td class="grp">MapLibre GL JS</td><td>Miễn phí · bản đồ 3D</td><td>Tile nền + lớp GeoJSON ranh thửa/quy hoạch có thuộc tính số tầng/chiều cao</td><td><span class="tag t-ok">Cao về vị trí thật</span> nghiêng bản đồ, nổi khối nhà (fill-extrusion), chồng lớp quy hoạch</td><td>0 đ · 0 token · giấy phép BSD-3-Clause</td><td><span class="tag t-ok">Lõi Tầng 1</span> giao thoa 3 lớp</td><td class="src">maplibre.org · LICENSE BSD-3-Clause</td></tr>
+          <tr><td class="grp">Pannellum / Marzipano / Photo Sphere Viewer</td><td>Miễn phí · xem ảnh 360°</td><td>Ảnh toàn cảnh 360° (điện thoại chế độ toàn cảnh hoặc máy 360°)</td><td><span class="tag t-mid">Không áp dụng nếu chỉ có ảnh thường</span>; với ảnh 360° thì rất thật, xoay tại chỗ</td><td>0 đ · MIT / Apache-2.0 / MIT</td><td><span class="tag t-mid">Tầng 2</span> khi Hội viên có ảnh 360°</td><td class="src">GitHub mpetroff/pannellum, google/marzipano, npm @photo-sphere-viewer/core</td></tr>
+          <tr><td class="grp">Babylon.js / CesiumJS</td><td>Miễn phí · thư viện 3D / địa cầu</td><td>Như Three.js; Cesium mạnh về địa hình, 3D Tiles diện rộng</td><td><span class="tag t-ok">Tương đương Three.js</span> nếu tự dựng theo Sổ đỏ</td><td>Thư viện Apache-2.0 miễn phí; dịch vụ Cesium ion: Community 0 $ (chỉ đánh giá), Commercial 149 $/tháng, Premium 499 $/tháng</td><td><span class="tag t-mid">Dự phòng</span> – nặng hơn mức cần cho từng thửa</td><td class="src"><a href="https://cesium.com/pricing/">cesium.com/pricing</a></td></tr>
+          <tr><td class="grp">Spline</td><td>Công cụ thiết kế 3D web</td><td>Thiết kế thủ công từng cảnh trong trình soạn Spline</td><td><span class="tag t-no">Thấp cho BĐS động</span> cảnh dựng tay, không tự sinh theo từng thửa/Sổ đỏ</td><td>Free 0 $ (xuất web có watermark) · Hobby 12 $/ghế/tháng (năm) hoặc 15 $ (tháng) · Pro 25 $ hoặc 30 $ · Max 60 $ hoặc 70 $ · Enterprise theo báo giá</td><td><span class="tag t-no">Không chọn</span></td><td class="src"><a href="https://spline.design/pricing">spline.design/pricing</a></td></tr>
+          <tr><td class="grp">Matterport</td><td>Quét 3D không gian (trả phí)</td><td>Quét nhiều điểm bằng máy Pro2/Pro3, máy 360° hoặc điện thoại; mỗi phòng nhiều lượt quét</td><td><span class="tag t-no">Không dựng được từ 2–6 ảnh thường</span>; khi quét đủ thì rất thật, đo được</td><td>Free: 1 không gian hoạt động, 2 người dùng · Professional: 10 không gian 90 $/tháng (năm, 1.080 $/năm; tháng 108 $), 20: 125 $, 50: 245 $, 150: 585 $/tháng · máy Pro3 từ 1.995 $ · mặt bằng sơ đồ từ 14,99 $</td><td><span class="tag t-mid">Tầng 3</span> chỉ nhúng link</td><td class="src"><a href="https://matterport.com/plans">matterport.com/plans</a></td></tr>
+          <tr><td class="grp">Polycam (LiDAR · Photogrammetry · Gaussian Splatting)</td><td>Quét 3D bằng điện thoại</td><td>LiDAR (iPhone Pro/iPad Pro) hoặc nhiều ảnh/video quay quanh</td><td><span class="tag t-no">Không đủ với 2–6 ảnh</span></td><td>Free 0 $ (giới hạn) · Basic 150 $/năm (12,50 $/tháng) hoặc 30 $/tháng · Business 400 $/năm/người (đang giảm còn 300 $ dịp cuối năm) · Enterprise 1.200 $/năm/người, tối thiểu 3 người</td><td><span class="tag t-mid">Tầng 3</span> tùy chọn</td><td class="src"><a href="https://poly.cam/pricing">poly.cam/pricing</a></td></tr>
+          <tr><td class="grp">Scaniverse (Niantic Spatial)</td><td>Quét Gaussian Splatting bằng điện thoại</td><td>Video/quét 1 vòng bằng iPhone hoặc Android</td><td><span class="tag t-no">Không đủ với 2–6 ảnh</span>; quét đủ thì rất thật</td><td>Scaniverse Classic: xử lý ngay trên máy, miễn phí · Bản Scaniverse mới: tính theo credit, Free 20.000 credit, Plus 20 $/tháng, Pro 50 $/tháng (nguồn tổng hợp Radiance Fields, cập nhật 10/2026)</td><td><span class="tag t-ok">Tầng 2</span> môi giới tự quét</td><td class="src"><a href="https://radiancefields.com/platforms/scaniverse">radiancefields.com/platforms/scaniverse</a></td></tr>
+          <tr><td class="grp">Gaussian Splatting mã nguồn mở (gsplat, Nerfstudio, SuperSplat, Spark.js, GaussianSplats3D)</td><td>Miễn phí · tự lưu trữ</td><td>Nhiều ảnh/video có vị trí máy ảnh (thường qua COLMAP) để huấn luyện; xem file .splat/.ply/.spz/.ksplat</td><td><span class="tag t-no">Không đủ với 2–6 ảnh</span></td><td>0 đ giấy phép: gsplat &amp; Nerfstudio Apache-2.0; SuperSplat, Spark.js, GaussianSplats3D MIT · huấn luyện cần máy GPU (chi phí tùy hạ tầng)</td><td><span class="tag t-ok">Tầng 2</span> trình xem trên web Gnhà</td><td class="src">GitHub nerfstudio-project/gsplat, playcanvas/supersplat, sparkjsdev/spark, mkkellogg/GaussianSplats3D</td></tr>
+          <tr><td class="grp">Luma AI (Interactive Scenes, Genie)</td><td>Quét/AI 3D (cũ)</td><td>Video quay quanh (ứng dụng cũ)</td><td><span class="tag t-no">Không đủ với 2–6 ảnh</span></td><td>Luma hiện bán nền tảng video/ảnh AI: Plus 30 $, Pro 90 $, Ultra 300 $/tháng · Genie đã ngừng 01/01/2026, Interactive Scenes không còn được giới thiệu (nguồn tổng hợp Radiance Fields)</td><td><span class="tag t-no">Không chọn</span></td><td class="src"><a href="https://www.lumalabs.ai/pricing">lumalabs.ai/pricing</a></td></tr>
+          <tr><td class="grp">NeRF</td><td>Nghiên cứu · dựng cảnh từ nhiều ảnh</td><td>Nhiều ảnh có vị trí máy ảnh</td><td><span class="tag t-no">Không đủ với 2–6 ảnh</span>; hiển thị trên web nặng hơn Gaussian Splatting</td><td>Mã nguồn mở (Nerfstudio Apache-2.0), cần GPU</td><td><span class="tag t-no">Không chọn</span> – thay bằng Gaussian Splatting</td><td class="src">GitHub nerfstudio-project/nerfstudio</td></tr>
+          <tr><td class="grp">AI dựng 3D từ 1–vài ảnh: Tripo3D · Meshy · Rodin · Hunyuan3D</td><td>AI sinh mô hình vật thể</td><td>1 ảnh (hoặc nhiều góc với một số gói)</td><td><span class="tag t-no">Đẹp nhưng do AI đoán</span>, không bảo đảm đúng số đo, số tầng</td><td>Tripo: Free 200 credit/tháng (bản Free ghi công, quyền sở hữu thuộc Tripo), Pro 20 $/tháng (năm) · Meshy: Free 100 credit, Pro 20 $, Premium 40 $, Ultra 100 $/tháng; ảnh→3D 20–25 credit · Rodin: Free (mua credit 1,5 $/credit), Creator 30 $/tháng (năm 24 $), Business 120 $ (năm 96 $) · Hunyuan3D-2.1: giấy phép cộng đồng riêng của Tencent</td><td><span class="tag t-no">Không dùng làm căn cứ pháp lý</span>; tốn credit/token nếu gọi API</td><td class="src"><a href="https://www.tripo3d.ai/pricing">tripo3d.ai/pricing</a> · <a href="https://help.meshy.ai/en/articles/12062933-which-meshy-plan-is-right-for-you-free-vs-pro-vs-premium-vs-ultra">help.meshy.ai</a> · <a href="https://hyper3d.ai/pricing">hyper3d.ai/pricing</a> · GitHub Tencent-Hunyuan/Hunyuan3D-2.1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:8px">Ghi chú: mức «hàng chục đến hàng trăm ảnh» là mức thực hành phổ biến của các kỹ thuật tái dựng nhiều góc nhìn; số ảnh cụ thể tùy diện tích và độ chồng lấn khi chụp. Giá có thể thay đổi theo chương trình khuyến mãi của từng hãng.</p>
+  </div>
+</section>
+
+<section id="ket-hop" class="pb">
+  <div class="wrap">
+    <h2><span class="n">4</span>Phương án kết hợp tối ưu cho Gnhà – 3 tầng</h2>
+    <div class="tiers" style="margin-top:12px">
+      <div class="tier t1"><div class="hd">TẦNG 1 · 3D Pháp lý Gnhà<br><small>100% miễn phí · 0 token · mọi tin 2–6 ảnh</small></div><div class="bd">
+        <ul><li>Three.js/WebGL + MapLibre GL JS tự viết.</li><li>Đọc Sổ đỏ: ngang × dài, diện tích nhà, số tầng, chiều cao tầng → dựng đúng khối nhà trên ranh thửa thật.</li><li>Giao thoa 3 lớp: nền bản đồ thật <code>tiles.gnha.vn</code> + quy hoạch + vệ tinh/đường phố; người xem xoay để xem hướng đường, mặt tiền, tiện ích quanh.</li><li>Pháp lý hóa: bề rộng/dài hẻm, khoảng cách ra mặt tiền, lộ giới, độ xoay/hướng nhà.</li><li>Tour chiều sâu từ 2–6 ảnh.</li><li>Gắn với Hội viên 1.990.000 đ/năm (Tin đăng 3D).</li></ul>
+      </div></div>
+      <div class="tier t2"><div class="hd">TẦNG 2 · Hội viên tự quét<br><small>Miễn phí cho môi giới · Gnhà chỉ lưu file tĩnh</small></div><div class="bd">
+        <ul><li>Tải ảnh 360° → xem bằng Pannellum (MIT).</li><li>Tải file <code>.splat/.ply/.spz</code> quét bằng Scaniverse Classic (miễn phí, xử lý trên máy).</li><li>Hiển thị bằng Spark.js hoặc GaussianSplats3D (MIT) ngay trên web Gnhà.</li><li>Không thuê bao Matterport; chi phí chỉ là dung lượng lưu trữ và băng thông.</li></ul>
+      </div></div>
+      <div class="tier t3"><div class="hd">TẦNG 3 · Cao cấp theo nhu cầu<br><small>Trả phí · BĐS giá trị lớn / dự án</small></div><div class="bd">
+        <ul><li>Nhúng đường dẫn Matterport hoặc Polycam do chủ nhà/đơn vị quét cung cấp.</li><li>Dùng khi cần đo đạc chi tiết từng phòng.</li><li>Chi phí thuê bao/thiết bị do bên đặt dịch vụ chịu; Gnhà chỉ nhúng.</li></ul>
+      </div></div>
+    </div>
+
+    <h3>Sơ đồ kiến trúc kỹ thuật 3 tầng</h3>
+    <div class="arch">
+      <svg viewBox="0 0 1160 640" role="img" aria-label="Sơ đồ kiến trúc 3D Pháp lý Gnhà 3 tầng" font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0F2744"/></marker>
+        </defs>
+        <!-- inputs -->
+        <rect x="20" y="20" width="1120" height="120" rx="14" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <text x="36" y="46" font-size="15" font-weight="800" fill="#0F2744">ĐẦU VÀO</text>
+        <g font-size="13" fill="#0F2744">
+          <rect x="36" y="60" width="200" height="62" rx="10" fill="#FFF7ED" stroke="#FDBA74"/><text x="136" y="86" text-anchor="middle" font-weight="700">Sổ đỏ / Sổ hồng</text><text x="136" y="106" text-anchor="middle" font-size="11.5">ngang × dài · DT · số tờ/thửa</text>
+          <rect x="252" y="60" width="200" height="62" rx="10" fill="#FFF7ED" stroke="#FDBA74"/><text x="352" y="86" text-anchor="middle" font-weight="700">2–6 ảnh tin đăng</text><text x="352" y="106" text-anchor="middle" font-size="11.5">mặt tiền · hẻm · phòng</text>
+          <rect x="468" y="60" width="210" height="62" rx="10" fill="#EFF6FF" stroke="#93C5FD"/><text x="573" y="86" text-anchor="middle" font-weight="700">Dữ liệu thửa Gnhà</text><text x="573" y="106" text-anchor="middle" font-size="11.5">ranh VN2000 · lộ giới · hẻm · hướng</text>
+          <rect x="694" y="60" width="200" height="62" rx="10" fill="#EFF6FF" stroke="#93C5FD"/><text x="794" y="86" text-anchor="middle" font-weight="700">Tile bản đồ Gnhà</text><text x="794" y="106" text-anchor="middle" font-size="11.5">tiles.gnha.vn · quy hoạch · vệ tinh</text>
+          <rect x="910" y="60" width="214" height="62" rx="10" fill="#F0FDF4" stroke="#86EFAC"/><text x="1017" y="86" text-anchor="middle" font-weight="700">Tùy chọn Hội viên</text><text x="1017" y="106" text-anchor="middle" font-size="11.5">ảnh 360° · file .splat/.ply/.spz</text>
+        </g>
+        <!-- processing -->
+        <rect x="20" y="170" width="1120" height="200" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+        <text x="36" y="196" font-size="15" font-weight="800" fill="#0F2744">XỬ LÝ TRÊN TRÌNH DUYỆT (không gọi API AI · 0 token)</text>
+        <g font-size="12.5" fill="#0F2744">
+          <rect x="36" y="212" width="250" height="140" rx="10" fill="#FFF7ED" stroke="#FF6A1A" stroke-width="2"/>
+          <text x="161" y="236" text-anchor="middle" font-weight="800">① Bộ đọc thông số Sổ đỏ</text>
+          <text x="50" y="260">• Nhập tay hoặc đọc ảnh sổ</text><text x="50" y="280">• Chuẩn hóa ngang, dài, DT</text><text x="50" y="300">• Số tầng, chiều cao tầng</text><text x="50" y="320">• Khớp số tờ / số thửa</text><text x="50" y="340">• Người đăng xác nhận số liệu</text>
+          <rect x="306" y="212" width="250" height="140" rx="10" fill="#FFF7ED" stroke="#FF6A1A" stroke-width="2"/>
+          <text x="431" y="236" text-anchor="middle" font-weight="800">② Bộ dựng khối nhà 3D</text>
+          <text x="320" y="260">• Đa giác ranh thửa thật</text><text x="320" y="280">• Đùn khối theo số tầng × cao tầng</text><text x="320" y="300">• Cắt phần dính lộ giới (đỏ)</text><text x="320" y="320">• Áp ảnh mặt tiền</text><text x="320" y="340">• Xoay theo hướng nhà</text>
+          <rect x="576" y="212" width="260" height="140" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <text x="706" y="236" text-anchor="middle" font-weight="800">③ Bản đồ 3 lớp (MapLibre GL)</text>
+          <text x="590" y="260">• Nền bản đồ thật tiles.gnha.vn</text><text x="590" y="280">• Lớp quy hoạch (độ mờ)</text><text x="590" y="300">• Vệ tinh / đường phố</text><text x="590" y="320">• Nghiêng 45–60°, xoay hướng</text><text x="590" y="340">• Nhãn hẻm, mặt tiền, tiện ích</text>
+          <rect x="856" y="212" width="268" height="140" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+          <text x="990" y="236" text-anchor="middle" font-weight="800">④ Tour ảnh &amp; trình xem quét</text>
+          <text x="870" y="260">• Trạm ảnh 2–6 ảnh, chiều sâu</text><text x="870" y="280">• (Tùy chọn) ước lượng độ sâu</text><text x="890" y="298">  chạy trên máy người xem</text>
+          <text x="870" y="320">• Pannellum cho ảnh 360°</text><text x="870" y="340">• Spark.js cho file splat</text>
+        </g>
+        <!-- arrows -->
+        <g stroke="#0F2744" stroke-width="2" marker-end="url(#ar)">
+          <line x1="136" y1="122" x2="150" y2="208"/><line x1="352" y1="122" x2="420" y2="208"/><line x1="573" y1="122" x2="470" y2="208"/><line x1="794" y1="122" x2="706" y2="208"/><line x1="1017" y1="122" x2="990" y2="208"/>
+          <line x1="161" y1="352" x2="161" y2="408"/><line x1="431" y1="352" x2="300" y2="408"/><line x1="706" y1="352" x2="420" y2="408"/>
+          <line x1="960" y1="352" x2="760" y2="408"/><line x1="1010" y1="352" x2="990" y2="408"/>
+        </g>
+        <!-- outputs -->
+        <text x="36" y="404" font-size="15" font-weight="800" fill="#0F2744"></text>
+        <g>
+          <rect x="20" y="412" width="540" height="200" rx="14" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+          <rect x="20" y="412" width="540" height="40" rx="14" fill="#16A34A"/>
+          <text x="40" y="438" font-size="15" font-weight="800" fill="#fff">TẦNG 1 · 3D Pháp lý Gnhà · 0 đ · 0 token</text>
+          <g font-size="12.5" fill="#0F2744"><text x="40" y="476">• Khối nhà đúng Sổ đỏ trên ranh thửa + 3 lớp bản đồ</text><text x="40" y="498">• Nhãn: ngang/dài hẻm · cách mặt tiền · lộ giới · hướng nhà</text><text x="40" y="520">• Tour chiều sâu 2–6 ảnh · Góc nhìn Pháp lý Gnhà</text><text x="40" y="542">• Mọi tin đăng &amp; Hội viên 1.990.000 đ/năm</text><text x="40" y="576" font-weight="700">→ Kéo khách &amp; quyền lợi Hội viên</text></g>
+          <rect x="580" y="412" width="270" height="200" rx="14" fill="#FFF7ED" stroke="#FF6A1A" stroke-width="2"/>
+          <rect x="580" y="412" width="270" height="40" rx="14" fill="#FF6A1A"/>
+          <text x="596" y="438" font-size="14" font-weight="800" fill="#fff">TẦNG 2 · Tự quét</text>
+          <g font-size="12.5" fill="#0F2744"><text x="596" y="476">• Ảnh 360° (Pannellum)</text><text x="596" y="498">• Splat từ Scaniverse Classic</text><text x="596" y="520">• Xem bằng Spark.js</text><text x="596" y="542">• Lưu file tĩnh</text><text x="596" y="576" font-weight="700">→ Nâng giá trị tin Hội viên</text></g>
+          <rect x="870" y="412" width="270" height="200" rx="14" fill="#F8FAFC" stroke="#0F2744" stroke-width="2"/>
+          <rect x="870" y="412" width="270" height="40" rx="14" fill="#0F2744"/>
+          <text x="886" y="438" font-size="14" font-weight="800" fill="#fff">TẦNG 3 · Nhúng cao cấp</text>
+          <g font-size="12.5" fill="#0F2744"><text x="886" y="476">• Link Matterport / Polycam</text><text x="886" y="498">• Nhúng iframe khi có</text><text x="886" y="520">• Bên đặt dịch vụ chịu phí</text><text x="886" y="542">• BĐS giá trị lớn, dự án</text><text x="886" y="576" font-weight="700">→ Dịch vụ theo yêu cầu</text></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="mockup" class="pb">
+  <div class="wrap">
+    <h2><span class="n">5</span>Mockup giao diện chuẩn 3D Pháp lý Gnhà</h2>
+    <p class="lead">Minh họa tin mẫu <b>1046/17 Trường Sa, phường Nhiêu Lộc · Thửa 69, Tờ 11</b>. Số liệu lấy từ dữ liệu mẫu đang chạy trên web mẫu: diện tích 48,99 m² (sổ 48,1 m²), ngang 3,53 m, phần an toàn sâu 12,41 m, phần lộ giới sâu 1,46 m, 4 tầng, hẻm hiện hữu 2,6 m, lộ giới hẻm 5 m, cách đầu đường 36,98 m, hướng Tây Bắc. Mockup thiết kế; bản chạy thật do module 3D trên web mẫu thể hiện.</p>
+    <div class="mock">
+      <div class="screen">
+        <div class="bar"><span class="lg">G</span><b>Tin đăng 3D · 1046/17 Trường Sa</b>
+          <div class="chips"><span class="chip on">🧊 Khối nhà 3D</span><span class="chip on">🗺️ Quy hoạch</span><span class="chip">🛰️ Vệ tinh</span><span class="chip on">🛣️ Đường phố</span><span class="chip">📷 Tour ảnh</span></div>
+        </div>
+        <div class="scene">
+<svg viewBox="0 0 820 560" font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif">
+<defs>
+<pattern id="sat" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#3F4A3A"/><rect x="3" y="4" width="15" height="12" fill="#4B5744"/><rect x="22" y="20" width="14" height="15" fill="#56624C"/><circle cx="30" cy="8" r="5" fill="#2F4A2C"/></pattern>
+<pattern id="qh" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="12" fill="#F59E0B" fill-opacity=".6"/></pattern>
+<clipPath id="cv"><rect x="0" y="0" width="820" height="560" rx="12"/></clipPath>
+</defs>
+<g clip-path="url(#cv)">
+<rect width="820" height="560" fill="url(#sat)"/><rect width="820" height="560" fill="#0B1B30" opacity=".15"/>
+<polygon points="-246.6,183.6 -132.3,249.6 455.9,-90.0 341.6,-156.0" fill="#374151" />
+<line x1="-189.5" y1="216.6" x2="398.7" y2="-123.0" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="14 10"/>
+<polygon points="13.2,165.6 522.4,459.6 549.4,444.0 40.2,150.0" fill="#4B5563" />
+<polygon points="-11.8,180.0 497.5,474.0 522.4,459.6 13.2,165.6" fill="url(#qh)" />
+<polygon points="40.2,150.0 549.4,444.0 564.6,435.2 55.4,141.2" fill="url(#qh)" />
+<line x1="55.4" y1="141.2" x2="564.6" y2="435.2" stroke="#F59E0B" stroke-width="2" stroke-dasharray="8 6"/>
+<polygon points="-32.6,252.0 29.8,288.0 29.8,216.0 -32.6,180.0" fill="#CBD5E1" stroke="#94A3B8" stroke-width=".8"/><polygon points="29.8,288.0 99.4,247.8 99.4,175.8 29.8,216.0" fill="#94A3B8" stroke="#94A3B8" stroke-width=".8"/><polygon points="-32.6,180.0 29.8,216.0 99.4,175.8 37.1,139.8" fill="#F1F5F9" stroke="#94A3B8" stroke-width=".8"/>
+<polygon points="50.6,300.0 107.7,333.0 107.7,237.0 50.6,204.0" fill="#CBD5E1" stroke="#94A3B8" stroke-width=".8"/><polygon points="107.7,333.0 177.4,292.8 177.4,196.8 107.7,237.0" fill="#94A3B8" stroke="#94A3B8" stroke-width=".8"/><polygon points="50.6,204.0 107.7,237.0 177.4,196.8 120.2,163.8" fill="#F1F5F9" stroke="#94A3B8" stroke-width=".8"/>
+<polygon points="248.0,414.0 305.2,447.0 305.2,381.0 248.0,348.0" fill="#CBD5E1" stroke="#94A3B8" stroke-width=".8"/><polygon points="305.2,447.0 374.8,406.8 374.8,340.8 305.2,381.0" fill="#94A3B8" stroke="#94A3B8" stroke-width=".8"/><polygon points="248.0,348.0 305.2,381.0 374.8,340.8 317.7,307.8" fill="#F1F5F9" stroke="#94A3B8" stroke-width=".8"/>
+<polygon points="326.0,459.0 393.5,498.0 393.5,414.0 326.0,375.0" fill="#CBD5E1" stroke="#94A3B8" stroke-width=".8"/><polygon points="393.5,498.0 463.2,457.8 463.2,373.8 393.5,414.0" fill="#94A3B8" stroke="#94A3B8" stroke-width=".8"/><polygon points="326.0,375.0 393.5,414.0 463.2,373.8 395.6,334.8" fill="#F1F5F9" stroke="#94A3B8" stroke-width=".8"/>
+<polygon points="253.2,249.0 314.5,284.4 314.5,200.4 253.2,165.0" fill="#CBD5E1" stroke="#94A3B8" stroke-width=".8"/><polygon points="314.5,284.4 423.7,221.4 423.7,137.4 314.5,200.4" fill="#94A3B8" stroke="#94A3B8" stroke-width=".8"/><polygon points="253.2,165.0 314.5,200.4 423.7,137.4 362.4,102.0" fill="#F1F5F9" stroke="#94A3B8" stroke-width=".8"/>
+<polygon points="375.1,307.4 435.4,342.2 435.4,264.2 375.1,229.4" fill="#CBD5E1" stroke="#94A3B8" stroke-width=".8"/><polygon points="435.4,342.2 539.3,282.2 539.3,204.2 435.4,264.2" fill="#94A3B8" stroke="#94A3B8" stroke-width=".8"/><polygon points="375.1,229.4 435.4,264.2 539.3,204.2 479.1,169.4" fill="#F1F5F9" stroke="#94A3B8" stroke-width=".8"/>
+<polygon points="300.0,300.0 336.7,321.2 351.9,312.4 315.2,291.2" fill="#EF4444" fill-opacity=".65" stroke="#B91C1C" stroke-width="1.5"/>
+<polygon points="315.2,291.2 351.9,312.4 480.8,238.0 444.1,216.8" fill="#16A34A" fill-opacity=".6" stroke="#15803D" stroke-width="1.5"/>
+<polygon points="300.0,300.0 336.7,321.2 480.8,238.0 444.1,216.8" fill="none" stroke="#FDE68A" stroke-width="2.2"/>
+<polygon points="351.9,312.4 477.7,239.8 477.7,76.6 351.9,149.2" fill="#CBD5E1" stroke="#0F2744" stroke-width="1.5"/>
+<line x1="351.9" y1="271.6" x2="477.7" y2="199.0" stroke="#94A3B8" stroke-width="1.2"/>
+<line x1="351.9" y1="230.8" x2="477.7" y2="158.2" stroke="#94A3B8" stroke-width="1.2"/>
+<line x1="351.9" y1="190.0" x2="477.7" y2="117.4" stroke="#94A3B8" stroke-width="1.2"/>
+<polygon points="376.8,287.2 392.4,278.2 392.4,257.8 376.8,266.8" fill="#7DD3FC" stroke="#0F2744" stroke-width=".8"/>
+<polygon points="414.2,265.6 429.8,256.6 429.8,236.2 414.2,245.2" fill="#7DD3FC" stroke="#0F2744" stroke-width=".8"/>
+<polygon points="447.5,246.4 463.1,237.4 463.1,217.0 447.5,226.0" fill="#7DD3FC" stroke="#0F2744" stroke-width=".8"/>
+<polygon points="376.8,246.4 392.4,237.4 392.4,217.0 376.8,226.0" fill="#7DD3FC" stroke="#0F2744" stroke-width=".8"/>
+<polygon points="414.2,224.8 429.8,215.8 429.8,195.4 414.2,204.4" fill="#7DD3FC" stroke="#0F2744" stroke-width=".8"/>
+<polygon points="447.5,205.6 463.1,196.6 463.1,176.2 447.5,185.2" fill="#7DD3FC" stroke="#0F2744" stroke-width=".8"/>
+<polygon points="376.8,205.6 392.4,196.6 392.4,176.2 376.8,185.2" fill="#7DD3FC" stroke="#0F2744" stroke-width=".8"/>
+<polygon points="414.2,184.0 429.8,175.0 429.8,154.6 414.2,163.6" fill="#7DD3FC" stroke="#0F2744" stroke-width=".8"/>
+<polygon points="447.5,164.8 463.1,155.8 463.1,135.4 447.5,144.4" fill="#7DD3FC" stroke="#0F2744" stroke-width=".8"/>
+<polygon points="376.8,164.8 392.4,155.8 392.4,135.4 376.8,144.4" fill="#7DD3FC" stroke="#0F2744" stroke-width=".8"/>
+<polygon points="414.2,143.2 429.8,134.2 429.8,113.8 414.2,122.8" fill="#7DD3FC" stroke="#0F2744" stroke-width=".8"/>
+<polygon points="447.5,124.0 463.1,115.0 463.1,94.6 447.5,103.6" fill="#7DD3FC" stroke="#0F2744" stroke-width=".8"/>
+<text x="469.4" y="226.1" font-size="11" font-weight="800" fill="#0F2744" text-anchor="middle" >T1</text>
+<text x="469.4" y="185.3" font-size="11" font-weight="800" fill="#0F2744" text-anchor="middle" >T2</text>
+<text x="469.4" y="144.5" font-size="11" font-weight="800" fill="#0F2744" text-anchor="middle" >T3</text>
+<text x="469.4" y="103.7" font-size="11" font-weight="800" fill="#0F2744" text-anchor="middle" >T4</text>
+<polygon points="315.2,291.2 351.9,312.4 351.9,149.2 315.2,128.0" fill="#F1F5F9" stroke="#0F2744" stroke-width="1.5"/>
+<clipPath id="fc"><polygon points="315.2,291.2 351.9,312.4 351.9,149.2 315.2,128.0"/></clipPath>
+<g clip-path="url(#fc)"><image href="./ban-do-hop-nhat/data/nha_1046_mattien.jpg" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(36.685 21.180 0.000 163.200 315.17 128.04)"/></g>
+<polygon points="315.2,291.2 351.9,312.4 351.9,149.2 315.2,128.0" fill="none" stroke="#0F2744" stroke-width="1.5"/>
+<polygon points="315.2,128.0 351.9,149.2 477.7,76.6 441.0,55.4" fill="#F8FAFC" stroke="#0F2744" stroke-width="1.5"/>
+</g>
+<line x1="300.0" y1="300.0" x2="336.7" y2="321.2" stroke="#FF6A1A" stroke-width="3"/>
+<line x1="318.3" y1="310.6" x2="236.0" y2="444.0" stroke="#FF6A1A" stroke-width="1.5"/>
+<rect x="186.9" y="445.0" width="98.1" height="22" rx="6" fill="#FF6A1A"/><text x="236.0" y="460.5" font-size="12" font-weight="800" fill="#fff" text-anchor="middle" >Ngang 3,53 m</text>
+<line x1="356.1" y1="363.6" x2="383.1" y2="348.0" stroke="#F8FAFC" stroke-width="2.2"/>
+<rect x="380.1" y="374.8" width="139.1" height="22" rx="6" fill="#475569" stroke="#fff"/><text x="449.6" y="390.3" font-size="12" font-weight="800" fill="#fff" text-anchor="middle" >Hẻm hiện hữu 2,6 m</text>
+<line x1="419.8" y1="369.2" x2="564.0" y2="286.0" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="509.4" y="346.6" width="104.9" height="22" rx="6" fill="#0F2744" stroke="#fff"/><text x="561.9" y="362.1" font-size="12" font-weight="800" fill="#fff" text-anchor="middle" >Dài ≈ 13,87 m</text>
+<rect x="463.1" y="81.3" width="166.8" height="22" rx="6" fill="#0F2744" stroke="#FDBA74"/><text x="546.4" y="96.8" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle" >4 tầng × 3,4 m ≈ 13,6 m</text>
+<line x1="26.7" y1="157.8" x2="286.5" y2="307.8" stroke="#FDBA74" stroke-width="2.5" stroke-dasharray="7 5"/>
+<rect x="115.5" y="459.0" width="269.1" height="22" rx="6" fill="#0F2744" stroke="#FDBA74"/><text x="250.0" y="474.5" font-size="12" font-weight="800" fill="#fff" text-anchor="middle" >Hẻm dài · cách mặt tiền đường 36,98 m</text>
+<line x1="250.0" y1="458.0" x2="156.6" y2="232.8" stroke="#FDBA74" stroke-width="1.2"/>
+<text x="186.9" y="-3.0" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(-60 186.9 -3.0)">Đường Trường Sa</text>
+<line x1="325.9" y1="306.2" x2="120.0" y2="392.0" stroke="#DC2626" stroke-width="1.5"/>
+<rect x="34" y="388" width="172" height="40" rx="6" fill="#FEE2E2" stroke="#DC2626"/>
+<text x="120.0" y="404.0" font-size="12" font-weight="800" fill="#991B1B" text-anchor="middle" >Dính lộ giới hẻm 5 m</text>
+<text x="120.0" y="421.0" font-size="12" font-weight="800" fill="#991B1B" text-anchor="middle" >5,14 m² (10,5%)</text>
+<rect x="513.7" y="295.4" width="166.5" height="22" rx="6" fill="#DCFCE7" stroke="#16A34A"/><text x="596.9" y="310.9" font-size="12" font-weight="800" fill="#166534" text-anchor="middle" >Đất ở an toàn 43,84 m²</text>
+<g transform="translate(748,70)">
+<circle r="34" fill="#fff" opacity=".94" stroke="#0F2744" stroke-width="2"/>
+<text y="-20" text-anchor="middle" font-size="11" font-weight="800" fill="#0F2744">B</text>
+<g transform="rotate(315)"><polygon points="0,-18 6,5 0,1 -6,5" fill="#DC2626"/><polygon points="0,18 6,-5 0,-1 -6,-5" fill="#94A3B8"/></g>
+</g>
+<rect x="666.5" y="113.0" width="147.1" height="22" rx="6" fill="#0F2744" stroke="#fff"/><text x="740.0" y="128.5" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle" >Hướng Tây Bắc · 315°</text>
+<g transform="translate(556,512)" font-size="11.5" fill="#fff">
+<rect width="252" height="42" rx="8" fill="#0F2744" opacity=".85"/>
+<rect x="10" y="7" width="12" height="12" fill="#3F4A3A"/><text x="28" y="17">Nền vệ tinh / bản đồ thật Gnhà</text>
+<rect x="10" y="24" width="12" height="12" fill="#F59E0B"/><text x="28" y="34">Lớp quy hoạch (lộ giới hẻm 5 m)</text>
+</g>
+</svg>
+        </div>
+        <div class="modes"><span class="on">🧊 Góc nhìn tổng thể 3D</span><span>🚧 Soi lộ giới 5,14 m²</span><span>🏠 Mặt tiền hẻm 2,6 m</span><span>🧭 Xoay theo hướng đường</span><span>⛶ Toàn màn hình</span></div>
+      </div>
+
+      <div class="side">
+        <div class="card">
+          <h4>📋 Thông số theo Sổ đỏ &amp; dữ liệu thửa</h4>
+          <div class="kv">
+            <span>Số tờ / số thửa</span><b>Tờ 11 · Thửa 69</b>
+            <span>Diện tích</span><b>48,99 m² (sổ 48,1 m²)</b>
+            <span>Ngang × dài</span><b>3,53 m × ≈ 13,87 m</b>
+            <span>Số tầng · cao tầng</span><b>4 tầng · 3,4 m/tầng</b>
+            <span>Hẻm hiện hữu</span><b>2,6 m</b>
+            <span>Lộ giới hẻm</span><b>5 m → dính 5,14 m²</b>
+            <span>Cách đầu đường</span><b>36,98 m</b>
+            <span>Hướng nhà</span><b>Tây Bắc (315°)</b>
+          </div>
+          <p class="note" style="margin:8px 0 0">Người đăng xác nhận số tầng và chiều cao tầng; thiếu số liệu thì hiện «theo sổ» và không tự đoán.</p>
+        </div>
+        <div class="card">
+          <h4>🗺️ Giao thoa 3 lớp</h4>
+          <div class="layers">
+            <div class="ly"><i style="background:#3F4A3A"></i>Nền bản đồ thật Gnhà (tiles.gnha.vn)<span class="sw"></span></div>
+            <div class="ly"><i style="background:#F59E0B"></i>Lớp quy hoạch · độ mờ<span class="sw"></span></div>
+            <div class="ly"><i style="background:#64748B"></i>Vệ tinh / đường phố<span class="sw"></span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h4>📷 2–6 ảnh tin đăng → tour chiều sâu</h4>
+          <div class="photos">
+            <figure><img src="./ban-do-hop-nhat/data/nha_1046_mattien.jpg" alt="Mặt tiền 4 tầng"><figcaption>Mặt tiền 4 tầng</figcaption></figure>
+            <figure><img src="./ban-do-hop-nhat/data/nha_1046_hem_ngay.jpg" alt="Hẻm trước nhà"><figcaption>Hẻm trước nhà</figcaption></figure>
+            <figure><img src="./ban-do-hop-nhat/data/nha_1046_phongkhach.jpg" alt="Phòng khách"><figcaption>Phòng khách</figcaption></figure>
+            <figure><img src="./ban-do-hop-nhat/data/nha_1046_bep.jpg" alt="Bếp"><figcaption>Bếp</figcaption></figure>
+            <figure><img src="./ban-do-hop-nhat/data/nha_1046_hem_toi.jpg" alt="Hẻm buổi tối"><figcaption>Lối hẻm</figcaption></figure>
+            <figure><img src="./ban-do-hop-nhat/data/tin_cauthang.jpg" alt="Cầu thang"><figcaption>Cầu thang</figcaption></figure>
+          </div>
+        </div>
+        <div class="card" style="border-left:5px solid var(--cam)">
+          <h4>⚖️ Góc nhìn Pháp lý Gnhà</h4>
+          <p style="margin:0;font-size:13px">Phần 5,14 m² dính lộ giới hẻm cần được trừ khi thương lượng giá và khi xin phép xây dựng. Hẻm hiện hữu 2,6 m ảnh hưởng lối đi, phòng cháy và khả năng chuyển nhượng. Nên kiểm tra quy hoạch, ngăn chặn và giấy tờ trước khi đặt cọc.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="spec" class="pb">
+  <div class="wrap">
+    <h2><span class="n">6</span>Spec kỹ thuật từng module để anh Nam code lên gnha-web-v2</h2>
+    <p class="lead">Chỉ là bản thiết kế để bàn. Code thật chỉ bàn giao sau khi anh Thắng chốt; không đẩy hay sửa gì lên GitLab trước khi anh Thắng bàn với anh Nam.</p>
+    <p class="note mobhint">Trên điện thoại: vuốt ngang trong bảng để xem đủ các cột.</p>
+    <div class="tblwrap">
+      <table class="spec">
+        <thead><tr><th>Module</th><th>Đầu vào</th><th>Xử lý</th><th>Đầu ra / giao diện</th><th>Thư viện · chi phí</th></tr></thead>
+        <tbody>
+          <tr><td>M1 · Đọc thông số Sổ đỏ</td><td>Nhập tay hoặc ảnh sổ: ngang, dài, DT đất, DT sàn/nhà, số tầng, cao tầng, số tờ, số thửa</td><td>Chuẩn hóa số (dấu phẩy thập phân), kiểm tra ngang × dài ≈ DT, khớp tờ/thửa với kho thửa Gnhà; người đăng xác nhận</td><td>Đối tượng <code>{w, d, area, floors, floorH, to, thua}</code> + cảnh báo nếu lệch</td><td>Tự viết · 0 đ. Nếu đọc ảnh sổ bằng OCR phía máy chủ thì tính riêng, không thuộc phần dựng 3D</td></tr>
+          <tr><td>M2 · Ranh thửa &amp; lộ giới</td><td>Đa giác ranh VN2000 của thửa, lớp quy hoạch lộ giới</td><td>Đổi VN2000 → tọa độ địa phương (mét), tính hướng cạnh mặt tiền, giao với vùng lộ giới</td><td>Đa giác an toàn (xanh) + đa giác dính lộ giới (đỏ) + diện tích từng phần</td><td>Dữ liệu Gnhà sẵn có · 0 đ</td></tr>
+          <tr><td>M3 · Dựng khối nhà 3D</td><td>Kết quả M1 + M2, ảnh mặt tiền</td><td>Đùn đa giác theo số tầng × cao tầng (mặc định 3,4 m/tầng nếu sổ không ghi, có ghi chú), chia tầng, áp ảnh mặt tiền, đổ bóng, xoay theo hướng nhà</td><td>Khung WebGL xoay/nghiêng/phóng; 3 góc nhìn: tổng thể · soi lộ giới · mặt tiền hẻm</td><td>Three.js (MIT) hoặc WebGL tự viết như bản mẫu · 0 token</td></tr>
+          <tr><td>M4 · Bản đồ 3 lớp</td><td>tiles.gnha.vn, lớp quy hoạch, vệ tinh/đường phố, vị trí thửa</td><td>MapLibre GL JS: pitch 45–60°, bearing theo hướng đường, bật/tắt từng lớp có độ mờ, lớp quan trọng không cho tắt hết</td><td>Cảnh xung quanh thửa: hướng đường, mặt tiền, hẻm, tiện ích; nút «Xem 3D thửa» chuyển sang M3</td><td>MapLibre GL JS (BSD-3-Clause) · 0 đ</td></tr>
+          <tr><td>M5 · Nhãn pháp lý trên cảnh 3D</td><td>Bề rộng/dài hẻm, khoảng cách ra mặt tiền đường, lộ giới, hướng/độ xoay</td><td>Gắn nhãn HTML theo tọa độ 3D, luôn quay mặt về người xem, không chồng nhau trên điện thoại</td><td>Nhãn «Hẻm 2,6 m», «Cách mặt tiền 36,98 m», «Lộ giới 5,14 m²», la bàn hướng</td><td>Tự viết · 0 đ</td></tr>
+          <tr><td>M6 · Tour chiều sâu 2–6 ảnh</td><td>2–6 ảnh (mặt tiền trước)</td><td>Mỗi ảnh là một trạm; hiệu ứng chiều sâu bằng dịch lớp ảnh theo độ sâu. Tùy chọn: ước lượng độ sâu bằng Depth Anything V2 Small (Apache-2.0) chạy trên trình duyệt, hoặc dùng bản đồ độ sâu tạo sẵn lúc đăng tin</td><td>Chế độ «Tham quan», chuyển trạm bằng mũi tên/chạm</td><td>0 token; nếu chạy mô hình trên máy người xem thì chỉ tốn thời gian tải mô hình lần đầu</td></tr>
+          <tr><td>M7 · Form Đăng tin 3D</td><td>2–6 ảnh + thông số sổ</td><td>Xem trước 3D ngay trong form, báo thiếu ảnh/thiếu thông số</td><td>Tin đăng 3D gắn vào tin Hội viên</td><td>Tự viết · 0 đ</td></tr>
+          <tr><td>M8 · Tầng 2: 360° &amp; splat</td><td>Ảnh 360°, file .splat/.ply/.spz/.ksplat</td><td>Kiểm tra định dạng và dung lượng, lưu file tĩnh, mở trình xem tương ứng</td><td>Tab «360°» / «Bản quét 3D» trong tin</td><td>Pannellum (MIT), Spark.js hoặc GaussianSplats3D (MIT) · 0 đ</td></tr>
+          <tr><td>M9 · Tầng 3: nhúng ngoài</td><td>Link Matterport / Polycam</td><td>Chỉ cho nhúng tên miền trong danh sách cho phép</td><td>Tab «Tour cao cấp»</td><td>Phí do bên đặt dịch vụ chịu</td></tr>
+          <tr><td>M10 · Căn cứ &amp; miễn trừ</td><td>—</td><td>Luôn hiện dưới khung 3D</td><td>Căn cứ pháp lý + «Dữ liệu tham khảo ban đầu, không thay xác nhận của cơ quan Nhà nước»</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Yêu cầu chung</h3>
+    <div class="g3">
+      <div class="card"><b style="color:var(--navy)">Điện thoại</b><p class="note" style="margin:4px 0 0">Khung khóa <code>100dvh</code> chống giựt; bảng thông tin tràn mép, kéo lên sát đỉnh; nút toàn màn hình cho khung 3D; chạm 1 ngón xoay, 2 ngón phóng.</p></div>
+      <div class="card"><b style="color:var(--navy)">Hiệu năng</b><p class="note" style="margin:4px 0 0">Chỉ khởi tạo WebGL khi khung 3D hiện trên màn hình; giảm độ phân giải trên máy yếu; ảnh nén WebP; file splat tải dần.</p></div>
+      <div class="card"><b style="color:var(--navy)">Ngôn ngữ Gnhà</b><p class="note" style="margin:4px 0 0">Tên nút tiếng Việt dễ hiểu (Khối nhà 3D, Soi lộ giới, Mặt tiền hẻm), không dùng thuật ngữ kỹ thuật; luôn có Góc nhìn Pháp lý Gnhà.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="lo-trinh" class="pb">
+  <div class="wrap">
+    <h2><span class="n">7</span>Lộ trình 3 giai đoạn &amp; dự toán hạ tầng</h2>
+    <div class="road" style="margin-top:12px">
+      <div class="ph"><b class="t">Giai đoạn 1 · Hoàn thiện Tầng 1 trên web mẫu</b><ul><li>Chuẩn hóa M1–M3 theo đúng Sổ đỏ (thêm chiều cao tầng, chiều dài).</li><li>Ghép M4 bản đồ 3 lớp nghiêng được bằng MapLibre GL JS với tile thật Gnhà.</li><li>Nhãn pháp lý M5 + tour M6.</li><li>Anh Thắng duyệt trên 1 link ghim.</li></ul></div>
+      <div class="ph"><b class="t">Giai đoạn 2 · Tầng 2 cho Hội viên</b><ul><li>Cho tải ảnh 360° và file splat.</li><li>Tích hợp Pannellum + Spark.js.</li><li>Hướng dẫn môi giới quét bằng Scaniverse Classic.</li><li>Giới hạn dung lượng mỗi tin.</li></ul></div>
+      <div class="ph"><b class="t">Giai đoạn 3 · Tầng 3 &amp; bàn giao</b><ul><li>Nhúng link Matterport/Polycam theo yêu cầu.</li><li>Anh Thắng chốt → bàn giao anh Nam đưa lên gnha-web-v2.</li><li>Đo lượt xem 3D, lượt đăng tin 3D của Hội viên.</li></ul></div>
+    </div>
+    <h3>Dự toán chi phí hạ tầng</h3>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Hạng mục</th><th>Tầng 1</th><th>Tầng 2</th><th>Tầng 3</th></tr></thead>
+        <tbody>
+          <tr><td>Phần mềm / thư viện</td><td>0 đ (Three.js MIT, MapLibre BSD-3-Clause)</td><td>0 đ (Pannellum MIT, Spark.js MIT; Scaniverse Classic miễn phí cho môi giới)</td><td>Gnhà 0 đ; bên đặt dịch vụ tự trả (ví dụ Matterport Professional 10 không gian 90 $/tháng theo năm)</td></tr>
+          <tr><td>Token / API AI</td><td>0 token</td><td>0 token</td><td>0 token phía Gnhà</td></tr>
+          <tr><td>Lưu trữ &amp; băng thông</td><td>Chỉ ảnh tin đăng + dữ liệu thửa, dùng hạ tầng hiện có</td><td>Thêm file 360°/splat; dung lượng mỗi file tùy cảnh quét → cần đo thực tế trước khi đặt giới hạn</td><td>Không lưu, chỉ nhúng</td></tr>
+          <tr><td>Thiết bị</td><td>Không cần</td><td>Điện thoại sẵn có của môi giới</td><td>Máy quét của bên cung cấp (ví dụ Matterport Pro3 từ 1.995 $)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="nguon">
+  <div class="wrap">
+    <h2><span class="n">8</span>Nguồn tra cứu &amp; căn cứ</h2>
+    <div class="card src" style="font-size:12.5px">
+      Tra ngày 28/12/2026: spline.design/pricing · matterport.com/plans · poly.cam/pricing · lumalabs.ai/pricing · tripo3d.ai/pricing · help.meshy.ai (giá gói Meshy) · docs.meshy.ai (credit) · hyper3d.ai/pricing · cesium.com/pricing · radiancefields.com/platforms/scaniverse và /luma-ai (nguồn tổng hợp) · GitHub/npm giấy phép: three.js MIT, maplibre-gl BSD-3-Clause, pannellum MIT, marzipano Apache-2.0, @photo-sphere-viewer/core MIT, Babylon.js Apache-2.0, CesiumJS Apache-2.0, gsplat &amp; nerfstudio Apache-2.0, supersplat / spark / GaussianSplats3D MIT, Depth-Anything-V2 Small Apache-2.0 (bản Base/Large/Giant CC-BY-NC-4.0, không dùng cho thương mại), Hunyuan3D-2.1 theo giấy phép cộng đồng Tencent.
+    </div>
+    <div class="legal" style="margin-top:12px">
+      <b>Căn cứ pháp lý:</b> Quyết định 05/2007/QĐ-BTNMT · Nghị quyết sắp xếp đơn vị hành chính năm 2025 · Luật Đất đai số 31/2024/QH15 · Thông tư 16/2025/TT-BXD · Nghị định 10/2022/NĐ-CP.<br>
+      <b>Miễn trừ trách nhiệm:</b> Mô hình 3D và thông tin hiển thị chỉ mang tính tham khảo ban đầu, được dựng theo số liệu Sổ đỏ và dữ liệu Gnhà do người đăng cung cấp/xác nhận, không thay thế xác nhận của cơ quan Nhà nước. Khuyến nghị xác minh bằng dịch vụ Kiểm tra BĐS Trọn gói có Luật sư Gnhà · 1900 58 88 57.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Gnhà tự thiết kế và tự viết 100% · Tài liệu họp anh Thắng – anh Nam 28/12/2026 (giờ VN) · <a href="./phac-thao-luong-thong-nhat-gnha.html#ban-thiet-ke-2812">← Về Bản thiết kế &amp; Luồng đi</a> · <a href="./index.html">Trang chủ web mẫu</a></div>
+</footer>
+</body>
+</html>

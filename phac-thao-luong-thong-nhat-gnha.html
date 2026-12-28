@@ -483,6 +483,26 @@ button.term{cursor:pointer;font-family:inherit}
 @media (max-width:640px){.terms,.tier3,.resgrid{grid-template-columns:1fr}}
 .term b{white-space:nowrap}
 </style>
+<style>
+.tdtd6{background:#fff;border:1px solid #FED7AA;border-left:6px solid #FF6A1A;border-radius:16px;padding:16px 18px;margin:18px 0;color:#1F2937;box-shadow:0 8px 22px -16px rgba(15,39,68,.4)}
+.tdtd6-hd{display:flex;gap:12px;align-items:flex-start}
+.tdtd6-ic{flex:none;width:40px;height:40px;border-radius:11px;background:#FFF7ED;display:grid;place-items:center;font-size:21px}
+.tdtd6 h3{margin:0 0 4px;color:#0F2744;font-size:17.5px;line-height:1.35}
+.tdtd6-hd p{margin:0;color:#475569;font-size:13.5px}
+.tdtd6-steps{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;counter-reset:tdtd}
+.tdtd6-steps li{counter-increment:tdtd;position:relative;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:10px 12px 10px 46px;font-size:13.5px;line-height:1.5}
+.tdtd6-steps li:before{content:counter(tdtd);position:absolute;left:10px;top:10px;width:26px;height:26px;border-radius:50%;background:#0F2744;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.tdtd6-steps li.new{background:#FFF7ED;border-color:#FDBA74}
+.tdtd6-steps li.new:before{background:#FF6A1A}
+.tdtd6-steps b{display:block;color:#0F2744;margin-bottom:2px}
+.tdtd6-steps i{color:#475569;font-style:normal;font-size:12.5px}
+.tdtd6-steps u{text-decoration:none;font-weight:700;color:#C2410C}
+.tdtd6-note{margin-top:12px;background:#0F2744;color:#fff;border-radius:12px;padding:10px 14px;font-size:14px}
+.tdtd6-note b{color:#FDBA74}
+.tdtd6-law{margin:10px 0 0;font-size:12px;color:#475569;line-height:1.55}
+@media (max-width:720px){.tdtd6-steps{grid-template-columns:1fr}.tdtd6{padding:14px}.tdtd6 h3{font-size:16px}}
+@media print{.tdtd6{break-inside:avoid}}
+</style>
 </head>
 <body>
 
@@ -493,6 +513,7 @@ button.term{cursor:pointer;font-family:inherit}
       <a href="#phan-1" data-nav="phan-1"><b>①</b> Chiến lược Lớp 1 / Lớp 2 &amp; Đường đi từ Trang chủ</a>
       <a href="#phan-2" data-nav="phan-2"><b>②</b> Sơ đồ luồng bấm thử theo 5 câu hỏi</a>
       <a href="#ban-thiet-ke-2812" data-nav="ban-thiet-ke-2812"><b>★</b> Bản thiết kế 28/12 &amp; 3D</a>
+      <a href="./thiet-ke-3d-bds-gnha.html"><b>🧊</b> Thiết kế &amp; So sánh 3D BĐS (Họp anh Nam)</a>
       <a href="#phan-3" data-nav="phan-3"><b>③</b> Bảng chốt đầu mục &amp; Căn cứ pháp lý</a>
     </nav>
   </div>
@@ -551,6 +572,7 @@ button.term{cursor:pointer;font-family:inherit}
       <a class="o" href="./ban-do-hop-nhat/index.html#tin/lvs">🧊 Tin đăng BĐS 3D<small>Khối 3D trên thửa + tham quan 3D</small></a>
       <a href="./bo-gia-tri-mien-phi-gnha.html">🎁 Bộ giá trị miễn phí<small>5 nhóm khách · mở 1 chạm</small></a>
       <a class="o" href="#ban-thiet-ke-2812">📐 Bản thiết kế &amp; Luồng đi<small>Trang này · tài liệu họp</small></a>
+      <a class="o" href="./thiet-ke-3d-bds-gnha.html" style="background:#FF6A1A">🧊 Thiết kế &amp; So sánh 3D BĐS (Họp anh Nam)<small>Bảng so sánh · sơ đồ 3 tầng · mockup · spec</small></a>
     </div>
 
     <h3>1. Đường đi của khách (Trang chủ → Bản đồ → Chốt tiền)</h3>
@@ -596,6 +618,22 @@ button.term{cursor:pointer;font-family:inherit}
       <div class="cd"><b class="t">Anh Nam</b>Ước lượng đưa bản hợp nhất vào gnha-web-v2 (chưa đẩy GitLab khi chưa chốt); phương án máy chủ dựng 3D giai đoạn 2.</div>
       <div class="cd"><b class="t">Đội nội dung / Hội viên</b>Kịch bản giới thiệu quyền lợi «Tin đăng 3D + Tự dựng 3D» cho Gói Hội viên 1.990.000 đ/năm.</div>
     </div>
+
+    
+<!-- ===== TÁC DỤNG BAN ĐẦU CỦA BỘ CÔNG CỤ TỌA ĐỘ GNHÀ · 6 BƯỚC (anh Thắng dặn 28/12/2026) ===== -->
+<section class="tdtd6" id="tac-dung-toa-do-6-buoc" aria-labelledby="tdtd6-title">
+  <div class="tdtd6-hd"><span class="tdtd6-ic">📐</span><div><h3 id="tdtd6-title">Tác dụng ban đầu của Bộ công cụ tọa độ Gnhà — Dành cho Công ty đo vẽ &amp; Công ty xây dựng (6 bước)</h3><p>Dành cho Kỹ sư đo vẽ, Công ty đo vẽ và Công ty xây dựng: dùng cặp tọa độ tham chiếu từ Gnhà để định vị và đối chiếu nhanh trước khi đo chính thức.</p></div></div>
+  <ol class="tdtd6-steps">
+    <li><b>Bước 1 · Nhập thông tin thửa đất</b><span>Công ty đo vẽ vào Gnhà nhập thông tin thửa đất (số tờ, số thửa, vị trí).</span></li>
+    <li><b>Bước 2 · Nhận cặp tọa độ tham chiếu ban đầu</b><span>Bộ chuyển đổi hệ tọa độ VN-2000 cung cấp cặp tọa độ tham chiếu ban đầu của thửa. <i>Căn cứ: QĐ 05/2007/QĐ-BTNMT, TT 24/2025/TT-BNNMT.</i></span></li>
+    <li><b>Bước 3 · Định vị nhanh &amp; đối chiếu quy hoạch</b><span>Dùng tọa độ đó định vị nhanh trên thực địa, đối chiếu ranh quy hoạch, chỉ giới xây dựng, lộ giới trước khi đo. <i>Căn cứ: TT 16/2025/TT-BXD.</i></span></li>
+    <li class="new"><b>Bước 4 · Niêm vị trí tại thửa &amp; đưa tọa độ điểm niêm vào Chứng thư thẩm định giá</b><span>Khi xuống hiện trường, đơn vị đo vẽ/khảo sát thực hiện <u>niêm một vị trí</u> (đóng cọc, đánh dấu ngay tại thửa đất) và lấy cặp tọa độ chính xác tại điểm niêm đó — kết hợp cùng dữ liệu tọa độ tham chiếu từ Gnhà để <u>đưa thẳng vào Chứng thư thẩm định giá</u>, giúp định danh chính xác vị trí tài sản.</span></li>
+    <li><b>Bước 5 · Đo thực địa xác nhận</b><span>Xuống hiện trường đo thực địa xác nhận theo Thông tư 26/2024/TT-BTNMT (sai số 5–7 cm ở tỷ lệ 1:200–1:500), ký xác nhận với các hộ giáp ranh, lập mảnh trích đo.</span></li>
+    <li><b>Bước 6 · Nộp hồ sơ</b><span>Nộp hồ sơ cho Văn phòng Đăng ký đất đai — trách nhiệm pháp lý thuộc đơn vị đo vẽ có giấy phép. <i>Căn cứ: Luật Đất đai số 31/2024/QH15.</i></span></li>
+  </ol>
+  <div class="tdtd6-note"><b>⏱️ Gnhà giúp TIẾT KIỆM THỜI GIAN định vị và đối chiếu ban đầu</b>, cung cấp dữ liệu tọa độ tham chiếu đầu vào; <b>không thay thế bước đo chính thức có đóng dấu</b> của đơn vị đo vẽ có giấy phép.</div>
+  <p class="tdtd6-law"><b>Căn cứ pháp lý:</b> QĐ 05/2007/QĐ-BTNMT · TT 24/2025/TT-BNNMT · TT 16/2025/TT-BXD · TT 26/2024/TT-BTNMT · Luật Đất đai số 31/2024/QH15. <b>Miễn trừ trách nhiệm:</b> Tọa độ và dữ liệu trên Gnhà chỉ mang tính tham khảo, tham chiếu ban đầu, không thay thế kết quả đo đạc và xác nhận của đơn vị đo vẽ có giấy phép hoặc cơ quan Nhà nước. Cần kết luận chắc chắn: dùng dịch vụ Kiểm tra BĐS Trọn gói có Luật sư Gnhà · 1900 58 88 57.</p>
+</section>
 
     <div class="law"><b>Căn cứ pháp lý:</b> QĐ 05/2007/QĐ-BTNMT (hệ tọa độ VN-2000) · Nghị quyết sắp xếp đơn vị hành chính 2025 · Luật Đất đai số 31/2024/QH15 · Thông tư 16/2025/TT-BXD · Nghị định 10/2022/NĐ-CP (lệ phí trước bạ).<br><b>Miễn trừ trách nhiệm:</b> Dữ liệu và mô hình 3D chỉ mang tính tham khảo ban đầu, không thay thế xác nhận của cơ quan Nhà nước. Khuyến nghị xác minh bằng dịch vụ Kiểm tra BĐS Trọn gói có Luật sư Gnhà.</div>
   </div>
