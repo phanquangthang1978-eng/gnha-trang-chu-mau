@@ -1160,6 +1160,20 @@
   function dirUrl(lat, lng) {
     return "https://www.google.com/maps/dir/?api=1&destination=" + lat + "," + lng + "&travelmode=driving";
   }
+
+  function enableLeafletSat() {
+    var btn = document.querySelector('button[data-base="vetinh"]');
+    if (btn && !btn.classList.contains("on")) btn.click();
+    var qh = document.querySelector(".leaflet-qh-pane");
+    if (qh) qh.style.opacity = "0.38";
+  }
+  function focusParcel(host) {
+    showSatellite(host);
+    var tren = host && host.querySelector('[data-g3v="tren"]');
+    if (tren) tren.click();
+    if (host && host.scrollIntoView) host.scrollIntoView({ behavior: "smooth", block: "center" });
+    showPhotos();
+  }
   function showPhotos() {
     var box = document.getElementById("gnhaStayPhotos");
     if (!box) {
@@ -1195,8 +1209,7 @@
       block.appendChild(pin);
       pin.addEventListener("click", function (e) {
         e.preventDefault(); e.stopPropagation();
-        showSatellite(host);
-        showPhotos();
+        focusParcel(host);
       });
     }
     var lab = null;
@@ -1206,7 +1219,8 @@
     if (lab) {
       var lr = lab.getBoundingClientRect(), br = block.getBoundingClientRect();
       pin.style.left = (lr.left + lr.width / 2 - br.left) + "px";
-      pin.style.top = (lr.top + lr.height / 2 - br.top + 8) + "px";
+      pin.style.top = (lr.top + lr.height / 2 - br.top + 2) + "px";
+      pin.style.zIndex = "24";
       pin.hidden = false;
     } else {
       pin.style.left = "50%";
@@ -1222,8 +1236,7 @@
       var b = e.target.closest("[data-g3-stay]");
       if (!b) return;
       e.preventDefault();
-      showSatellite(host);
-      showPhotos();
+      focusParcel(host);
     });
   }
   var mapPin = null;
@@ -1244,6 +1257,7 @@
     if (!mapPin) {
       mapPin = L.marker(latlng, { zIndexOffset: 1200, icon: L.divIcon({ className: "gnha-map-pin", iconSize: [44, 54], iconAnchor: [22, 54], html: '<button type="button" class="gnha-target-pin" style="position:relative;transform:none" aria-label="Tới vị trí thửa"><span class="tag">Tâm thửa</span><span class="drop"></span><span class="pulse"></span></button>' }) }).addTo(map);
       mapPin.on("click", function () {
+        enableLeafletSat();
         map.flyTo(mapPin.getLatLng(), 19, { duration: 0.8 });
         showPhotos();
       });
@@ -1255,7 +1269,7 @@
       var c2 = latlng;
       row.innerHTML = '<button type="button" data-gnha-goto="1">Tới vị trí thửa</button><a target="_blank" rel="noopener" href="' + dirUrl(c2.lat, c2.lng) + '">Chỉ đường tới nơi</a>';
       panel.insertBefore(row, panel.firstChild);
-      row.querySelector("button").onclick = function () { map.flyTo(mapPin.getLatLng(), 19, { duration: 0.8 }); showPhotos(); };
+      row.querySelector("button").onclick = function () { enableLeafletSat(); map.flyTo(mapPin.getLatLng(), 19, { duration: 0.8 }); showPhotos(); };
     }
   }
   function enhancePins() {
@@ -1264,7 +1278,7 @@
     document.querySelectorAll("[data-g3-stay]").forEach(function (b) {
       if (b.dataset.stayBound) return;
       b.dataset.stayBound = "1";
-      b.addEventListener("click", function (e) { e.preventDefault(); showPhotos(); });
+      b.addEventListener("click", function (e) { e.preventDefault(); focusParcel(b.closest(".g3n") || document.querySelector(".g3n")); });
     });
     syncMapPin();
   }

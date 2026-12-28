@@ -71,11 +71,11 @@
 .ghs-next[hidden]{display:none!important}
 
 /* Ghim mục tiêu lớn trên bản đồ / 3D Gnhà */
-.gnha-target-pin{position:absolute;z-index:7;width:44px;height:54px;border:0;background:transparent;padding:0;cursor:pointer;transform:translate(-50%,-100%);pointer-events:auto}
+.gnha-target-pin{position:absolute;z-index:24;width:44px;height:54px;border:0;background:transparent;padding:0;cursor:pointer;transform:translate(-50%,-100%);pointer-events:auto}
 .gnha-target-pin .drop{display:block;width:40px;height:40px;margin:0 auto;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(145deg,#FF6A2A,#DC2626);border:3px solid #fff;box-shadow:0 8px 18px rgba(220,38,38,.45)}
 .gnha-target-pin .drop:after{content:"";position:absolute;left:12px;top:12px;width:12px;height:12px;border-radius:50%;background:#fff}
 .gnha-target-pin .pulse{position:absolute;left:50%;bottom:-6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:rgba(234,88,12,.35);animation:gnhaPulse 1.6s ease-out infinite}
-.gnha-target-pin .tag{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);white-space:nowrap;background:#0F2744;color:#fff;font:800 11px/1 Inter,sans-serif;padding:5px 8px;border-radius:999px;border:1.5px solid #F97316}
+.gnha-target-pin .tag{position:absolute;left:calc(100% + 4px);bottom:auto;top:10px;transform:none;white-space:nowrap;background:#0F2744;color:#fff;font:800 11px/1 Inter,sans-serif;padding:5px 8px;border-radius:999px;border:1.5px solid #F97316}
 @keyframes gnhaPulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
 .gnha-map-pin{background:transparent!important;border:0!important}
 .gnha-stay-photos{position:fixed;inset:auto 16px 16px auto;z-index:8000;width:min(420px,calc(100vw - 24px));background:#fff;border-radius:16px;box-shadow:0 24px 50px -20px rgba(15,39,68,.55);border:1px solid #E5E9F0;overflow:hidden}
