@@ -218,10 +218,10 @@
 
   function blockView(host, p0, hooks) {
     hooks = hooks || {};
-    var o = normP(p0), LY = { qh: true, lg: true, dc: false, ngap: false, ti: false, nha: true, vt: 0.5, sc: "do" };
+    var o = normP(p0), LY = { qh: true, lg: true, dc: false, ngap: false, ti: false, nha: true, vt: 0.5, sc: "do", hem: true, ranh: true }, BARE = null;
     var wrap = document.createElement("div"); wrap.className = "g3n-block";
     wrap.innerHTML = '<canvas class="g3n-cv" aria-label="Mô hình 3D khối nhà trên nền bản đồ Gnhà"></canvas><div class="g3n-lbls"></div>' +
-      '<div class="g3n-tools"><button type="button" data-g3p="so">📋 Sổ đỏ</button><button type="button" data-g3p="lop">🗂️ 6 lớp</button><a class="g3n-sv" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + GEO.anchor[0] + "," + GEO.anchor[1] + '">📍 Street View</a></div>' +
+      '<div class="g3n-tools"><button type="button" data-g3p="so">📋 Sổ đỏ</button><button type="button" data-g3p="lop">🗂️ 6 lớp</button><button type="button" data-g3k="nha" class="g3n-k">🏠 Ẩn khối nhà 3D</button><button type="button" data-g3k="vt" class="g3n-k">🛰️ Tắt ảnh hiện trạng</button><a class="g3n-sv" target="_blank" rel="noopener" href="https://www.google.com/maps/@' + GEO.anchor[0] + "," + GEO.anchor[1] + ',120a,35y,315h,45t/data=!3m1!1e1">🌐 Google Maps Vệ tinh 3D</a><a class="g3n-sv" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + GEO.anchor[0] + "," + GEO.anchor[1] + '">📍 Street View</a></div>' +
       '<div class="g3n-chips"></div><div class="g3n-hud" hidden></div>' +
       '<div class="g3n-vt"><span>🛰️ Vệ tinh hiện trạng</span><input type="range" min="0" max="100" data-g3op="vt" aria-label="Giao thoa vệ tinh hiện trạng thật và bản đồ Gnhà"><span>🗺️ Bản đồ Gnhà</span></div>' +
       '<div class="g3n-pn" data-pn="so" hidden></div><div class="g3n-pn" data-pn="lop" hidden></div><button type="button" class="g3n-tab" data-g3p="lop" title="Mở lại bảng lớp">🗂️ Lớp</button>' +
@@ -229,6 +229,16 @@
       '<div class="g3n-comp"><div class="ring"><i class="n"></i><b>B</b><i class="f"></i></div><span class="t"></span></div>' +
       '<details class="g3n-foot"><summary>⚖️ Căn cứ pháp lý · nguồn dữ liệu · miễn trừ</summary><div></div></details>';
     host.appendChild(wrap);
+    /* Bật/tắt khối nhà 3D (lộ trọn ảnh vệ tinh thật của mái nhà và hẻm, chỉ giữ viền ranh thửa) + bật/tắt ảnh hiện trạng thật */
+    function keyUi() { var a = wrap.querySelector('[data-g3k="nha"]'), v = wrap.querySelector('[data-g3k="vt"]'); if (a) { a.textContent = BARE ? "🏠 Hiện khối nhà 3D" : "🏠 Ẩn khối nhà 3D"; a.classList.toggle("on", !!BARE); } if (v) { v.textContent = LY.vt > 0.01 ? "🛰️ Tắt ảnh hiện trạng" : "🛰️ Bật ảnh hiện trạng"; v.classList.toggle("on", LY.vt <= 0.01); } var r = wrap.querySelector('[data-g3op="vt"]'); if (r) r.value = Math.round(LY.vt * 100); host.classList.toggle("g3n-bare", !!BARE); }
+    function setBare(on) {
+      if (on && !BARE) { BARE = { nha: LY.nha, qh: LY.qh, lg: LY.lg, hem: LY.hem, vt: LY.vt }; LY.nha = LY.qh = LY.lg = LY.hem = false; LY.vt = 1; try { go("tren"); } catch (er) {} }
+      else if (!on && BARE) { Object.keys(BARE).forEach(function (k) { LY[k] = BARE[k]; }); BARE = null; }
+      applyLayers(); keyUi();
+    }
+    wrap.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-g3k]"); if (!b) return; e.stopPropagation();
+      if (b.dataset.g3k === "nha") setBare(!BARE); else { LY.vt = LY.vt > 0.01 ? 0 : (BARE ? 1 : 0.5); applyLayers(); keyUi(); } });
+    wrap.__bare = setBare;
     wrap.querySelector('[data-g3op="vt"]').value = Math.round(LY.vt * 100);
     var cv = wrap.querySelector("canvas"), S = Scene(cv);
     if (!S) { wrap.innerHTML = '<div class="g3n-nogl">Thiết bị chưa bật WebGL · đang hiện ảnh bản đồ Gnhà thay thế.<img src="./assets/gnha-tile-mosaic-z19.jpg" alt=""></div>'; return { stop: function () {}, set: function () {}, state: function () { return { nogl: true }; } }; }
@@ -266,7 +276,7 @@
       th = o.goc * Math.PI / 180; sn = Math.sin(th); cs = Math.cos(th);
       W = o.ngang; Dd = o.dai; var FH = o.caoTang, N = o.tang; H = N * FH; dLg = Math.min(o.dtLg / W, Dd * 0.6);
       var x0 = -W / 2, x1 = W / 2, f = LY.dc ? terrF(LY.sc) : null, m17 = MOSMETA[17], m19 = MOSMETA[19];
-      var G17 = "./assets/gnha-tile-mosaic-z17.jpg", G19 = "./assets/gnha-tile-mosaic-z19.jpg", V17 = "./assets/sat-mosaic-z17.jpg", V19 = "./assets/sat-mosaic-z19.jpg";
+      var G17 = "./assets/gnha-tile-mosaic-z17.jpg", G19 = "./assets/gnha-tile-mosaic-z19.jpg", V17 = "./assets/sat-mosaic-z17.jpg", V19 = "./assets/sat-mosaic-z19.jpg?v=z20";
       /* NỀN: bản đồ Gnhà (bắt buộc) + giao thoa vệ tinh hiện trạng thật */
       if (!f) {
         S.plane(-2500, -2500, 2500, 2500, 0, hex("#E9E4DC"), "ground", { grp: "nen" });
@@ -289,10 +299,12 @@
       /* LỚP 2 · ĐƯỜNG VÀO + LỘ GIỚI + CHỈ GIỚI */
       var ts = GEO.truongSa.map(function (q) { return g2s(q[0], q[1]); }), hr = GEO.hem.map(function (q) { return g2s(q[0], q[1]); });
       poly(ts, 10, 0, hex("#1F2937", 0.62), "lg"); poly(ts, 0.25, 0, hex("#FACC15", 0.95), "lg");
-      poly(hr, o.hem, 0, hex("#334155", 0.72), "lg");
-      poly(hr, 0.55, 0, hex("#FB923C", 0.95), "lg");
+      poly(hr, o.hem, 0, hex("#334155", 0.72), "hem");
+      poly(hr, 0.55, 0, hex("#FB923C", 0.95), "hem");
       for (var i = 0; i < hr.length - 1; i++) { var a = hr[i], b = hr[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz), ux = dx / L, uz = dz / L;
-        for (var s = 3; s < L - 1; s += 5) { var c0 = [a[0] + ux * s, a[1] + uz * s]; S.tri([c0[0] + ux * 1.1, c0[1] + uz * 1.1], [c0[0] - uz * 0.75, c0[1] + ux * 0.75], [c0[0] + uz * 0.75, c0[1] - ux * 0.75], 0, hex("#FFF7ED", 0.95), { grp: "lg", tag: "glow" }); } }
+        for (var s = 3; s < L - 1; s += 5) { var c0 = [a[0] + ux * s, a[1] + uz * s]; S.tri([c0[0] + ux * 1.1, c0[1] + uz * 1.1], [c0[0] - uz * 0.75, c0[1] + ux * 0.75], [c0[0] + uz * 0.75, c0[1] - ux * 0.75], 0, hex("#FFF7ED", 0.95), { grp: "hem", tag: "glow" }); } }
+      /* Viền ranh thửa mảnh để định vị (giữ lại khi ẩn khối nhà 3D) */
+      [[[x0, 0], [x1, 0]], [[x1, 0], [x1, Dd]], [[x1, Dd], [x0, Dd]], [[x0, Dd], [x0, 0]]].forEach(function (e) { S.strip(e[0], e[1], 0.3, 0.05, hex("#FB4114", 1), { grp: "ranh" }); });
       if (dLg > 0.001) {
         S.plane(x0, 0, x1, dLg, 0, hex("#EF4444", 0.45), "lgfloor", { grp: "lg" });
         for (var k2 = -W - 2; k2 < dLg + W + 2; k2 += 0.42) { var bb = k2 - x0 - W, xa = Math.max(x0, -bb), xb = Math.min(x1, dLg - bb); if (xa < xb) S.strip([xa, xa + bb], [xb, xb + bb], 0.07, 0, hex("#7F1D1D", 0.85), { grp: "lg" }); }
