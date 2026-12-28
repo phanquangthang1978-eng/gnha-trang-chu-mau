@@ -264,6 +264,9 @@
     bubble("me", esc(q));
     var a = answer(q);
     bubble("bot", esc(a.t) + (a.go && a.go.length ? '<div class="hnht-chat-go">' + a.go.map(function (g) { return '<button type="button" data-chat-go="' + g[0] + '">' + esc(g[1]) + " →</button>"; }).join("") + "</div>" : ""));
+    /* Cuộn để câu hỏi vừa gửi nằm đầu khung, không cắt ngang tin cũ phía trên */
+    var log = chat.querySelector("[data-chat-log]"), mes = log.querySelectorAll(".hnht-chat-m.me"), last = mes[mes.length - 1];
+    if (last) { var top = last.getBoundingClientRect().top - log.getBoundingClientRect().top + log.scrollTop - 6; if (log.scrollHeight - top > log.clientHeight * 0.45) log.scrollTop = Math.max(0, top); }
   }
   function openChat(ctx, from) {
     ensureChat(); chatCtx = STEP[ctx] ? ctx : "t1"; chatFrom = from || chatFrom;
