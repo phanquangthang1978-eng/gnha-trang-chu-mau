@@ -62,3 +62,16 @@
 .qsd-plab .qsd-old{display:none;font-weight:700}
 .qsd-show-old .qsd-plab .qsd-old{display:inline}
 .leaflet-marker-icon.qsd-plab{width:auto!important;margin-left:0!important}
+
+/* 2 tầng: mặt trước đơn giản; phần kỹ thuật chỉ hiện khi mở «Chế độ chuyên sâu / Đo vẽ» */
+#quet-so-do:not(.qsd-deep) .qsd-side,
+#quet-so-do:not(.qsd-deep) .qsd-color,
+#quet-so-do:not(.qsd-deep) .qsd-mode [data-qsd-color],
+#quet-so-do:not(.qsd-deep) .qsd-flows .qsd-export { display: none !important; }
+#quet-so-do .qsd-mode #qsdAdvBtn { min-height: 52px; font-size: 17px; }
+@media (max-width: 600px) {
+  .qsd-simple { grid-template-columns: 1fr; }
+  .qsd-big { min-height: 68px; font-size: 19px; }
+  .qsd-help a, .qsd-help button { min-height: 52px; font-size: 17px; width: 100%; justify-content: center; }
+  #quet-so-do .qsd-mode #qsdAdvBtn { width: 100%; }
+}

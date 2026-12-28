@@ -2,11 +2,12 @@
 (function () {
   "use strict";
 
+  /* Thửa mẫu 69, tờ 11 · 1046/17 Trường Sa: ngang 3,53 m × dài 13,87 m = 48,96 m² (khớp sổ mẫu ~48,1–48,99 m²) */
   var SAMPLE = [
     { diem: "1", x: 1193473.277, y: 603045.309, z: "", note: "Mẫu Sổ đỏ thửa 69, tờ 11" },
-    { diem: "2", x: 1193484.406, y: 603067.148, z: "", note: "" },
-    { diem: "3", x: 1193462.316, y: 603078.153, z: "", note: "" },
-    { diem: "4", x: 1193451.187, y: 603056.313, z: "", note: "" }
+    { diem: "2", x: 1193487.147, y: 603045.309, z: "", note: "" },
+    { diem: "3", x: 1193487.147, y: 603048.839, z: "", note: "" },
+    { diem: "4", x: 1193473.277, y: 603048.839, z: "", note: "" }
   ];
 
   var state = {
@@ -446,6 +447,37 @@
     });
   }
 
+
+  /* Giãn nhãn tỉnh: ở zoom toàn quốc, nhãn chồng nhau (nhất là phía Bắc) được đẩy lệch nhẹ;
+     nếu vẫn chồng thì ẩn bớt, zoom vào thì bung đủ lại. */
+  function declutterLabels() {
+    if (!map) return;
+    var els = [].slice.call(document.querySelectorAll("#qsdMap .leaflet-marker-icon.qsd-plab"));
+    els.forEach(function (el) { el.style.marginTop = "0px"; el.style.marginLeft = "0px"; el.style.visibility = ""; el.dataset.g4hide = ""; });
+    var z = map.getZoom();
+    if (z >= 8) return;
+    var placed = [];
+    function rectOf(el) {
+      var r = el.getBoundingClientRect();
+      var mt = parseFloat(el.style.marginTop) || 0, ml = parseFloat(el.style.marginLeft) || 0;
+      return { l: r.left, t: r.top, r: r.right, b: r.bottom, mt: mt, ml: ml };
+    }
+    function hit(a, b) { return !(a.r + 2 < b.l || b.r + 2 < a.l || a.b + 1 < b.t || b.b + 1 < a.t); }
+    els.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
+    els.forEach(function (el) {
+      if (getComputedStyle(el).display === "none") return;
+      var tries = [0, -12, 12, -22, 22, -32, 32];
+      var ok = false;
+      for (var i = 0; i < tries.length && !ok; i++) {
+        el.style.marginTop = tries[i] + "px";
+        var rc = el.getBoundingClientRect();
+        var box = { l: rc.left, t: rc.top, r: rc.right, b: rc.bottom };
+        if (!placed.some(function (q) { return hit(box, q); })) { placed.push(box); ok = true; }
+      }
+      if (!ok) { el.style.marginTop = "0px"; el.style.visibility = "hidden"; el.dataset.g4hide = "1"; }
+    });
+  }
+
   function addProvinceLabels(fc, cls) {
     var group = L.layerGroup();
     fc.features.forEach(function (f) {
@@ -593,6 +625,9 @@
     });
 
     map.on("zoomend", syncKh);
+    map.on("zoomend moveend", function () { setTimeout(declutterLabels, 60); });
+    setTimeout(declutterLabels, 800);
+    setTimeout(declutterLabels, 2500);
     map.on("mousemove", function (e) {
       $("qsdHover").innerHTML = hoverText(e.latlng);
     });
@@ -636,7 +671,7 @@
         "</div>" +
         '<p class="qsd-note" id="qsdUploadNote">Sổ cũ không có bảng tọa độ thì bấm «Chấm trực tiếp trên bản đồ / Khoanh vùng».</p>' +
         '<div class="qsd-mode">' +
-          '<button type="button" id="qsdAdvBtn">Mở chế độ chuyên sâu cho môi giới, đo vẽ, thẩm định giá</button>' +
+          '<button type="button" id="qsdAdvBtn">Chế độ chuyên sâu / Đo vẽ ▾</button>' +
           '<button type="button" data-qsd-color="tt16" class="on">Chuẩn Bộ Xây dựng (TT 16/2025/TT-BXD)</button>' +
           '<button type="button" data-qsd-color="gnha">Tông Gnhà dịu mắt</button>' +
         "</div>" +
@@ -746,6 +781,10 @@
     });
     $("qsdAdvBtn").addEventListener("click", function () {
       $("qsdAdv").classList.toggle("on");
+      var on = $("qsdAdv").classList.contains("on");
+      document.getElementById("quet-so-do").classList.toggle("qsd-deep", on);
+      this.textContent = on ? "Đóng chế độ chuyên sâu / Đo vẽ ▴" : "Chế độ chuyên sâu / Đo vẽ ▾";
+      setTimeout(function () { if (map) map.invalidateSize(); }, 80);
     });
     document.querySelectorAll("[data-qsd-color]").forEach(function (b) {
       b.addEventListener("click", function () { setColorMode(b.getAttribute("data-qsd-color")); });
