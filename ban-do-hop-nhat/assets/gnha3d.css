@@ -172,3 +172,7 @@ html.g3n-lock,html.g3n-lock body{overflow:hidden!important}
 .g3n-bar .g3n-chips .chip{transform:none;box-shadow:none}
 .g3n-fs>.g3n-top .g3n-acts [data-g3a="fs"]{position:fixed!important;top:max(10px,env(safe-area-inset-top))!important;right:max(10px,env(safe-area-inset-right))!important;z-index:2147483647!important;background:#FB4114!important;color:#fff!important;border:2px solid #fff!important;padding:11px 16px!important;font:800 14px/1 Inter,sans-serif!important;border-radius:999px!important;box-shadow:0 6px 18px rgba(0,0,0,.45)!important}
 .g3n-fs>.g3n-top{padding-top:max(6px,env(safe-area-inset-top))}
+.g3n-stg .g3n-zoom{position:absolute;left:8px;bottom:42px;z-index:7;display:flex;flex-direction:column;gap:4px}
+.g3n-stg .g3n-zoom button{width:34px;height:34px;border-radius:10px;border:1px solid #E2E8F0;background:rgba(255,255,255,.96);color:#241F1F;font:800 19px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 10px rgba(15,23,42,.2);padding:0}
+.g3n-stg .g3n-zoom button[data-g3z="fit"]{font-size:15px}
+.g3n-stg .g3n-zoom button:active{background:#FD6D41;color:#fff}

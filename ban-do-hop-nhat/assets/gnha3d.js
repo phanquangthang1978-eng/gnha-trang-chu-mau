@@ -250,6 +250,16 @@
         ab.addEventListener("click", function (e) { e.stopPropagation(); var h = wrap.closest(".g3n"), a = h && h.querySelector('[data-g3a="auto"]'); if (a) { a.click(); ab.textContent = a.textContent; } }); }
     })();
     wrap.__lay = function () {};
+    /* Cụm nút Phóng to / Thu nhỏ / Vừa khung ở mép phải dưới khung 3D */
+    (function () {
+      var stg = wrap.querySelector(".g3n-stg"); if (!stg) return; var z = document.createElement("div"); z.className = "g3n-zoom";
+      z.innerHTML = '<button type="button" data-g3z="in" title="Phóng to" aria-label="Phóng to">+</button><button type="button" data-g3z="out" title="Thu nhỏ" aria-label="Thu nhỏ">−</button><button type="button" data-g3z="fit" title="Vừa khung" aria-label="Vừa khung">⤾</button>';
+      stg.appendChild(z);
+      z.addEventListener("click", function (e) { var b = e.target.closest("[data-g3z]"); if (!b) return; e.stopPropagation(); var k = b.dataset.g3z;
+        if (k === "fit") { go(focus || "hanhtrinh"); return; }
+        var to = Object.assign({}, V); to.dist = Math.max(7, Math.min(650, V.dist * (k === "in" ? 0.72 : 1.38))); auto = false; tw = { f: Object.assign({}, V), t: to, s: performance.now() }; });
+    })();
+    wrap.__view = function () { return { dist: V.dist, pitch: V.pitch, yaw: V.yaw, focus: focus }; };
     wrap.querySelector('[data-g3op="vt"]').value = Math.round(LY.vt * 100);
     var cv = wrap.querySelector("canvas"), S = Scene(cv);
     if (!S) { wrap.innerHTML = '<div class="g3n-nogl">Thiết bị chưa bật WebGL · đang hiện ảnh bản đồ Gnhà thay thế.<img src="./assets/gnha-tile-mosaic-z19.jpg" alt=""></div>'; return { stop: function () {}, set: function () {}, state: function () { return { nogl: true }; } }; }
@@ -325,7 +335,7 @@
       }
       S.plane(x0, dLg, x1, Dd, 0, hex("#16A34A", 0.38), "safe", { grp: "lg" });
       var ent = hr[0], mid = hr[Math.max(0, Math.floor(hr.length / 2) - 0)];
-      lab([ts[Math.min(ts.length - 1, Math.floor(ts.length / 2) + 1)][0], 0.4, ts[Math.min(ts.length - 1, Math.floor(ts.length / 2) + 1)][1]], "🛣️ Đường " + esc(o.duong), "m", 0, "lg");
+      lab([ts[Math.max(0, Math.floor(ts.length / 2) - 1)][0], 0.4, ts[Math.max(0, Math.floor(ts.length / 2) - 1)][1]], "🛣️ Đường " + esc(o.duong), "m", 0, "lg");
       (function () { var a = ts[Math.max(0, Math.floor(ts.length / 2) - 4)]; if (a) lab([a[0], 0.3, a[1]], "Đường " + esc(o.duong) + " (đường chính)", "m", 3, "lg"); })();
       lab([ent[0], 0.6, ent[1]], "📍 Đầu Hẻm 1046 " + esc(o.duong), "c", 1, "lg");
       /* Lộ giới hẻm quy hoạch 5 m: 2 nét đứt dọc hẻm (dữ liệu quy hoạch mẫu Gnhà của thửa) */
@@ -481,7 +491,7 @@
       if (k === "lg") return { yaw: -0.5, pitch: 0.62, dist: 17, tx: 0, ty: 2.2, tz: dLg };
       if (k === "mt") return { yaw: 0.08, pitch: 0.2, dist: Math.max(15, H * 1.3), tx: 0, ty: H * 0.45, tz: 0 };
       if (k === "duong") return { yaw: -0.45, pitch: 0.95, dist: 62, tx: hx[0] * 0.45, ty: 0, tz: hx[1] * 0.45 + 2 };
-      if (k === "tren") return { yaw: Math.atan2(sn, -cs), pitch: 1.47, dist: 95, tx: hx[0] * 0.4, ty: 0, tz: hx[1] * 0.4 + 3 };
+      if (k === "tren") return { yaw: 0, pitch: 1.535, dist: asp < 0.9 ? 52 : 40, tx: 0, ty: 0, tz: Dd / 2 }; /* nhìn thẳng đứng, trục dài thửa dọc màn hình: thửa 4,10 × 11,95 m vuông góc, đúng tỷ lệ */
       if (k === "khu") return { yaw: V.yaw || -0.6, pitch: 0.72, dist: 230, tx: -10, ty: 0, tz: 8 };
       return { yaw: -0.95, pitch: 0.72, dist: Math.max(72, H * 4.5), tx: hx[0] * 0.5, ty: H * 0.15, tz: hx[1] * 0.5 + 2 };
     }
