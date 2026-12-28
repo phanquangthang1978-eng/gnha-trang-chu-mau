@@ -266,7 +266,15 @@
     bubble("bot", esc(a.t) + (a.go && a.go.length ? '<div class="hnht-chat-go">' + a.go.map(function (g) { return '<button type="button" data-chat-go="' + g[0] + '">' + esc(g[1]) + " →</button>"; }).join("") + "</div>" : ""));
     /* Cuộn để câu hỏi vừa gửi nằm đầu khung, không cắt ngang tin cũ phía trên */
     var log = chat.querySelector("[data-chat-log]"), mes = log.querySelectorAll(".hnht-chat-m.me"), last = mes[mes.length - 1];
-    if (last) { var top = last.getBoundingClientRect().top - log.getBoundingClientRect().top + log.scrollTop - 6; if (log.scrollHeight - top > log.clientHeight * 0.45) log.scrollTop = Math.max(0, top); }
+    if (last) {
+      /* Chừa khoảng trống cuối khung để câu hỏi vừa gửi cuộn được lên đầu, không lộ mẩu tin cũ */
+      var sp = log.querySelector("[data-chat-sp]");
+      if (!sp) { sp = document.createElement("div"); sp.setAttribute("data-chat-sp", "1"); sp.setAttribute("aria-hidden", "true"); sp.style.flex = "0 0 auto"; }
+      sp.style.height = Math.max(0, log.clientHeight - 12) + "px";
+      log.appendChild(sp);
+      var top = last.getBoundingClientRect().top - log.getBoundingClientRect().top + log.scrollTop - 6;
+      log.scrollTop = Math.max(0, top);
+    }
   }
   function openChat(ctx, from) {
     ensureChat(); chatCtx = STEP[ctx] ? ctx : "t1"; chatFrom = from || chatFrom;
