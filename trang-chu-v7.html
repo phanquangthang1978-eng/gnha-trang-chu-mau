@@ -137,6 +137,23 @@ img{display:block;max-width:100%}
 .acct .card{margin:0 0 12px}
 .sbox .ss{display:none}
 @media(max-width:420px){.sbox .sl{display:none}.sbox .ss{display:inline}}
+
+.fabmenu{position:fixed;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:76;width:58px;height:58px;border-radius:50%;background:rgb(253,109,65);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.28);font-size:16px;font-weight:800;line-height:1}
+.fabmenu.hide{display:none}
+.feat{margin:12px 12px 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 8px 8px}
+.feat h2{margin:0 6px 6px;font-size:18px;font-weight:800}
+.featrow{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.fi{flex:none;width:84px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 2px;border-radius:12px;text-align:center}
+.fi .ico{width:54px;height:54px;border-radius:16px;background:#fff1eb;border-color:#ffd3c2;color:var(--org)}
+.ctxbar{flex:none;display:flex;gap:8px;overflow-x:auto;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);scrollbar-width:none}
+.ctxbar[hidden]{display:none}
+.cguide,.cchip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap;border:1.5px solid var(--line);background:#fff}
+.cguide{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cchip{background:#fff7f3;border-color:#ffd9cb}
+.hp{padding:8px 20px}
+.hp h2{font-size:19px;margin:6px 0 8px}
+.hp h3{font-size:17px;margin:12px 0 6px}
+.hp li{font-size:16px;line-height:1.5;margin:4px 0}
 </style>
 </head>
 <body>
@@ -349,6 +366,7 @@ var APPS={
  gt:{title:'Bộ giá trị miễn phí',tabs:null}
 };
 var ALL=[];GROUPS.forEach(function(g){g.items.forEach(function(it){it.group=g.name;it.gid=g.id;ALL.push(it);});});
+
 function byId(id){for(var i=0;i<ALL.length;i++)if(ALL[i].id===id)return ALL[i];return null;}
 function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
 
@@ -416,6 +434,27 @@ var L=[
 $('#listings').innerHTML=L.map(function(x){return '<a class="lst" href="#" data-item="tin3d"><img src="'+x[0]+'" alt="'+x[1]+'" loading="lazy"><div class="b"><h3>'+x[1]+'</h3><p class="loc">'+x[2]+'</p><p class="pr">'+x[3]+' · '+x[4]+'</p><div class="site"><span>Độ lún<b>Chưa có dữ liệu</b></span><span>Độ ngập<b>Chưa có dữ liệu</b></span><span>Độ cao<b>Chưa có dữ liệu</b></span><span>Liên hệ<b>Hotline · Zalo</b></span></div></div></a>';}).join('');
 
 var GB=[['home','Trang chủ','home'],['tracuu','Tra cứu','search'],['tin','Tin đăng','cube'],['gt','Bộ giá trị','gift'],['canhan','Cá nhân','user']];
+/* ===== GNHA_SERVICES: MỘT nơi cấu hình toàn bộ nhóm, dịch vụ, từ khoá, biểu tượng, thanh dưới, nổi bật, hướng dẫn ===== */
+var GNHA_SERVICES={
+  icons:I,
+  groups:GROUPS,
+  apps:APPS,
+  popular:POP,
+  suggestions:SUG,
+  bottomTabs:GB,
+  featuredTitle:'Nổi bật / Hay dùng',
+  featured:['qh','ocr','dinhgia','nganchan','tin3d','thuake','sangten','bgt'],
+  help:{
+    'default':{steps:['Xem nội dung dịch vụ trên màn hình.','Cần hỗ trợ thì gọi Hotline 1900 58 88 57 hoặc nhắn Zalo Gnhà.','Bấm ‹ để quay lại, bấm × để thoát về đúng chỗ cũ.'],tips:[],chips:[{label:'Gọi 1900 58 88 57',tel:'tel:1900588857'},{label:'Bộ giá trị miễn phí',item:'bgt'}]},
+    'app:tracuu':{steps:['Chọn thẻ tìm: Hình ảnh, Địa chỉ, Số thửa đất hoặc Tọa độ.','Nhập thông tin rồi chọn đúng thửa trong danh sách gợi ý.','Thửa hiện trên bản đồ và hiện 3D kèm độ lún, độ ngập, độ cao.','Kéo bảng «Kết quả kiểm tra» lên để xem; mục 2–5 mở sau khi thanh toán.'],tips:['Không biết số tờ, số thửa: dùng «Tải ảnh sổ đỏ».','Địa chỉ cũ/mới sau sáp nhập: bấm «Tìm theo Địa chỉ cũ / mới».','Bản mẫu thử với «1046/17 Trường Sa» hoặc Thửa 69, Tờ 11.'],chips:[{label:'Không biết số tờ số thửa? → Tải ảnh sổ đỏ',item:'ocr'},{label:'Đổi địa chỉ cũ/mới',item:'doihc'},{label:'Gọi 1900 58 88 57',tel:'tel:1900588857'}]},
+    'app:tin':{steps:['Xem danh sách tin hoặc bản đồ tin.','Dùng bộ lọc Mua bán, Khoảng giá, Loại BĐS.','Bấm vào tin để xem chi tiết và liên hệ qua Hotline, Zalo hoặc chính chủ.'],tips:['Mỗi tin ghi độ lún, độ ngập, độ cao của khu đất.'],chips:[{label:'Đăng tin BĐS',item:'dangtin'},{label:'Kiểm tra pháp lý trọn gói',item:'trongoi'},{label:'Gọi 1900 58 88 57',tel:'tel:1900588857'}]},
+    'app:gt':{steps:['Chọn kho dữ liệu hoặc công cụ miễn phí.','Xem nhanh để tham khảo ban đầu.','Khi cần kết luận chắc chắn, dùng dịch vụ có Luật sư kiểm chứng.'],tips:[],chips:[{label:'Kho bản đồ 63 tỉnh',item:'kho'},{label:'Bảng giá đất',item:'banggia'},{label:'Tra cứu quy hoạch',item:'qh'}]},
+    'thuake':{steps:['Chuẩn bị giấy tờ theo danh sách.','Gửi hồ sơ qua Zalo để Luật sư xem trước.','Luật sư hướng dẫn khai nhận hoặc thỏa thuận phân chia và sang tên.'],tips:[],chips:[{label:'Danh sách giấy tờ cần chuẩn bị',help:['Giấy chứng tử của người để lại di sản','Di chúc (nếu có)','Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà','Giấy tờ nhân thân của những người thừa kế','Giấy tờ chứng minh quan hệ với người để lại di sản']},{label:'Lập di chúc',item:'dichuc'},{label:'Gọi Luật sư 1900 58 88 57',tel:'tel:1900588857'}]},
+    'sangten':{steps:['Chuẩn bị hợp đồng và giấy tờ hai bên.','Kê khai thuế, lệ phí.','Nộp hồ sơ sang tên và nhận kết quả.'],tips:[],chips:[{label:'Mua bán an toàn',item:'muaban'},{label:'Gọi Luật sư 1900 58 88 57',tel:'tel:1900588857'}]},
+    'xincap':{steps:['Kiểm tra quy hoạch, lộ giới của thửa.','Chuẩn bị hồ sơ xin phép.','Nộp hồ sơ và nhận giấy phép.'],tips:[],chips:[{label:'Tra cứu quy hoạch',item:'qh'},{label:'Hoàn công',item:'hoancong'},{label:'Gọi 1900 58 88 57',tel:'tel:1900588857'}]}
+  }
+};
+I=GNHA_SERVICES.icons;GROUPS=GNHA_SERVICES.groups;APPS=GNHA_SERVICES.apps;POP=GNHA_SERVICES.popular;SUG=GNHA_SERVICES.suggestions;GB=GNHA_SERVICES.bottomTabs;
 document.querySelectorAll('#gbar button').forEach(function(b,i){b.innerHTML=svg(GB[i][2])+'<span>'+GB[i][1]+'</span>';});
 $('#gbar').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var g=b.dataset.g;
   if(g==='home'){if(stack.length){history.go(-stack.length);}else window.scrollTo({top:0,behavior:'smooth'});return;}
@@ -550,6 +589,112 @@ $('#more').addEventListener('click',function(e){var b=e.target.closest('[data-mo
   if(a==='about'){toast(curMini.title+' – dịch vụ của Gnhà. Hotline 1900 58 88 57');}
   $('#more').classList.remove('open');});
 function toast(t){var el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){el.style.display='none';},2200);}
+
+/* ===== v7 mở rộng 06:13: ≡ luôn hiện, Nổi bật, Hướng dẫn, báo lỗi nhập, gợi ý theo ngữ cảnh ===== */
+var FEAT=GNHA_SERVICES.featured, HELP=GNHA_SERVICES.help;
+/* ≡ nổi luôn hiện trên mọi màn, kể cả khi cuộn */
+var fab=document.createElement('button');fab.id='fabMenu';fab.className='fabmenu';fab.setAttribute('aria-label','Mở danh sách tất cả dịch vụ');fab.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span>';
+document.body.appendChild(fab);
+fab.addEventListener('click',function(){$('#openMenu').click();});
+/* Nổi bật / Hay dùng ở đầu trang chủ */
+var featSec=document.createElement('section');featSec.className='feat';featSec.id='featured';
+featSec.innerHTML='<h2>'+esc(GNHA_SERVICES.featuredTitle||'Nổi bật / Hay dùng')+'</h2><div class="featrow">'+FEAT.map(function(id){var it=byId(id);return it?'<button class="fi" data-item="'+it.id+'"><span class="ico">'+svg(it.icon)+'</span><span class="lbl">'+it.name+'</span></button>':'';}).join('')+'</div>';
+$('#home .wrap').insertBefore(featSec,$('#chips'));
+
+/* thanh gợi ý theo ngữ cảnh + Hướng dẫn trong ứng dụng con */
+var ctx=document.createElement('div');ctx.className='ctxbar';ctx.id='ctxBar';ctx.hidden=true;
+$('#Lmini .lhead').insertAdjacentElement('afterend',ctx);
+var helpSheet=document.createElement('div');helpSheet.className='sheet';helpSheet.id='helpSheet';
+helpSheet.innerHTML='<div class="mask" data-closehelp></div><div class="sp"><div class="hp" id="helpBody"></div><div style="padding:6px 16px"><button class="btn ghost" style="width:100%" data-closehelp>Đóng</button></div></div>';
+document.body.appendChild(helpSheet);
+document.addEventListener('click',function(e){if(e.target.closest('[data-closehelp]'))helpSheet.classList.remove('open');});
+function helpFor(m){
+  if(!m)return null;
+  if(m.itemId&&HELP[m.itemId])return HELP[m.itemId];
+  if(m.app&&HELP['app:'+m.app])return HELP['app:'+m.app];
+  return HELP['default'];
+}
+function renderCtx(){
+  var m=curMini, top=stack[stack.length-1];
+  if(!m||!top||top.t!=='mini'){ctx.hidden=true;return;}
+  var h=helpFor(m);ctx.hidden=false;
+  ctx.innerHTML='<button class="cguide" id="ctxGuide" aria-label="Hướng dẫn">? Hướng dẫn</button>'+(h.chips||[]).map(function(c,i){return '<button class="cchip" data-chip="'+i+'">'+esc(c.label)+' ›</button>';}).join('');
+}
+var _showMini=showMini;
+showMini=function(m){_showMini(m);renderCtx();};
+var _render=render;
+render=function(){_render();renderCtx();fab.classList.toggle('hide',$('#drawer').classList.contains('open'));};
+ctx.addEventListener('click',function(e){
+  if(e.target.closest('#ctxGuide')){var h=helpFor(curMini);$('#helpBody').innerHTML='<h2>Hướng dẫn: '+esc(curMini?curMini.title:'')+'</h2><ol>'+(h.steps||[]).map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ol>'+(h.tips&&h.tips.length?'<h3>Mẹo khi bị vướng</h3><ul>'+h.tips.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ul>':'');helpSheet.classList.add('open');return;}
+  var c=e.target.closest('[data-chip]');if(!c)return;
+  var ch=(helpFor(curMini).chips||[])[+c.dataset.chip];if(!ch)return;
+  if(ch.help){$('#helpBody').innerHTML='<h2>'+esc(ch.label)+'</h2><ul>'+ch.help.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ul>';helpSheet.classList.add('open');return;}
+  if(ch.tel){location.href=ch.tel;return;}
+  if(ch.item)openItem(byId(ch.item));
+});
+$('#openMenu').addEventListener('click',function(){fab.classList.add('hide');});
+document.addEventListener('click',function(e){if(e.target.closest('[data-closedrawer]')||e.target.closest('#drawer [data-item]'))setTimeout(function(){fab.classList.remove('hide');},0);});
+
+/* ghi nhớ dịch vụ đang mở để lấy đúng gợi ý */
+var _openItem=openItem;
+openItem=function(it){_openItem(it);var top=stack[stack.length-1];if(top&&top.t==='mini'&&it){top.itemId=it.id;renderCtx();}};
+
+/* báo lỗi nhập trong Tra cứu (chỉ thêm thông báo, không đổi luồng v6) */
+function notice(doc,anchor,text){
+  var n=doc.getElementById('v7Notice');
+  if(!n){n=doc.createElement('p');n.id='v7Notice';n.className='v7-notice';n.setAttribute('role','alert');
+    var st=doc.createElement('style');st.textContent='.v7-notice{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#fff1eb;border:1.5px solid #fd6d41;color:#8a2d12;font-weight:700;font-size:16px;line-height:1.4}.v7-bad{outline:2px solid #fd6d41!important;border-color:#fd6d41!important}';doc.head.appendChild(st);}
+  if(anchor&&anchor.parentNode){var host=anchor.closest('.ga-two')||anchor;host.parentNode.insertBefore(n,host.nextSibling);}
+  n.textContent=text;n.hidden=false;
+  setTimeout(function(){try{n.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}},60);
+}
+function clearNotice(doc){var n=doc.getElementById('v7Notice');if(n)n.hidden=true;doc.querySelectorAll('.v7-bad').forEach(function(x){x.classList.remove('v7-bad');});}
+function num(v){return /^\d+([.,]\d+)?$/.test(String(v||'').trim());}
+function hookFrame(){
+  var fr=$('#mFrame iframe');if(!fr)return;
+  var doc;try{doc=fr.contentDocument;}catch(e){return;}
+  if(!doc||!doc.getElementById('htSearch')||doc.__v7hook)return;
+  doc.__v7hook=true;
+  doc.addEventListener('input',function(){clearNotice(doc);},true);
+  function check(b,e){
+    var go=b.dataset.go, err='', bad=[];
+    if(go==='stfind'){
+      var th=doc.getElementById('gaThua'), to=doc.getElementById('gaTo');
+      if(!th.value.trim()||!to.value.trim()){err='Anh/chị chưa nhập đủ Số thửa và Số tờ. Vui lòng nhập cả hai rồi bấm Tìm kiếm lại.';if(!th.value.trim())bad.push(th);if(!to.value.trim())bad.push(to);}
+      else if(!num(th.value)||!num(to.value)){err='Số thửa và Số tờ chỉ gồm chữ số (ví dụ Số thửa 69, Số tờ 11). Vui lòng sửa rồi bấm Tìm kiếm lại.';if(!num(th.value))bad.push(th);if(!num(to.value))bad.push(to);}
+    }else if(go==='tdfind'){
+      var ins=[].slice.call(doc.querySelectorAll('[data-pane="td"] input'));
+      var filled=ins.filter(function(i){return i.value.trim();});
+      var rows=0;for(var r=0;r<ins.length;r+=2){if(ins[r].value.trim()||ins[r+1]&&ins[r+1].value.trim())rows++;}
+      if(filled.length<6||rows<3){err='Cần nhập đủ 3 điểm tọa độ, mỗi điểm có cả X và Y. Vui lòng nhập đủ rồi bấm Tìm kiếm lại.';bad=ins.filter(function(i){return !i.value.trim();});}
+      else{
+        var wrong=ins.filter(function(i){var v=i.value.trim().replace(',', '.');return !/^\d+(\.\d+)?$/.test(v);});
+        if(wrong.length){err='Tọa độ chỉ gồm chữ số (có thể có dấu thập phân). Vui lòng sửa rồi bấm Tìm kiếm lại.';bad=wrong;}
+        else{
+          var xs=[],ys=[];for(var k=0;k<ins.length;k+=2){xs.push(parseFloat(ins[k].value.replace(',','.')));if(ins[k+1])ys.push(parseFloat(ins[k+1].value.replace(',','.')));}
+          var okX=xs.every(function(x){return x>=800000&&x<=2500000;}), okY=ys.every(function(y){return (y>=100000&&y<=900000)||(y>=10000000&&y<=99999999);});
+          if(!okX||!okY){err='Tọa độ chưa đúng hệ VN2000: X thường có 7 chữ số (ví dụ 1.19x.xxx), Y có 6 chữ số (ví dụ 6xx.xxx) hoặc 8 chữ số. Vui lòng kiểm tra lại X, Y trên sổ rồi nhập lại.';bad=ins;}
+        }
+      }
+    }else{
+      var pane=doc.querySelector('#htSearch .ga-pane:not([hidden])');
+      var inp=pane&&pane.querySelector('input[type="text"],input[type="search"],input:not([type])');
+      if(inp&&!inp.value.trim()){err='Anh/chị chưa nhập địa chỉ. Vui lòng nhập địa chỉ thửa đất (ví dụ 1046/17 Trường Sa) rồi bấm Tìm kiếm lại.';bad=[inp];}
+    }
+    if(err){e.preventDefault();e.stopImmediatePropagation();bad.forEach(function(x){x.classList.add('v7-bad');});notice(doc,b,err);}
+    else clearNotice(doc);
+  }
+  doc.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.ga-big,[data-go="dc"],[data-go="stfind"],[data-go="tdfind"]');
+    if(b)check(b,e);
+  },true);
+  doc.addEventListener('submit',function(e){if(e.target&&e.target.id==='gaDcForm')check({dataset:{go:'dc'}},e);},true);
+  doc.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='gaDc')check({dataset:{go:'dc'}},e);},true);
+}
+$('#mFrame').addEventListener('load',function(e){if(e.target.tagName==='IFRAME'){hookFrame();}},true);
+setInterval(hookFrame,800);
+renderCtx();
+
 })();
 </script>
 </body>
