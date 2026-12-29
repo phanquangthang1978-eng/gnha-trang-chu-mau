@@ -1,0 +1,103 @@
+/* v6 · Hành trình tra cứu thửa: tìm → thửa 3D sạch → thẻ miễn phí → khóa quy hoạch/định giá → mở khóa */
+body.ht-on{overflow:hidden!important}
+#htSearch,#htView{font-family:Inter,system-ui,sans-serif;color:#231B1A}
+#htSearch{position:fixed;inset:0;z-index:2147482000;background:#FBF8F5;overflow:auto;padding:0 0 32px}
+#htSearch[hidden],#htView[hidden]{display:none!important}
+.ht-top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border-bottom:1px solid #EADFD6}
+.ht-top img{height:34px}
+.ht-top a.back{margin-left:auto;font-weight:700;color:#4A3B39;text-decoration:none;font-size:16px;min-height:44px;display:flex;align-items:center}
+.ht-s-main{padding:22px 16px 8px;max-width:560px;margin:0 auto}
+.ht-s-main h1{font-size:26px;line-height:1.2;margin:0 0 8px;color:#4A3B39}
+.ht-s-main p{font-size:16.5px;line-height:1.45;margin:0 0 16px;color:#4A3B39}
+.ht-form{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #8A736C;border-radius:14px;padding:6px 6px 6px 12px}
+.ht-form svg{width:24px;height:24px;flex:0 0 24px;color:#4A3B39}
+.ht-form input{flex:1;min-width:0;border:0;outline:0;font-size:17px;min-height:48px;background:transparent;color:#231B1A}
+.ht-form button{min-height:48px;padding:0 20px;border:0;border-radius:10px;background:#FD6D41;color:#fff;font-weight:800;font-size:17px;cursor:pointer}
+.ht-sample{display:inline-flex;align-items:center;min-height:46px;margin-top:12px;padding:6px 14px;border:1.5px dashed #CC4922;border-radius:999px;background:#fff;color:#CC4922;font-weight:700;font-size:16px;cursor:pointer}
+.ht-steps{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.ht-steps li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #EADFD6;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.4}
+.ht-steps b.n{flex:0 0 32px;height:32px;border-radius:50%;background:#4A3B39;color:#fff;display:flex;align-items:center;justify-content:center}
+.ht-later{max-width:560px;margin:28px auto 0;padding:16px;border-top:2px dashed #D9CCC2}
+.ht-later h2{font-size:19px;margin:0 0 6px;color:#4A3B39}
+.ht-later p{font-size:15.5px;margin:0 0 10px;color:#4A3B39}
+.ht-later a{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border-radius:10px;border:2px solid #4A3B39;color:#4A3B39;font-weight:700;text-decoration:none;background:#fff}
+.ht-msg{margin-top:10px;font-weight:700;color:#CC4922;font-size:16px}
+
+#htView{position:fixed;inset:0;z-index:2147482000;pointer-events:none}
+#htView>*{pointer-events:auto}
+.ht-bar{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(255,255,255,.96);border-bottom:1px solid #EADFD6;z-index:5}
+.ht-bar .ht-form{flex:1;border-width:1.5px;border-radius:12px;padding:3px 3px 3px 10px}
+.ht-bar .ht-form input,.ht-bar .ht-form button{min-height:44px}
+.ht-bar .ht-x{width:46px;height:46px;border-radius:50%;border:1px solid #D9CCC2;background:#fff;font-size:24px;color:#4A3B39;cursor:pointer}
+
+/* 3D host nằm trên giao diện cũ, dưới các lớp hành trình */
+.hnht-3d.ht-host{z-index:2147481000!important}
+.hnht-3d.ht-host .g4-sum,.hnht-3d.ht-host .g4-legend,.hnht-3d.ht-host .g4-slide,.hnht-3d.ht-host .g4-bar,.hnht-3d.ht-host .g4-ask,.hnht-3d.ht-host .g4-legal,.hnht-3d.ht-host .g3n-top{display:none!important}
+.hnht-3d.ht-host .g4-more{top:74px!important}
+.hnht-3d.ht-host .g3n-lb.r,.hnht-3d.ht-host .g3n-lb.r2,.hnht-3d.ht-host .g3n-lb.g,.hnht-3d.ht-host .g3n-lb.n,.hnht-3d.ht-host .g3n-lb[class*="ms"],.hnht-3d.ht-host .g3n-lb.d{display:none!important}
+body.ht-result #v6home-shrink{display:none!important}
+.ht-help{position:absolute;right:12px;top:76px;width:50px;height:50px;border-radius:50%;border:2px solid #fff;background:#4A3B39;color:#fff;font-size:24px;font-weight:800;z-index:6;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer}
+.ht-helpbox{position:absolute;right:12px;top:132px;width:min(320px,calc(100% - 24px));background:#fff;border:1px solid #4A3B39;border-radius:14px;padding:12px 14px;z-index:7;box-shadow:0 12px 30px rgba(0,0,0,.25);font-size:16px;line-height:1.45}
+.ht-helpbox[hidden]{display:none}
+.ht-helpbox button.x{position:absolute;right:6px;top:6px;width:40px;height:40px;border-radius:50%;border:1px solid #D9CCC2;background:#fff;font-size:22px}
+.ht-helpbox a{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:8px;border-radius:10px;background:#4A3B39;color:#fff;font-weight:700;text-decoration:none}
+.ht-legend{margin-top:10px;padding-top:8px;border-top:1px solid #EADFD6;font-size:14.5px;line-height:1.6}
+.ht-legend i{display:inline-block;width:16px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15)}
+.ht-lockrow{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:46px;margin-top:6px;padding:6px 10px;border:1px dashed #8A736C;border-radius:10px;background:#FBF8F5;color:#4A3B39;font-weight:700;font-size:15.5px;cursor:pointer}
+
+.ht-sheet{position:absolute;left:0;right:0;bottom:0;z-index:6;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.18);padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));max-height:62vh;overflow:auto}
+.ht-sheet .grab{width:44px;height:5px;border-radius:3px;background:#D9CCC2;margin:0 auto 6px}
+.ht-sheet h2{font-size:17.5px;margin:0;color:#4A3B39;line-height:1.3}
+.ht-sheet .sub{font-size:14.5px;color:#6B5650;margin:2px 0 8px}
+.ht-free{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ht-free div{background:#FBF8F5;border:1px solid #EADFD6;border-radius:10px;padding:6px 8px;min-height:52px}
+.ht-free small{display:block;font-size:13.5px;color:#6B5650}
+.ht-free b{display:block;font-size:15.5px;color:#231B1A;margin-top:1px}
+.ht-free div.wide{grid-column:span 3}
+.ht-locked{position:relative;margin-top:8px;border:1.5px solid #D9CCC2;border-radius:12px;padding:8px;background:#fff;cursor:pointer}
+.ht-locked .blur{filter:blur(5px);user-select:none;pointer-events:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:15px;color:#4A3B39}
+.ht-locked .lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:16px;color:#4A3B39}
+.ht-locked .lock span{background:rgba(255,255,255,.92);border:1.5px solid #4A3B39;border-radius:999px;padding:6px 14px}
+.ht-cta{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;margin-top:8px}
+.ht-cta button{min-height:54px;border-radius:12px;font-weight:800;font-size:16.5px;line-height:1.2;cursor:pointer;padding:6px 8px}
+.ht-cta .pri{border:0;background:#FD6D41;color:#fff}
+.ht-cta .sec{border:2px solid #4A3B39;background:#fff;color:#4A3B39}
+.ht-next{display:block;text-align:center;margin-top:6px;font-size:15px;font-weight:700;color:#CC4922}
+
+.ht-unlock{position:absolute;inset:0;z-index:9;background:rgba(35,27,26,.45);display:flex;align-items:flex-end}
+.ht-unlock[hidden]{display:none}
+.ht-unlock .box{width:100%;max-height:88vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px))}
+.ht-unlock h3{margin:0 44px 4px 0;font-size:20px;color:#4A3B39}
+.ht-unlock .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:1px solid #D9CCC2;background:#fff;font-size:24px}
+.ht-unlock .box{position:relative}
+.ht-unlock p.lead{margin:0 0 10px;font-size:15.5px;color:#4A3B39}
+.ht-price{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:50px;padding:8px 12px;border:1px solid #EADFD6;border-radius:10px;margin-bottom:6px;font-size:16px}
+.ht-price.pri{border:2px solid #FD6D41;background:#FFF4EE}
+.ht-price b{white-space:nowrap;color:#CC4922}
+.ht-unlock .note{font-size:14.5px;color:#6B5650;margin:8px 0}
+.ht-unlock a.tel{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:#4A3B39;color:#fff;font-weight:800;text-decoration:none;font-size:17px}
+.ht-photos{position:absolute;left:0;right:0;top:62px;bottom:0;z-index:8;background:#000;display:flex;flex-direction:column}
+.ht-photos[hidden]{display:none}
+.ht-photos img{flex:1;min-height:0;object-fit:contain;width:100%}
+.ht-photos .cap{color:#fff;text-align:center;padding:8px;font-size:16px}
+.ht-photos .nav{display:flex;gap:8px;justify-content:center;padding:8px}
+.ht-photos .nav button{min-width:48px;min-height:46px;border-radius:10px;border:2px solid #fff;background:transparent;color:#fff;font-weight:700;font-size:16px}
+.ht-photos .nav button.on{background:#FD6D41;border-color:#FD6D41}
+.ht-photos .x{position:absolute;right:10px;top:10px;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:#CC4922;color:#fff;font-size:22px;font-weight:800}
+
+.hnht-3d.ht-host .g3n-leaders{display:none!important}
+.hnht-3d.ht-host .g3n-body{margin-top:62px!important;height:calc(100% - 62px)!important}
+.hnht-3d.ht-host .g3n-top{display:none!important}
+
+/* thẻ gọn: mặc định chỉ hiện thanh tiêu đề để thấy trọn khối 3D */
+.ht-sheet .grab{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;height:auto;background:transparent;border:0;padding:2px 0 6px;margin:0;cursor:pointer}
+.ht-sheet .grab .bar{width:44px;height:5px;border-radius:3px;background:#D9CCC2}
+.ht-sheet .grab .lbl{font-size:15.5px;font-weight:700;color:#CC4922}
+.ht-sheet:not(.open) .ht-free,.ht-sheet:not(.open) .ht-locked{display:none}
+.ht-sheet:not(.open){padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+.ht-sheet.open{max-height:70vh}
+.ht-free b{font-size:15px;line-height:1.2}
+.ht-sheet h2{font-size:17px}
+.hnht-3d.ht-host .g4-drawer{max-height:calc(100% - 290px)!important;z-index:30}
+.ht-unlock .x{position:absolute;right:10px;top:10px}
+.ht-unlock p.lead{padding-right:48px}
