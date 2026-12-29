@@ -2898,6 +2898,7 @@ body.v6-map-full{overflow:hidden}
  function setFull(on){
    if(!wrap) return;
    if(on){ savedY=window.scrollY; wrap.classList.add('v6-full'); document.body.classList.add('v6-map-full'); }
+   if(on && typeof setPanel==='function') setPanel(false);
    else { wrap.classList.remove('v6-full'); document.body.classList.remove('v6-map-full'); }
    if(col) col.hidden=!on;
    if(ex){ ex.setAttribute('aria-expanded', String(on)); }
