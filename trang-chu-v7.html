@@ -65,7 +65,7 @@ img{display:block;max-width:100%}
 .lawyer span{display:block;font-size:15px;color:var(--mut)}
 .lawyer em{font-style:normal;display:inline-block;margin-top:4px;background:#e8f6ee;color:#1d7a45;font-weight:700;font-size:14px;padding:2px 8px;border-radius:8px}
 .press img{width:100%;height:auto}
-.foot{padding:8px 16px 110px;text-align:center;color:var(--mut);font-size:15px}
+.foot{padding:8px 16px 150px;text-align:center;color:var(--mut);font-size:15px}
 /* global bottom */
 .gbar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
 .gbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 8px;font-size:13px;font-weight:700;color:var(--mut);min-height:62px}
@@ -145,7 +145,14 @@ img{display:block;max-width:100%}
 .featrow{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .fi{flex:none;width:84px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 2px;border-radius:12px;text-align:center}
 .fi .ico{width:54px;height:54px;border-radius:16px;background:#fff1eb;border-color:#ffd3c2;color:var(--org)}
-.ctxbar{flex:none;display:flex;gap:8px;overflow-x:auto;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);scrollbar-width:none}
+.ctxwrap{position:relative;flex:none}.ctxwrap[hidden]{display:none}
+.ctxbar{flex:none;display:flex;gap:8px;overflow-x:auto;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);scrollbar-width:none;scroll-behavior:smooth}
+.ctxmore{position:absolute;right:0;top:0;bottom:1px;width:64px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;border:0;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 55%);color:var(--org);font-size:26px;font-weight:800;line-height:1}
+.ctxmore[hidden]{display:none}
+.ctxwrap.end .ctxmore,.ctxwrap.start .ctxfade{display:none}
+.ctxfade{position:absolute;left:0;top:0;bottom:1px;width:28px;pointer-events:none;background:linear-gradient(270deg,rgba(255,255,255,0),#fff)}
+.ctxwrap.start .ctxfade{display:none}
+@media (min-width:900px){.ctxbar{flex-wrap:wrap}}
 .ctxbar[hidden]{display:none}
 .cguide,.cchip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap;border:1.5px solid var(--line);background:#fff}
 .cguide{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -603,7 +610,13 @@ $('#home .wrap').insertBefore(featSec,$('#chips'));
 
 /* thanh gợi ý theo ngữ cảnh + Hướng dẫn trong ứng dụng con */
 var ctx=document.createElement('div');ctx.className='ctxbar';ctx.id='ctxBar';ctx.hidden=true;
-$('#Lmini .lhead').insertAdjacentElement('afterend',ctx);
+var ctxWrap=document.createElement('div');ctxWrap.className='ctxwrap';ctxWrap.id='ctxWrap';ctxWrap.hidden=true;
+$('#Lmini .lhead').insertAdjacentElement('afterend',ctxWrap);ctxWrap.appendChild(ctx);
+var ctxFade=document.createElement('span');ctxFade.className='ctxfade';ctxWrap.appendChild(ctxFade);
+var ctxMore=document.createElement('button');ctxMore.className='ctxmore';ctxMore.type='button';ctxMore.setAttribute('aria-label','Xem thêm gợi ý');ctxMore.textContent='›';ctxWrap.appendChild(ctxMore);
+ctxMore.addEventListener('click',function(){ctx.scrollBy({left:Math.max(160,ctx.clientWidth*0.6),behavior:'smooth'});});
+function updCtxHint(){if(ctxWrap.hidden)return;var more=ctx.scrollWidth-ctx.clientWidth>4;ctxMore.hidden=!more;ctxWrap.classList.toggle('end',!more||ctx.scrollLeft+ctx.clientWidth>=ctx.scrollWidth-4);ctxWrap.classList.toggle('start',ctx.scrollLeft<=4);}
+ctx.addEventListener('scroll',updCtxHint,{passive:true});window.addEventListener('resize',updCtxHint);
 var helpSheet=document.createElement('div');helpSheet.className='sheet';helpSheet.id='helpSheet';
 helpSheet.innerHTML='<div class="mask" data-closehelp></div><div class="sp"><div class="hp" id="helpBody"></div><div style="padding:6px 16px"><button class="btn ghost" style="width:100%" data-closehelp>Đóng</button></div></div>';
 document.body.appendChild(helpSheet);
@@ -616,9 +629,11 @@ function helpFor(m){
 }
 function renderCtx(){
   var m=curMini, top=stack[stack.length-1];
-  if(!m||!top||top.t!=='mini'){ctx.hidden=true;return;}
+  if(!m||!top||top.t!=='mini'){ctx.hidden=true;ctxWrap.hidden=true;return;}
+  ctxWrap.hidden=false;
   var h=helpFor(m);ctx.hidden=false;
-  ctx.innerHTML='<button class="cguide" id="ctxGuide" aria-label="Hướng dẫn">? Hướng dẫn</button>'+(h.chips||[]).map(function(c,i){return '<button class="cchip" data-chip="'+i+'">'+esc(c.label)+' ›</button>';}).join('');
+  ctx.scrollLeft=0;ctx.innerHTML='<button class="cguide" id="ctxGuide" aria-label="Hướng dẫn">? Hướng dẫn</button>'+(h.chips||[]).map(function(c,i){return '<button class="cchip" data-chip="'+i+'">'+esc(c.label)+' ›</button>';}).join('');
+  requestAnimationFrame(updCtxHint);setTimeout(updCtxHint,300);
 }
 var _showMini=showMini;
 showMini=function(m){_showMini(m);renderCtx();};
@@ -641,6 +656,7 @@ openItem=function(it){_openItem(it);var top=stack[stack.length-1];if(top&&top.t=
 
 /* báo lỗi nhập trong Tra cứu (chỉ thêm thông báo, không đổi luồng v6) */
 function notice(doc,anchor,text){
+  var ge=doc.getElementById('gaEmpty');if(ge)ge.style.display='none';
   var n=doc.getElementById('v7Notice');
   if(!n){n=doc.createElement('p');n.id='v7Notice';n.className='v7-notice';n.setAttribute('role','alert');
     var st=doc.createElement('style');st.textContent='.v7-notice{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#fff1eb;border:1.5px solid #fd6d41;color:#8a2d12;font-weight:700;font-size:16px;line-height:1.4}.v7-bad{outline:2px solid #fd6d41!important;border-color:#fd6d41!important}';doc.head.appendChild(st);}
@@ -648,7 +664,7 @@ function notice(doc,anchor,text){
   n.textContent=text;n.hidden=false;
   setTimeout(function(){try{n.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}},60);
 }
-function clearNotice(doc){var n=doc.getElementById('v7Notice');if(n)n.hidden=true;doc.querySelectorAll('.v7-bad').forEach(function(x){x.classList.remove('v7-bad');});}
+function clearNotice(doc){var ge=doc.getElementById('gaEmpty');if(ge)ge.style.display='';var n=doc.getElementById('v7Notice');if(n)n.hidden=true;doc.querySelectorAll('.v7-bad').forEach(function(x){x.classList.remove('v7-bad');});}
 function num(v){return /^\d+([.,]\d+)?$/.test(String(v||'').trim());}
 function hookFrame(){
   var fr=$('#mFrame iframe');if(!fr)return;
@@ -673,7 +689,7 @@ function hookFrame(){
         else{
           var xs=[],ys=[];for(var k=0;k<ins.length;k+=2){xs.push(parseFloat(ins[k].value.replace(',','.')));if(ins[k+1])ys.push(parseFloat(ins[k+1].value.replace(',','.')));}
           var okX=xs.every(function(x){return x>=800000&&x<=2500000;}), okY=ys.every(function(y){return (y>=100000&&y<=900000)||(y>=10000000&&y<=99999999);});
-          if(!okX||!okY){err='Tọa độ chưa đúng hệ VN2000: X thường có 7 chữ số (ví dụ 1.19x.xxx), Y có 6 chữ số (ví dụ 6xx.xxx) hoặc 8 chữ số. Vui lòng kiểm tra lại X, Y trên sổ rồi nhập lại.';bad=ins;}
+          if(!okX||!okY){err='Tọa độ chưa đúng hệ VN2000: X thường có 7 chữ số (ví dụ 1.19x.xxx), Y có 6 chữ số (ví dụ 6xx.xxx) hoặc 8 chữ số. Vui lòng kiểm tra lại X, Y trên sổ rồi nhập lại.';bad=ins.filter(function(inp,idx){var v=parseFloat(inp.value.replace(',','.'));return idx%2===0?!(v>=800000&&v<=2500000):!((v>=100000&&v<=900000)||(v>=10000000&&v<=99999999));});}
         }
       }
     }else{
