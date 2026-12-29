@@ -122,6 +122,7 @@ img{display:block;max-width:100%}
 .mext h2{margin:0 0 8px;font-size:20px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--org);color:#fff;font-weight:800;font-size:16px;margin:6px}
 .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.mtabs[hidden]{display:none!important}
 .mtabs{flex:none;background:#fff;border-top:1px solid var(--line);display:grid;padding-bottom:env(safe-area-inset-bottom)}
 .mtabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;font-size:13px;font-weight:700;color:var(--mut);min-height:62px}
 .mtabs button svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -189,7 +190,7 @@ img{display:block;max-width:100%}
 <section class="layer" id="Lsearch" aria-label="Tìm kiếm">
   <div class="lhead">
     <button class="ib" data-back="search" aria-label="Quay lại">‹</button>
-    <label class="lsearch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Tìm dịch vụ, địa chỉ, số thửa…" autocomplete="off"></label>
+    <label class="lsearch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="text" inputmode="search" placeholder="Tìm dịch vụ, địa chỉ, số thửa…" autocomplete="off"></label>
     <button class="ib" data-exit="search" aria-label="Đóng tìm kiếm">×</button>
   </div>
   <div class="lbody" id="searchBody"></div>
@@ -504,6 +505,7 @@ document.addEventListener('click',function(e){if(e.target.closest('[data-closedr
 
 /* ---------- mini app ---------- */
 var curMini=null;
+function emb(u){if(!u||/^https?:/.test(u))return u;var h='',i=u.indexOf('#');if(i>=0){h=u.slice(i);u=u.slice(0,i);}return u+(u.indexOf('?')>=0?'&':'?')+'embed=1'+h;}
 function showMini(m){
   curMini=m;
   $('#mTitle').textContent=m.title;
@@ -521,7 +523,7 @@ function showMini(m){
     return;
   }
   if(m.ext){f.innerHTML='<div class="mext"><div class="box"><h2>'+esc(m.title)+'</h2><p>Trang này nằm trên gnha.vn.</p><a class="btn" href="'+m.url+'" target="_blank" rel="noopener">Mở '+esc(m.title)+'</a></div></div>';return;}
-  f.innerHTML='<iframe src="'+m.url+'" title="'+esc(m.title)+'"></iframe>';
+  f.innerHTML='<iframe src="'+emb(m.url)+'" title="'+esc(m.title)+'"></iframe>';
 }
 $('#mTabs').addEventListener('click',function(e){var b=e.target.closest('[data-mtab]');if(!b||!curMini)return;
   var app=APPS[curMini.app];var t=app.tabs.filter(function(x){return x[0]===b.dataset.mtab;})[0];
@@ -544,7 +546,7 @@ document.addEventListener('click',function(e){if(e.target.closest('[data-closemo
 $('#more').addEventListener('click',function(e){var b=e.target.closest('[data-more]');if(!b||!curMini)return;
   var a=b.dataset.more;
   if(a==='reload'){var f=$('#mFrame');f.dataset.key='';showMini(curMini);}
-  if(a==='copy'){var u=new URL(curMini.url,location.href).href;if(navigator.clipboard)navigator.clipboard.writeText(u).catch(function(){});toast('Đã sao chép liên kết');}
+  if(a==='copy'){var u=new URL(emb(curMini.url),location.href).href;if(navigator.clipboard)navigator.clipboard.writeText(u).catch(function(){});toast('Đã sao chép liên kết');}
   if(a==='about'){toast(curMini.title+' – dịch vụ của Gnhà. Hotline 1900 58 88 57');}
   $('#more').classList.remove('open');});
 function toast(t){var el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){el.style.display='none';},2200);}
