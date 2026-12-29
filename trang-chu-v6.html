@@ -1763,7 +1763,8 @@ body.v6-map-full{overflow:hidden}
 .support-btn{width:48px!important;height:48px!important}
 .support-btn span{display:none!important}
 .support-btn svg{width:24px;height:24px}
-.support{right:auto!important;left:12px!important;bottom:14px!important;align-items:flex-start!important}
+.support{left:auto!important;right:12px!important;bottom:14px;align-items:flex-end!important}
+.support.v6-avoid{visibility:hidden!important;pointer-events:none!important}
 .support-menu{max-width:calc(100vw - 24px)}
 .v6-support-close{position:absolute;top:6px;right:6px;width:40px;height:40px;border-radius:50%;border:1px solid #D9CCC2;background:#fff;font-size:24px;line-height:1;color:#4A3B39;cursor:pointer}
 .support-menu{position:relative}
@@ -1787,6 +1788,20 @@ body.v6-map-full{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.v6-rv{opacity:1;transform:none;transition:none}.v6-layers-panel{animation:none}.listing,.v5-val,.v5-pil,.v5-pc,.v5-arr,.v5-acc-panel.v6-anim{transition:none}}
 
+/* v6: điện thoại — bản đồ trước, Bộ công cụ thành hàng chip ngang bên dưới */
+@media (max-width:767px){
+ .v6-map-sec .hero-map>.v6-map-search{order:1}
+ .v6-map-sec .hero-map>.map-stage{order:2}
+ .v6-map-sec .hero-map>.map-detail{order:3}
+ .v6-map-sec .hero-map>.v6-map-bar{order:4;border-bottom:0;border-top:1px solid #E3D8CF}
+ .v6-map-sec .hero-map>.map-foot{order:5}
+ .v6-map-bar .v6-tools-col .map-layers.v6-tools-vert{display:flex!important;flex-direction:row!important;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding-bottom:4px;gap:8px}
+ .v6-tools-vert .layer-btn{flex:0 0 auto;width:auto!important;min-width:132px;max-width:190px;scroll-snap-align:start}
+ .v6-map-bar .v6-expand{margin-top:2px}
+ .v6-map-sec .hero-map>.v6-map-bar{max-width:100%;min-width:0;overflow:hidden}
+ .v6-map-bar .v6-tools-col{max-width:100%;min-width:0}
+ .v6-map-bar .v6-tools-col .map-layers.v6-tools-vert{max-width:100%;min-width:0}
+}
 /* v6: chế độ bung toàn màn hình */
 .hero-map.v6-full{display:flex!important;flex-direction:column;overflow:hidden}
 .hero-map.v6-full .v6-map-bar{display:none!important}
@@ -2956,6 +2971,33 @@ body.v6-map-full{overflow:hidden}
    els.forEach(function(el){ if(el.getBoundingClientRect().top < window.innerHeight){ return; } el.classList.add('v6-rv'); io.observe(el); });
    setTimeout(function(){ document.querySelectorAll('.v6-rv:not(.v6-in)').forEach(function(el){ if(el.getBoundingClientRect().top < window.innerHeight) el.classList.add('v6-in'); }); }, 4000);
  }
+})();
+</script>
+<script id="v6-support-avoid">
+(function(){
+ var sup=document.getElementById('support'); if(!sup) return;
+ var sels=['.v6-map-search','.leaflet-control-zoom','.v6-layers-btn','.v6-collapse','.v6-expand','.v6-layers-panel','.v6-tap span'];
+ function vis(el){ if(!el) return false; var cs=getComputedStyle(el); if(cs.display==='none'||cs.visibility==='hidden') return false; var r=el.getBoundingClientRect(); return r.width>0&&r.height>0; }
+ function hit(a,b,p){ return !(a.right+p<b.left||a.left-p>b.right||a.bottom+p<b.top||a.top-p>b.bottom); }
+ var tick=false;
+ function check(){
+   tick=false;
+   if(window.innerWidth>767){ sup.classList.remove('v6-avoid'); return; }
+   var was=sup.classList.contains('v6-avoid');
+   var btn=document.getElementById('support-btn'); var r=btn.getBoundingClientRect();
+   var menu=document.getElementById('support-menu'); if(menu && !menu.hidden){ var m=menu.getBoundingClientRect(); r={left:Math.min(r.left,m.left),right:Math.max(r.right,m.right),top:Math.min(r.top,m.top),bottom:Math.max(r.bottom,m.bottom)}; }
+   var bad=false;
+   sels.forEach(function(q){ document.querySelectorAll(q).forEach(function(el){ if(vis(el) && hit(r, el.getBoundingClientRect(), 6)) bad=true; }); });
+   if(bad && !was) sup.classList.add('v6-avoid');
+   if(!bad && was) sup.classList.remove('v6-avoid');
+ }
+ function req(){ if(!tick){ tick=true; requestAnimationFrame(check); } }
+ window.addEventListener('scroll', req, {passive:true});
+ window.addEventListener('resize', req);
+ document.addEventListener('click', function(){ setTimeout(req, 80); });
+ document.addEventListener('focusin', req); document.addEventListener('focusout', req);
+ if(window.MutationObserver){ new MutationObserver(req).observe(document.body,{attributes:true,attributeFilter:['class','hidden'],subtree:true}); }
+ window.addEventListener('load', req); setTimeout(req, 300); setTimeout(req, 1500);
 })();
 </script>
 </body>
