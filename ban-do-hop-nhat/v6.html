@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<script src="./assets/mob-guard.js?v=20261228-10"></script>
+<title>Gnhà — Bản đồ Quy hoạch, Bộ công cụ tra pháp lý 6 thông tin &amp; Tin đăng BĐS 3D</title>
+<meta name="description" content="Bản đồ hợp nhất Gnhà: tra pháp lý 4 cách, 6 thông tin (Quy hoạch, Định giá, Giá khai thuế, Giá Nhà nước, Xây dựng, Ngăn chặn), Bộ giá trị miễn phí và Tin đăng BĐS 3D 360° gắn thửa thật.">
+<link rel="icon" href="./assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/leaflet.css">
+<link rel="stylesheet" href="./assets/style.css">
+<link rel="stylesheet" href="./assets/flow.css">
+<link rel="stylesheet" href="./assets/fix81.css?v=fe9ba7d-2">
+<link rel="stylesheet" href="./assets/hoso.css?v=1">
+<link rel="stylesheet" href="./assets/ux.css?v=1">
+<link rel="stylesheet" href="./assets/menu2.css?v=2">
+<link rel="stylesheet" href="./assets/v4.css?v=1">
+<link rel="stylesheet" href="./assets/v5.css?v=1">
+<link rel="stylesheet" href="./assets/v6.css?v=7d">
+<link rel="stylesheet" href="./assets/hop-nhat.css?v=20261228-03">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="8"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-mountain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m3 19 6-10 4 6 2-3 6 7z"/></symbol>
+<symbol id="i-ruler" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 6.5v11M14.8 9.2c-.6-.8-1.6-1.2-2.8-1.2-1.6 0-2.8.8-2.8 2s1.2 1.7 2.8 2 2.8.8 2.8 2-1.2 2-2.8 2c-1.2 0-2.3-.5-2.9-1.3"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M7 21h10M4 7h16"/><path d="m4 7-2.5 6a3 3 0 0 0 5 0L4 7Z"/><path d="m20 7-2.5 6a3 3 0 0 0 5 0L20 7Z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12.2 2.2 2.2 4.4-4.6"/></symbol>
+<symbol id="i-crane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V5l3-2 1 2h11M8 5v4M17 5v5M2 21h20"/></symbol>
+<symbol id="i-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5M12 17h.01"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+</svg>
+
+<header class="hdr" id="hdr"><div class="wrap">
+<button type="button" class="mbtn" id="mBtn" aria-label="Mở Menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24"><use href="#i-menu"/></svg><span>Menu</span></button>
+<a class="logo" href="../trang-chu-v6.html" aria-label="Gnhà — Trang chủ"><img src="./assets/logo.webp" alt="Gnhà" width="92" height="34"></a>
+<button type="button" class="msearch" id="mSearch"><svg class="ic" viewBox="0 0 24 24"><use href="#i-search"/></svg><span>Tra cứu thửa, địa chỉ…</span></button>
+<nav class="nav" aria-label="Điều hướng chính">
+<a href="../trang-chu-v6.html">Trang chủ</a>
+<a class="on" href="./index.html?tab=tra-cuu" aria-current="page">Bộ công cụ &amp; Bản đồ QH</a>
+<a href="../bo-gia-tri-mien-phi-gnha.html?v=20261228-03">Kho Bản đồ &amp; Bộ giá trị</a>
+<a href="./index.html#tin/lvs" data-flow="tin">Tin đăng BĐS 3D</a>
+<div class="dd"><a class="hn-dd-t" href="../dich-vu-kiem-tra-bds-tron-goi.html?v=20261228-03" aria-haspopup="true">Dịch vụ Pháp lý &amp; Hội viên <svg viewBox="0 0 24 24"><use href="#i-chev"/></svg></a><div class="hn-dd-p" role="menu"><h6>Dịch vụ Pháp lý Luật sư Gnhà</h6><a href="../dich-vu-kiem-tra-bds-tron-goi.html?v=20261228-03"><b>Kiểm tra BĐS Trọn gói</b><small>3.000.000 đ · 6 thông tin · có Luật sư</small></a><a href="../dich-vu-mua-ban-an-toan.html?v=20261228-03"><b>Mua bán an toàn</b><small>Rà hồ sơ trước đặt cọc, công chứng</small></a><a href="../dich-vu-cap-doi-giay-chung-nhan.html?v=20261228-03"><b>Cấp sổ / Cấp đổi Sổ</b><small>Lần đầu · cấp đổi · cấp lại</small></a><a href="../dich-vu-khai-thue-dang-bo-sang-ten.html?v=20261228-03"><b>Khai thuế · Sang tên</b><small>Đăng bộ trọn thủ tục</small></a><a href="../dich-vu-hop-thuc-hoa-nha-dat.html?v=20261228-03"><b>Hợp thức hóa nhà đất</b><small>Đất chưa sổ, giấy tay</small></a><a href="../dich-vu-hoan-cong-sau-xay-dung.html?v=20261228-03"><b>Hoàn công</b><small>Cập nhật nhà vào sổ</small></a><a href="../dich-vu-xin-phep-xay-dung.html?v=20261228-03"><b>Cấp phép xây dựng</b><small>Xây mới · sửa chữa</small></a><a href="../dich-vu-nhan-di-san-thua-ke.html?v=20261228-03"><b>Thừa kế</b><small>Khai nhận, phân chia di sản</small></a><a href="../dich-vu-lap-di-chuc.html?v=20261228-03"><b>Lập di chúc</b><small>Đúng luật, tránh tranh chấp</small></a><a href="../dich-vu-tu-van-vay-von-ngan-hang.html?v=20261228-03"><b>Tư vấn vay ngân hàng</b><small>Hạn mức tới 70%</small></a><a href="../dich-vu-to-tung-dan-su.html?v=20261228-03"><b>Tranh chấp & Tố tụng</b><small>Luật sư đại diện ủy quyền</small></a><a class="hn-dd-hv" href="../dich-vu-hoi-vien-moi-gioi.html?v=20261228-03"><b>👑 Gói Hội viên Môi giới · 1.990.000 đ/năm</b><small>Website tên miền riêng + Tin đăng BĐS 3D quay 360° đầy đủ thông tin</small></a></div></div>
+</nav>
+<div class="hr"><a class="btn btn-l" href="https://gnha.vn/dang-nhap" target="_blank" rel="noopener">Đăng nhập</a><a class="btn btn-o" href="https://gnha.vn/dang-ky" target="_blank" rel="noopener">Đăng ký</a></div>
+</div>
+<div class="drawer" id="drawer">
+<a href="../trang-chu-v6.html">Trang chủ</a>
+<a class="on" href="./index.html?tab=tra-cuu">Bộ công cụ &amp; Bản đồ QH</a>
+<a href="../bo-gia-tri-mien-phi-gnha.html?v=20261228-03">Kho Bản đồ &amp; Bộ giá trị</a>
+<a href="./index.html#tin/lvs" data-flow="tin">Tin đăng BĐS 3D</a>
+<a href="../dich-vu-kiem-tra-bds-tron-goi.html?v=20261228-03">Dịch vụ Pháp lý Luật sư Gnhà</a>
+<a href="../dich-vu-hoi-vien-moi-gioi.html?v=20261228-03">Gói Hội viên Môi giới · 1.990.000 đ/năm</a>
+<a href="../phac-thao-luong-thong-nhat-gnha.html#ban-thiet-ke-2812">📐 Bản thiết kế &amp; Ý tưởng luồng đi</a>
+<a href="https://gnha.vn/dang-nhap" target="_blank" rel="noopener">Đăng nhập</a>
+</div>
+</header>
+
+<div class="flowbar" id="flowbar" role="tablist" aria-label="Luồng thống nhất Gnhà">
+  <span class="fb-label">Luồng thống nhất</span>
+  <button type="button" role="tab" class="on" data-flow="bando"><b>1</b><span>Bản đồ Quy hoạch &amp; Tra cứu GIS</span></button>
+  <button type="button" role="tab" data-flow="tin"><b>2</b><span>Tin đăng BĐS · GIS · 3D · Độ lún</span></button>
+  <button type="button" role="tab" data-flow="hs"><b>3</b><span>Hệ sinh thái &amp; 3 tầng dữ liệu</span></button>
+  <a class="hn-bt28" href="../phac-thao-luong-thong-nhat-gnha.html#ban-thiet-ke-2812">📐 <span class="l">Bản </span>Thiết kế<span class="l"> &amp; Luồng đi</span></a>
+  <span class="fb-note">Bản thiết kế lại theo phác thảo luồng thống nhất · dữ liệu GIS thật</span>
+</div>
+<div class="stage">
+  <aside class="rail" aria-label="Công cụ tra cứu">
+    <button type="button" class="on" data-rail="qh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>Thông tin quy hoạch</button>
+    <button type="button" data-rail="gia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 10 12 4l8 6v10H4z"/><path d="M9 20v-6h6v6"/></svg>Định giá BĐS</button>
+    <button type="button" data-rail="ocr"><svg viewBox="0 0 24 24"><use href="#i-camera"/></svg>Quét Sổ đỏ</button>
+    <button type="button" data-rail="dem"><svg viewBox="0 0 24 24"><use href="#i-mountain"/></svg>Cao độ DEM</button>
+    <button type="button" data-rail="dvhc"><svg viewBox="0 0 24 24"><use href="#i-swap"/></svg>Địa giới cũ ↔ mới</button>
+    <button type="button" data-rail="kt"><svg viewBox="0 0 24 24"><use href="#i-ruler"/></svg>Công cụ kỹ thuật</button>
+    <button type="button" data-rail="nn"><svg viewBox="0 0 24 24"><use href="#i-coin"/></svg>BĐS theo giá nhà nước</button>
+    <button type="button" data-rail="pl"><svg viewBox="0 0 24 24"><use href="#i-shield"/></svg>Khuyến nghị pháp lý</button>
+    <button type="button" data-rail="kho"><svg viewBox="0 0 24 24"><use href="#i-map"/></svg>Kho bản đồ quy hoạch</button>
+    <button type="button" data-rail="help"><svg viewBox="0 0 24 24"><use href="#i-help"/></svg>Hướng dẫn sử dụng</button>
+  </aside>
+
+  <aside class="panel" id="panel">
+    <div class="sheet-grab" id="grab"><i></i></div>
+    <button type="button" class="collapse" id="collapse" aria-label="Thu gọn bảng tra cứu"><svg class="ic" viewBox="0 0 24 24"><use href="#i-left"/></svg></button>
+    <div class="panel-scroll" id="panelBody"></div>
+  </aside>
+
+  <div class="mapwrap" id="mapwrap">
+    <div id="map"></div>
+    <div class="zl" role="tablist" aria-label="3 tầng zoom">
+      <button type="button" data-lv="1">① Toàn quốc</button>
+      <button type="button" data-lv="2">② Xã &amp; QHPK</button>
+      <button type="button" data-lv="3" class="on">③ Thửa đất</button>
+    </div>
+    <div class="tools" aria-label="Công cụ bản đồ">
+      <button type="button" id="tLayers" title="Lớp nền bản đồ" aria-label="Lớp nền bản đồ"><svg viewBox="0 0 24 24"><use href="#i-layers"/></svg></button>
+      <button type="button" id="tIn" title="Phóng to" aria-label="Phóng to"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button type="button" id="tOut" title="Thu nhỏ" aria-label="Thu nhỏ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+      <button type="button" id="tLoc" title="Vị trí của tôi" aria-label="Vị trí của tôi"><svg viewBox="0 0 24 24"><use href="#i-target"/></svg></button>
+      <button type="button" id="tCoord" title="Lấy tọa độ trên bản đồ" aria-label="Lấy tọa độ trên bản đồ"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg></button>
+      <button type="button" id="tLegend" title="Thông tin loại đất" aria-label="Thông tin loại đất"><svg viewBox="0 0 24 24"><use href="#i-palette"/></svg></button>
+      <button type="button" id="tOcr" title="Quét Sổ đỏ (OCR)" aria-label="Quét Sổ đỏ"><svg viewBox="0 0 24 24"><use href="#i-camera"/></svg></button>
+      <button type="button" id="tDem" title="Cao độ DEM cơ bản" aria-label="Cao độ DEM"><svg viewBox="0 0 24 24"><use href="#i-mountain"/></svg></button>
+      <button type="button" id="tMeasure" title="Đo khoảng cách / diện tích" aria-label="Đo đạc"><svg viewBox="0 0 24 24"><use href="#i-ruler"/></svg></button>
+    </div>
+
+    <div class="pop layers" id="popLayers">
+      <h4>Lớp Bản Đồ <button type="button" data-close="popLayers">×</button></h4>
+      <div class="baseopt">
+        <button type="button" class="on" data-base="giao"><i></i>Giao thông</button>
+        <button type="button" class="sat" data-base="vetinh"><i></i>Vệ tinh</button>
+      </div>
+      <div class="chk"><span>Nền quy hoạch (QHPK)</span><input type="checkbox" id="lyQh" checked></div>
+      <div class="chk"><span>Độ mờ nền quy hoạch</span><input type="range" id="opQh" min="0" max="100" value="62"></div>
+      <div class="chk"><span>Ranh thửa đất</span><input type="checkbox" id="lyThua" checked></div>
+      <div class="chk"><span>Màu chuẩn Thông tư 16</span><input type="checkbox" id="lyTt16"></div>
+      <div class="chk"><span>Cao độ DEM theo thửa</span><input type="checkbox" id="lyDem"></div>
+      <div class="chk"><span>Cảnh báo vùng trũng ngập</span><input type="checkbox" id="lyTrung"></div>
+      <div class="chk"><span>Ranh xã mới (2 cấp)</span><input type="checkbox" id="lyXaMoi"></div>
+      <div class="chk"><span>Nhãn số tờ / số thửa</span><input type="checkbox" id="lyNhan" disabled></div>
+      <p class="note" style="margin:6px 0 0">Số tờ / số thửa chưa gắn cho 3 xã mẫu — sẽ bật khi hoàn tất bước số tờ/số thửa.</p>
+    </div>
+
+    <div class="pop legend" id="popLegend">
+      <h4>Bảng ký hiệu các loại đất <button type="button" data-close="popLegend">×</button></h4>
+      <p class="note" style="margin:0 0 6px" id="legendSrc">Quy hoạch sử dụng đất · màu theo bản đồ quy hoạch</p>
+      <div id="legendBody"></div>
+    </div>
+
+    <div class="hud" id="hud">
+      <span>WGS84 <b id="hWgs">—</b></span>
+      <span>VN2000 · KTT <b id="hKtt">104°30′</b> <b id="hVn">—</b></span>
+      <span id="hAddr">—</span>
+      <span>Cao độ DEM <b id="hDem">—</b></span>
+    </div>
+    <div class="draft">Bản thiết kế · dữ liệu thật 3 xã mẫu Cà Mau mới · ghim cam = tin đăng minh họa</div>
+
+    <div class="svgview" id="viewNation"></div>
+    <div class="svgview" id="viewCommune"></div>
+  </div>
+</div>
+
+<section class="seo-free" id="gia-tri-mien-phi">
+  <h2>Bộ giá trị miễn phí Gnhà trên bản đồ quy hoạch</h2>
+  <p>Gnhà tặng miễn phí bộ công cụ kiểm tra nhanh nhà đất ngay trên bản đồ: biết đất ở đâu, quy hoạch ra sao, địa chỉ mới sau sáp nhập, nền đất cao hay trũng. Phần miễn phí dùng để xem nhanh và tham khảo ban đầu; khi cần kết luận chắc chắn để đặt cọc, công chứng hay vay vốn, dùng tiếp dịch vụ chuyên sâu có Luật sư Gnhà kiểm chứng.</p>
+  <div class="seo-grid">
+    <article>
+      <h3>Tra cứu &amp; đổi địa chỉ 63 tỉnh cũ ↔ 34 tỉnh mới (2 cấp)</h3>
+      <p>Địa chỉ 3 cấp cũ ghi trên Sổ đỏ nay thuộc phường/xã nào sau sáp nhập 2025. Gnhà hiển thị song song địa chỉ 2 cấp mới và 3 cấp cũ ngay trên bản đồ, không phải tra bảng rời.</p>
+    </article>
+    <article>
+      <h3>Đổi tọa độ góc ranh Sổ đỏ VN2000 sang Google Maps</h3>
+      <p>Nhập tọa độ X, Y VN2000 theo đúng kinh tuyến trục của tỉnh, hệ thống đổi sang WGS84 và đưa bản đồ vệ tinh về đúng thửa để kiểm tra vị trí.</p>
+    </article>
+    <article>
+      <h3>Cao độ địa hình DEM 3D &amp; cảnh báo vùng trũng ngập, độ dốc</h3>
+      <p>Xem cao độ nền đất, vùng trũng dễ ngập và độ dốc miễn phí trên nền ảnh vệ tinh thật; mở khối 3D để xoay 360°, thử kịch bản lún nền và nước dâng.</p>
+    </article>
+    <article>
+      <h3>Thư viện dữ liệu nền cho người làm GIS &amp; thẩm định</h3>
+      <p>Địa giới hành chính cũ – mới, kinh tuyến trục VN2000 theo tỉnh và ký hiệu loại đất theo Thông tư 16/2025/TT-BXD, có xem trước trực quan trên bản đồ thay vì chỉ tải file kỹ thuật.</p>
+    </article>
+  </div>
+  <h3>Chọn theo nhóm người dùng</h3>
+  <ul class="seo-who">
+    <li><b>Người mua ở &amp; Đầu tư:</b> xem đất có dính quy hoạch không, quét Sổ đỏ định vị đất, xem nền cao hay trũng, xem địa hình 3D phủ ảnh vệ tinh.</li>
+    <li><b>Môi giới BĐS:</b> trả lời nhanh khách «đất này quy hoạch gì?», dẫn số Quyết định đồ án, đăng tin có thông tin GIS 3D.</li>
+    <li><b>Chủ đất &amp; Pháp lý:</b> đổi địa chỉ sau sáp nhập, xem số Quyết định quy hoạch, tra Bảng giá đất Nhà nước, xem trước Báo cáo TTQH.</li>
+    <li><b>Kỹ thuật GIS &amp; Thẩm định:</b> đổi tọa độ VN2000, đo kích thước, tra kinh tuyến trục, bật ký hiệu Thông tư 16, xem DEM.</li>
+  </ul>
+  <p class="seo-note">Dữ liệu mẫu hiện có tại 3 xã: Khánh Bình (Cà Mau), Lộc Ninh (Bạc Liêu cũ) và một khu đồi dốc ở Đà Lạt (Lâm Đồng). Thông tin chỉ mang tính tham khảo, không thay thế văn bản của cơ quan Nhà nước có thẩm quyền.</p>
+</section>
+
+<div class="modal" id="ocrModal"><div class="box" id="ocrBox"></div></div>
+<div class="modal" id="reportModal"><div class="box" id="reportBox"></div></div>
+<div class="modal" id="infoModal"><div class="box sm" id="infoBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="./assets/leaflet.js"></script>
+<script src="./assets/hn-goi.js?v=20261228-03"></script>
+<script src="./assets/app.js?v=20261228-03"></script>
+<script src="./assets/flow.js?v=20261228-07"></script>
+<script src="./assets/fix81.js?v=fe9ba7d-2"></script>
+<script src="./assets/hoso.js?v=1"></script>
+<script src="./assets/ux.js?v=2"></script>
+<link rel="stylesheet" href="./assets/acc81.css?v=1">
+<script src="./assets/menu2.js?v=20261228-03"></script>
+<script src="./assets/acc81.js?v=1"></script>
+<script src="./assets/v4.js?v=20261228-03"></script>
+<script src="./assets/v5.js?v=7c"></script>
+<script src="./assets/v6.js?v=20261228-10"></script>
+<script src="./assets/hop-nhat.js?v=20261228-03"></script>
+<link rel="stylesheet" href="./assets/mob-fix.css?v=20261228-10">
+<script src="./assets/mob-fix.js?v=20261228-10"></script>
+<link rel="stylesheet" href="./assets/gnha3d.css?v=20261228-1605">
+<script src="./assets/gnha3d.js?v=20261228-1605"></script>
+<script src="./assets/gnha3d-tich-hop.js?v=20261228-20"></script>
+<link rel="stylesheet" href="./assets/hn-lop6.css?v=20261228-20">
+<script src="./assets/hn-lop6.js?v=20261228-20"></script>
+<link rel="stylesheet" href="./assets/hn-hanhtrinh.css?v=2812-1536">
+<script src="./assets/hn-hanhtrinh.js?v=2812-1610"></script>
+<script src="bo-gia-tri-forms.js?v=2812-1536"></script>
+<link rel="stylesheet" href="../assets/gnha-he-sinh-thai.css?v=20261229-0115">
+<script src="../assets/gnha-he-sinh-thai.js?v=20261229-0430"></script>
+<link rel="stylesheet" href="./assets/gon4.css?v=20261229-0430">
+<script src="./assets/gon4.js?v=20261229-0430"></script>
+
+<!-- v6 trang chủ: nút lớp tròn thay «Thêm lớp ▾», luôn có nút Thu nhỏ khi bung toàn màn hình -->
+<style id="v6home-map">
+.g4-more.v6-round{width:64px!important;height:64px!important;min-height:64px!important;border-radius:50%!important;padding:0!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#FD6D41!important;color:#fff!important;border:3px solid #fff!important;font-size:13px!important;font-weight:800!important;box-shadow:0 4px 14px rgba(0,0,0,.3)!important;line-height:1.1}
+.g4-more.v6-round .v6-ic{font-size:20px;line-height:1}
+#v6home-shrink{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);z-index:2147483000;min-height:52px;padding:10px 26px;border-radius:999px;border:3px solid #fff;background:#CC4922;color:#fff;font:800 18px Inter,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}
+#v6home-shrink[hidden]{display:none!important}
+</style>
+<script id="v6home-map-js">
+(function(){
+ function round(){
+   document.querySelectorAll('.g4-more').forEach(function(b){
+     if(b.classList.contains('v6-round')) return;
+     b.classList.add('v6-round');
+     b.innerHTML='<span class="v6-ic" aria-hidden="true">▱</span><span>Lớp</span>';
+     b.setAttribute('aria-label','Chọn lớp bản đồ');
+   });
+ }
+ var shrink=document.createElement('button');
+ shrink.type='button'; shrink.id='v6home-shrink'; shrink.hidden=true; shrink.textContent='✕ Thu nhỏ';
+ document.body.appendChild(shrink);
+ function expandedBtn(){
+   return [].find.call(document.querySelectorAll('button,a'), function(b){
+     if(b.id==='v6home-shrink' || !shown(b)) return false;
+     var t=(b.textContent||'').trim();
+     return /^(⤡|×|✕)?\s*(Thu gọn|Thu nhỏ lại|Thu nhỏ)$/.test(t) && !/Phóng/.test(t) && b.id!=='tOut';
+   });
+ }
+ function isFull(){
+   if(document.fullscreenElement) return true;
+   var c=document.body.className+' '+document.documentElement.className;
+   if(/full|big|bung|lock/i.test(c)) return true;
+   return !!document.querySelector('.g3n-lock, .mf-full, .is-full, .v6-big, [data-full="1"]');
+ }
+  function shown(el){ var r=el.getBoundingClientRect(); if(r.width<2||r.height<2) return false; var cs=getComputedStyle(el); return cs.visibility!=='hidden' && cs.display!=='none'; }
+  var busy=false;
+  function sync(){
+    if(busy) return; busy=true;
+    try{
+      round();
+      var eb=expandedBtn();
+      var vis=[].some.call(document.querySelectorAll('button,a'), function(x){ if(x===shrink||!shown(x)) return false; var r=x.getBoundingClientRect(); if(r.width<2||r.height<2) return false; var cs=getComputedStyle(x); if(cs.visibility==='hidden'||cs.opacity==='0') return false; return /Thu nhỏ/.test(x.textContent) && x.id!=='tOut'; });
+      var want = vis ? true : !(isFull() || (eb && /Thu gọn|Thu nhỏ lại/.test(eb.textContent)));
+      if(shrink.hidden !== want) shrink.hidden = want;
+    } finally { setTimeout(function(){ busy=false; }, 0); }
+  }
+ shrink.addEventListener('click', function(){
+   if(document.fullscreenElement && document.exitFullscreen){ document.exitFullscreen(); }
+   var b=expandedBtn();
+   if(b){ b.click(); }
+   else {
+     var alt=[].find.call(document.querySelectorAll('button'), function(x){ return /Bung toàn màn hình|Toàn màn hình|Bung to/.test(x.textContent) && shown(x); });
+     if(alt && /Thu/.test(alt.textContent)) alt.click();
+   }
+   setTimeout(sync, 200);
+ });
+ new MutationObserver(function(){ sync(); }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});
+ document.addEventListener('fullscreenchange', sync);
+ setInterval(sync, 1200);
+ sync();
+})();
+</script>
+</body>
+</html>
