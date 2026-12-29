@@ -120,9 +120,20 @@
       host.__htKeep = setInterval(function () { if (!V.hidden && host) { cleanLayers(host); addLegend(host); } }, 700);
     }
   }
+  function addDrawerHead(d) {
+    if (d.querySelector(".ht-dhead")) return;
+    var hd = document.createElement("div");
+    hd.className = "ht-dhead";
+    var h4 = d.querySelector("h4");
+    hd.innerHTML = '<b>' + (h4 ? h4.textContent : "Lớp bản đồ") + '</b><button type="button" class="ht-dclose" aria-label="Đóng bảng lớp">×</button>';
+    if (h4) h4.remove();
+    d.insertBefore(hd, d.firstChild);
+    hd.querySelector(".ht-dclose").addEventListener("click", function (e) { e.stopPropagation(); d.classList.remove("on"); });
+  }
   function addLegend(h) {
     var d = h.querySelector(".g4-drawer");
     if (!d || d.querySelector(".ht-legend")) return;
+    addDrawerHead(d);
     var lg = document.createElement("div");
     lg.className = "ht-legend";
     lg.innerHTML = "<b>Chú thích màu lớp quy hoạch chuẩn Gnhà</b> 🔒<br><i style=\"background:#d9dde3\"></i>Xám nhạt: hẻm hiện hữu<br><i style=\"background:#6b7280\"></i>Xám đậm: lộ giới mở rộng<br><i style=\"background:#f4a261\"></i>Cam: đất ở" +
@@ -187,6 +198,14 @@
     V.querySelector("#htLocked").addEventListener("click", openUnlock);
     V.querySelector("#htGrab").addEventListener("click", function () { setSheet(!V.querySelector("#htSheet").classList.contains("open")); });
     document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".ht-host .g4-more")) setTimeout(function () { setSheet(false); }, 0); }, true);
+    // bấm ra ngoài bảng Lớp thì đóng bảng
+    document.addEventListener("click", function (e) {
+      if (!host || V.hidden) return;
+      var d = host.querySelector(".g4-drawer.on");
+      if (!d || !e.target.closest) return;
+      if (d.contains(e.target) || e.target.closest(".g4-more") || e.target.closest("#htUnlock")) return;
+      d.classList.remove("on");
+    }, false);
     V.querySelector("#htUnlockBtn").addEventListener("click", openUnlock);
     V.querySelector("#htUnlockX").addEventListener("click", closeUnlock);
     V.querySelector("#ht3dBtn").addEventListener("click", function () { showPhoto(0); });
