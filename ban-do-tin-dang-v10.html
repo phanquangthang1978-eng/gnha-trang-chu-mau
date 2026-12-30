@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Bản đồ &amp; Công cụ Gnhà · Tin đăng BĐS</title>
+<meta name="description" content="Tìm nhà đất đang bán trên bản đồ Gnhà, kiểm tra quy hoạch từng thửa và mở kho tải miễn phí trên cùng một màn hình.">
+<link rel="icon" href="./assets/cu/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="./assets/map-workspace.css?v=20261227-24">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="hd">
+    <button type="button" class="hd-menu" id="hdMenu" aria-label="Mở danh mục trang">☰</button>
+    <a class="logo" href="./index.html" aria-label="Gnhà — Trang chủ"><img src="./assets/cu/logo.webp" alt="Gnhà"></a>
+    <nav aria-label="Điều hướng chính">
+      <a href="./index.html">Trang chủ</a>
+      <a href="./ban-do-quy-hoach-mau.html?tab=quy-hoach">Bản đồ &amp; Công cụ Gnhà</a>
+      <a href="./kho-ban-do-quy-hoach-63-tinh.html">Kho Bản đồ 63 tỉnh</a>
+      <a href="./trang-chu-cu-nang-cap.html#dich-vu-phap-ly">Dịch vụ Pháp lý &amp; Hội viên</a>
+    </nav>
+    <span class="sp"></span>
+    <button type="button" class="btn btn-o" id="hdWiz">➕ Đăng tin mô hình</button>
+  </header>
+
+  <div class="fb">
+    <div class="fb-row">
+      <div class="searchwrap">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Nhập địa chỉ, phường/xã, hoặc Số tờ / Số thửa..." autocomplete="off">
+        </label>
+        <div class="sugg" id="sugg"></div>
+      </div>
+      <div class="modes" role="tablist" aria-label="Chế độ bản đồ" hidden>
+        <button type="button" data-tab="quy-hoach">Tra cứu 6 thông tin</button>
+        <button type="button" data-tab="tin-dang">Tin đăng BĐS</button>
+        <button type="button" data-tab="kho">Kho miễn phí</button>
+      </div>
+      <div class="pillsw" role="group" aria-label="Cấp hành chính">
+        <button type="button" id="mode34" class="on">34 tỉnh mới (2 cấp)</button>
+        <button type="button" id="mode63">63 tỉnh cũ (3 cấp)</button>
+      </div>
+      <button type="button" class="btn-dvhc" id="btnDvhc">Đổi địa chỉ sáp nhập 34↔63</button>
+      <button type="button" class="btn-guide" id="btnGuide">? Hướng dẫn</button>
+    </div>
+    <div class="fb-row journey" id="chipsQh" role="tablist" aria-label="6 công cụ theo luồng khách hàng" hidden>
+      <button type="button" class="jstep on" data-tool="qh" role="tab" aria-selected="true">Thông tin QH</button>
+      <button type="button" class="jstep" data-tool="gia" role="tab" aria-selected="false">Định giá BĐS</button>
+      <button type="button" class="jstep" data-tool="thue" role="tab" aria-selected="false">Thuế mua bán</button>
+      <button type="button" class="jstep" data-tool="nn" role="tab" aria-selected="false">Giá Nhà nước</button>
+      <button type="button" class="jstep" data-tool="xd" role="tab" aria-selected="false">Xây dựng</button>
+      <button type="button" class="jstep" data-tool="nc" role="tab" aria-selected="false">Ngăn chặn</button>
+      <button type="button" class="jall" data-tool="all">Xem cả 6</button>
+    </div>
+    <div class="fb-row chips" id="chipsTin" style="display:none">
+      <label class="sel"><select id="fDeal" aria-label="Mua bán"><option value="ban">Mua bán</option></select></label>
+      <label class="sel"><select id="fPrice" aria-label="Khoảng giá"><option value="">Khoảng giá</option><option value="0-5">Dưới 5 tỷ</option><option value="5-10">5 – 10 tỷ</option><option value="10-20">10 – 20 tỷ</option><option value="20-999">Trên 20 tỷ</option></select></label>
+      <label class="sel"><select id="fType" aria-label="Loại BĐS"><option value="">Loại BĐS</option><option value="nhapho">Nhà phố</option><option value="bietthu">Biệt thự</option><option value="datnen">Đất nền</option><option value="canho">Căn hộ</option></select></label>
+      <label class="sel"><select id="fLegal" aria-label="Pháp lý"><option value="">Pháp lý</option><option value="sohong">Sổ hồng riêng</option><option value="khongqh">Không dính quy hoạch</option><option value="gpxd">Có GPXD</option></select></label>
+      <label class="sel"><select id="fSort" aria-label="Sắp xếp"><option value="">Sắp xếp</option><option value="price-asc">Giá thấp → cao</option><option value="price-desc">Giá cao → thấp</option><option value="area-desc">Diện tích lớn</option></select></label>
+    </div>
+    <div class="fb-row chips" id="chipsKho" style="display:none">
+      <button type="button" class="chip on" data-kho="bd">1. Kho bản đồ QH</button>
+      <button type="button" class="chip" data-kho="qd">2. Quyết định đồ án</button>
+      <button type="button" class="chip" data-kho="bg">3. Bảng giá đất Nhà nước</button>
+      <button type="button" class="chip chip-zalo" id="chipKhoZalo">Nhận qua Zalo</button>
+    </div>
+  </div>
+
+  <div class="body">
+    <aside class="rail" id="rail" aria-label="Dịch vụ chính Gnhà">
+      <button type="button" class="rail-toggle" id="railToggle" aria-expanded="false" aria-label="Mở rộng nhãn dịch vụ">≡</button>
+      <div class="rail-l1" id="railL1"></div>
+    </aside>
+    <aside class="sidep on" id="sidep" aria-label="Bảng kết quả">
+      <div class="subnav" id="subNav" role="tablist" aria-label="Công cụ của dịch vụ đang mở"></div>
+      <div class="phd">
+        <div class="phd-tools">
+          <button type="button" class="backbtn" id="btnBack" disabled>← Quay lại</button>
+          <span class="sp"></span>
+          <button type="button" class="btn-dl" id="btnTaiBaoCao">⬇ Tải báo cáo</button>
+          <button type="button" class="iconbtn" id="collapsePanel" hidden aria-label="Thu gọn bảng">«</button>
+          <button type="button" class="x" id="closePanel" hidden aria-label="Đóng bảng">×</button>
+        </div>
+        <h1 id="pTitle">Thông tin QH</h1>
+        <p id="pSub">Chọn thửa trên bản đồ hoặc nhập số tờ / số thửa</p>
+        <div class="recent" id="recentStrip" hidden>
+          <span>Vừa xem</span>
+          <div id="recentList"></div>
+        </div>
+      </div>
+      <div class="pbody" id="pBody"></div>
+    </aside>
+    <button type="button" class="edge-tab" id="edgeTab" aria-label="Thu gọn bảng kết quả"><span class="edge-lab">Tra cứu</span><span class="edge-ch">◂</span></button>
+    <section class="mapwrap" aria-label="Bản đồ Gnhà">
+      <div id="map"></div>
+      <aside class="maptools" id="mapTools" aria-label="Công cụ pháp lý Gnhà theo dịch vụ"></aside>
+      <div class="swipebox" id="swipeBox" hidden>
+        <div class="swipeclip" id="swipeClip">
+          <div id="mapSwipe"></div>
+          <span class="swipelab right">Màu quy hoạch</span>
+        </div>
+        <span class="swipelab left">Hiện trạng nhà/đất</span>
+        <p class="swipewhy" id="swipeWhy">Kéo thanh gạt để nhìn trực tiếp nhà/đất thực tế đang nằm ở đâu so với màu quy hoạch, nhận diện ngay phần đất bị cắt lộ giới.</p>
+        <p class="swipelegal" id="swipeLegal">Căn cứ: Luật Đất đai số 31/2024/QH15 &amp; Thông tư 16/2025/TT-BXD. Lưu ý miễn trừ trách nhiệm: Thông tin bản đồ, tọa độ, địa giới và tài liệu tham khảo miễn phí trên Gnhà chỉ mang tính chất hỗ trợ tra cứu ban đầu, không thay thế văn bản cung cấp thông tin chính thức của cơ quan Nhà nước có thẩm quyền. Trước khi đặt cọc, ký công chứng hoặc lập chứng thư, khách hàng cần đối chiếu hồ sơ gốc hoặc đặt dịch vụ Kiểm tra BĐS Trọn gói do Luật sư Gnhà trực tiếp xác minh.</p>
+        <button type="button" class="swipehandle" id="swipeHandle" aria-label="Kéo so sánh hiện trạng và quy hoạch"><i></i></button>
+      </div>
+      <div class="demprof" id="demProf" hidden>
+        <div class="demhd">
+          <b>Độ cao nền &amp; ngập úng</b>
+          <button type="button" class="x" id="demClose" aria-label="Đóng độ cao nền">×</button>
+        </div>
+        <p class="plainwhy">Xem nền đất cao hay thấp hơn mặt đường và khu xung quanh bao nhiêu mét — biết trước có dễ ngập úng hay phải tốn tiền san lấp trước khi mua/xây.</p>
+        <div class="demsvg" id="demSvg"></div>
+        <div class="demstat" id="demStat"></div>
+        <div id="demLegal"></div>
+      </div>
+      <div class="featbar" id="featBar" hidden aria-label="Thanh tính năng đang bật">
+        <span class="flabel">Đang bật</span>
+        <div class="fchips" id="featChips"></div>
+        <button type="button" class="fall" id="featAll" hidden>Tắt tất cả</button>
+      </div>
+      <div class="zprev" id="zPrev" hidden></div>
+      <div class="provtip" id="provTip" hidden></div>
+      <div class="guidepop" id="guidePop" hidden>
+        <div class="guidehd"><b>Giá trị theo nghề</b><button type="button" class="x" id="closeGuide" aria-label="Đóng hướng dẫn">×</button></div>
+        <p>Bấm <b>? Hướng dẫn</b> hoặc mục <b>Giá trị miễn phí</b> trên thanh trái để mở công cụ miễn phí theo 5 nhóm khách.</p>
+      </div>
+      <div class="cmpbar" id="cmpBar" hidden></div>
+      <div class="dock" id="dock">
+        <div class="dgroup" data-group="core">
+          <span class="dglabel">Bản đồ</span>
+          <button type="button" class="dpill core" id="btnNen">Nền ▾</button>
+          <button type="button" class="dpill core" id="btnLop">Lớp pháp lý</button>
+        </div>
+        <i class="dsep" aria-hidden="true"></i>
+        <div class="dgroup" data-group="svc" id="dockSvc">
+          <span class="dglabel" id="dockSvcLabel">Tin đăng</span>
+          <button type="button" class="dpill" id="btnZone">Khoanh vùng</button>
+          <button type="button" class="dpill" id="btnFilter">Bộ lọc nhanh</button>
+          <button type="button" class="dpill" id="btn3dTin">Xem mô hình</button>
+          <button type="button" class="dpill" id="btnGiaGnha">Định giá</button>
+        </div>
+        <i class="dsep" aria-hidden="true"></i>
+        <div class="dgroup" data-group="adv">
+          <button type="button" class="dpill" id="btnAdvTools" aria-expanded="false" aria-controls="advPop">Tiện ích nâng cao ▾</button>
+        </div>
+      </div>
+      <div class="advpop" id="advPop" hidden>
+        <div class="advhd"><b>Tiện ích nâng cao</b><button type="button" class="x" id="closeAdv" aria-label="Đóng tiện ích">×</button></div>
+        <div class="advsec" data-adv="thua"><span>Thửa và tọa độ</span>
+          <button type="button" class="advitem" id="btnDraw"><b>Áp ranh Sổ đỏ</b><small>Đặt đúng hình dáng thửa đất từ Sổ đỏ lên bản đồ quy hoạch để thấy ngay có bị chồng lấn nhà kế bên, hụt diện tích hay dính đường quy hoạch không trước khi đặt cọc.</small></button>
+          <button type="button" class="advitem" id="btnEditRanh"><b>Sửa ranh</b><small>Kéo đỉnh ranh thửa đang chọn</small></button>
+          <button type="button" class="advitem" id="btnClearDraw"><b>Xóa nét vẽ</b><small>Xóa nét vừa vẽ trên bản đồ</small></button>
+          <button type="button" class="advitem" id="btnVn2000"><b>Định vị đất từ Sổ đỏ</b><small>Tọa độ ghi trên Sổ đỏ là hệ riêng của Nhà nước, không gõ thẳng lên Google Maps được — bấm đổi sang vị trí thật để đi xem đất không bị môi giới chỉ nhầm lô.</small></button>
+          <button type="button" class="advitem" id="btnTra"><b>Tra tờ/thửa</b><small>Mở khung nhập số tờ, số thửa</small></button>
+          <button type="button" class="advitem" id="btnShareQr"><b>Chia sẻ vị trí thửa</b><small>Tạo đường dẫn chia sẻ vị trí thửa</small></button>
+        </div>
+        <div class="advsec" data-adv="lop"><span>Lớp và địa hình</span>
+          <button type="button" class="advitem" id="btnQhpk"><b>QHPK TT16</b><small>Bật lớp quy hoạch phân khu</small></button>
+          <button type="button" class="advitem" id="btnLo"><b>Lộ giới</b><small>Bật lớp lộ giới đường</small></button>
+          <button type="button" class="advitem" id="btnXemThua"><b>Xem thửa</b><small>Hiện ranh thửa đang chọn</small></button>
+          <button type="button" class="advitem" id="btnDem"><b>Độ cao nền &amp; ngập úng</b><small>Xem nền đất cao hay thấp hơn mặt đường và khu xung quanh bao nhiêu mét — biết trước có dễ ngập úng hay phải tốn tiền san lấp trước khi mua/xây.</small></button>
+          <button type="button" class="advitem" id="btnContour"><b>Đường đồng mức</b><small>Hiện đường cùng độ cao nền</small></button>
+          <button type="button" class="advitem" id="btn3d"><b>Xem độ cao nền nổi</b><small>Xem nền đất và khối nhà trên thửa</small></button>
+        </div>
+        <div class="advsec" data-adv="tin"><span>Tin đăng</span>
+          <button type="button" class="advitem" id="btnHeat"><b>Bản đồ nhiệt giá</b><small>Tô màu theo mức giá tin đăng</small></button>
+          <button type="button" class="advitem" id="btnCompare"><b>So sánh BĐS</b><small>So hai tin cạnh nhau</small></button>
+          <button type="button" class="advitem" id="btnSavedDock"><b>Tin đã lưu</b><small>Mở danh sách tin và thửa đã lưu</small></button>
+          <button type="button" class="advitem" id="btnOcr"><b>Quét Sổ đỏ</b><small>Đọc số tờ, số thửa từ ảnh sổ</small></button>
+          <button type="button" class="advitem" id="btnVnConvert"><b>Định vị đất từ Sổ đỏ</b><small>Tọa độ ghi trên Sổ đỏ là hệ riêng của Nhà nước, không gõ thẳng lên Google Maps được — bấm đổi sang vị trí thật để đi xem đất không bị môi giới chỉ nhầm lô.</small></button>
+          <button type="button" class="advitem" id="btnDo"><b>Đo diện tích &amp; cạnh thửa</b><small>Đối chiếu diện tích với Giấy chứng nhận</small></button>
+          <button type="button" class="advitem" id="btnSwipe"><b>So sánh hiện trạng &amp; quy hoạch</b><small>Kéo thanh gạt để nhìn trực tiếp nhà/đất thực tế đang nằm ở đâu so với màu quy hoạch, nhận diện ngay phần đất bị cắt lộ giới.</small></button>
+        </div>
+        <div class="advsec" data-adv="kho"><span>Kho bản đồ</span>
+          <button type="button" class="advitem" id="btnKhoMode"><b>Chọn 34/63</b><small>Đổi địa giới 34 tỉnh hoặc 63 tỉnh</small></button>
+          <button type="button" class="advitem" id="btnKhoRanh"><b>Bo ranh xã</b><small>Hiện ranh phường xã đang chọn</small></button>
+          <button type="button" class="advitem" id="btnKhoZalo"><b>Nhận Zalo</b><small>Mở form nhận 3 bộ dữ liệu qua Zalo</small></button>
+          <button type="button" class="advitem" id="btnKhoQh"><b>Lớp Quy hoạch</b><small>Bật lớp quy hoạch trên kho bản đồ</small></button>
+          <button type="button" class="advitem" id="btnKhoQd"><b>Quyết định đồ án</b><small>Xem bộ quyết định đồ án trong kho</small></button>
+          <button type="button" class="advitem" id="btnKhoGia"><b>Bảng giá đất</b><small>Xem bảng giá đất Nhà nước trong kho</small></button>
+          <button type="button" class="advitem" id="btnReset"><b>Về toàn quốc</b><small>Đưa bản đồ về khung nhìn cả nước</small></button>
+        </div>
+      </div>
+      <div class="status" id="status">
+        <span>Cách đo <button type="button" class="zbtn on" id="z3">3°●</button> <button type="button" class="zbtn" id="z6">6°○</button></span>
+        <span>|</span><span id="stKtt">Hướng đo 105°00'</span>
+        <span>|</span><span id="stVn">Sổ đỏ X — · Y —</span>
+        <span>|</span><span id="stWgs">Tọa độ bản đồ —, —</span>
+        <span>|</span><span id="stDem">Độ cao nền —</span>
+        <button type="button" class="discbtn" id="btnDisclaimer">Miễn trừ trách nhiệm</button>
+      </div>
+      <div class="panel-pop pan-nen" id="panNen">
+        <div class="pophd"><h3>Bản đồ Gnhà</h3><button type="button" class="x" id="closeNen" aria-label="Thu gọn">×</button></div>
+        <div class="choice" id="nenList">
+          <button type="button" data-nen="google" class="on">Bản đồ Gnhà</button>
+          <button type="button" data-nen="street">OpenStreetMap</button>
+          <button type="button" data-nen="sat">Vệ tinh</button>
+          <button type="button" data-nen="topo">Địa hình</button>
+          <button type="button" data-nen="dark">Tối</button>
+        </div>
+      </div>
+      <div class="panel-pop pan-lop" id="panLop">
+        <div class="pophd"><h3>Lớp pháp lý</h3><button type="button" class="x" id="closeLop" aria-label="Thu gọn">×</button></div>
+        <label>Ranh tỉnh <input type="checkbox" id="lyProv" checked></label>
+        <label>Phường/Xã <input type="checkbox" id="lyWard" checked></label>
+        <label>Nền quy hoạch <input type="checkbox" id="lyCover" checked></label>
+        <label>Độ mờ nền quy hoạch <input type="range" id="coverOpacity" min="15" max="95" value="72"></label>
+        <label>QHPK TT16 <input type="checkbox" id="lyQh" checked></label>
+        <label>Độ mờ QHPK <input type="range" id="qhOpacity" min="15" max="85" value="48"></label>
+        <label>Ranh thửa <input type="checkbox" id="lyParcel" checked></label>
+        <label>Lộ giới <input type="checkbox" id="lyLo" checked></label>
+        <label>Ghim Tin đăng BĐS <input type="checkbox" id="lyTin" checked></label>
+        <label>Đường đồng mức <input type="checkbox" id="lyContour"></label>
+        <label>Độ cao nền nổi <input type="checkbox" id="ly3d"></label>
+        <label>Đo diện tích &amp; cạnh thửa <input type="checkbox" id="lyDo"></label>
+      </div>
+      <div class="hintbar" id="hint"></div>
+      <button type="button" class="backfloat" id="backFloat" hidden>← Quay lại</button>
+      <button type="button" class="reopen" id="reopenPanel" hidden>Mở bảng</button>
+      <div class="pcard" id="parcelCard" hidden></div>
+    </section>
+  </div>
+
+</div>
+
+<div class="mask" id="ocrMask">
+  <div class="modal">
+    <div class="mhd"><h2>📸 Quét Sổ đỏ</h2><button type="button" class="x" id="closeOcr">×</button></div>
+    <div class="mbd">
+      <p style="margin:0 0 10px;font-size:13.5px">4 bước: đọc ảnh Sổ đỏ → lấy góc ranh trên Sổ đỏ → đổi sang vị trí thật → áp ranh Sổ đỏ lên bản đồ quy hoạch.</p>
+      <div class="samples">
+        <button type="button" data-sample="camau">Sổ đỏ mẫu Cà Mau mới</button>
+        <button type="button" data-sample="dalat">Sổ đỏ mẫu Đà Lạt</button>
+      </div>
+      <label class="upload">Tải ảnh Sổ đỏ từ máy / điện thoại<input type="file" id="ocrFile" accept="image/*"></label>
+      <div class="ocr-card" id="ocrCard"><b id="ocrCardT">Sổ đỏ mẫu</b><span id="ocrCardS"></span></div>
+      <div class="preview" id="ocrPrev"><img alt="Ảnh Sổ đỏ đã chọn" id="ocrImg"></div>
+      <div class="steps" id="ocrSteps">
+        <div class="step" data-s="0"><span class="dot"></span>Đọc ảnh Sổ đỏ</div>
+        <div class="step" data-s="1"><span class="dot"></span>Đọc bảng góc ranh trên Sổ đỏ</div>
+        <div class="step" data-s="2"><span class="dot"></span><span id="ocrKtt">Đổi góc ranh Sổ đỏ sang vị trí thật trên bản đồ</span></div>
+        <div class="step" data-s="3"><span class="dot"></span>Áp ranh Sổ đỏ &amp; tra quy hoạch</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="wizMask">
+  <div class="modal">
+    <div class="mhd"><h2>➕ Đăng tin mô hình</h2><button type="button" class="x" id="closeWiz">×</button></div>
+    <div class="mbd">
+      <div class="wiz-steps" id="wizSteps"></div>
+      <div id="wizBody"></div>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="hvMask">
+  <div class="modal">
+    <div class="mhd"><h2>👑 Hội viên Gnhà</h2><button type="button" class="x" id="closeHv">×</button></div>
+    <div class="mbd">
+      <div class="hv-card"><div>Gói Hội viên Gnhà</div><b>1.990.000 đ/năm</b><p style="margin:8px 0 0;font-size:13.5px">Tiết kiệm cho Môi giới / Ngân hàng / Thẩm định giá tra nhiều lượt. Gói Hội viên Môi giới 1.990.000 đ/năm. Web tên miền riêng gắn kho Gnhà.</p></div>
+      <a class="cta o" href="./dich-vu-hoi-vien-moi-gioi.html">Xem quyền lợi Hội viên</a>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="pdfMask">
+  <div class="modal">
+    <div class="mhd"><h2>Xem trước báo cáo quy hoạch</h2><button type="button" class="x" id="closePdf">×</button></div>
+    <div class="mbd" id="pdfBody"></div>
+  </div>
+</div>
+
+<div class="terrain" id="terrain">
+  <canvas id="tcan"></canvas>
+  <div class="tfeat" id="tfeat">
+    <span class="fchip"><span class="ico">⛰️</span><span class="fbody">Xem mô hình</span><button type="button" class="fx" id="close3dBadge" aria-label="Tắt Xem mô hình">×</button></span>
+  </div>
+  <div class="tbar">
+    <button type="button" class="dpill" id="close3d">Đóng mô hình</button>
+    <button type="button" class="dpill on" data-scene="dalat">Đồi dốc Đà Lạt</button>
+    <button type="button" class="dpill" data-scene="camau">Vùng trũng Cà Mau mới</button>
+    <label>Phóng cao độ <input type="range" id="exag" min="10" max="30" value="16"> <span id="exagV">1.6x</span></label>
+    <button type="button" class="dpill on" id="tContour">Đường đồng mức</button>
+    <button type="button" class="dpill on" id="tParcel">Ranh thửa</button>
+    <button type="button" class="dpill on" id="tHouse">Khối nhà</button>
+    <button type="button" class="dpill" id="tHeight">Bảng Khống Chế Chiều Cao</button>
+    <button type="button" class="dpill" id="tFeng">Phong thủy</button>
+  </div>
+  <div class="heightcap" id="heightCap">Khống chế chiều cao minh họa · tối đa 20 m trên lớp mẫu</div>
+  <div class="fengshui" id="fengPan">Phong thủy<br>Đông Nam · minh họa</div>
+  <div class="profile"><small>Độ cao nền Tây → Đông</small><canvas id="pcan"></canvas></div>
+</div>
+
+<div class="mask" id="dvhcMask">
+  <div class="modal dvhc-modal" role="dialog" aria-modal="true" aria-labelledby="dvhcTitle">
+    <div class="mhd">
+      <h2 id="dvhcTitle">Bảng thông tin Đơn vị Hành chính Sáp nhập</h2>
+      <button type="button" class="x" id="closeDvhc" aria-label="Đóng bảng đổi địa chỉ sáp nhập">×</button>
+    </div>
+    <div class="mbd" id="dvhcBody"></div>
+  </div>
+</div>
+
+
+<div class="mask" id="vnMask">
+  <div class="modal vn-modal" role="dialog" aria-modal="true" aria-labelledby="vnTitle">
+    <div class="mhd"><h2 id="vnTitle">Định vị đất từ Sổ đỏ</h2><button type="button" class="x" id="closeVn">×</button></div>
+    <div class="mbd" id="vnBody"></div>
+  </div>
+</div>
+
+<div class="mask" id="shareMask">
+  <div class="modal share-modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="mhd"><h2 id="shareTitle">Chia sẻ vị trí thửa Gnhà</h2><button type="button" class="x" id="closeShare">×</button></div>
+    <div class="mbd" id="shareBody"></div>
+  </div>
+</div>
+
+
+<div class="mask" id="discMask">
+  <div class="modal disc-modal" role="dialog" aria-modal="true" aria-labelledby="discTitle">
+    <div class="mhd"><h2 id="discTitle">Miễn trừ trách nhiệm</h2><button type="button" class="x" id="closeDisc" aria-label="Đóng miễn trừ trách nhiệm">×</button></div>
+    <div class="mbd" id="discBody">
+      <p class="discintro">Gnhà nêu rõ phạm vi dùng bản đồ, số liệu và tài liệu trên trang này. Đây là bản miễn trừ do Gnhà soạn cho công cụ tra cứu, không thay điều khoản sử dụng đầy đủ.</p>
+      <ol class="discclauses">
+        <li><b>Dữ liệu bản đồ và địa giới tham khảo.</b> Lớp quy hoạch, ranh tỉnh, phường/xã và địa chỉ sáp nhập trên Gnhà chỉ phục vụ tra cứu, tham khảo ban đầu. Các lớp này không thay thế văn bản cung cấp thông tin chính thức của cơ quan Nhà nước có thẩm quyền.</li>
+        <li><b>Kết quả tính toán và nhận diện tự động.</b> Định vị đất từ Sổ đỏ, đo diện tích và cạnh thửa, cùng việc đọc ảnh Sổ đỏ chỉ hỗ trợ chuyên môn khi xem trước hồ sơ. Các kết quả này không thay thế đo đạc, thẩm định hay xác nhận pháp lý chính thức.</li>
+        <li><b>Tài liệu và dữ liệu người dùng tự tải lên.</b> Anh/chị chịu trách nhiệm về quyền sở hữu, tính hợp pháp và độ chính xác của hình ảnh, tọa độ và tin đăng do mình cung cấp.</li>
+        <li><b>Liên kết bên ngoài.</b> Gnhà không vận hành và không chịu trách nhiệm đối với nội dung, dữ liệu hay chính sách bảo mật của website bên thứ ba ngoài hệ thống gnha.vn.</li>
+      </ol>
+      <p class="discnote">Trước khi đặt cọc, ký công chứng hoặc lập chứng thư, anh/chị đối chiếu hồ sơ gốc hoặc đặt dịch vụ kiểm tra do Luật sư Gnhà xác minh.</p>
+      <div class="discacts">
+        <a class="cta n" href="https://gnha.vn/dieu-khoan-su-dung" target="_blank" rel="noopener">Điều khoản sử dụng</a>
+        <a class="cta o" href="./dich-vu-kiem-tra-bds-tron-goi.html">Kiểm tra BĐS Trọn gói · 3.000.000 đ</a>
+      </div>
+      <p class="discnote">Gói Kiểm tra BĐS Trọn gói: nếu kết quả sai hoặc không kiểm tra được, Gnhà hoàn lại tiền đã nhận.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="./assets/vendor/leaflet/leaflet.js"></script>
+<script src="./assets/map-geo-63.js?v=20261227-24"></script>
+<script src="./assets/gnha-2tier-data.js"></script>
+<script src="./assets/dvhc-34-63-summary.js?v=20261227-24"></script>
+<script src="./assets/gnha-vn2000.js"></script>
+<script src="./assets/gnha-qr.js"></script>
+<script src="./assets/map-workspace.js?v=20261227-24"></script>
+<script src="./assets/v7-embed.js?v=1"></script>
+<link rel="stylesheet" href="./assets/v10/v10-3d.css?v=1">
+<script src="./assets/v10/gnha-thua3d.js?v=1"></script>
+<script src="./assets/v10/v10-3d-first.js?v=1"></script>
+</body>
+</html>

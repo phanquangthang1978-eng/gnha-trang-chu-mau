@@ -1,0 +1,65 @@
+/* Gnhà v10 – khối «3D thửa đất» đặt đầu Kết quả kiểm tra / đầu tin đăng */
+.t3d{font-family:Inter,"Be Vietnam Pro",system-ui,sans-serif;color:#1f2a44}
+.t3d-stage{position:relative;width:100%;height:250px;border-radius:12px;overflow:hidden;background:#eef4f8;border:1px solid #e6ddd4}
+.t3d-cv{display:block;width:100%;height:100%;cursor:grab}
+.t3d-badge{position:absolute;left:8px;top:8px;background:#FB5F3D;color:#fff;font-weight:800;font-size:12px;padding:3px 8px;border-radius:999px;letter-spacing:.2px}
+.t3d-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#5b4a45;background:rgba(255,255,255,.6)}
+.t3d-load[hidden]{display:none}
+.t3d-compass{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);border:1px solid #d9cfc6;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.t3d-compass i{position:absolute;left:50%;top:3px;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:8px solid #FB5F3D;transform-origin:4px 14px;margin-left:-4px}
+.t3d-compass b{margin-top:8px}
+.t3d-ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:14px}
+.t3d-spin{border:1px solid #d9cfc6;background:#fff;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;color:#1f2a44;cursor:pointer;min-height:36px}
+.t3d-ex{display:flex;align-items:center;gap:6px;flex:1;min-width:180px}
+.t3d-ex input{flex:1;accent-color:#FB5F3D}
+
+.v10-3d{margin:0 0 14px;padding:12px;border:1.5px solid #f6c9bb;border-radius:16px;background:#fffaf7;font-family:Inter,"Be Vietnam Pro",system-ui,sans-serif;color:#1f2a44;font-size:16px;line-height:1.4;box-sizing:border-box}
+.v10-3d *{box-sizing:border-box}
+.v10-3d .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.v10-3d .hd b{font-size:18px;font-weight:800}
+.v10-3d .hd .free{background:#e8f6ec;color:#1d7a3a;font-size:13px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.v10-3d .sub{margin:0 0 8px;font-size:14px;color:#5b4a45}
+.v10-3d .figs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.v10-3d .fig{background:#fff;border:1px solid #eadfd6;border-radius:12px;padding:8px 6px;text-align:center;min-width:0}
+.v10-3d .fig small{display:block;font-size:13px;color:#5b4a45;line-height:1.25}
+.v10-3d .fig b{display:block;font-size:16px;font-weight:800;margin-top:3px;line-height:1.25}
+.v10-3d .fig em{display:inline-block;margin-top:4px;font-style:normal;font-size:11.5px;color:#4b5563;background:#eef0f3;border-radius:999px;padding:1px 7px}
+.v10-3d .fig.muted b{color:#6b7280;font-weight:700;font-size:14px}
+.v10-3d .photos{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px}
+.v10-3d .photos img{height:74px;width:104px;object-fit:cover;border-radius:8px;flex:none;border:1px solid #eadfd6}
+.v10-3d .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.v10-3d .btn3d{flex:1;min-width:150px;min-height:44px;border-radius:12px;border:0;background:#FB5F3D;color:#fff;font-weight:800;font-size:15px;cursor:pointer;padding:8px 12px}
+.v10-3d .btn3d.alt{background:#fff;color:#c2410c;border:1.5px solid #FB5F3D}
+.v10-3d .note{margin:8px 0 0;font-size:12.5px;color:#6b5b55}
+.v10-3d .msg{margin:6px 0 0;font-size:13.5px;color:#1d7a3a;font-weight:600}
+.v10-3d .msg[hidden]{display:none}
+@media (max-width:420px){.t3d-stage{height:220px}.v10-3d{padding:10px}.v10-3d .fig b{font-size:15px}}
+
+/* Trang chủ v10 – nhóm giá trị mới */
+.v10-new{padding:28px 0}
+.v10-new .v10-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.v10-new .v10-card{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #eadfd6;border-radius:16px;padding:16px;text-decoration:none;color:inherit;box-shadow:0 2px 8px rgba(74,59,57,.06)}
+.v10-new .v10-card:hover{border-color:#FB5F3D}
+.v10-new .v10-ic{width:46px;height:46px;border-radius:12px;background:#fff1ec;display:flex;align-items:center;justify-content:center;font-size:24px}
+.v10-new .v10-card h3{margin:0;font-size:18px;line-height:1.3}
+.v10-new .v10-card p{margin:0;font-size:15px;line-height:1.45;color:#5b4a45;flex:1}
+.v10-new .v10-tag{align-self:flex-start;font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 9px;background:#e8f6ec;color:#1d7a3a}
+.v10-new .v10-tag.paid{background:#eef0f3;color:#374151}
+.v10-new .v10-go{font-weight:700;color:#c2410c;font-size:15px}
+.v10-new .v10-rule{margin:14px 0 0;font-size:15px;color:#5b4a45}
+@media (max-width:980px){.v10-new .v10-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.v10-new .v10-grid{grid-template-columns:1fr}}
+.nam .pc-body .v10-3d{margin:0 0 10px;padding:8px}
+.nam .pc-body .v10-3d .t3d-stage{height:170px}
+.nam .pc-body .v10-3d .photos,.nam .pc-body .v10-3d .t3d-ctl .t3d-ex{display:none}
+
+/* v10: bỏ dải ghi nguồn bên thứ ba trên nền bản đồ Gnhà */
+.leaflet-control-attribution{display:none!important}
+/* v10: thẻ thửa trên bản đồ đầu trang chủ – thu gọn khối 3D để vừa khung bản đồ */
+.nam .parcel-card{max-height:calc(100% - 16px);overflow:auto}
+.nam .pc-body .v10-3d .sub,.nam .pc-body .v10-3d .note{display:none}
+.nam .pc-body .v10-3d .t3d-stage{height:130px}
+.nam .pc-body .v10-3d .hd b{font-size:16px}
+.nam .pc-body .v10-3d .figs{margin-top:6px}
+.nam .pc-body .v10-3d .acts{margin-top:6px}
+.nam .pc-body .v10-3d .btn3d{min-height:38px}
