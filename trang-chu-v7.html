@@ -161,14 +161,111 @@ img{display:block;max-width:100%}
 .hp h2{font-size:19px;margin:6px 0 8px}
 .hp h3{font-size:17px;margin:12px 0 6px}
 .hp li{font-size:16px;line-height:1.5;margin:4px 0}
+
+/* ===== v7 30/12 07:10: thanh trên ≡ · G · Tìm · Quy hoạch · Đăng tin · Đăng ký/Đăng nhập; đăng nhập SĐT + OTP; trang chủ gọn ===== */
+:root{--topbar:62px;--navy:#1b2a4a}
+.top{position:fixed;left:0;right:0;top:0;z-index:78;padding:4px 6px;padding-top:calc(4px + env(safe-area-inset-top));background:var(--navy)}
+.top .row{gap:2px;justify-content:space-between}
+body{padding-top:calc(var(--topbar) + env(safe-area-inset-top))}
+.tb{flex:none;min-width:44px;height:54px;padding:2px 4px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff}
+.tb svg{width:25px;height:25px}
+.tb span{font-size:12px;font-weight:800;line-height:1.1;white-space:nowrap}
+.tb:active,.tb:hover{background:rgba(255,255,255,.14)}
+.tb.on{color:#ffb59c}
+.gbtn .gmark{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.gbtn .gmark img{height:21px;width:auto}
+.tlogin{flex:none;min-width:78px;height:50px;padding:3px 8px;border-radius:12px;background:var(--org);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1.15;margin-left:2px}
+.tlogin svg{display:none}
+.tlogin span{font-size:13px;white-space:nowrap}
+.tlogin.in{background:#fff;color:var(--navy);flex-direction:row;gap:6px;min-width:0;padding:3px 8px 3px 4px}
+.tlogin.in .av{width:34px;height:34px;border-radius:50%;background:var(--org);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:800}
+.tlogin.in .nm{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+.tlogin.in .nm b{font-size:13px}
+.tlogin.in .nm small{font-size:12px;font-weight:700;color:var(--mut)}
+@media(max-width:374px){.tb{min-width:40px;padding:2px 2px}.tb span{font-size:12px}.tlogin{min-width:72px;padding:3px 6px}.tlogin span{font-size:12.5px}}
+@media(min-width:900px){.top .row{gap:10px;justify-content:flex-start}.tb{flex-direction:row;gap:6px;padding:2px 12px;height:52px}.tb span{font-size:15px}.tb svg{width:24px;height:24px}.tlogin{margin-left:auto;flex-direction:row;gap:4px;padding:3px 18px}.tlogin span{font-size:16px}.tlogin .tl1::after{content:" "}}
+/* lớp phủ nằm dưới thanh trên để ≡ và G luôn bấm được */
+.layer{top:calc(var(--topbar) + env(safe-area-inset-top))}
+.layer .lhead{padding-top:8px}
+.drawer .panel{top:calc(var(--topbar) + env(safe-area-inset-top))}
+.drawer .dh{padding-top:10px}
+.fabmenu{display:none!important}
+/* trang chủ gọn */
+.feat{margin:8px 10px 0;padding:8px 6px 4px}
+.feat h2{margin:0 6px 2px;font-size:17px}
+.fi{width:80px;padding:4px 2px;gap:4px}
+.fi .ico{width:48px;height:48px;border-radius:14px}
+.chips{padding:8px 10px 2px}
+.chip{height:38px;padding:0 14px}
+.grid{padding:4px 6px 2px;gap:2px 4px}
+.tile{padding:6px 3px;min-height:92px;gap:4px}
+.ico{width:52px;height:52px}
+.card{margin:8px 10px;padding:12px;border-radius:16px}
+.card h2{margin:0 0 8px;font-size:18px}
+.lawyerline{display:flex;align-items:center;gap:10px;margin:8px 10px;padding:6px 12px;background:#fff;border:1px solid var(--line);border-radius:999px}
+.lawyerline img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}
+.lawyerline p{margin:0;font-size:14px;line-height:1.3;color:var(--mut)}
+.lawyerline b{color:var(--ink);font-size:15px}
+.lawyerline em{font-style:normal;color:#1d7a45;font-weight:700}
+.foot{padding:4px 16px 110px}
+/* đăng nhập */
+.auth{z-index:82}
+.aubody{padding:18px 18px 40px;background:#fff}
+.au{max-width:460px;margin:0 auto}
+.au .steps{display:flex;gap:6px;margin:0 0 16px}
+.au .steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.au .steps i.on{background:var(--org)}
+.au h2{font-size:22px;margin:0 0 6px;font-weight:800}
+.au p{font-size:16px;line-height:1.45;margin:0 0 14px}
+.au label{display:block;font-size:16px;font-weight:800;margin:12px 0 6px}
+.au input{width:100%;height:56px;border:2px solid #cdbfb9;border-radius:12px;padding:0 14px;font:inherit;font-size:22px;font-weight:700;letter-spacing:1px;color:var(--ink);background:#fff}
+.au input:focus{outline:0;border-color:var(--org)}
+.au input.bad{border-color:#c0392b;background:#fff5f3}
+.au .otp{letter-spacing:10px;text-align:center;font-size:28px}
+.au .err{display:none;margin:8px 0 0;padding:10px 12px;border-radius:10px;background:#fff1eb;border:1.5px solid #c0392b;color:#8a2d12;font-weight:700;font-size:16px;line-height:1.4}
+.au .err.show{display:block}
+.au .go{display:flex;width:100%;margin:18px 0 6px;min-height:54px;font-size:18px;border-radius:14px}
+.au .note{font-size:14px;color:var(--mut);margin-top:10px}
+.au .demo{display:inline-block;background:#fff7f3;border:1px dashed #ffb59c;color:#8a2d12;border-radius:8px;padding:4px 10px;font-size:14px;font-weight:700;margin:0 0 12px}
+.au .resend{margin-top:12px;font-size:16px;font-weight:700;color:var(--mut)}
+.au .resend button{color:var(--org);font-weight:800;font-size:16px;text-decoration:underline}
+.au .resend button[disabled]{color:var(--mut);text-decoration:none}
+.au .lnk{color:var(--org);font-weight:800;text-decoration:underline;font-size:16px}
+.au .pw{position:relative}
+.au .pw input{padding-right:84px;letter-spacing:2px}
+.au .pw button{position:absolute;right:6px;top:6px;height:44px;padding:0 12px;border-radius:10px;font-weight:800;color:var(--navy);background:#f1ece9}
+.au .ok{width:72px;height:72px;border-radius:50%;background:#e8f6ee;color:#1d7a45;display:grid;place-items:center;font-size:40px;font-weight:800;margin:6px 0 12px}
+.au .phone{font-weight:800;color:var(--navy);white-space:nowrap}
+
+/* thanh trên vừa màn 360px: nút co theo nội dung, chữ G không cần nhãn */
+@media(max-width:899px){
+.top{padding-left:3px;padding-right:3px}
+.top .row{gap:0}
+.tb{flex:0 1 auto;min-width:0;padding:2px 3px}
+.tb span{font-size:12px}
+.tlogin{flex:0 0 auto;min-width:0;padding:3px 6px;margin-left:3px}
+.tlogin span{font-size:12.5px}
+.tlogin.in{padding:3px 6px 3px 3px}
+.tlogin.in .nm small{display:none}
+}
+@media(max-width:374px){.tb span{font-size:12px}.tb{padding:2px 2px}.tlogin{padding:3px 5px}.tlogin span{font-size:12px}}
+@media(max-width:380px){.tb span{font-size:11.5px;letter-spacing:-.1px}.tb{padding:2px 2px}}
+
+/* đã đăng nhập: nút Tài khoản gọn để các nhãn thanh trên không dính nhau */
+@media(max-width:899px){.tlogin.in{flex-direction:column;gap:2px;padding:2px 6px;min-width:62px}.tlogin.in .av{width:28px;height:28px;font-size:13px}.tlogin.in .nm b{font-size:12px}}
+.lawyerline p{display:flex;flex-direction:column}
+.lawyerline p span{font-size:13.5px}
 </style>
 </head>
 <body>
 
-<header class="top"><div class="row">
-  <a class="logo" href="#home" aria-label="Gnhà"><img src="./ban-do-hop-nhat/assets/logo.webp" alt="Logo Gnhà"></a>
-  <button class="sbox" id="openSearch" aria-label="Tìm kiếm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sl">Tìm kiếm dịch vụ, địa chỉ, số thửa…</span><span class="ss">Tìm dịch vụ…</span></button>
-  <button class="hamb" id="openMenu" aria-label="Tất cả dịch vụ"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<header class="top" id="topbar"><div class="row">
+  <button class="tb" id="openMenu" aria-label="Danh mục dịch vụ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Danh mục</span></button>
+  <button class="tb gbtn" id="goHome" aria-label="Gnhà – về trang chủ"><span class="gmark"><img src="./assets/logo-g-v7.png" alt=""></span></button>
+  <button class="tb" id="openSearch" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Tìm kiếm</span></button>
+  <button class="tb" id="topQH" data-item="qh" aria-label="Quy hoạch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Quy hoạch</span></button>
+  <button class="tb" id="topTin" data-item="tin3d" aria-label="Đăng tin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/><path d="M14 3.5 16 2l1.5 2"/></svg><span>Đăng tin</span></button>
+  <button class="tlogin" id="topLogin" aria-label="Đăng ký / Đăng nhập"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="tl1">Đăng ký /</span><span class="tl2">Đăng nhập</span></button>
 </div></header>
 
 <main id="home">
@@ -191,11 +288,9 @@ img{display:block;max-width:100%}
       </div>
     </section>
 
-    <section class="card">
-      <div class="lawyer">
-        <img src="./assets/landing-cu/phan-quang-thang.webp" alt="ThS. LS Phan Quang Thắng">
-        <div><b>ThS. LS Phan Quang Thắng</b><span>Thạc sĩ, Luật sư – Chủ tịch HĐQT</span><em>Kiểm tra pháp lý có Luật sư</em></div>
-      </div>
+    <section class="lawyerline" aria-label="Luật sư kiểm chứng">
+      <img src="./assets/landing-cu/phan-quang-thang.webp" alt="ThS. LS Phan Quang Thắng">
+      <p><b>ThS. LS Phan Quang Thắng</b><span>Thạc sĩ, Luật sư – Chủ tịch HĐQT · <em>Kiểm tra pháp lý có Luật sư</em></span></p>
     </section>
 
     <section class="card">
@@ -252,6 +347,16 @@ img{display:block;max-width:100%}
   </div>
   <div class="mframe" id="mFrame"></div>
   <div class="mtabs" id="mTabs" hidden></div>
+</section>
+
+<!-- đăng ký / đăng nhập (bản mẫu) -->
+<section class="layer auth" id="Lauth" aria-label="Đăng ký / Đăng nhập" role="dialog" aria-modal="true">
+  <div class="lhead">
+    <button class="ib" id="auBack" aria-label="Quay lại">‹</button>
+    <h1 id="auTitle">Đăng ký / Đăng nhập</h1>
+    <button class="ib" id="auExit" aria-label="Thoát">×</button>
+  </div>
+  <div class="lbody aubody" id="auBody"></div>
 </section>
 
 <!-- drawer -->
@@ -538,7 +643,7 @@ $('#allBody').addEventListener('scroll',function(){if(lockSpy)return;var body=th
 setSpy(GROUPS[0].id);
 
 /* ---------- account ---------- */
-$('#acctBody').innerHTML='<div class="card"><div class="lawyer"><span class="ico">'+svg('user')+'</span><div><b>Tài khoản Gnhà</b><span>Đăng nhập để xem ví và kết quả đã mua</span></div></div><p><a class="btn" href="https://gnha.vn/dang-nhap">Đăng nhập</a></p></div>'+
+$('#acctBody').innerHTML='<div class="card"><div class="lawyer"><span class="ico">'+svg('user')+'</span><div><b>Tài khoản Gnhà</b><span>Đăng nhập để xem ví và kết quả đã mua</span></div></div><p><button class="btn" data-login="1">Đăng ký / Đăng nhập</button></p></div>'+
  '<div class="list" style="margin:0">'+[['damua','Kết quả đã mua'],['hv','Hội viên môi giới']].map(function(x){return liRow(byId(x[0]));}).join('')+'</div>'+
  '<div class="card" style="margin:12px 0"><b>Hỗ trợ</b><p>Hotline <a href="tel:1900588857"><b>1900 58 88 57</b></a> · <a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener"><b>Zalo Gnhà</b></a></p></div>';
 
@@ -710,6 +815,198 @@ function hookFrame(){
 $('#mFrame').addEventListener('load',function(e){if(e.target.tagName==='IFRAME'){hookFrame();}},true);
 setInterval(hookFrame,800);
 renderCtx();
+
+
+/* ===== v7 30/12 07:10: thanh trên ≡ · G · Tìm kiếm · Quy hoạch · Đăng tin · Đăng ký/Đăng nhập ===== */
+(function(){
+  var tb=document.getElementById('topbar');
+  function setTopVar(){document.documentElement.style.setProperty('--topbar',tb.offsetHeight+'px');}
+  setTopVar();window.addEventListener('resize',setTopVar);window.addEventListener('load',setTopVar);
+
+  /* G: về trang chủ, đóng mọi ứng dụng con / lớp đang mở */
+  $('#goHome').addEventListener('click',function(){
+    closeDrawer();$('#more').classList.remove('open');helpSheet.classList.remove('open');
+    if(authOpen){closeAuth(true);}
+    homeScroll=0;
+    if(stack.length){history.go(-stack.length);}
+    else{window.scrollTo({top:0,behavior:'smooth'});}
+    setTimeout(function(){if(!stack.length)window.scrollTo(0,0);},80);
+  });
+
+  /* ---------- Đăng ký / Đăng nhập (bản mẫu, không gửi OTP thật) ---------- */
+  var KEY_USERS='gnha_v7_users', KEY_SES='gnha_v7_session';
+  function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+  function lsSet(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  var authOpen=false, A={step:1,phone:'',isNew:true,left:0,timer:null,after:null};
+  var au=$('#Lauth'), body=$('#auBody');
+  function fmtPhone(p){return p.replace(/^(\d{4})(\d{3})(\d{3})$/,'$1 $2 $3');}
+  function session(){return lsGet(KEY_SES,null);}
+  function paintAuthBtn(){
+    var b=$('#topLogin'), s=session();
+    if(s&&s.phone){
+      b.classList.add('in');b.setAttribute('aria-label','Tài khoản '+fmtPhone(s.phone));
+      b.innerHTML='<span class="av">'+esc(s.phone.slice(-2))+'</span><span class="nm"><b>Tài khoản</b><small>'+esc(s.phone.slice(0,4))+'…'+esc(s.phone.slice(-3))+'</small></span>';
+    }else{
+      b.classList.remove('in');b.setAttribute('aria-label','Đăng ký / Đăng nhập');
+      b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="tl1">Đăng ký /</span><span class="tl2">Đăng nhập</span>';
+    }
+    paintAcct();
+  }
+  function paintAcct(){
+    var s=session(), box=$('#acctBody .card');if(!box)return;
+    if(s&&s.phone){
+      box.innerHTML='<div class="lawyer"><span class="ico">'+svg('user')+'</span><div><b>Tài khoản '+esc(fmtPhone(s.phone))+'</b><span>Đã đăng nhập Gnhà</span></div></div><p><button class="btn ghost" id="acctLogout">Đăng xuất</button></p>';
+    }else{
+      box.innerHTML='<div class="lawyer"><span class="ico">'+svg('user')+'</span><div><b>Tài khoản Gnhà</b><span>Đăng nhập để xem ví và kết quả đã mua</span></div></div><p><button class="btn" data-login="1">Đăng ký / Đăng nhập</button></p>';
+    }
+  }
+  function steps(n){return '<div class="steps" aria-hidden="true"><i class="'+(n>=1?'on':'')+'"></i><i class="'+(n>=2?'on':'')+'"></i><i class="'+(n>=3?'on':'')+'"></i></div>';}
+  function stopTimer(){if(A.timer){clearInterval(A.timer);A.timer=null;}}
+  function startTimer(){
+    stopTimer();A.left=60;paintResend();
+    A.timer=setInterval(function(){A.left--;paintResend();if(A.left<=0)stopTimer();},1000);
+  }
+  function paintResend(){
+    var el=$('#auResend');if(!el)return;
+    el.innerHTML=A.left>0?'Gửi lại mã sau <b>'+A.left+'</b> giây':'Chưa nhận được mã? <button type="button" id="auResendBtn">Gửi lại mã</button>';
+  }
+  function renderAuth(){
+    var h='<div class="au">';
+    if(A.step===1){
+      h+=steps(1)+'<h2>Nhập số điện thoại</h2><p>Gnhà sẽ gửi mã xác nhận (OTP) gồm 6 chữ số về số điện thoại của anh/chị. Số mới sẽ được đăng ký, số đã có tài khoản sẽ đăng nhập.</p>'+
+        '<label for="auPhone">Số điện thoại</label><input id="auPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="Ví dụ: 0912 345 678" value="'+esc(A.phoneDisp||'')+'">'+
+        '<p class="err" id="auErr" role="alert"></p>'+
+        '<button class="btn go" id="auNext1">Tiếp tục</button>'+
+        '<p class="note">Cần hỗ trợ? Gọi Hotline <a href="tel:1900588857"><b>1900 58 88 57</b></a> hoặc nhắn <a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener"><b>Zalo Gnhà</b></a>.</p>';
+    }else if(A.step===2){
+      h+=steps(2)+'<h2>Nhập mã OTP</h2><p>Mã xác nhận 6 chữ số đã gửi về số <span class="phone">'+esc(fmtPhone(A.phone))+'</span>. <button type="button" class="lnk" id="auChangePhone">Đổi số</button></p>'+
+        '<span class="demo">Bản mẫu: chưa gửi tin nhắn thật, nhập 6 chữ số bất kỳ.</span>'+
+        '<label for="auOtp">Mã OTP</label><input class="otp" id="auOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">'+
+        '<p class="err" id="auErr" role="alert"></p>'+
+        '<button class="btn go" id="auNext2">Xác nhận</button>'+
+        '<p class="resend" id="auResend"></p>';
+    }else if(A.step===3){
+      if(A.isNew){
+        h+=steps(3)+'<h2>Tạo mật khẩu</h2><p>Số <span class="phone">'+esc(fmtPhone(A.phone))+'</span> chưa có tài khoản. Anh/chị đặt mật khẩu để đăng ký Gnhà.</p>'+
+          '<label for="auPw1">Mật khẩu mới (ít nhất 6 ký tự)</label><div class="pw"><input id="auPw1" type="password" autocomplete="new-password"><button type="button" data-eye="auPw1">Hiện</button></div>'+
+          '<label for="auPw2">Nhập lại mật khẩu</label><div class="pw"><input id="auPw2" type="password" autocomplete="new-password"><button type="button" data-eye="auPw2">Hiện</button></div>';
+      }else{
+        h+=steps(3)+'<h2>Nhập mật khẩu</h2><p>Số <span class="phone">'+esc(fmtPhone(A.phone))+'</span> đã có tài khoản Gnhà. Anh/chị nhập mật khẩu để đăng nhập.</p>'+
+          '<label for="auPw1">Mật khẩu</label><div class="pw"><input id="auPw1" type="password" autocomplete="current-password"><button type="button" data-eye="auPw1">Hiện</button></div>';
+      }
+      h+='<p class="err" id="auErr" role="alert"></p><button class="btn go" id="auNext3">'+(A.isNew?'Hoàn tất đăng ký':'Đăng nhập')+'</button>';
+      if(!A.isNew)h+='<p class="note">Bản mẫu: nhập đúng mật khẩu đã đặt khi đăng ký số này.</p>';
+    }else if(A.step===4){
+      h+='<div class="ok">✓</div><h2>'+(A.isNew?'Đăng ký thành công':'Đăng nhập thành công')+'</h2><p>Xin chào! Tài khoản <span class="phone">'+esc(fmtPhone(A.phone))+'</span> đã đăng nhập Gnhà.</p><button class="btn go" id="auDone">Xong</button>';
+    }
+    h+='</div>';
+    body.innerHTML=h;
+    $('#auTitle').textContent=A.step===4?'Tài khoản Gnhà':'Đăng ký / Đăng nhập';
+    if(A.step===2)paintResend();
+    var f=body.querySelector('input');if(f&&A.step!==4)setTimeout(function(){try{f.focus({preventScroll:true});}catch(e){}},80);
+  }
+  function showErr(msg,inputs){
+    var e=$('#auErr');if(e){e.textContent=msg;e.classList.add('show');}
+    body.querySelectorAll('input').forEach(function(i){i.classList.remove('bad');});
+    (inputs||[]).forEach(function(i){i&&i.classList.add('bad');});
+    if(inputs&&inputs[0])try{inputs[0].focus({preventScroll:true});}catch(x){}
+  }
+  function openAuth(after){
+    closeDrawer();
+    if(session()){ if(!stack.some(function(l){return l.t==='acct';})) push({t:'acct'}); return; }
+    A={step:1,phone:'',phoneDisp:'',isNew:true,left:0,timer:null,after:after||null};
+    authOpen=true;au.classList.add('open');renderAuth();
+  }
+  function closeAuth(silent){
+    stopTimer();authOpen=false;au.classList.remove('open');
+    if(!silent&&A.after&&session()){var f=A.after;A.after=null;f();}
+  }
+  $('#topLogin').addEventListener('click',function(){openAuth();});
+  document.addEventListener('click',function(e){
+    if(e.target.closest('[data-login]')){e.preventDefault();openAuth();return;}
+    if(e.target.closest('#acctLogout')){lsSet(KEY_SES,null);paintAuthBtn();toast('Đã đăng xuất');return;}
+  });
+  $('#auExit').addEventListener('click',function(){closeAuth();});
+  $('#auBack').addEventListener('click',function(){
+    if(A.step===2||A.step===3){stopTimer();A.step=A.step-1;renderAuth();if(A.step===2)startTimer();}
+    else closeAuth();
+  });
+  function normPhone(v){
+    var d=String(v||'').replace(/[^\d+]/g,'');
+    if(d.indexOf('+84')===0)d='0'+d.slice(3);else if(d.indexOf('84')===0&&d.length===11)d='0'+d.slice(2);
+    return d.replace(/\D/g,'');
+  }
+  function submit1(){
+    var inp=$('#auPhone'), raw=inp.value.trim(), d=normPhone(raw);
+    if(!raw){showErr('Anh/chị chưa nhập số điện thoại. Vui lòng nhập số điện thoại 10 chữ số, bắt đầu bằng số 0 (ví dụ 0912 345 678).',[inp]);return;}
+    if(/[^\d\s.\-+()]/.test(raw)){showErr('Số điện thoại chỉ gồm chữ số. Vui lòng xoá chữ hoặc ký tự lạ rồi nhập lại số điện thoại.',[inp]);return;}
+    if(d.length!==10){showErr('Số điện thoại đang có '+d.length+' chữ số. Số điện thoại Việt Nam có 10 chữ số, bắt đầu bằng số 0. Vui lòng nhập lại cho đủ.',[inp]);return;}
+    if(d.charAt(0)!=='0'){showErr('Số điện thoại phải bắt đầu bằng số 0 (ví dụ 0912 345 678). Vui lòng nhập lại số điện thoại.',[inp]);return;}
+    if(!/^0[35789]/.test(d)){showErr('Đầu số '+d.slice(0,2)+' không phải số di động Việt Nam (03, 05, 07, 08 hoặc 09). Vui lòng kiểm tra và nhập lại số điện thoại.',[inp]);return;}
+    A.phone=d;A.phoneDisp=fmtPhone(d);A.isNew=!lsGet(KEY_USERS,{})[d];
+    A.step=2;renderAuth();startTimer();
+  }
+  function submit2(){
+    var inp=$('#auOtp'), v=inp.value.replace(/\s/g,'');
+    if(!v){showErr('Anh/chị chưa nhập mã OTP. Vui lòng nhập 6 chữ số trong tin nhắn gửi về số '+fmtPhone(A.phone)+'.',[inp]);return;}
+    if(!/^\d{6}$/.test(v)){showErr('Mã OTP phải gồm đúng 6 chữ số (đang có '+v.length+' ký tự). Vui lòng nhập lại mã OTP.',[inp]);return;}
+    stopTimer();A.step=3;renderAuth();
+  }
+  function submit3(){
+    var p1=$('#auPw1'), users=lsGet(KEY_USERS,{});
+    if(A.isNew){
+      var p2=$('#auPw2');
+      if(!p1.value){showErr('Anh/chị chưa nhập mật khẩu. Vui lòng đặt mật khẩu ít nhất 6 ký tự.',[p1]);return;}
+      if(p1.value.length<6){showErr('Mật khẩu đang có '+p1.value.length+' ký tự. Mật khẩu cần ít nhất 6 ký tự. Vui lòng nhập lại mật khẩu dài hơn.',[p1]);return;}
+      if(!p2.value){showErr('Anh/chị chưa nhập lại mật khẩu. Vui lòng nhập lại mật khẩu vừa đặt vào ô «Nhập lại mật khẩu».',[p2]);return;}
+      if(p1.value!==p2.value){showErr('Hai lần nhập mật khẩu chưa giống nhau. Vui lòng nhập lại ô «Nhập lại mật khẩu» cho khớp.',[p2]);return;}
+      users[A.phone]=p1.value;lsSet(KEY_USERS,users);
+    }else{
+      if(!p1.value){showErr('Anh/chị chưa nhập mật khẩu. Vui lòng nhập mật khẩu của tài khoản.',[p1]);return;}
+      if(users[A.phone]!==p1.value){showErr('Mật khẩu chưa đúng. Vui lòng kiểm tra và nhập lại mật khẩu.',[p1]);return;}
+    }
+    lsSet(KEY_SES,{phone:A.phone,at:Date.now()});
+    A.step=4;renderAuth();paintAuthBtn();
+  }
+  body.addEventListener('click',function(e){
+    if(e.target.closest('#auNext1'))return submit1();
+    if(e.target.closest('#auNext2'))return submit2();
+    if(e.target.closest('#auNext3'))return submit3();
+    if(e.target.closest('#auDone'))return closeAuth();
+    if(e.target.closest('#auChangePhone')){stopTimer();A.step=1;renderAuth();return;}
+    if(e.target.closest('#auResendBtn')){startTimer();paintResend();toast('Đã gửi lại mã OTP (bản mẫu)');return;}
+    var eye=e.target.closest('[data-eye]');
+    if(eye){var i=document.getElementById(eye.dataset.eye);var sh=i.type==='password';i.type=sh?'text':'password';eye.textContent=sh?'Ẩn':'Hiện';}
+  });
+  body.addEventListener('keydown',function(e){
+    if(e.key!=='Enter')return;
+    if(A.step===1)submit1();else if(A.step===2)submit2();else if(A.step===3)submit3();
+  });
+  body.addEventListener('input',function(e){
+    if(e.target.tagName==='INPUT'){e.target.classList.remove('bad');var er=$('#auErr');if(er)er.classList.remove('show');}
+    if(e.target.id==='auOtp')e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);
+  });
+  /* nút Đăng nhập trong ứng dụng con (Kết quả đã mua / Tài khoản / Đăng tin) mở luồng này */
+  $('#mFrame').addEventListener('click',function(e){
+    var a=e.target.closest('a[href*="gnha.vn/dang-nhap"]');if(!a)return;
+    e.preventDefault();openAuth();
+  });
+  paintAuthBtn();
+
+  /* tô sáng mục đang mở trên thanh trên */
+  var _r2=render;
+  render=function(){
+    _r2();
+    var top=stack[stack.length-1];
+    $('#openSearch').classList.toggle('on',!!top&&top.t==='search');
+    var m=null;stack.forEach(function(l){if(l.t==='mini')m=l;});
+    var miniOn=!!top&&top.t==='mini'&&m;
+    $('#topQH').classList.toggle('on',!!miniOn&&m.app==='tracuu');
+    $('#topTin').classList.toggle('on',!!miniOn&&m.app==='tin');
+    $('#topLogin').classList.toggle('on',false);
+  };
+  render();
+})();
 
 })();
 </script>
