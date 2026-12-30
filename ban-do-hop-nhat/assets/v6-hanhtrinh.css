@@ -196,3 +196,50 @@ body.ht-result>header,body.ht-result>nav,body.ht-result>footer,body.ht-result>ma
 body.ht-result .hnht-3d.ht-host{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;right:0!important}
 body.ht-result .hnht-3d.ht-host .g3n-body{height:calc(100% - 62px)!important;margin-top:62px!important}
 body.ht-result .hnht-3d.ht-host .g3n-stg{position:absolute!important;inset:0!important;height:auto!important}body.ht-result .hnht-3d.ht-host canvas.g3n-cv{height:100%!important}
+
+/* ===== 30/12 07:22–07:25: 3D vào mục 1, bản đồ sạch, bảng kéo xuống sát đáy, gợi ý theo từng bước, màu cam Gnhà ===== */
+:root{--gnha-orange:#FB5F3D}
+#ga3d{display:none!important}
+/* bản đồ nền khi xem kết quả: hiện lại bản đồ Gnhà, ẩn mọi lớp phủ thừa */
+body.ht-result>.stage,body.ht-result>main{visibility:visible!important}
+body.ht-result .stage .zl,body.ht-result .stage .tools,body.ht-result #hl6Fab,body.ht-result #hl6Chips,body.ht-result #hnLawBtn,body.ht-result #v5bar,body.ht-result #lvsMapOv,body.ht-result .flowbar,body.ht-result #flowbar,body.ht-result #hnSheet,body.ht-result #panel,body.ht-result #toast,body.ht-result .leaflet-control-container,body.ht-result #hnEar,body.ht-result .legend,body.ht-result #legend{display:none!important}
+body.ht-result .leaflet-marker-icon.pin{display:none!important}
+/* khung 3D nằm trong mục 1 */
+.ga-s1new{margin:10px 14px 4px;border:1px solid #EADFD6;border-radius:14px;background:#fff;overflow:hidden}
+.ga-s1hd{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:16px;color:#1b2a4a}
+.ga-s1hd .tag{font-size:12px;font-weight:800;color:#fff;background:var(--gnha-orange);border-radius:999px;padding:1px 8px}
+.ga-s1view{position:relative;height:250px;background:#eef1f4;overflow:hidden}
+.ga-s1load{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#6B5650;font-size:15px}
+.ga-s1view .hnht-3d.ht-host{position:absolute!important;inset:0!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:100%!important;height:100%!important;z-index:1!important;visibility:visible!important}
+.ga-s1view .hnht-3d.ht-host .g3n-body{margin:0!important;margin-top:0!important;height:100%!important}
+.ga-s1view .hnht-3d.ht-host .g3n-stg{position:absolute!important;inset:0!important;height:auto!important}
+.ga-s1view .hnht-3d.ht-host canvas.g3n-cv{height:100%!important;width:100%!important}
+.ga-s1view .g3n-zoom{display:none!important}
+.ga-s1m{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 10px 4px}
+.ga-s1m div{background:#FFF6F2;border:1px solid #F6D9CC;border-radius:8px;padding:5px 7px}
+.ga-s1m small{display:block;font-size:13px;color:#6B5650}
+.ga-s1m b{display:block;font-size:14px;color:#1b2a4a;white-space:nowrap}
+.ga-s1f{padding:2px 12px 6px}
+.ga-s1f .ga-kv{font-size:16px}
+/* bảng kết quả: thu xuống sát đáy chỉ còn tay nắm + tiêu đề */
+.ga-kq{bottom:0!important}
+.ga-kq.mini{top:calc(100% - 74px)!important}
+.ga-kq.full{top:4px!important}
+.ga-kq.mini .ga-body{overflow:hidden}
+/* gợi ý theo từng bước */
+.ga-tabs .ga-q{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--gnha-orange);background:#fff;color:var(--gnha-orange);font-weight:800;font-size:14px;line-height:1;margin:0 2px 0 -6px;align-self:center;cursor:pointer;padding:0}
+.ga-tabs .ga-q.on{background:var(--gnha-orange);color:#fff}
+.ga-tabs{align-items:center}
+.ga-stephint{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#FFF6F2;border:1px solid #F6D9CC;color:#1b2a4a;font-size:15px;line-height:1.4}
+.ga-stephint[hidden]{display:none}
+/* khung 3D trong mục 1: thắng luật position:fixed của chế độ kết quả */
+body.ht-result .ga-s1view .hnht-3d.ht-host,body.ht-result .ga-s1view .hnht-3d.ht-host.g3n-fs{position:absolute!important;inset:0!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:100%!important;height:100%!important;max-height:100%!important;z-index:1!important}
+body.ht-result .ga-s1view .hnht-3d.ht-host .g3n-body{margin:0!important;height:100%!important}
+.ga-s1view{isolation:isolate}
+/* 30/12: ô Độ lún / Độ ngập / Độ cao không bị cắt chữ */
+.ga-s1m div{min-width:0;padding:5px 5px}
+.ga-s1m b{white-space:normal;font-size:13px;line-height:1.25}
+/* 30/12: nút ? hướng dẫn từng bước nhỏ, tròn, không đè chữ tab; 4 tab vừa màn 390 */
+.ga-tabs{gap:2px!important;padding-left:8px!important;padding-right:8px!important}
+.ga-tabs button:not(.ga-q){padding-left:4px!important;padding-right:4px!important;font-size:15px!important}
+.ga-tabs .ga-q{width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;border-radius:50%!important;font-size:12px!important;margin:0 1px 0 1px!important;padding:0!important;line-height:16px!important}

@@ -27,12 +27,14 @@
         '<button type="button" role="tab" data-tab="td">Tọa độ</button>' +
       '</div>' +
       '<div class="ga-pane" data-pane="anh" hidden>' +
+        '<p class="ga-stephint" hidden>Chụp hoặc tải ảnh trang 1 và trang 2 của sổ để Gnhà tìm đúng thửa.</p>' +
         '<div class="ga-upload"><div class="ga-so"><b>Mặt ngoài sổ</b><i></i><i></i><i></i></div><p>Tải ảnh sổ để tìm thửa</p></div>' +
       '</div>' +
       '<div class="ga-pane" data-pane="dc">' +
         '<form class="ga-in" id="gaDcForm" role="search">' + svgSearch + '<input type="text" id="gaDc" autocomplete="off" placeholder="Bạn muốn tìm kiếm điều gì..." aria-label="Bạn muốn tìm kiếm điều gì"></form>' +
         '<div class="ga-two"><button type="button" class="ga-obtn" data-go="dc">Tìm theo<br>Địa chỉ cũ / mới</button><button type="button" class="ga-obtn" data-go="st">Tìm theo<br>Số tờ, số thửa</button></div>' +
         '<div class="ga-sugg" id="gaSugg" hidden></div>' +
+        '<p class="ga-stephint" hidden>Gõ số nhà và tên đường, ví dụ «1046/17 Trường Sa», rồi chọn thửa trong danh sách gợi ý.</p>' +
         '<p class="ga-empty" id="gaEmpty">Vui lòng nhập nội dung tìm kiếm.</p>' +
         '<p class="ga-msg" id="gaMsg" hidden></p>' +
       '</div>' +
@@ -43,11 +45,13 @@
         '<div class="ga-tt"><div><label class="ga-lb">Số thửa</label><input class="ga-sel" id="gaThua" inputmode="numeric" placeholder="VD: 69"></div>' +
           '<button type="button" class="ga-swap" aria-label="Đổi chỗ số thửa và số tờ">⇆</button>' +
           '<div><label class="ga-lb">Số tờ</label><input class="ga-sel" id="gaTo" inputmode="numeric" placeholder="VD: 11"></div></div>' +
+        '<p class="ga-stephint" hidden>Số thửa và số tờ ghi ở trang 1 của sổ. Không biết số tờ, số thửa? Dùng thẻ Hình ảnh để tải ảnh sổ.</p>' +
         '<button type="button" class="ga-big" data-go="stfind">Tìm kiếm</button>' +
         '<p class="ga-msg" id="gaMsg2" hidden></p>' +
       '</div>' +
       '<div class="ga-pane" data-pane="td" hidden>' +
         '<p class="ga-note">Lưu ý: Sử dụng hệ tọa độ Quốc gia VN2000 để tìm kiếm</p>' +
+        '<p class="ga-stephint" hidden>Nhập đủ 3 điểm góc thửa, mỗi điểm có X (7 chữ số) và Y (6 chữ số) theo VN2000 trên sổ.</p>' +
         '<table class="ga-tbl"><thead><tr><th>#</th><th>Tọa độ X</th><th>Tọa độ Y</th></tr></thead><tbody>' +
           '<tr><td>1</td><td><input placeholder="VD: 11..."></td><td><input placeholder="VD: 11..."></td></tr>' +
           '<tr><td>2</td><td><input placeholder="VD: 11..."></td><td><input placeholder="VD: 11..."></td></tr>' +
@@ -74,17 +78,19 @@
   V.id = "htView"; V.hidden = true;
   V.innerHTML =
     '<div class="ga-topsearch res"><button type="button" class="bk" id="gaBack" aria-label="Quay lại">‹</button><span class="pin">' + svgPin + '</span><input type="text" id="gaResQ" placeholder="Bạn muốn tìm kiếm điều gì..." aria-label="Tìm thửa khác"><span class="tg" aria-hidden="true"></span></div>' +
-    /* PHẦN BỔ SUNG DUY NHẤT: thửa 3D + độ lún, độ ngập, độ cao */
-    '<aside class="ga-3dcard" id="ga3d" aria-label="Thửa đất 3D và độ lún, độ ngập, độ cao">' +
-      '<div class="hd"><b>Thửa ' + SAMPLE.thua + ', tờ ' + SAMPLE.to + ' · xem 3D</b><span class="tag">Mới</span></div>' +
-      '<div class="m"><div><small>Độ lún</small><b>Chưa có dữ liệu</b></div><div><small>Độ ngập</small><b>Chưa có dữ liệu</b></div><div><small>Độ cao</small><b>Chưa có dữ liệu</b></div></div>' +
-    '</aside>' +
+    /* 30/12 07:22: khung 3D + độ lún/ngập/cao chuyển vào mục 1 của Kết quả kiểm tra */
     '<section class="ga-kq" id="gaKq" aria-label="Kết quả kiểm tra">' +
       '<button type="button" class="ga-grab" id="gaKqGrab" aria-label="Kéo lên hoặc thu gọn kết quả"><span></span></button>' +
       '<div class="ga-kqh"><button type="button" class="bk" id="gaBack2" aria-label="Quay lại tìm kiếm">‹</button><h2>Kết quả kiểm tra</h2></div>' +
       '<div class="ga-body" id="gaBody">' +
         '<p class="ga-disc">Kết quả chúng tôi cung cấp dựa trên dữ liệu quý khách hàng đã nhập, nếu có sai sót, vui lòng liên hệ đến bộ phận chăm sóc khách hàng để được hỗ trợ theo<br>Hotline: <a href="tel:1900588857">1900.588.857</a></p>' +
         '<div class="ga-sec s1"><span class="num">1</span><span>THÔNG TIN BẤT ĐỘNG SẢN<br><small>(Do khách hàng cung cấp)</small></span><i>▴</i></div>' +
+        '<div class="ga-s1new" id="gaS1New" aria-label="Thửa đất 3D và độ lún, độ ngập, độ cao">' +
+          '<div class="ga-s1hd"><b>Thửa ' + SAMPLE.thua + ', tờ ' + SAMPLE.to + ' · ' + SAMPLE.q + '</b><span class="tag">3D</span></div>' +
+          '<div class="ga-s1view" id="gaS1View"><p class="ga-s1load">Đang tải hình 3D của thửa…</p></div>' +
+          '<div class="ga-s1m"><div><small>Độ lún</small><b>Chưa có dữ liệu</b></div><div><small>Độ ngập</small><b>Chưa có dữ liệu</b></div><div><small>Độ cao</small><b>Chưa có dữ liệu</b></div></div>' +
+          '<div class="ga-s1f">' + kv("Địa chỉ", SAMPLE.addr) + kv("Số tờ", SAMPLE.to) + kv("Số thửa", SAMPLE.thua) + kv("Diện tích", SAMPLE.dt) + '</div>' +
+        '</div>' +
         '<h3 class="ga-h3">1.1 Thông tin vị trí bất động sản</h3>' +
         kv("Địa chỉ", SAMPLE.addr) + kv("Tỉnh thành", "Hồ Chí Minh") + kv("Quận/huyện", "—") + kv("Phường/xã", "Phường Nhiêu Lộc") +
         kv("Số tờ", SAMPLE.to) + kv("Số thửa", SAMPLE.thua) + kv("Vị trí BĐS", "—") +
@@ -204,7 +210,41 @@
     if (!host.classList.contains("g3n-fs")) { var fs = host.querySelector('[data-g3a="fs"]'); if (fs) fs.click(); }
     cleanLayers(host);
     var d = host.querySelector(".g4-drawer.on"); if (d) d.classList.remove("on");
-    if (!host.__htKeep) host.__htKeep = setInterval(function () { if (!V.hidden && host) cleanLayers(host); }, 700);
+    placeHost();
+    if (!host.__htKeep) host.__htKeep = setInterval(function () { if (!V.hidden && host) { cleanLayers(host); placeHost(); } }, 700);
+  }
+  /* 30/12 07:22: đưa khung 3D của thửa vào mục 1 «Thông tin bất động sản» */
+  function placeHost() {
+    var slot = V.querySelector("#gaS1View");
+    if (!host || !slot || host.parentNode === slot) return;
+    slot.appendChild(host);
+    host.classList.add("ht-insec");
+    [150, 600, 1500].forEach(function (t) { setTimeout(function () { window.dispatchEvent(new Event("resize")); }, t); });
+  }
+  /* bản đồ nền: về đúng thửa, khoanh thửa, chỉ giữ ghim thửa */
+  var parcelDrawn = false, parcelPoly = null, parcelKeep = null, parcelUserMoved = false;
+  function showParcelOnMap() {
+    try {
+      var m = window.GNHA && window.GNHA.map, G = window.GNHA3D;
+      if (!m || !G || !G.centroid) return false;
+      var c = G.centroid();
+      window.__sp=(window.__sp||0)+1; m.setView([c.lat, c.lng], 19, { animate: false });
+      if (!parcelPoly || !m.hasLayer(parcelPoly)) {
+        parcelDrawn = true;
+        var b = G.SAMPLE.block, th = (b.goc || 315) * Math.PI / 180;
+        var ux = Math.sin(th), uy = Math.cos(th);      // trục chiều dài
+        var vx = Math.cos(th), vy = -Math.sin(th);     // trục chiều ngang
+        var L2 = (b.dai || 11.95) / 2, W2 = (b.ngang || 4.1) / 2;
+        var mlat = 110574, mlng = 111320 * Math.cos(c.lat * Math.PI / 180);
+        var pts = [[L2, W2], [L2, -W2], [-L2, -W2], [-L2, W2]].map(function (q) {
+          var e = q[0] * ux + q[1] * vx, n = q[0] * uy + q[1] * vy;
+          return [c.lat + n / mlat, c.lng + e / mlng];
+        });
+        parcelPoly = L.polygon(pts, { color: "#FB5F3D", weight: 3, fillColor: "#FB5F3D", fillOpacity: 0.18, interactive: false }).addTo(m);
+      }
+      setTimeout(function () { m.invalidateSize(); }, 200);
+      return true;
+    } catch (e) { return false; }
   }
   function showResult(q) {
     S.hidden = true; V.hidden = false;
@@ -213,6 +253,28 @@
     V.querySelector("#gaBody").scrollTop = 0;
     setSnap("mid");
     tries = 0; prepHost();
+    if (!showParcelOnMap()) { var n = 0, iv = setInterval(function () { if (showParcelOnMap() || n++ > 20) clearInterval(iv); }, 300); }
+    /* app.js nạp xong xã sẽ tự đưa bản đồ về vị trí mặc định sau khi đã căn thửa: giữ bản đồ ở đúng thửa cho tới khi khách tự kéo/zoom */
+    parcelUserMoved = false;
+    var m0 = window.GNHA && window.GNHA.map;
+    if (m0 && !m0.__gaParcelWatch) {
+      m0.__gaParcelWatch = 1;
+      var el = m0.getContainer();
+      ["pointerdown", "wheel", "touchstart"].forEach(function (ev) { el.addEventListener(ev, function () { parcelUserMoved = true; }, { passive: true }); });
+    }
+    clearInterval(parcelKeep);
+    var k = 0;
+    parcelKeep = setInterval(function () {
+      k++;
+      try {
+        var m = window.GNHA && window.GNHA.map, G = window.GNHA3D;
+        if (m && G && G.centroid && document.body.classList.contains("ht-result") && !parcelUserMoved) {
+          var c = G.centroid(), cc = m.getCenter();
+          if (Math.abs(cc.lat - c.lat) > 0.0004 || Math.abs(cc.lng - c.lng) > 0.0004 || !parcelPoly || !m.hasLayer(parcelPoly)) showParcelOnMap();
+        }
+      } catch (e) {}
+      if (k > 40) clearInterval(parcelKeep);
+    }, 300);
   }
   function msg(id, text) { var m = S.querySelector(id); m.hidden = false; m.textContent = text; }
   function doSearch(q) {
@@ -227,6 +289,26 @@
       location.href = u.toString(); return;
     }
     showResult(q);
+  }
+  function hintInit() {
+    S.querySelectorAll(".ga-tabs button").forEach(function (b) {
+      var q = document.createElement("button");
+      q.type = "button"; q.className = "ga-q"; q.dataset.q = b.dataset.tab;
+      q.setAttribute("aria-label", "Gợi ý cho bước " + b.textContent.trim()); q.textContent = "?";
+      b.insertAdjacentElement("afterend", q);
+    });
+    S.addEventListener("click", function (e) {
+      var q = e.target.closest && e.target.closest(".ga-q");
+      if (!q) return;
+      e.preventDefault(); e.stopPropagation();
+      var name = q.dataset.q;
+      tab(name);
+      var pane = S.querySelector('.ga-pane[data-pane="' + name + '"]');
+      var hint = pane && pane.querySelector(".ga-stephint");
+      S.querySelectorAll(".ga-stephint").forEach(function (x) { if (x !== hint) x.hidden = true; });
+      S.querySelectorAll(".ga-q").forEach(function (x) { x.classList.toggle("on", x === q && hint && hint.hidden); });
+      if (hint) hint.hidden = !hint.hidden;
+    }, true);
   }
   function tab(name) {
     S.querySelectorAll(".ga-tabs button").forEach(function (b) { var on = b.dataset.tab === name; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
@@ -278,10 +360,20 @@
     snap = s;
     var kq = V.querySelector("#gaKq");
     kq.classList.remove("full", "mini");
+    kq.style.removeProperty("top");
     if (s === "full") kq.classList.add("full");
     if (s === "mini") kq.classList.add("mini");
     kq.style.top = "";
     V.classList.toggle("sheet-mini", s === "mini");
+  }
+  function minTop() { return 8; }
+  function peekTop(kq) {
+    var h = kq.querySelector(".ga-kqh");
+    var grab = kq.querySelector(".ga-grab");
+    var peek = (grab ? grab.offsetHeight : 18) + (h ? h.offsetHeight : 44) + 6;
+    var pr = kq.offsetParent ? kq.offsetParent.getBoundingClientRect() : { top: 0, height: window.innerHeight };
+    var bottomCss = parseFloat(getComputedStyle(kq).bottom) || 0;
+    return pr.top + pr.height - bottomCss - peek;
   }
   function dragInit() {
     var kq = V.querySelector("#gaKq");
@@ -297,19 +389,23 @@
       if (y0 == null) return;
       var dy = e.clientY - y0;
       if (Math.abs(dy) > 4) moved = true;
-      var top = Math.max(64, Math.min(window.innerHeight - 64 - 96, t0 + dy));
-      kq.style.top = top + "px";
+      var maxTop = peekTop(kq);
+      var top = Math.max(minTop(), Math.min(maxTop, t0 + dy));
+      kq.style.setProperty("top", top + "px", "important");
     }
     function up(e) {
       if (y0 == null) return;
       var dy = e.clientY - y0; y0 = null;
       kq.classList.remove("drag");
-      if (!moved) { setSnap(snap === "full" ? "mid" : "full"); return; }
-      var order = ["full", "mid", "mini"];
-      var i = order.indexOf(snap);
-      if (dy < -40) i = Math.max(0, i - 1);
-      else if (dy > 40) i = Math.min(2, i + 1);
-      setSnap(order[i]);
+      if (!moved) { setSnap(snap === "mini" ? "mid" : snap === "full" ? "mid" : "full"); return; }
+      var cur = kq.getBoundingClientRect().top;
+      var midTop = Math.round(window.innerHeight * 0.52);
+      var pk = peekTop(kq);
+      var target;
+      if (dy < -40) target = cur < midTop - 40 ? "full" : "mid";
+      else if (dy > 40) target = cur > midTop + 40 ? "mini" : "mid";
+      else target = Math.abs(cur - minTop()) < Math.abs(cur - midTop) ? "full" : (Math.abs(cur - pk) < Math.abs(cur - midTop) ? "mini" : "mid");
+      setSnap(target);
     }
     handles.forEach(function (h) {
       h.style.touchAction = "none";
@@ -320,6 +416,7 @@
     });
   }
   function wire() {
+    hintInit();
     S.querySelectorAll(".ga-tabs button").forEach(function (b) { b.addEventListener("click", function () { tab(b.dataset.tab); }); });
     var dc = S.querySelector("#gaDc");
     dc.addEventListener("input", function () { suggest(dc.value); });
