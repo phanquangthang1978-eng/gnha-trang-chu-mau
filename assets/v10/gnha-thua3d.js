@@ -40,16 +40,20 @@
       '<div class="t3d-compass"><i></i><b>B</b></div>' +
       '<div class="t3d-load">Đang dựng mô hình 3D…</div></div>' +
       '<div class="t3d-ctl"><button type="button" class="t3d-spin" aria-pressed="true">⏸ Dừng xoay</button>' +
-      '<label class="t3d-ex">Phóng đại độ nổi <input type="range" min="1" max="8" step="0.5" value="3"></label></div>';
+      '<label class="t3d-ex">Phóng đại độ nổi <input type="range" min="1" max="8" step="0.5" value="1.2"></label></div>';
     var stage = el.querySelector(".t3d-stage"), cv = el.querySelector("canvas"), ctx = cv.getContext("2d");
     var loadEl = el.querySelector(".t3d-load");
-    var st = { yaw: -0.6, ex: 3, spin: true, drag: null, raf: 0, data: null, last: 0, visible: true };
+    var st = { yaw: -0.6, ex: 1.2, autoEx: true, spin: true, drag: null, raf: 0, data: null, last: 0, visible: true };
     var api = { el: el, state: st, destroy: function () { cancelAnimationFrame(st.raf); } };
     el.__t3d = api;
 
     loadData().then(function (all) {
       var L = (all.listings || []).filter(function (x) { return x.id === id; })[0] || all.listings[0];
       st.data = prep(L, opt);
+      // phóng đại độ nổi tự động theo chênh cao cục bộ: vùng phẳng (dưới ~5 m) giữ 1–1,5x
+      var rng = st.data.hmax - st.data.hmin;
+      st.ex = rng < 5 ? 1.2 : rng < 15 ? 1.5 : rng < 60 ? 2 : 1.2;
+      var exIn = el.querySelector(".t3d-ex input"); if (exIn) exIn.value = st.ex;
       loadEl.hidden = true;
       api.info = st.data.info;
       if (opt.onReady) opt.onReady(st.data.info);

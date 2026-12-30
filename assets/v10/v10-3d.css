@@ -63,3 +63,30 @@
 .nam .pc-body .v10-3d .figs{margin-top:6px}
 .nam .pc-body .v10-3d .acts{margin-top:6px}
 .nam .pc-body .v10-3d .btn3d{min-height:38px}
+
+/* v10 polish */
+.v10-3d .acts{flex-wrap:nowrap}
+.v10-3d .btn3d{white-space:nowrap;min-width:0;font-size:14px;padding:8px 8px}
+@media (max-width:359px){.v10-3d .acts{flex-wrap:wrap}.v10-3d .btn3d{flex-basis:100%}}
+.v10-3d .fig-ngap .v-ngap-gon{margin-top:4px;display:flex;justify-content:center}
+.v10-3d .fig-ngap .gn-gon{font-size:13px;padding:4px 7px;max-width:100%;white-space:normal;line-height:1.25}
+.v10-3d .fig-ngap .gn-pop{position:absolute;left:0;right:0;z-index:20}
+.v10-3d .figs{position:relative}
+.v10-3d .t3d-slot .gt3-figs{display:none}
+.v10-3d .t3d-slot .gt3-acts [data-a="rec"],.v10-3d .t3d-slot .gt3-acts [data-a="rec4"],.v10-3d .t3d-slot .gt3-acts [data-a="file"],.v10-3d .t3d-slot .gt3-acts [data-a="chup"],.v10-3d .t3d-slot .gt3-note{display:none}
+.v10-3d .t3d-slot .gt3-stage{--gt3h:260px}
+.v10-xem3d{display:inline-flex;align-items:center;gap:6px;margin:8px 0;padding:8px 12px;border:1px solid #f6c9bb;border-radius:999px;background:#fffaf7;color:#c2410c;font-weight:700;font-size:15px;text-decoration:none}
+.ga-s1new.v10-s1link{padding:8px 10px}
+.nam .pc-body .v10-3d .acts{flex-wrap:wrap}
+.v10-3d .figs{grid-template-columns:1fr 1.6fr 1fr}
+.v10-3d .fig-ngap .gn-gon{white-space:nowrap;font-size:12.5px}
+.v10-3d .t3d-slot .gt3-acts [data-a="anh"],.v10-3d .t3d-slot .gt3-acts [data-a="360"],.v10-3d .t3d-slot .gt3-acts button:not([data-a="ex"]){display:none}
+.v10-3d .t3d-slot .gt3-acts{padding:6px 4px}
+@media (max-width:420px){.v10-3d .fig-ngap .gn-gon{white-space:normal}}
+@media (max-width:520px){.v10-3d .acts{flex-direction:column;flex-wrap:nowrap}.v10-3d .btn3d{width:100%;flex:none}}
+.v10-3d .figs{grid-template-columns:1fr}
+.v10-3d .fig{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:8px 12px}
+.v10-3d .fig b{margin-top:0}
+.v10-3d .fig em{margin-top:0}
+.v10-3d .fig-ngap{flex-wrap:wrap}
+.v10-3d .fig-ngap .v-ngap-gon{margin-top:0;flex:1;justify-content:flex-end}

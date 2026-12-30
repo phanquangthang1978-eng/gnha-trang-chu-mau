@@ -1,0 +1,12 @@
+{
+ "lon0": 106.08816044560632,
+ "lat0": 11.50095091952541,
+ "dx": 0.00026949458523585604,
+ "dy": -0.00026949458523585593,
+ "w": 5506,
+ "h": 10848,
+ "offset": 500,
+ "file": "data/dem_hcm_srtm30.png",
+ "nguon": "SRTM GL1 30 m (USGS), bản cắt theo TP.HCM (34 tỉnh) tại /workspace/gisvn-du-lieu-dvhc/tron-bo/dem-cao-do",
+ "he_cao_do": "EGM96 (chuẩn của SRTM); chênh so với hệ cao độ quốc gia Hòn Dấu tại TP.HCM: chưa kiểm được"
+}

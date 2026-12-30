@@ -24,7 +24,7 @@
       '<div class="t3d-slot"></div>' +
       '<div class="figs">' +
         '<div class="fig"><small>Cao độ nền (DEM)</small><b class="v-cao">…</b></div>' +
-        '<div class="fig"><small>Ngập</small><b class="v-ngap">…</b><em>Ước tính tham khảo</em></div>' +
+        '<div class="fig fig-ngap"><small>Ngập</small><div class="v-ngap-gon"><b class="v-ngap">Đang tính…</b></div><em>Ước tính tham khảo</em></div>' +
         '<div class="fig muted"><small>Độ lún</small><b>đang cập nhật</b></div>' +
       '</div>' +
       (photos ? '<div class="photos">' + photos + "</div>" : "") +
@@ -36,13 +36,38 @@
       "</section>";
   }
 
+  var NGAP_BASE = BASE + "data/truongsa/thua.geojson";
+  function floodBadge(block) {
+    var box = block.querySelector(".v-ngap-gon");
+    if (!box || box.__done) return;
+    box.__done = 1;
+    var N = window.GnhaNgap;
+    if (!N) { box.innerHTML = '<b>Chưa có dữ liệu</b>'; return; }
+    fetch(NGAP_BASE).then(function (r) { return r.json(); }).then(function (gj) { return N.kiemTra(gj); }).then(function (kq) {
+      N.renderGon(box, kq);
+      box.setAttribute("data-muc", kq.muc || "");
+    }).catch(function () { box.innerHTML = '<b>Chưa có dữ liệu</b>'; });
+  }
+
+  /* v7: bỏ khung 3D cũ trong mục 1, thay bằng liên kết lên khối 3D ở đầu */
+  function dedupeSection1() {
+    var s1 = document.getElementById("gaS1New");
+    if (!s1 || s1.__v10dedupe) return;
+    if (!document.querySelector('#gaBody [data-v10="kq"]')) return;
+    s1.__v10dedupe = 1;
+    var area = "";
+    var f = s1.querySelector(".ga-s1f");
+    if (f) area = f.outerHTML;
+    s1.innerHTML = '<a class="v10-xem3d" href="#" data-v10-up>🧊 Xem 3D ở trên ↑</a>' + area;
+    s1.classList.add("v10-s1link");
+  }
   function fill(block, parcelId, floors) {
     var slot = block.querySelector(".t3d-slot");
     if (!slot || slot.__done) return;
     slot.__done = 1;
     var api = window.GnhaThua3D.mount(slot, { parcelId: parcelId, floors: floors, onReady: function (info) {
       block.querySelector(".v-cao").textContent = fmt(info.ground) + " m";
-      block.querySelector(".v-ngap").textContent = floodText(info);
+      floodBadge(block);
     } });
     var btn = block.querySelector("[data-v10-video]");
     var msg = block.querySelector(".msg");
@@ -75,6 +100,7 @@
 
   /* ---------- Màn tra cứu: đầu «Kết quả kiểm tra» ---------- */
   function lookup() {
+    dedupeSection1();
     var body = document.getElementById("gaBody");
     if (!body || body.querySelector('[data-v10="kq"]')) return;
     var wrap = document.createElement("div");
@@ -117,8 +143,16 @@
     fill(block, "lvs", 3);
   }
 
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-v10-up]");
+    if (!a) return;
+    e.preventDefault();
+    var top = document.querySelector('#gaBody [data-v10="kq"]');
+    if (top) top.scrollIntoView({ behavior: "smooth", block: "start" });
+    var body = document.getElementById("gaBody"); if (body) body.scrollTop = 0;
+  });
   function start() {
-    lookup(); listing(); homeCard();
+    lookup(); dedupeSection1(); listing(); homeCard();
     var mo = new MutationObserver(function () { lookup(); listing(); homeCard(); });
     mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
   }

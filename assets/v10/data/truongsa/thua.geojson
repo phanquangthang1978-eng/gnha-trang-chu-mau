@@ -1,0 +1,43 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "maThua": "79-P12Q3-11-69",
+    "to": 11,
+    "thua": 69,
+    "dienTich": 48.99,
+    "diaChi": "1046/17 Trường Sa (453KA/42 Lê Văn Sỹ), P.12, Q.3, TP.HCM",
+    "nguonRanh": "dựng theo số đo Sổ quanh toạ độ gốc kho Gnhà (bản mẫu)"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       106.67306634,
+       10.78777369
+      ],
+      [
+       106.67309286,
+       10.78779991
+      ],
+      [
+       106.67317013,
+       10.78772349
+      ],
+      [
+       106.67314362,
+       10.78769727
+      ],
+      [
+       106.67306634,
+       10.78777369
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

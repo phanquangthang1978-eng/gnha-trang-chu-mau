@@ -1,0 +1,22 @@
+{
+ "lon0": 106.10000000000002,
+ "lat0": 11.533333333333331,
+ "dx": 0.008333333333333333,
+ "dy": -0.008333333333333333,
+ "w": 180,
+ "h": 354,
+ "file": "data/nguy_co_ngap_aqueduct_hcm.png",
+ "kenh": {
+  "R": "lop: 0 = khong ngap trong RP100, 1 = ngap o chu ky 100 nam, 2 = ngap o chu ky 10 nam",
+  "G": "do sau RP100 (cm, toi da 255)",
+  "B": "do sau RP10 (cm, toi da 255)"
+ },
+ "lop": {
+  "0": "Không thấy ngập trong mô phỏng chu kỳ 100 năm",
+  "1": "Có ngập trong mô phỏng chu kỳ 100 năm (không ngập ở chu kỳ 10 năm)",
+  "2": "Có ngập trong mô phỏng chu kỳ 10 năm"
+ },
+ "nguon": "WRI Aqueduct Floods Hazard Maps v2 (riverine historical 1980 WATCH + coastal historical no subsidence), ~1 km (30 giây cung)",
+ "giay_phep": "Creative Commons Attribution (CC BY) – https://datasets.wri.org/datasets/aqueduct-floods-hazard-maps",
+ "luu_y": "Mô hình toàn cầu độ phân giải ~1 km, chỉ mô phỏng ngập sông và ngập ven biển; không mô phỏng ngập do mưa tại chỗ hay triều cường đô thị."
+}
