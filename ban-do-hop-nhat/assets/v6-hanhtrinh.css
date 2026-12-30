@@ -243,3 +243,20 @@ body.ht-result .ga-s1view .hnht-3d.ht-host .g3n-body{margin:0!important;height:1
 .ga-tabs{gap:2px!important;padding-left:8px!important;padding-right:8px!important}
 .ga-tabs button:not(.ga-q){padding-left:4px!important;padding-right:4px!important;font-size:15px!important}
 .ga-tabs .ga-q{width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;border-radius:50%!important;font-size:12px!important;margin:0 1px 0 1px!important;padding:0!important;line-height:16px!important}
+
+/* 30/12 polish: «Chưa có dữ liệu» một dòng ở 360/390; 4 tab + nút ? vừa màn 360 */
+.ga-s1m{gap:4px;padding:8px 8px 4px}
+.ga-s1m div{padding:5px 3px;text-align:center}
+.ga-s1m b{font-size:12px;white-space:nowrap;letter-spacing:-.1px}
+@media(max-width:374px){
+  .ga-tabs{margin-left:-18px;margin-right:-18px;padding-left:2px!important;padding-right:2px!important;gap:0!important}
+  .ga-tabs button:not(.ga-q){padding-left:2px!important;padding-right:2px!important;font-size:14px!important}
+  .ga-tabs .ga-q{width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important;font-size:11px!important;margin:0!important;line-height:14px!important}
+}
+/* 30/12 polish: bản đồ xem trước trên trang chủ (?preview=1): chỉ hiện bản đồ, kéo/zoom được */
+html.ga-preview #htSearch,html.ga-preview #htView,html.ga-preview .ga-nav,html.ga-preview .ga-mapsearch,html.ga-preview [class*="searchbar"]{display:none!important}
+html.ga-preview #flowbar,html.ga-preview #panel,html.ga-preview .zl,html.ga-preview .tools,html.ga-preview #hnLawBtn,html.ga-preview #hl6Fab,html.ga-preview #hl6Chips,html.ga-preview #v5bar,html.ga-preview #lvsMapOv,html.ga-preview #toast,html.ga-preview #gia-tri-mien-phi,html.ga-preview .leaflet-control-container,html.ga-preview .legend,html.ga-preview #hnSheet,html.ga-preview .seo-free{display:none!important}
+html.ga-preview,html.ga-preview body{margin:0;padding:0;overflow:hidden;height:100%}
+html.ga-preview .stage,html.ga-preview main{display:block!important;height:100%!important;margin:0!important;padding:0!important}
+html.ga-preview #map{position:absolute!important;inset:0!important;height:100%!important;width:100%!important}
+html.ga-preview #mapwrap,html.ga-preview .mapwrap{position:absolute!important;inset:0!important;height:100%!important;width:100%!important}

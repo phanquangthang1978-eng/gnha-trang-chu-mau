@@ -86,10 +86,10 @@
         '<p class="ga-disc">Kết quả chúng tôi cung cấp dựa trên dữ liệu quý khách hàng đã nhập, nếu có sai sót, vui lòng liên hệ đến bộ phận chăm sóc khách hàng để được hỗ trợ theo<br>Hotline: <a href="tel:1900588857">1900.588.857</a></p>' +
         '<div class="ga-sec s1"><span class="num">1</span><span>THÔNG TIN BẤT ĐỘNG SẢN<br><small>(Do khách hàng cung cấp)</small></span><i>▴</i></div>' +
         '<div class="ga-s1new" id="gaS1New" aria-label="Thửa đất 3D và độ lún, độ ngập, độ cao">' +
-          '<div class="ga-s1hd"><b>Thửa ' + SAMPLE.thua + ', tờ ' + SAMPLE.to + ' · ' + SAMPLE.q + '</b><span class="tag">3D</span></div>' +
+          '<div class="ga-s1hd"><b>Hình 3D thửa đất</b><span class="tag">3D</span></div>' +
           '<div class="ga-s1view" id="gaS1View"><p class="ga-s1load">Đang tải hình 3D của thửa…</p></div>' +
           '<div class="ga-s1m"><div><small>Độ lún</small><b>Chưa có dữ liệu</b></div><div><small>Độ ngập</small><b>Chưa có dữ liệu</b></div><div><small>Độ cao</small><b>Chưa có dữ liệu</b></div></div>' +
-          '<div class="ga-s1f">' + kv("Địa chỉ", SAMPLE.addr) + kv("Số tờ", SAMPLE.to) + kv("Số thửa", SAMPLE.thua) + kv("Diện tích", SAMPLE.dt) + '</div>' +
+          '<div class="ga-s1f">' + kv("Diện tích", SAMPLE.dt) + '</div>' +
         '</div>' +
         '<h3 class="ga-h3">1.1 Thông tin vị trí bất động sản</h3>' +
         kv("Địa chỉ", SAMPLE.addr) + kv("Tỉnh thành", "Hồ Chí Minh") + kv("Quận/huyện", "—") + kv("Phường/xã", "Phường Nhiêu Lộc") +
@@ -445,4 +445,27 @@
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
+})();
+
+/* 30/12 polish: bản đồ xem trước trên trang chủ v8 — căn về TP.HCM, chạm vào bản đồ mở tra cứu đầy đủ */
+(function () {
+  if (!/[?&]preview=1/.test(location.search)) return;
+  var n = 0;
+  var iv = setInterval(function () {
+    n++;
+    var m = window.GNHA && window.GNHA.map;
+    if (m) {
+      clearInterval(iv);
+      var go = function () { try { m.invalidateSize(); m.setView([10.7769, 106.7009], 16, { animate: false }); } catch (e) {} };
+      go(); [600, 1500, 3000, 5000].forEach(function (t) { setTimeout(go, t); });
+      m.on("dragstart zoomstart", function () { m.__pvMoved = 1; });
+    } else if (n > 40) clearInterval(iv);
+  }, 250);
+  var sx = 0, sy = 0, st = 0;
+  document.addEventListener("pointerdown", function (e) { sx = e.clientX; sy = e.clientY; st = Date.now(); }, true);
+  document.addEventListener("pointerup", function (e) {
+    if (Math.abs(e.clientX - sx) < 8 && Math.abs(e.clientY - sy) < 8 && Date.now() - st < 500) {
+      try { parent.postMessage({ gnhaPreviewTap: 1 }, "*"); } catch (x) {}
+    }
+  }, true);
 })();

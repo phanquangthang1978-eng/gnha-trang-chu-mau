@@ -294,7 +294,7 @@ body{padding-top:calc(var(--topbar) + env(safe-area-inset-top))}
 .v8mapimg{display:block;position:relative}
 .v8mapimg img{width:100%;height:190px;object-fit:cover}
 .v8maptag{position:absolute;left:10px;top:10px;background:#fff;color:var(--navy);font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
-.v8toolshead{display:flex;justify-content:space-between;align-items:baseline;padding:8px 12px 0}.v8toolshead b{font-size:20px;color:var(--navy)}.v8toolshead span{font-size:13px;color:var(--mut)}.v8tools{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px 4px;border-top:1px solid var(--line)}
+.v8toolshead{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 12px 0}.v8toolshead b{font-size:20px;color:var(--navy);white-space:nowrap}.v8toolshead span{font-size:13px;color:var(--mut)}.v8tools{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px 4px;border-top:1px solid var(--line)}
 .v8tools .tile{min-height:0;padding:6px 2px}
 .v8tools .ico{width:44px;height:44px;border-radius:13px;background:#fff1eb;border-color:#ffd3c2;color:var(--gnha-orange)}
 .v8tools .ico svg{width:24px;height:24px}
@@ -343,6 +343,8 @@ body.v8mapmode .top .row{justify-content:space-between}
 @media(max-width:899px){.top .row{gap:0}.top .tb{min-width:0;padding:2px 3px}.top .tb span{font-size:11.5px}.gbtn .gmark{padding:0 1px}.gbtn .gmark img{height:22px}.tlogin{min-width:0;padding:3px 7px}.tlogin span{font-size:12.5px}}
 @media(max-width:374px){.top .tb{padding:2px 2px}.top .tb span{font-size:11px}.gbtn .gmark img{height:20px}.tlogin{padding:3px 5px}.tlogin span{font-size:12px}}
 @media(max-width:374px){.top .tb span{font-size:10.5px;letter-spacing:-.2px}.top .tb{padding:2px 1px}.tlogin span{font-size:11.5px}}
+.v8mapimg iframe{display:block;width:100%;height:230px;border:0;background:#f3eee9}
+.v8mapopen{position:absolute;right:10px;bottom:10px;border:0;border-radius:999px;background:var(--gnha-orange);color:#fff;font-weight:800;font-size:14px;padding:8px 12px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 </style>
 </head>
 <body>
@@ -379,7 +381,7 @@ body.v8mapmode .top .row{justify-content:space-between}
 
     <!-- Bản đồ Gnhà ngay đầu trang + hàng icon Bộ công cụ pháp lý -->
     <section class="v8map" id="v8map" aria-label="Bản đồ Gnhà">
-      <a class="v8mapimg" href="#" data-item="bando" aria-label="Mở bản đồ Gnhà"><img src="./assets/v8/ban-do-hero.webp" alt="Bản đồ quy hoạch Gnhà"><span class="v8maptag">Bản đồ Gnhà</span></a>
+      <div class="v8mapimg"><iframe id="v8mapFrame" src="./ban-do-hop-nhat/v6.html?embed=1&preview=1" title="Bản đồ quy hoạch Gnhà khu vực TP.HCM" loading="lazy"></iframe><span class="v8maptag">Bản đồ Gnhà · TP.HCM</span><button type="button" class="v8mapopen" data-item="bando">Chạm để mở tra cứu →</button></div>
       <div class="v8toolshead"><b>Bộ công cụ pháp lý</b><span>Chạm vào công cụ để tra thửa</span></div><div class="v8tools" id="v8tools"></div>
     </section>
 
@@ -1184,6 +1186,14 @@ renderCtx();
   syncMapMode();
   new MutationObserver(syncMapMode).observe(document.getElementById('mFrame'),{childList:true,subtree:true,attributes:true});
 })();
+
+
+/* v8 polish: chạm vào bản đồ xem trước thì mở tra cứu đầy đủ */
+window.addEventListener('message',function(e){
+  if(!e.data||!e.data.gnhaPreviewTap)return;
+  var f=document.getElementById('v8mapFrame'); if(!f||e.source!==f.contentWindow)return;
+  var it=byId('bando'); if(it){ push({t:'mini',app:'tracuu',tab:'bando',url:it.url,title:'Bản đồ quy hoạch',hist:[],key:Date.now()}); }
+});
 
 })();
 
